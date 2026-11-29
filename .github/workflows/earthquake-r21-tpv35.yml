@@ -51,7 +51,7 @@ jobs:
           try:
               with urllib.request.urlopen(page,timeout=30) as f: raw=f.read()
               parser=Links();parser.feed(raw.decode(errors='replace'))
-              targets=[(h,l) for h,l in parser.links if 'data files for tpv35' in l.lower() or 'seismic recordings from' in l.lower()]
+              targets=[('download/tpv35_data_files.zip','Official TPV35 input'),('download/tpv35_parkfield_data_nga_west_2.zip','NGA West 2 waveforms'),('download/tpv35_parkfield_data_ma_et_al.zip','Ma et al. waveforms')]
               with ThreadPoolExecutor(max_workers=3) as pool: results=list(pool.map(fetch,targets))
               report=dict(source=page,page_sha256=hashlib.sha256(raw).hexdigest(),archives=results)
           except Exception as e: report=dict(source=page,error=repr(e))
@@ -63,5 +63,5 @@ jobs:
           name: r21-tpv35-inventory
           path: |
             tpv35_inventory.json
-            '*.zip'
+            *.zip
           retention-days: 3
