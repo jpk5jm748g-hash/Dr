@@ -1,0 +1,48 @@
+name: R21 frozen public catalog retrieval
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/earthquake-r21-catalog.yml']
+permissions:
+  contents: read
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Fetch and validate frozen USGS target
+        shell: bash
+        run: |
+          python - <<'PY'
+          import urllib.request, urllib.parse, csv, io, json, hashlib, math
+          from pathlib import Path
+          params=dict(format='csv',starttime='2000-01-01T00:00:00',endtime='2026-01-01T00:00:00',latitude=35.9,longitude=-120.5,maxradiuskm=40,minmagnitude=3,eventtype='earthquake',orderby='time-asc',limit=20000)
+          url='https://earthquake.usgs.gov/fdsnws/event/1/query?'+urllib.parse.urlencode(params)
+          with urllib.request.urlopen(url,timeout=90) as r: raw=r.read()
+          Path('parkfield_catalog.csv').write_bytes(raw)
+          rows=list(csv.DictReader(io.StringIO(raw.decode('utf-8-sig'))))
+          assert len(rows)<20000
+          counts={str(y):0 for y in range(2000,2026)}
+          seen=set()
+          for row in rows:
+              y=row['time'][:4]
+              if y in counts and row['id'] not in seen:
+                  assert float(row['mag'])>=3
+                  seen.add(row['id']); counts[y]+=1
+          assert len(rows)==len(seen)
+          train=sum(counts[str(y)] for y in range(2000,2016))
+          lam=train/16
+          assert lam>0
+          q=-math.expm1(-lam)
+          test=[counts[str(y)] for y in range(2016,2026)]
+          result=dict(url=url,sha256=hashlib.sha256(raw).hexdigest(),bytes=len(raw),counts=counts,train_rate=lam,test=test,log_likelihood=sum(n*math.log(lam)-lam-math.lgamma(n+1) for n in test),brier=sum((q-(n>0))**2 for n in test)/len(test),scope='Retrospective Poisson baseline, not a prospective or physics-derived forecast')
+          Path('catalog_summary.json').write_text(json.dumps(result,indent=2))
+          print(json.dumps(result))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r21-frozen-catalog
+          path: |
+            parkfield_catalog.csv
+            catalog_summary.json
+          retention-days: 3
