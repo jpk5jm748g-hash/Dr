@@ -1,0 +1,63 @@
+name: Protein GTSM R03 solver
+on:
+  push:
+    paths:
+      - '.github/workflows/protein-gtsm-r03.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  openmm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install molecular dynamics engine
+        run: python -m pip install openmm==8.2.0 numpy==1.26.4
+      - name: Explicit-solvent CLN025 feasibility
+        shell: bash
+        run: |
+          mkdir -p output
+          python - <<'PY'
+          import hashlib, json, random, urllib.request
+          from pathlib import Path
+          import numpy as np
+          import openmm as mm
+          from openmm import app, unit as u
+          p=Path('output/2RVD.pdb')
+          urllib.request.urlretrieve('https://files.rcsb.org/download/2RVD.pdb',p)
+          pdb=app.PDBFile(str(p)); ff=app.ForceField('amber14-all.xml','amber14/tip3p.xml')
+          mod=app.Modeller(pdb.topology,pdb.positions)
+          mod.delete([a for a in mod.topology.atoms() if a.element==app.element.hydrogen or a.residue.name in ('HOH','WAT')])
+          aa={'TYR':'Y','ASP':'D','PRO':'P','GLU':'E','THR':'T','GLY':'G','TRP':'W'}
+          seq=''.join(aa[r.name] for r in mod.topology.residues())
+          assert seq=='YYDPETGTWY',seq
+          random.seed(20261129)
+          mod.addHydrogens(ff,pH=7,platform=mm.Platform.getPlatformByName('Reference'))
+          mod.addSolvent(ff,model='tip3p',padding=1.2*u.nanometer,ionicStrength=.15*u.molar)
+          system=ff.createSystem(mod.topology,nonbondedMethod=app.PME,nonbondedCutoff=1*u.nanometer,constraints=app.HBonds,rigidWater=True)
+          integ=mm.LangevinMiddleIntegrator(328.15*u.kelvin,1/u.picosecond,2*u.femtoseconds)
+          integ.setRandomNumberSeed(20261129)
+          sim=app.Simulation(mod.topology,system,integ,mm.Platform.getPlatformByName('CPU'),{'Threads':'2'})
+          sim.context.setPositions(mod.positions); sim.minimizeEnergy(maxIterations=100)
+          sim.context.setVelocitiesToTemperature(328.15*u.kelvin,20261129)
+          data=[]
+          for i in range(5):
+              sim.step(50)
+              s=sim.context.getState(getEnergy=True,getPositions=True)
+              e=[sim.currentStep,s.getPotentialEnergy().value_in_unit(u.kilojoule_per_mole),s.getKineticEnergy().value_in_unit(u.kilojoule_per_mole)]
+              assert np.isfinite(e).all()
+              data.append(e)
+          with open('output/final.pdb','w') as f: app.PDBFile.writeFile(mod.topology,s.getPositions(),f)
+          Path('output/system.xml').write_text(mm.XmlSerializer.serialize(system))
+          result={'openmm':mm.__version__,'pdb_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'sequence':seq,'atoms':mod.topology.getNumAtoms(),'temperature_K':328.15,'production_ps':.5,'energies':data,'scope':'native-start feasibility only, not folding kinetics'}
+          Path('output/result.json').write_text(json.dumps(result,indent=2))
+          print(json.dumps(result))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: protein-gtsm-r03-openmm
+          path: output/
