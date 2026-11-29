@@ -1,0 +1,122 @@
+name: Protein GTSM R04 independent starts and electronic gradient
+on:
+  push:
+    paths:
+      - '.github/workflows/protein-gtsm-r04.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install openmm==8.2.0 numpy==1.26.4 biopython==1.85 PeptideBuilder==1.1.0 pyscf==2.8.0
+      - name: Sequence-built independent starting structures
+        run: |
+          mkdir -p output
+          python - <<'PY'
+          import json, hashlib, random, urllib.request, importlib.metadata
+          from pathlib import Path
+          import numpy as np
+          import PeptideBuilder as pb
+          from Bio.PDB import PDBIO
+          import openmm as mm
+          from openmm import app,unit as u
+          seq='YYDPETGTWY'
+          ff=app.ForceField('amber14-all.xml','amber14/tip3p.xml')
+          def ca(top,xyz):
+              return np.array([xyz[a.index] for a in top.atoms() if a.name=='CA'])
+          def rmsd(a,b):
+              a=a-a.mean(0);b=b-b.mean(0)
+              U,S,V=np.linalg.svd(a.T@b)
+              D=np.diag([1,1,np.linalg.det(U@V)])
+              return float(np.sqrt(np.mean(np.sum((a@U@D@V-b)**2,axis=1))))
+          def save(top,positions,p):
+              with open(p,'w') as f: app.PDBFile.writeFile(top,positions,f)
+          results=[]
+          for rep,seed,phi0,psi0 in [(0,20261129,-120,130),(1,20261130,-100,145)]:
+              random.seed(seed)
+              phi=[-75 if a=='P' else phi0 for a in seq[1:]]
+              psi=[psi0]*(len(seq)-1)
+              structure=pb.make_structure(seq,phi,psi)
+              pb.add_terminal_OXT(structure)
+              io=PDBIO();io.set_structure(structure);io.save(f'output/sequence_start_{rep}.pdb')
+              pdb=app.PDBFile(f'output/sequence_start_{rep}.pdb')
+              mod=app.Modeller(pdb.topology,pdb.positions)
+              mod.addHydrogens(ff,pH=7,platform=mm.Platform.getPlatformByName('Reference'))
+              mod.addSolvent(ff,model='tip3p',padding=1.2*u.nanometer,ionicStrength=.15*u.molar)
+              system=ff.createSystem(mod.topology,nonbondedMethod=app.PME,nonbondedCutoff=1*u.nanometer,constraints=app.HBonds,rigidWater=True)
+              integ=mm.LangevinMiddleIntegrator(328.15*u.kelvin,1/u.picosecond,2*u.femtoseconds);integ.setRandomNumberSeed(seed)
+              sim=app.Simulation(mod.topology,system,integ,mm.Platform.getPlatformByName('CPU'),{'Threads':'2'})
+              sim.context.setPositions(mod.positions);sim.minimizeEnergy(maxIterations=200)
+              sim.context.setVelocitiesToTemperature(328.15*u.kelvin,seed)
+              indices=[a.index for a in mod.topology.atoms() if a.residue.name not in ['HOH','NA','CL']]
+              cas=[a.index for a in mod.topology.atoms() if a.name=='CA']
+              records=[]; frames=[]
+              for j in range(11):
+                  if j: sim.step(500)
+                  st=sim.context.getState(getPositions=True,getEnergy=True)
+                  xyz=st.getPositions(asNumpy=True).value_in_unit(u.nanometer)
+                  ep=st.getPotentialEnergy().value_in_unit(u.kilojoule_per_mole)
+                  ek=st.getKineticEnergy().value_in_unit(u.kilojoule_per_mole)
+                  assert np.isfinite(xyz).all() and np.isfinite([ep,ek]).all()
+                  frames.append(xyz[cas].tolist())
+                  records.append({'time_ps':j,'potential_kJmol':ep,'kinetic_kJmol':ek,'Rg_CA_nm':float(np.sqrt(np.mean(np.sum((xyz[cas]-xyz[cas].mean(0))**2,axis=1))))})
+                  if j==0: save(mod.topology,st.getPositions(),f'output/minimized_{rep}.pdb')
+              save(mod.topology,st.getPositions(),f'output/final_{rep}.pdb')
+              results.append({'replica':rep,'seed':seed,'atoms':mod.topology.getNumAtoms(),'phi_deg':phi,'psi_deg':psi,'records':records,'CA_nm':frames})
+          # Experimental coordinates are acquired only AFTER trajectory generation.
+          p=Path('output/2RVD.pdb');urllib.request.urlretrieve('https://files.rcsb.org/download/2RVD.pdb',p)
+          ref=app.PDBFile(str(p)); refCA=ca(ref.topology,np.array(ref.positions.value_in_unit(u.nanometer)))
+          for run in results:
+              for rec,coords in zip(run['records'],run['CA_nm']):
+                  rec['rmsd_model1_nm']=rmsd(np.array(coords),refCA)
+          out={'sequence':seq,'scope':'sequence-only initial coordinates; two different preparations, short censored trajectories, not calibrated folding kinetics','openmm':mm.__version__,'PeptideBuilder':importlib.metadata.version('PeptideBuilder'),'T_K':328.15,'salt_setting_M':.15,'pdb_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'replicas':results}
+          Path('output/md_result.json').write_text(json.dumps(out,indent=2))
+          print('MD_SUMMARY',json.dumps([{k:v for k,v in x.items() if k!='CA_nm'} for x in results]))
+          PY
+      - name: Electronic gradient sensitivity on a specified water dimer
+        if: always()
+        run: |
+          mkdir -p output
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import numpy as np
+          import pyscf
+          from pyscf import gto,scf,dft,lib
+          lib.num_threads(2)
+          xyz=np.array([[0,0,0],[.9572,0,0],[-.239987,.926627,0],[2.9,0,0],[3.8572,0,0],[2.660013,.926627,0]])
+          elements=['O','H','H','O','H','H']
+          def solve(x,basis,method='RHF',grad=True):
+              mol=gto.M(atom=list(zip(elements,x)),unit='Angstrom',basis=basis,verbose=0)
+              mf=scf.RHF(mol) if method=='RHF' else dft.RKS(mol,xc='b3lyp')
+              mf.conv_tol=1e-11
+              e=mf.kernel();assert mf.converged
+              if grad: return float(e),mf.nuc_grad_method().kernel()
+              return float(e)
+          rows=[]
+          for method,basis in [('RHF','sto-3g'),('RHF','6-31g'),('RHF','6-31g*'),('B3LYP','6-31g*')]:
+              e,g=solve(xyz,basis,method)
+              h=.0002
+              xp=xyz.copy();xm=xyz.copy();xp[3:,0]+=h;xm[3:,0]-=h
+              fd=(solve(xp,basis,method,False)-solve(xm,basis,method,False))/(2*h)*0.529177210903
+              derivative=float(g[3:,0].sum())
+              rows.append({'method':method,'basis':basis,'energy_Eh':e,'gradient_Eh_per_bohr':g.tolist(),'rigid_translation_derivative_Eh_per_bohr':derivative,'central_difference_Eh_per_bohr':fd,'fd_abs_difference':abs(fd-derivative),'net_gradient_norm':float(np.linalg.norm(g.sum(0)))})
+          out={'pyscf':pyscf.__version__,'geometry_A':xyz.tolist(),'elements':elements,'scope':'isolated water dimer local electronic model sensitivity, no full protein force bound','results':rows}
+          Path('output/qm_result.json').write_text(json.dumps(out,indent=2))
+          print('QM_SUMMARY',json.dumps(out))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: protein-gtsm-r04-validation
+          path: output/
