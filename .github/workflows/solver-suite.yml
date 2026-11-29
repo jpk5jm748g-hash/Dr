@@ -1,0 +1,77 @@
+name: Research solver suite
+on:
+  workflow_dispatch:
+    inputs:
+      solver:
+        description: "Select a solver, or all (consumes more Actions minutes)"
+        required: true
+        type: choice
+        default: z3
+        options:
+          - all
+          - lean4
+          - coq
+          - sagemath
+          - pari-gp
+          - z3
+          - cvc5
+          - flint-arb
+          - ngspice
+          - openems
+          - meep
+          - openfoam
+          - fenicsx
+          - petsc
+          - qutip
+          - quantum-espresso
+          - highs
+          - ipopt
+permissions:
+  contents: read
+jobs:
+  select:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    outputs:
+      matrix: ${{ steps.select.outputs.matrix }}
+    steps:
+      - id: select
+        env:
+          CHOICE: ${{ inputs.solver }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          available = ['lean4','coq','sagemath','pari-gp','z3','cvc5','flint-arb','ngspice','openems','meep','openfoam','fenicsx','petsc','qutip','quantum-espresso','highs','ipopt']
+          choice = os.environ['CHOICE']
+          assert choice == 'all' or choice in available
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              print('matrix=' + json.dumps(available if choice == 'all' else [choice]), file=f)
+          PY
+  verify:
+    needs: select
+    runs-on: ubuntu-24.04
+    container: debian:bookworm
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        solver: ${{ fromJSON(needs.select.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install and smoke-test
+        shell: bash
+        env:
+          SOLVER: ${{ matrix.solver }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          bash -n miracle-solvers/check.sh
+          bash miracle-solvers/check.sh "$SOLVER" 2>&1 | tee "evidence/$SOLVER.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: solver-${{ matrix.solver }}
+          path: evidence/
+          retention-days: 3
+          if-no-files-found: warn
