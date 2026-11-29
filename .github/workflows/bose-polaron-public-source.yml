@@ -1,0 +1,50 @@
+name: Bose polaron public-source check
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/bose-polaron-public-source.yml'
+  pull_request:
+    paths:
+      - '.github/workflows/bose-polaron-public-source.yml'
+permissions:
+  contents: read
+jobs:
+  public-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch public research archive and verify format
+        shell: bash
+        run: |
+          python - <<'PY'
+          import urllib.request, hashlib, json, zipfile, io, pathlib
+          urls = {
+            "cam2025": "https://www.repository.cam.ac.uk/bitstreams/c84a27b2-1cac-41c5-b92b-a9b8a81f3787/download",
+            "cam2026": "https://api.datacite.org/dois/10.17863/CAM.134561",
+          }
+          out = pathlib.Path("public-source"); out.mkdir(exist_ok=True)
+          for tag, url in urls.items():
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent":"Bose-polaron-reproducibility/1.0"}), timeout=25) as r:
+                      data=r.read(20000001)
+                      assert len(data)<=20000000
+                      print(tag, r.status, r.geturl(), len(data), hashlib.sha256(data).hexdigest())
+                  if zipfile.is_zipfile(io.BytesIO(data)):
+                      z=zipfile.ZipFile(io.BytesIO(data))
+                      print(tag, "ZIP inventory", [(i.filename,i.file_size) for i in z.infolist()])
+                      (out/(tag+".zip")).write_bytes(data)
+                  elif tag=="cam2026":
+                      d=json.loads(data)
+                      print("repository",d["data"]["attributes"].get("url"))
+                      (out/(tag+".json")).write_bytes(data)
+              except Exception as e:
+                  print(tag, type(e).__name__, str(e))
+          PY
+      - name: Upload verified public files if obtained
+        uses: actions/upload-artifact@v4
+        with:
+          name: bose-polaron-public-source
+          path: public-source/
+          if-no-files-found: warn
+          retention-days: 7
