@@ -1,0 +1,50 @@
+name: Kerr R11 open ring linear FDTD benchmark
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/kerr-r11-linear-benchmark.yml'
+permissions:
+  contents: read
+jobs:
+  fdtd:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Install Meep
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-meep
+      - name: Two-resolution open dielectric ring benchmark
+        run: |
+          cat > /tmp/ring.py <<'PY'
+          import meep as mp
+          import numpy as np
+          import json
+          # Generic 2D scalar-polarization test, NOT the R10 3D Kerr device.
+          def solve(res, ring):
+              n=2.; R=2.; w=.5; gap=.25
+              y=-R-w-gap
+              mat=mp.Medium(index=n)
+              geo=[mp.Block(size=mp.Vector3(mp.inf,w,mp.inf),center=mp.Vector3(0,y),material=mat)]
+              if ring:
+                  geo.extend([mp.Cylinder(radius=R+w/2,height=mp.inf,material=mat),
+                              mp.Cylinder(radius=R-w/2,height=mp.inf,material=mp.air)])
+              cell=mp.Vector3(10,11)
+              f0=1/1.55; df=.16
+              src=[mp.Source(mp.GaussianSource(f0,fwidth=df),component=mp.Ez,
+                             center=mp.Vector3(-3.6,y),size=mp.Vector3(0,w))]
+              sim=mp.Simulation(cell_size=cell,geometry=geo,boundary_layers=[mp.PML(1.)],
+                                sources=src,resolution=res)
+              monitor=sim.add_flux(f0,df,81,mp.FluxRegion(center=mp.Vector3(3.6,y),size=mp.Vector3(0,1.5)))
+              sim.run(until_after_sources=400)
+              ff=np.array(mp.get_flux_freqs(monitor)); flux=np.array(mp.get_fluxes(monitor))
+              sim.reset_meep()
+              return ff,flux
+          for res in (16,24):
+              ff,ref=solve(res,False); _,out=solve(res,True)
+              idx=ref>max(ref)*.05
+              trans=out[idx]/ref[idx]
+              print('KERR_R11_RESULT',json.dumps({'resolution':res,'frequency':ff[idx].tolist(),'transmission':trans.tolist()}),flush=True)
+          PY
+          /usr/bin/python3 /tmp/ring.py
