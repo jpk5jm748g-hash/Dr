@@ -34,6 +34,19 @@ jobs:
           aa={'TYR':'Y','ASP':'D','PRO':'P','GLU':'E','THR':'T','GLY':'G','TRP':'W'}
           seq=''.join(aa[r.name] for r in mod.topology.residues())
           assert seq=='YYDPETGTWY',seq
+          terminal=list(mod.topology.residues())[-1]
+          atoms={a.name:a for a in terminal.atoms()}
+          print('terminal heavy atoms:',list(atoms))
+          repaired=False
+          if 'OXT' not in atoms:
+              xyz=np.array(mod.positions.value_in_unit(u.nanometer))
+              c=xyz[atoms['C'].index]; ca=xyz[atoms['CA'].index]; o=xyz[atoms['O'].index]
+              v=-(ca-c)/np.linalg.norm(ca-c)-(o-c)/np.linalg.norm(o-c)
+              v/=np.linalg.norm(v)
+              new=mod.topology.addAtom('OXT',app.element.oxygen,terminal)
+              mod.topology.addBond(atoms['C'],new)
+              mod.positions=u.Quantity([mm.Vec3(*q) for q in np.vstack([xyz,c+.125*v])],u.nanometer)
+              repaired=True
           random.seed(20261129)
           mod.addHydrogens(ff,pH=7,platform=mm.Platform.getPlatformByName('Reference'))
           mod.addSolvent(ff,model='tip3p',padding=1.2*u.nanometer,ionicStrength=.15*u.molar)
@@ -52,7 +65,7 @@ jobs:
               data.append(e)
           with open('output/final.pdb','w') as f: app.PDBFile.writeFile(mod.topology,s.getPositions(),f)
           Path('output/system.xml').write_text(mm.XmlSerializer.serialize(system))
-          result={'openmm':mm.__version__,'pdb_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'sequence':seq,'atoms':mod.topology.getNumAtoms(),'temperature_K':328.15,'production_ps':.5,'energies':data,'scope':'native-start feasibility only, not folding kinetics'}
+          result={'openmm':mm.__version__,'pdb_sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'sequence':seq,'atoms':mod.topology.getNumAtoms(),'temperature_K':328.15,'production_ps':.5,'energies':data,'terminal_OXT_reconstructed':repaired,'scope':'native-start feasibility only, not folding kinetics'}
           Path('output/result.json').write_text(json.dumps(result,indent=2))
           print(json.dumps(result))
           PY
