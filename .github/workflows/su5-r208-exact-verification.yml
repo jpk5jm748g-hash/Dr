@@ -1,0 +1,52 @@
+name: SU5 R208 exact algebraic solver verification
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: ['research/su5-r208-exact-verification']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install z3-solver==4.13.4.0
+      - name: Exact real-algebraic projector tests
+        run: |
+          python - <<'PY'
+          import z3
+          print("Z3", z3.get_version_string())
+          def count_cases(polys, expected):
+              s=z3.SolverFor("QF_NRA")
+              s.set(timeout=30000)
+              s.add(*polys)
+              result=s.check()
+              print(result, "expected", expected)
+              assert str(result)==expected
+          x,y=z3.Reals("x y")
+          # Hermitian rank-one projector P=[[x,y],[y,1-x]].
+          sphere=y*y-x*(1-x)==0
+          count_cases([sphere,x==0,y!=0],"unsat")
+          count_cases([sphere,x==z3.RealVal("1/2"),y>0],"sat")
+          count_cases([sphere,x==z3.RealVal("1/2"),y!=z3.RealVal("1/2"),y!=z3.RealVal("-1/2")],"unsat")
+          # Tangent affine section is a single point with nontrivial linearized kernel.
+          count_cases([sphere,x==1,y!=0],"unsat")
+          # Strict-gap example.
+          count_cases([sphere,x==2],"unsat")
+          # Non-Cartan rank-two real symmetric projector in dimension 5.
+          n=5
+          P=[[z3.Real("p_%d_%d"%(min(i,j),max(i,j))) for j in range(n)] for i in range(n)]
+          eq=[sum(P[i][k]*P[k][j] for k in range(n))==P[i][j] for i in range(n) for j in range(n)]
+          eq += [sum(P[i][i] for i in range(n))==2,P[0][0]==z3.RealVal("1/2"),P[1][1]==z3.RealVal("1/2"),P[2][2]==1,P[3][3]==0,P[4][4]==0]
+          # P^2=P implies sum_j P[i,j]^2=P[i,i]. For diagonal 0 or 1,
+          # all off-diagonal entries vanish. These redundant equalities are exact.
+          eq += [P[i][j]==0 for i in (2,3,4) for j in range(n) if i!=j]
+          count_cases(eq+[P[0][1]!=z3.RealVal("1/2"),P[0][1]!=z3.RealVal("-1/2")],"unsat")
+          count_cases(eq+[P[0][1]>0],"sat")
+          count_cases(eq+[P[0][1]<0],"sat")
+          print("8/8 PASS")
+          PY
