@@ -1,0 +1,3 @@
+# AMS R7 private proof sources
+Unpublished research, do not publish. Selected arithmetic/inductive leaves only, not full DAE formalization.
+The public miracle-solver workflow installed Lean 4.19.0 and Mathlib v4.19.0 and passed two generic statements (run 46368997163). The present private R7 sources have not been kernel-executed. Local Z3 4.13.3.0: 26 new real-arithmetic UNSAT queries, cumulative 219. Exact rational replay covers 3072 cubic-root cells and 750 nominal residual tubes. The private workflow is manual-only and explicitly gated on confirmation of included Actions allowance. No private runner started. Full cumulative manuscript and exact arithmetic data are in the R7 Slim package.
