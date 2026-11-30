@@ -1,0 +1,42 @@
+name: OCEAN100 V101 pinned PHREEQC caloric
+on:
+  pull_request:
+    paths:
+      - 'research/ocean100/v101/**'
+      - '.github/workflows/ocean100-v101.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  caloric:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build pinned public PHREEQC source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ocean101-results
+          git init phreeqc3
+          git -C phreeqc3 remote add origin https://github.com/phreeqc-dev/phreeqc3.git
+          git -C phreeqc3 fetch --depth=1 origin 992c7ec919828ed3edc5ffd2b02a2695e4e0ad4e
+          git -C phreeqc3 checkout --detach FETCH_HEAD
+          test "$(git -C phreeqc3 rev-parse HEAD)" = "992c7ec919828ed3edc5ffd2b02a2695e4e0ad4e"
+          echo "dada3271bb67d249b99c93fef870134e9cb342fc5e6aa94796fd33cacc3383ba  phreeqc3/database/pitzer.dat" | sha256sum -c
+          { g++ --version; cmake --version; uname -a; git -C phreeqc3 rev-parse HEAD; } | tee ocean101-results/environment.txt
+          cmake -S phreeqc3 -B phreeqc3/build -DCMAKE_BUILD_TYPE=Release "-DCMAKE_CXX_FLAGS_RELEASE=-O1 -DNDEBUG" "-DCMAKE_C_FLAGS_RELEASE=-O1 -DNDEBUG" 2>&1 | tee ocean101-results/configure.log
+          cmake --build phreeqc3/build --target phreeqc -j2 2>&1 | tee ocean101-results/build.log
+          sha256sum phreeqc3/build/phreeqc phreeqc3/database/pitzer.dat | tee ocean101-results/engine.sha256
+      - name: Run numerical caloric reconstruction
+        shell: bash
+        run: |
+          set -euo pipefail
+          python research/ocean100/v101/euler_audit.py phreeqc3/build/phreeqc phreeqc3/database/pitzer.dat 2>&1 | tee ocean101-results/run.log
+      - name: Preserve private evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ocean100-v101-caloric
+          path: ocean101-results/
+          retention-days: 7
