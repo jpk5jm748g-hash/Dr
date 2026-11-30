@@ -1,0 +1,30 @@
+name: Strong CP R30 private Z3 algebra certificate
+on:
+  push:
+    paths:
+      - '.github/workflows/strongcp-r30-private-z3.yml'
+      - 'research/strongcp_r30/formal/verify_r30_z3.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  z3-r30:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned specialized external solver
+        run: python -m pip install --disable-pip-version-check z3-solver==4.15.4.0
+      - name: Execute exact QF_NRA certificate
+        run: |
+          python research/strongcp_r30/formal/verify_r30_z3.py | tee r30-z3.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r30-z3-certificate
+          path: r30-z3.log
+          if-no-files-found: warn
+          retention-days: 7
