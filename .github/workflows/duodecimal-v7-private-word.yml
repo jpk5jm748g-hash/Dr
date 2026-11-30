@@ -1,0 +1,44 @@
+name: Private exact word synthesis V7
+on:
+  workflow_dispatch:
+    inputs:
+      gates:
+        description: "Gate budget (18 or 19; verify included private Actions minutes before dispatch)"
+        type: choice
+        options:
+          - '18'
+          - '19'
+        default: '18'
+      timeout_ms:
+        description: "Bounded solver timeout in ms"
+        type: choice
+        options:
+          - '60000'
+          - '180000'
+        default: '60000'
+permissions:
+  contents: read
+jobs:
+  word:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install bounded exact solver
+        run: python3 -m pip install z3-solver==4.15.4.0
+      - name: Full Cartesian input truth-table synthesis
+        env:
+          G: ${{ inputs.gates }}
+          MS: ${{ inputs.timeout_ms }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          cd evidence
+          python3 ../research/duodecimal/v7/word_exact.py "$G" --ms "$MS" | tee "word_$G.log"
+          sha256sum word_* > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: private-exact-word-evidence
+          path: evidence/
+          retention-days: 3
