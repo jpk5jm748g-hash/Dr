@@ -1,0 +1,45 @@
+name: Mixed radix R08 exact original verification
+on:
+  push:
+    branches: [mixed-radix-r08-20261130]
+    paths: ['.github/workflows/mixed-radix-r08.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        mode: [smt, rtl-small, rtl-wide, target]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install standard free open-source tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y iverilog yosys nextpnr-ice40 fpga-icestorm z3
+          iverilog -V 2>&1 | head -5
+          yosys -V
+          nextpnr-ice40 --version
+          z3 --version
+          dpkg-query -W fpga-icestorm
+      - name: Verify exact original job identity
+        run: |
+          echo 'a79894a06571286addcda874a40379fff98cb80e905bbc5123cc708ffc694a80  mixed-radix/r08/R06_EXTERNAL_JOB.zip' | sha256sum -c -
+          mkdir -p original
+          unzip -q mixed-radix/r08/R06_EXTERNAL_JOB.zip -d original
+          (cd original && sha256sum -c JOB_SHA256SUMS)
+          echo "R08_COMMIT ${GITHUB_SHA}"
+      - name: Execute original R06 inputs on external toolchain
+        run: python3 mixed-radix/r08/run.py original results ${{ matrix.mode }}
+      - name: Preserve native logs and certificates
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mixed-radix-r08-${{ matrix.mode }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 7
