@@ -1,0 +1,22 @@
+{
+  "protocol": "R22 prospective statistical control only",
+  "issue_date_KST": "2026-12-01",
+  "catalog_snapshot_sha256": "51aa6def6ed674cce8c0ac73d2b859ead28fed9f18ae083ab2a8be3cbac2bc7a",
+  "training_start_utc": "2000-01-01T00:00:00Z",
+  "training_end_exclusive_utc": "2026-01-01T00:00:00Z",
+  "latitude": 35.9,
+  "longitude": -120.5,
+  "radius_km": 40,
+  "min_reported_magnitude": 3,
+  "event_type": "earthquake",
+  "target_start_utc": "2027-01-01T00:00:00Z",
+  "target_end_exclusive_utc": "2028-01-01T00:00:00Z",
+  "model": "Independent homogeneous Poisson counts; plug-in training rate, no parameter update or tuning before scoring",
+  "training_event_count": 157,
+  "training_years": 26,
+  "lambda_M3": 6.038461538461538,
+  "lambda_reported_M4": 0.7307692307692307,
+  "probability_at_least_one_reported_M4": 0.5184615665928707,
+  "evaluation": "Use USGS revised catalog queried on 2028-02-01 UTC or later; record retrieval UTC and hash, exclude target_end exactly, deduplicate event IDs. Score N_M3 with N log(lambda)-lambda-lgamma(N+1); score M>=4 event with Brier; publish both regardless of outcome. No prospective outcome available on issue date.",
+  "scope": "Statistical benchmark for research; not an earthquake warning or physics-derived forecast."
+}
