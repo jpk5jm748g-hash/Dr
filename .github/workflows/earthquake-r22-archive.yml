@@ -1,0 +1,42 @@
+name: R22 preserve official TPV35 raw archives
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/earthquake-r22-archive.yml']
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Download exact public source archives and verify ZIP CRC
+        shell: bash
+        run: |
+          python - <<'PY'
+          import urllib.request, pathlib, zipfile, hashlib, json
+          base='https://strike.scec.org/cvws/download/'
+          files=['tpv35_data_files.zip','tpv35_parkfield_data_nga_west_2.zip','tpv35_parkfield_data_ma_et_al.zip']
+          expected=['c8d4c28df326ad24a8222cb832ec8b6d38053dafdd5e288b8f2529663852c2f3','8ed26e1bee024844ff6510369df01f8133dbf58961725aaf353bc2e7803ec20a',None]
+          out=[]
+          for name,old in zip(files,expected):
+              with urllib.request.urlopen(base+name,timeout=75) as f, open(name,'wb') as g:
+                  while True:
+                      b=f.read(1048576)
+                      if not b: break
+                      g.write(b)
+              p=pathlib.Path(name); digest=hashlib.sha256(p.read_bytes()).hexdigest()
+              with zipfile.ZipFile(p) as z:
+                  assert z.testzip() is None
+                  out.append(dict(name=name,url=base+name,bytes=p.stat().st_size,sha256=digest,previous_sha256_match=(digest==old) if old else None,members=len(z.infolist()),uncompressed=sum(i.file_size for i in z.infolist())))
+          pathlib.Path('R22_archive_manifest.json').write_text(json.dumps(out,indent=2))
+          print(json.dumps(out))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r22-tpv35-all-raw
+          path: |
+            *.zip
+            R22_archive_manifest.json
+          if-no-files-found: error
+          retention-days: 14

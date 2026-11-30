@@ -1,0 +1,67 @@
+name: R21 official TPV35 input acquisition
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/earthquake-r21-tpv35.yml']
+permissions:
+  contents: read
+jobs:
+  acquisition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Retrieve and inventory official archives
+        shell: bash
+        run: |
+          python - <<'PY'
+          import urllib.request, urllib.parse, html.parser, hashlib, zipfile, io, json, re
+          from pathlib import Path
+          from concurrent.futures import ThreadPoolExecutor
+          page='https://strike.scec.org/cvws/tpv35docs.html'
+          class Links(html.parser.HTMLParser):
+              def __init__(self): super().__init__(); self.current=None; self.links=[]
+              def handle_starttag(self,t,a):
+                  if t=='a': self.current=[dict(a).get('href',''),'']
+              def handle_data(self,d):
+                  if self.current is not None: self.current[1]+=d
+              def handle_endtag(self,t):
+                  if t=='a' and self.current is not None: self.links.append(self.current); self.current=None
+          cap=32*1024*1024
+          def fetch(pair):
+              href,label=pair; url=urllib.parse.urljoin(page,href)
+              out=dict(label=label.strip(),url=url)
+              try:
+                  with urllib.request.urlopen(url,timeout=70) as f:
+                      out['status']=f.status; out['final_url']=f.url; out['content_type']=f.headers.get('Content-Type')
+                      length=f.headers.get('Content-Length')
+                      if length and int(length)>cap:
+                          out.update(size=int(length),result='size exceeds 32 MiB acquisition budget'); return out
+                      data=f.read(cap+1)
+                  if len(data)>cap: out.update(result='size exceeds 32 MiB acquisition budget');return out
+                  out.update(bytes=len(data),sha256=hashlib.sha256(data).hexdigest())
+                  if zipfile.is_zipfile(io.BytesIO(data)):
+                      with zipfile.ZipFile(io.BytesIO(data)) as z:
+                          out.update(result='zip acquired',members=[dict(name=i.filename,bytes=i.file_size,crc32=f'{i.CRC:08x}') for i in z.infolist()])
+                      if len(data)<=2*1024*1024:
+                          fn=re.sub(r'[^a-zA-Z0-9_.-]+','_',url.rsplit('/',1)[-1])
+                          Path(fn).write_bytes(data);out['retained_file']=fn
+                  else: out['result']='downloaded response is not a ZIP'
+              except Exception as e: out.update(result='error',error=repr(e))
+              return out
+          try:
+              with urllib.request.urlopen(page,timeout=30) as f: raw=f.read()
+              parser=Links();parser.feed(raw.decode(errors='replace'))
+              targets=[('download/tpv35_data_files.zip','Official TPV35 input'),('download/tpv35_parkfield_data_nga_west_2.zip','NGA West 2 waveforms'),('download/tpv35_parkfield_data_ma_et_al.zip','Ma et al. waveforms')]
+              with ThreadPoolExecutor(max_workers=3) as pool: results=list(pool.map(fetch,targets))
+              report=dict(source=page,page_sha256=hashlib.sha256(raw).hexdigest(),archives=results)
+          except Exception as e: report=dict(source=page,error=repr(e))
+          Path('tpv35_inventory.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps({**report,'archives':[{**a,'members':len(a.get('members',[]))} for a in report.get('archives',[])]}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r21-tpv35-inventory
+          path: |
+            tpv35_inventory.json
+            *.zip
+          retention-days: 3
