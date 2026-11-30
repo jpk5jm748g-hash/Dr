@@ -42,6 +42,9 @@ jobs:
           P=[[z3.Real("p_%d_%d"%(min(i,j),max(i,j))) for j in range(n)] for i in range(n)]
           eq=[sum(P[i][k]*P[k][j] for k in range(n))==P[i][j] for i in range(n) for j in range(n)]
           eq += [sum(P[i][i] for i in range(n))==2,P[0][0]==z3.RealVal("1/2"),P[1][1]==z3.RealVal("1/2"),P[2][2]==1,P[3][3]==0,P[4][4]==0]
+          # P^2=P implies sum_j P[i,j]^2=P[i,i]. For diagonal 0 or 1,
+          # all off-diagonal entries vanish. These redundant equalities are exact.
+          eq += [P[i][j]==0 for i in (2,3,4) for j in range(n) if i!=j]
           count_cases(eq+[P[0][1]!=z3.RealVal("1/2"),P[0][1]!=z3.RealVal("-1/2")],"unsat")
           count_cases(eq+[P[0][1]>0],"sat")
           count_cases(eq+[P[0][1]<0],"sat")
