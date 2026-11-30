@@ -1,0 +1,66 @@
+name: Private HOTI3D R21 circuit and coupon checks
+on:
+  workflow_dispatch:
+    inputs:
+      free_allowance_confirmed:
+        description: 'Confirm remaining included private standard-runner minutes; do not run if chargeable'
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+jobs:
+  circuit:
+    if: ${{ inputs.free_allowance_confirmed }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ngspice
+          ngspice --version
+          sha256sum research/HOTI3D/R21/reproduce_inputs.py
+          python3 research/HOTI3D/R21/reproduce_inputs.py
+          sha256sum hoti_r21_results/*.cir
+          for f in full_Q500 coupon_33nF; do
+            ngspice -b hoti_r21_results/$f.cir | tee hoti_r21_results/$f.log
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          for f,ref in [('full_Q500',.7409131773199112),('coupon_33nF',.8413976879887185)]:
+              s=(Path('hoti_r21_results')/(f+'.log')).read_text()
+              m=re.search(r'^0\s+[0-9.eE+-]+\s+([0-9.eE+-]+)\s+([0-9.eE+-]+)',s,re.M)
+              assert m,s
+              # 1 V open-circuit source and equal 50-ohm terminations.
+              power=4*(float(m[1])**2+float(m[2])**2)
+              print(f,power,ref,abs(power-ref))
+              assert abs(power-ref)<2e-5
+          PY
+  coupon-drc:
+    if: ${{ inputs.free_allowance_confirmed }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          sudo add-apt-repository --yes ppa:kicad/kicad-9.0-releases
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends kicad
+          kicad-cli version
+          python3 research/HOTI3D/R21/reproduce_inputs.py
+          /usr/bin/python3 - <<'PY'
+          import pcbnew
+          p="hoti_r21_results/coupon_DRAFT.kicad_pcb"
+          b=pcbnew.LoadBoard(p)
+          pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+          pcbnew.SaveBoard("hoti_r21_results/coupon_filled.kicad_pcb",b)
+          PY
+          # Do not suppress actual violations. Candidate coupon only.
+          kicad-cli pcb drc --exit-code-violations --output hoti_r21_results/coupon_drc.rpt hoti_r21_results/coupon_filled.kicad_pcb
+      - if: always()
+        run: |
+          if test -f hoti_r21_results/coupon_drc.rpt; then cat hoti_r21_results/coupon_drc.rpt; fi
