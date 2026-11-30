@@ -32,10 +32,13 @@ def execute(name,deck,expect):
         w=csv.DictWriter(f,fieldnames=keys);w.writeheader();w.writerows(vals)
     print('EXECUTED',name,len(vals),'warnings',len(re.findall(r'^\s*WARNING\s*:',txt,re.M)),flush=True)
     return vals
-def series(name,sol,T,m):
-    factors=[1,128,1024,8192,65536,1048576]
-    off=[0,.0125,.025,.0375,.05,.075,.1,.15,.2] if T==0 else [-.1,-.05,-.025,-.0125,0,.0125,.025,.05,.1]
-    deck=base+'\nSELECTED_OUTPUT 1\n -active false\nSELECTED_OUTPUT 90\n -file euler.tsv\n -reset false\n -high_precision true\n -user_punch true\nEND\n'
+def series(name,sol,T,m,pure=False):
+    factors=[1] if pure else [1,128,1024,8192,65536,1048576]
+    off=[0,.003125,.00625,.0125,.025,.0375,.05,.075,.1,.15,.2] if T==0 else [-.1,-.05,-.025,-.0125,-.00625,-.003125,0,.003125,.00625,.0125,.025,.05,.1]
+    deck=base+'\nSELECTED_OUTPUT 1\n -active false\n'
+    if pure:
+        deck+='SOLUTION 99 pure-water blank\n temp '+str(T)+'\n pH 7 charge\n units mol/kgw\n water 1\nEND\n'
+    deck+='SELECTED_OUTPUT 90\n -file euler.tsv\n -reset false\n -high_precision true\n -user_punch true\nEND\n'
     for j,fac in enumerate(factors):
         x=m/.018016*(fac-1)
         for v in off:
@@ -60,8 +63,8 @@ def calc(rows,T):
         w=O-4*s;acid=H-2*w
         acid_charge=cl+2*s-na-2*mg-2*ca
         coeff=[w,na,mg,ca,cl,s,acid_charge]
-        D={k:dR([(r['target_C'],r[k]) for r in v],T,.0125) for k in keys if k.startswith(('LA_','LK_'))}
-        E={k:dR([(r['target_C'],r[k]) for r in v],T,.025) for k in D}
+        D={k:dR([(r['target_C'],r[k]) for r in v],T,.003125) for k in keys if k.startswith(('LA_','LK_'))}
+        E={k:dR([(r['target_C'],r[k]) for r in v],T,.00625) for k in D}
         fac=-R*(T+273.15)**2*math.log(10)
         F=fac*sum(c*D['LA_'+k] for c,k in zip(coeff,sp));F2=fac*sum(c*E['LA_'+k] for c,k in zip(coeff,sp))
         a.append({'factor':z['factor'],'T_C':T,'water_component_mol':w,'acid_component_mol':acid,'neutral_acid_component_mol':acid_charge,'charge':charge,'charge_identity_residual':acid-acid_charge-charge,'master_coeff':coeff,'F_J':F,'F_coarse_J':F2,'F_stencil_difference_J':F-F2,'aw':10**z['LA_H2O'],'d_ln_aw_dT':math.log(10)*D['LA_H2O'],'m_H':z['m_H'],'m_OH':z['m_OH'],'solid_reduced_h_J_mol':{k:fac*D['LK_'+k] for k in ph},'max_inventory_variation':max(abs(r['N_'+s]-z['N_'+s]) for r in v for s in els[:-1])})
@@ -70,6 +73,10 @@ out={}
 for name,sol,T,m in cases:
     out[name]=calc(series(name,sol,T,m),T)
     print('EULER',name,json.dumps(out[name]),flush=True)
+for T in [0,5,25]:
+    name='pure_'+str(T)
+    out[name]=calc(series(name,99,T,1,True),T)
+    print('PURE',name,json.dumps(out[name]),flush=True)
 result={'source_commit':'992c7ec919828ed3edc5ffd2b02a2695e4e0ad4e','database_sha256':sha(db),'engine_sha256':sha(exe),'environment':platform.platform(),'python':sys.version,'endpoint_series':out,'scope':'Numerical Gibbs-Helmholtz Euler diagnostic; no rigorous derivative or model-validity certificate.'}
 (P/'certificate.json').write_text(json.dumps(result,indent=2)+'\n')
 print('CERTIFICATE',sha(P/'certificate.json'))
