@@ -1,0 +1,2 @@
+# AMS R8 private verification source
+Unpublished research. The six SMT leaves and seven selected lemmas in each proof language are source-only until the manually gated private workflow runs successfully. Prior public generic Lean/Mathlib installation is not a proof of these files. The full continuous-time proofs and 1024-cell exact rational certificate are in the cumulative R8 package. No paid runner requested; no automatic trigger.
