@@ -1,0 +1,43 @@
+name: Beyond-6G original O local diagnostic (not a device certificate)
+on:
+  workflow_dispatch:
+    inputs:
+      free_allowance_confirmed:
+        description: 'Confirm remaining included private Actions minutes; do not run if chargeable'
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+jobs:
+  local-diagnostic:
+    if: inputs.free_allowance_confirmed == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install validated solver versions
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libglu1-mesa
+          python -m pip install ngsolve==6.2.2608 gmsh==4.15.2 scikit-fem==12.0.2
+          python -m pip freeze
+      - name: Original geometry CAD and bounded local field diagnostic
+        env:
+          OMP_NUM_THREADS: '2'
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/T evidence/R
+          python research/beyond6g/r31/r31_original_local.py --side T --out evidence/T --h-mm 12 --max-dofs 80000 | tee evidence/T.log
+          python research/beyond6g/r31/r31_original_local.py --side R --out evidence/R --h-mm 12 --max-dofs 80000 | tee evidence/R.log
+          printf 'NOT_CLOSED: local diagnostic only; exact outgoing two-centre coupling and continuum error certificate absent\n' | tee evidence/STATUS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-O-local-diagnostic
+          path: evidence/
+          retention-days: 14
