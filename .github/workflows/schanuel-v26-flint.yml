@@ -1,0 +1,23 @@
+name: Schanuel V26 private FLINT arithmetic audit
+on:
+  push:
+    branches: [schanuel-v26-sparse-20261201]
+    paths:
+      - 'research/schanuel/v26/**'
+      - '.github/workflows/schanuel-v26-flint.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install specialist exact solver
+        run: python -m pip install --disable-pip-version-check python-flint==0.9.0
+      - name: Execute exact 35-case certificate
+        run: python research/schanuel/v26/flint_sparse_check.py
