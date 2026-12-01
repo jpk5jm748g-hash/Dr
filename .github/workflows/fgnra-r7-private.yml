@@ -1,0 +1,104 @@
+name: Private FGNRA R7 prelayout verification
+on:
+  workflow_dispatch:
+    inputs:
+      included_minutes_confirmed:
+        description: "Confirm included private Actions allowance is sufficient; never use paid compute"
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: ${{ inputs.included_minutes_confirmed == true }}
+    runs-on: ubuntu-24.04
+    container: debian:trixie
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install standard open source solvers
+        run: |
+          apt-get update -qq
+          apt-get install -y ca-certificates curl python3 iverilog yosys ngspice opensta
+          dpkg-query -W iverilog yosys ngspice opensta
+      - name: Restore private source and check hashes
+        working-directory: research/fgnra-r7
+        shell: bash
+        run: |
+          set -euxo pipefail
+          python3 - <<'PY'
+          import base64,zlib,hashlib
+          from pathlib import Path
+          expected={
+              'fgnra_r7.sv':'3930d3aa787fdc9880108271b27fe228580214d2d63809501b5cd98388256fcc',
+              'fgnra_r4.sv':'890dab2a2de6e5fd46cd1dd9e9582b595027b85f42510375701612f424cd5167',
+              'fgnra_r7_tb.sv':'45c4799b80e66bc9731291e58627ee50915885052efab24a59b15462dde98310'}
+          for name,digest in expected.items():
+              b=zlib.decompress(base64.b64decode(Path(name+'.zlib.b64').read_text()))
+              assert hashlib.sha256(b).hexdigest()==digest,name
+              Path(name).write_bytes(b)
+              print(name,digest)
+          PY
+          mkdir -p evidence
+          iverilog -g2012 -s fgnra_r7_tb -o /tmp/r7sim fgnra_r4.sv fgnra_r7.sv fgnra_r7_tb.sv
+          vvp /tmp/r7sim | tee evidence/rtl.log
+          grep -F 'R7 PASS' evidence/rtl.log
+      - name: Whole-core generic and TT cell mapping
+        working-directory: research/fgnra-r7
+        shell: bash
+        run: |
+          set -euxo pipefail
+          curl -fL --retry 2 --max-time 60 https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/8ba54e723175036fbe1a3541c7a1141cfc4f83b9/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib -o /tmp/sky130_tt.lib
+          echo 'ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9  /tmp/sky130_tt.lib' | sha256sum -c -
+          yosys -Q -p 'read_verilog -sv fgnra_r7.sv; hierarchy -check -top fgnra_r7 -chparam DEPTH 8; synth -top fgnra_r7 -noabc; check -assert; stat; write_json r7_generic.json' > evidence/generic.log 2>&1
+          yosys -Q -p 'read_json r7_generic.json; read_liberty -lib /tmp/sky130_tt.lib; dfflibmap -liberty /tmp/sky130_tt.lib; abc -liberty /tmp/sky130_tt.lib; clean; check -assert; stat -liberty /tmp/sky130_tt.lib; write_json r7_mapped.json; splitnets -ports; insbuf -buf sky130_fd_sc_hd__buf_1 A X; write_verilog -noattr -noexpr -nohex -nodec r7_mapped.v' > evidence/mapped.log 2>&1
+          python3 - <<'PY' | tee evidence/bank-audit.log
+          import json
+          for filename in ['r7_generic.json','r7_mapped.json']:
+              modules=json.load(open(filename))['modules']
+              top=modules['fgnra_r7']
+              banks=[top['cells']['bank'+str(i)] for i in range(4)]
+              types=[b['type'] for b in banks]
+              assert len(set(types))==4
+              nets=[set(b['connections']['c']+b['connections']['p']) for b in banks]
+              assert all(len(n)==15 and all(isinstance(x,int) for x in n) for n in nets)
+              assert all(not(nets[i]&nets[k]) for i in range(4) for k in range(i))
+              for b in banks:
+                  m=modules[b['type']]
+                  ff=[c for c in m['cells'].values() if 'df' in c['type'].lower()]
+                  assert len(ff)==15
+                  q={v for c in ff for k,p in c['connections'].items() if k.lower()=='q' for v in p}
+                  assert set(m['ports']['c']['bits']+m['ports']['p']['bits'])<=q
+              print(filename,'BANK_AUDIT_PASS', [len(n) for n in nets],len(top['cells']))
+          PY
+          sha256sum r7_generic.json r7_mapped.json r7_mapped.v > evidence/netlists.sha256
+          tail -45 evidence/mapped.log
+      - name: Single-corner prelayout timing screen
+        working-directory: research/fgnra-r7
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cat > sta.tcl <<'EOF'
+          read_liberty /tmp/sky130_tt.lib
+          read_verilog r7_mapped.v
+          link_design fgnra_r7
+          create_clock -name CLK -period 100 [get_ports clk]
+          set_input_delay -clock CLK 1 [get_ports {rst start prog_we prog_addr* prog_data*}]
+          set_output_delay -clock CLK 1 [get_ports {busy done error pc* x_out* q_out* data_bad}]
+          report_checks -path_delay max -group_count 3
+          report_checks -path_delay min -group_count 3
+          exit
+          EOF
+          sta -exit sta.tcl 2>&1 | tee evidence/sta.log
+          if grep -Ei '^Error:' evidence/sta.log; then exit 1; fi
+          grep -i slack evidence/sta.log
+          sha256sum evidence/* > /tmp/manifest.sha256
+          cp /tmp/manifest.sha256 evidence/manifest.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: private-r7-prelayout-evidence
+          path: research/fgnra-r7/evidence/
+          retention-days: 3
+          if-no-files-found: warn
