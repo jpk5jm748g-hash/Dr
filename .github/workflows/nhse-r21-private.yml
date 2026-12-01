@@ -1,0 +1,71 @@
+name: NHSE R21 private external engine and continuum benchmark
+on:
+  push:
+    branches: ['research/nhse-r21-solver-20261201']
+    paths:
+      - '.github/workflows/nhse-r21-private.yml'
+      - 'research/nhse-r21/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ngspice-and-field:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify private source and prepare
+        run: |
+          mkdir -p evidence work
+          echo 'c76a22d96410250a34046e8219c1313dded6e057c35477b7ec6987ff3315eee4  research/nhse-r21/R21_solver_input.tar.xz' | sha256sum -c -
+          tar -xJf research/nhse-r21/R21_solver_input.tar.xz -C work
+          python3 - <<'PY'
+          import pathlib,hashlib,json
+          p=pathlib.Path('work')
+          m=json.loads((p/'SOURCE_MANIFEST.json').read_text())
+          for k,v in m.items(): assert hashlib.sha256((p/k).read_bytes()).hexdigest()==v,k
+          assert len(list((p/'netlists').rglob('*.cir')))==35
+          print('verified private files:',len(m))
+          PY
+          git rev-parse HEAD | tee evidence/commit.txt
+      - name: Install standard open solvers
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ngspice
+          python3 -m venv .venv
+          .venv/bin/pip install --disable-pip-version-check numpy scipy scikit-fem
+          ngspice --version | tee evidence/ngspice-version.txt
+          dpkg-query -W ngspice | tee evidence/package.txt
+          .venv/bin/pip freeze | tee evidence/python-versions.txt
+      - name: Compare 35 decks at 3 frequencies
+        run: |
+          set +e
+          .venv/bin/python work/code/r17_engine_compare.py --output evidence/ac
+          rc=$?
+          .venv/bin/python - <<'PY'
+          import json
+          r=json.load(open('evidence/ac/r17_engine_comparison.json'))
+          a=r['external_results']
+          print('R21_ENGINE_SUMMARY',json.dumps(dict(solutions=r['independent_KCL_solutions'],engine_status=r['external_status'],passed=r['external_pass_count'],total=len(a),max_relative_voltage_error=max((x.get('relative_voltage_error',0) for x in a),default=None),max_external_KCL_residual=max((x.get('relative_KCL_residual',0) for x in a),default=None),failures=[x for x in a if not x['pass']]),sort_keys=True))
+          PY
+          exit $rc
+      - name: Independent 3-D Galerkin tunnel
+        if: success() || failure()
+        run: .venv/bin/python work/code/tunnel_fem.py
+      - name: Manufacturer archive and documented pin probe
+        if: success() || failure()
+        run: .venv/bin/python work/code/vendor_probe.py
+      - name: Hash evidence
+        if: always()
+        run: find evidence -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum | tee evidence/SHA256SUMS
+      - name: Retain private evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nhse-r21-evidence
+          path: evidence/
+          retention-days: 2
+          if-no-files-found: warn
