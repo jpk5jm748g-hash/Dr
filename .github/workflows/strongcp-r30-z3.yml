@@ -1,0 +1,41 @@
+name: Strong CP R30 private Z3 algebra certificate
+on:
+  push:
+    paths:
+      - '.github/workflows/strongcp-r30-z3.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-algebra:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Z3 into isolated environment
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --disable-pip-version-check z3-solver==4.15.4.0
+      - name: Verify R30 mixed-derivative semialgebraic sublemmas
+        shell: bash
+        run: |
+          set -euo pipefail
+          .venv/bin/python - <<'PY'
+          import z3
+          a,b=z3.Reals('a b')
+          H=z3.RealVal('1/2')
+          tests={
+            'denominator_lower_bound': (1-a*a)*(1-b*b) < z3.RealVal('9/16'),
+            'numerator_dominance': a*a+b*b-a*a*b*b > a*a+b*b,
+            'nonnegative_cancellation': a*a+b*b-a*a*b*b < 0,
+          }
+          for name,bad in tests.items():
+            solver=z3.SolverFor('QF_NRA')
+            solver.set(timeout=70000)
+            solver.add(a>=0,a<=H,b>=0,b<=H,bad)
+            result=solver.check()
+            assert result == z3.unsat,(name,result,solver.reason_unknown() if result==z3.unknown else '')
+            print('Z3_UNSAT_CERTIFIED',name)
+          print('Z3_VERSION',z3.get_version_string())
+          print('R30_PRIVATE_ALGEBRA_PASS')
+          PY
