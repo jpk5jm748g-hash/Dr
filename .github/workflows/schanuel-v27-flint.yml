@@ -1,0 +1,21 @@
+name: Schanuel V27 private FLINT moment audit
+on:
+  push:
+    branches: [schanuel-v27-moment-20261202]
+    paths:
+      - 'research/schanuel/v27/**'
+      - '.github/workflows/schanuel-v27-flint.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install python-flint==0.9.0
+      - run: python research/schanuel/v27/flint_moment_check.py
