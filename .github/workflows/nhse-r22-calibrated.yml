@@ -1,0 +1,41 @@
+name: NHSE R22 private calibrated vendor full host
+on:
+  push:
+    branches: ['research/nhse-r22-calibrated-20261202']
+    paths: ['.github/workflows/nhse-r22-calibrated.yml','research/nhse-r22/corrected*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  calibrated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare source and solver
+        run: |
+          mkdir -p work evidence
+          echo 'c76a22d96410250a34046e8219c1313dded6e057c35477b7ec6987ff3315eee4  research/nhse-r21/R21_solver_input.tar.xz' | sha256sum -c -
+          tar -xJf research/nhse-r21/R21_solver_input.tar.xz -C work
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ngspice python3-numpy python3-scipy
+          ngspice --version | tee evidence/ngspice-version.txt
+          git rev-parse HEAD | tee evidence/commit.txt
+          cp research/nhse-r22/corrected_engine.py evidence/
+          cp .github/workflows/nhse-r22-calibrated.yml evidence/
+      - name: Run corrected vendor circuit at 3 corners
+        run: /usr/bin/python3 research/nhse-r22/corrected_engine.py
+      - name: Hash evidence
+        if: always()
+        run: find evidence -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum | tee evidence/SHA256SUMS
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nhse-r22-calibrated-evidence
+          path: evidence/
+          retention-days: 2
+          if-no-files-found: error
