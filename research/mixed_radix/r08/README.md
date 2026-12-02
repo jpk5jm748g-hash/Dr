@@ -1,0 +1,3 @@
+# Mixed-radix R08 private external replay
+Exact R06 job archive transferred from the historical private Drive job, SHA-256 a79894a06571286addcda874a40379fff98cb80e905bbc5123cc708ffc694a80.
+No research files are placed in the public solver repository. This branch is staged, not a successful run. The default branch is not changed. The workflow is intentionally not triggered by this staging branch: the available included private Actions minutes are not exposed to the connector. Use an ordinary Ubuntu hosted runner only after verifying sufficient included minutes and a zero-dollar overage budget. Creating/pushing a branch named mixed-radix-r08-run-... with this commit triggers the workflow. The 12 MHz auto-pin HX8K-CT256 run remains exploratory; no board/PVT/power signoff.

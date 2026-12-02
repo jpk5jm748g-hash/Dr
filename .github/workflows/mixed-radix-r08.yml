@@ -1,0 +1,59 @@
+name: Private HDL and FPGA replay
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'mixed-radix-r08-run-*'
+permissions:
+  contents: read
+jobs:
+  original-r06:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install standard distribution tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog yosys nextpnr-ice40 fpga-icestorm z3
+          mkdir -p evidence
+          dpkg-query -W iverilog yosys nextpnr-ice40 fpga-icestorm z3 | tee evidence/tool_versions.txt
+          uname -a | tee evidence/environment.txt
+          git rev-parse HEAD | tee evidence/commit.txt
+      - name: Authenticate input and run the original R06 job
+        run: |
+          echo 'a79894a06571286addcda874a40379fff98cb80e905bbc5123cc708ffc694a80  research/mixed_radix/r08/R06_EXTERNAL_JOB.zip' | sha256sum -c -
+          unzip -q research/mixed_radix/r08/R06_EXTERNAL_JOB.zip -d input
+          (cd input && sha256sum -c JOB_SHA256SUMS)
+          z3 input/r06/positive_control.smt2 | tee evidence/positive_control.log
+          grep -qx sat evidence/positive_control.log
+          python3 input/r06/external_runner.py --output "$PWD/evidence/original"
+      - name: Validate actual results
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, collections
+          p=pathlib.Path('evidence/original')
+          records=json.loads((p/'job_status.json').read_text())
+          assert not records['dry_run']
+          rows=records['records']
+          print(collections.Counter((r.get('argv',[''])[0],r['status']) for r in rows))
+          expected=json.loads((p/'expected.json').read_text())
+          assert len(expected)==25
+          assert sum(r['edges'] for r in expected)==1402764
+          assert sum(r['transactions'] for r in expected)==1387431
+          def count(exe,status,log=None):
+              return sum(r.get('argv',[''])[0]==exe and r['status']==status and (log is None or r.get('log','').endswith(log)) for r in rows)
+          assert count('z3','UNSAT')==12
+          assert count('vvp','PASS EXPECTED COUNTS','rtl_sim.log')==25
+          assert count('vvp','PASS EXPECTED COUNTS','gate_sim.log')==4
+          for exe,log in [('yosys','synth.log'),('nextpnr-ice40','route.log'),('icetime','icetime.log'),('icepack','icepack.log')]:
+              assert count(exe,'EXIT ZERO',log)==4,(exe,log)
+          print('Exact archived R06 external job PASS in exploratory scope')
+          PY
+          (cd evidence/original && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-r06-evidence
+          path: evidence/
+          retention-days: 14
