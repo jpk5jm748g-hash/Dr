@@ -1,0 +1,38 @@
+name: AMS R9 private proof kernel replay
+on:
+  workflow_dispatch:
+    inputs:
+      free_allowance_confirmed:
+        description: 'Confirm included private standard runner minutes; do not run if chargeable'
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+jobs:
+  proof:
+    if: ${{ inputs.free_allowance_confirmed }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Coq replay
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y coq
+          coqc --version
+          for n in 7 8 9; do sha256sum research/ams-r$n/R$n.v; coqc research/ams-r$n/R$n.v; done
+      - name: Lean Mathlib replay
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.19.0
+          git clone --depth 1 --branch v4.19.0 https://github.com/leanprover-community/mathlib4.git /tmp/mathlib-r9
+          for n in 7 8 9; do cp research/ams-r$n/R$n.lean /tmp/mathlib-r9/; done
+          cd /tmp/mathlib-r9
+          lean --version
+          git rev-parse HEAD
+          lake exe cache get Mathlib/Data/Real/Basic.lean Mathlib/Tactic.lean
+          for n in 7 8 9; do sha256sum R$n.lean; lake env lean R$n.lean; done
