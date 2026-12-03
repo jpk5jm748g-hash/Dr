@@ -1,0 +1,41 @@
+name: NHSE R23 private shared-buffer and signed rail prototype
+on:
+  push:
+    branches: ['research/nhse-r23-lift-20261203']
+    paths: ['.github/workflows/nhse-r23-lift.yml','research/nhse-r23/lift.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prototype:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify source and install ngspice
+        run: |
+          mkdir -p work evidence
+          echo 'c76a22d96410250a34046e8219c1313dded6e057c35477b7ec6987ff3315eee4  research/nhse-r21/R21_solver_input.tar.xz' | sha256sum -c -
+          tar -xJf research/nhse-r21/R21_solver_input.tar.xz -C work
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ngspice python3-numpy python3-scipy
+          ngspice --version | tee evidence/ngspice-version.txt
+          git rev-parse HEAD > evidence/commit.txt
+          cp research/nhse-r23/lift.py evidence/
+          cp .github/workflows/nhse-r23-lift.yml evidence/
+      - name: Simulate one-source OBC and fixed-phase differential I/Q
+        run: /usr/bin/python3 research/nhse-r23/lift.py
+      - name: Hash evidence
+        if: always()
+        run: find evidence -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > evidence/SHA256SUMS
+      - name: Archive evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nhse-r23-lift-evidence
+          path: evidence/
+          retention-days: 2
+          if-no-files-found: error
