@@ -1,0 +1,39 @@
+name: Quantum optical ring Maxwell benchmark
+on: [workflow_dispatch, push]
+jobs:
+  ring:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y python3-meep python3-numpy
+      - run: |
+          mkdir -p qm_ring_results
+          /usr/bin/python3 - <<'PY' | tee qm_ring_results/log.txt
+          import meep as mp
+          import numpy as np
+          print("Meep", mp.__version__)
+          # Dimensionless candidate, length unit 1 um; nondispersive dielectric.
+          # 3D bus and ring, finite vertical thickness, vacuum cladding.
+          for res in (12,18):
+              cell=mp.Vector3(10,9,4)
+              bus_y=-2.65
+              bus=mp.Block(center=mp.Vector3(0,bus_y,0),size=mp.Vector3(mp.inf,.45,.35),material=mp.Medium(index=2))
+              ring=[mp.Cylinder(radius=2.25,height=.35,material=mp.Medium(index=2)),mp.Cylinder(radius=1.8,height=.35,material=mp.air)]
+              src=mp.EigenModeSource(src=mp.GaussianSource(1/1.55,fwidth=.12),center=mp.Vector3(-3.5,bus_y,0),size=mp.Vector3(0,1.5,1.5),eig_band=1,eig_match_freq=True)
+              def run(geo):
+                  sim=mp.Simulation(cell_size=cell,boundary_layers=[mp.PML(.8)],geometry=geo,sources=[src],resolution=res)
+                  mon=sim.add_flux(1/1.55,.10,21,mp.FluxRegion(center=mp.Vector3(3.5,bus_y,0),size=mp.Vector3(0,1.5,1.5)))
+                  sim.run(until_after_sources=150)
+                  f=np.array(mp.get_flux_freqs(mon)); p=np.array(mp.get_fluxes(mon))
+                  sim.reset_meep()
+                  return f,p
+              f,ref=run([bus]); _,out=run([bus]+ring)
+              np.savetxt(f"qm_ring_results/ring_{res}.csv",np.column_stack([f,ref,out,np.divide(out,ref,where=ref!=0,out=np.full_like(out,np.nan))]),delimiter=",",header="frequency,reference_flux,ring_flux,ratio")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qm-ring-maxwell
+          path: qm_ring_results
+          retention-days: 14
