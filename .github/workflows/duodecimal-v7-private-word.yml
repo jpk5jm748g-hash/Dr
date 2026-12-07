@@ -41,4 +41,4 @@ jobs:
         with:
           name: private-exact-word-evidence
           path: evidence/
-          retention-days: 3
+          retention-days: 0
