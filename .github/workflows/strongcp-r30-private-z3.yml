@@ -27,4 +27,4 @@ jobs:
           name: r30-z3-certificate
           path: r30-z3.log
           if-no-files-found: warn
-          retention-days: 7
+          retention-days: 0
