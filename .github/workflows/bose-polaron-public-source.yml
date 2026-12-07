@@ -47,4 +47,4 @@ jobs:
           name: bose-polaron-public-source
           path: public-source/
           if-no-files-found: warn
-          retention-days: 7
+          retention-days: 0
