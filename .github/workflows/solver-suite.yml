@@ -73,5 +73,5 @@ jobs:
         with:
           name: solver-${{ matrix.solver }}
           path: evidence/
-          retention-days: 3
+          retention-days: 0
           if-no-files-found: warn
