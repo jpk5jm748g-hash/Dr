@@ -36,4 +36,4 @@ jobs:
         with:
           name: qm-ring-maxwell
           path: qm_ring_results
-          retention-days: 14
+          retention-days: 0
