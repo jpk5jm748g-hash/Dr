@@ -22,7 +22,7 @@ jobs:
         run: |
           mkdir -p evidence
           echo '964c1719b6b14cf8b423a3b468b62babad35c827f2644c94add868590f1427c1  research/nhse-r24/R24_node_card_candidate.kicad_pcb' | sha256sum -c -
-          git rev-parse HEAD > evidence/commit.txt
+          git -c safe.directory="$PWD" rev-parse HEAD > evidence/commit.txt
           kicad-cli version > evidence/kicad-version.txt
           cp research/nhse-r24/R24_node_card_candidate.kicad_pcb evidence/candidate.kicad_pcb
           set +e
