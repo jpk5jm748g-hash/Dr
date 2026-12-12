@@ -30,4 +30,4 @@ jobs:
           path: |
             r25_spice.log
             r25_private_results/
-          retention-days: 14
+          retention-days: 400
