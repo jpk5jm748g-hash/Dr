@@ -1,0 +1,33 @@
+name: Private HOTI3D R25 full hybrid circuit
+on:
+  workflow_dispatch:
+    inputs:
+      free_allowance_confirmed:
+        description: Confirm included private runner minutes and no paid compute
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  spice:
+    if: ${{ inputs.free_allowance_confirmed }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ngspice
+          ngspice --version
+          sha256sum research/HOTI3D/R25/rebuild.py
+          python3 research/HOTI3D/R25/rebuild.py --spice | tee r25_spice.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r25-private-spice
+          path: |
+            r25_spice.log
+            r25_private_results/
+          retention-days: 14
