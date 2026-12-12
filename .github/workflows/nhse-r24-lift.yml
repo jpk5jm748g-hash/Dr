@@ -1,0 +1,44 @@
+name: NHSE R24 retry shared-buffer and signed rail prototype
+on:
+  push:
+    branches: ['research/nhse-r24-lift-20261212']
+    paths: ['.github/workflows/nhse-r24-lift.yml','research/nhse-r23/lift.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prototype:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify source and install ngspice
+        run: |
+          mkdir -p work evidence
+          echo 'c76a22d96410250a34046e8219c1313dded6e057c35477b7ec6987ff3315eee4  research/nhse-r21/R21_solver_input.tar.xz' | sha256sum -c -
+          tar -xJf research/nhse-r21/R21_solver_input.tar.xz -C work
+          sudo apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=30
+          sudo apt-get install -y --no-install-recommends -o Acquire::Retries=2 -o Acquire::http::Timeout=30 ngspice
+          python -c 'import numpy, scipy' || python -m pip install --disable-pip-version-check numpy scipy
+          python -c 'import sys,numpy,scipy; print(sys.version,numpy.__version__,scipy.__version__)' | tee evidence/python-versions.txt
+          dpkg-query -W ngspice | tee evidence/ngspice-package.txt
+          ngspice --version | tee evidence/ngspice-version.txt
+          git rev-parse HEAD > evidence/commit.txt
+          cp research/nhse-r23/lift.py evidence/
+          cp .github/workflows/nhse-r24-lift.yml evidence/
+      - name: Simulate one-source OBC and fixed-phase differential I/Q
+        run: python research/nhse-r23/lift.py
+      - name: Hash evidence
+        if: always()
+        run: find evidence -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > evidence/SHA256SUMS
+      - name: Archive evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nhse-r24-lift-evidence
+          path: evidence/
+          retention-days: 14
+          if-no-files-found: error
