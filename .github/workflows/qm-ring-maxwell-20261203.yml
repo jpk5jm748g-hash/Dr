@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   ring:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 25
     env:
       OMP_NUM_THREADS: "1"
@@ -17,9 +17,9 @@ jobs:
       - name: Install and check solver dependencies
         run: |
           set -euo pipefail
-          sudo apt-get update
-          sudo apt-get install -y python3-meep python3-numpy python3-scipy python3-h5py
           mkdir -p qm_ring_results
+          sudo apt-get update 2>&1 | tee qm_ring_results/install.log
+          sudo apt-get install -y python3-meep python3-numpy python3-scipy python3-h5py 2>&1 | tee -a qm_ring_results/install.log
           dpkg-query -W python3-meep python3-numpy python3-scipy python3-h5py | tee qm_ring_results/versions.txt
           /usr/bin/python3 -c 'import meep, scipy, numpy; print(meep.__version__, scipy.__version__, numpy.__version__)'
       - name: Complex forward modal transfer and time-window comparison
