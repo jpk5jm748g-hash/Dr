@@ -1,39 +1,89 @@
-name: Quantum optical ring Maxwell benchmark
-on: [workflow_dispatch, push]
+name: Quantum optical ring complex-modal benchmark
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/qm-ring-maxwell-20261203.yml"]
+permissions:
+  contents: read
 jobs:
   ring:
-    runs-on: ubuntu-latest
-    timeout-minutes: 35
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y python3-meep python3-numpy
-      - run: |
+      - name: Install and check solver dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y python3-meep python3-numpy python3-scipy python3-h5py
           mkdir -p qm_ring_results
-          /usr/bin/python3 - <<'PY' | tee qm_ring_results/log.txt
+          dpkg-query -W python3-meep python3-numpy python3-scipy python3-h5py | tee qm_ring_results/versions.txt
+          /usr/bin/python3 -c 'import meep, scipy, numpy; print(meep.__version__, scipy.__version__, numpy.__version__)'
+      - name: Complex forward modal transfer and time-window comparison
+        run: |
+          set -euo pipefail
+          mkdir -p qm_ring_results
+          /usr/bin/python3 -u - <<'PY' 2>&1 | tee qm_ring_results/log.txt
           import meep as mp
           import numpy as np
-          print("Meep", mp.__version__)
-          # Dimensionless candidate, length unit 1 um; nondispersive dielectric.
-          # 3D bus and ring, finite vertical thickness, vacuum cladding.
-          for res in (12,18):
+          import json, os
+          from pathlib import Path
+          out=Path("qm_ring_results")
+          print("Meep", mp.__version__, flush=True)
+          f0=1/1.55
+          configs=[(12,100,150),(18,100,150)]
+          # Same three-dimensional dielectric geometry as the archived benchmark.
+          # All lengths in micrometres and simulation time in micrometre/c.
+          for res,t1,t2 in configs:
               cell=mp.Vector3(10,9,4)
-              bus_y=-2.65
-              bus=mp.Block(center=mp.Vector3(0,bus_y,0),size=mp.Vector3(mp.inf,.45,.35),material=mp.Medium(index=2))
+              y=-2.65
+              bus=mp.Block(center=mp.Vector3(0,y,0),size=mp.Vector3(mp.inf,.45,.35),material=mp.Medium(index=2))
               ring=[mp.Cylinder(radius=2.25,height=.35,material=mp.Medium(index=2)),mp.Cylinder(radius=1.8,height=.35,material=mp.air)]
-              src=mp.EigenModeSource(src=mp.GaussianSource(1/1.55,fwidth=.12),center=mp.Vector3(-3.5,bus_y,0),size=mp.Vector3(0,1.5,1.5),eig_band=1,eig_match_freq=True)
+              plane=mp.Vector3(0,1.5,1.5)
               def run(geo):
+                  src=mp.EigenModeSource(src=mp.GaussianSource(f0,fwidth=.12),center=mp.Vector3(-3.5,y,0),size=plane,eig_band=1,eig_match_freq=True,eig_parity=mp.EVEN_Z)
                   sim=mp.Simulation(cell_size=cell,boundary_layers=[mp.PML(.8)],geometry=geo,sources=[src],resolution=res)
-                  mon=sim.add_flux(1/1.55,.10,21,mp.FluxRegion(center=mp.Vector3(3.5,bus_y,0),size=mp.Vector3(0,1.5,1.5)))
-                  sim.run(until_after_sources=150)
-                  f=np.array(mp.get_flux_freqs(mon)); p=np.array(mp.get_fluxes(mon))
+                  # Fixed output plane; common modal phase convention must still be checked.
+                  mon=sim.add_mode_monitor(f0,.06,9,mp.ModeRegion(center=mp.Vector3(3.5,y,0),size=plane))
+                  def snapshot():
+                      modes=sim.get_eigenmode_coefficients(mon,[1],eig_parity=mp.EVEN_Z)
+                      a=np.asarray(modes.alpha)[0,:,:].copy()
+                      flux=np.asarray(mp.get_fluxes(mon))
+                      assert a.shape==(9,2) and np.isfinite(a).all() and np.isfinite(flux).all()
+                      return a,flux
+                  sim.run(until_after_sources=t1)
+                  a1,p1=snapshot()
+                  sim.run(until=t2-t1)
+                  a2,p2=snapshot()
+                  f=np.asarray(mp.get_flux_freqs(mon))
                   sim.reset_meep()
-                  return f,p
-              f,ref=run([bus]); _,out=run([bus]+ring)
-              np.savetxt(f"qm_ring_results/ring_{res}.csv",np.column_stack([f,ref,out,np.divide(out,ref,where=ref!=0,out=np.full_like(out,np.nan))]),delimiter=",",header="frequency,reference_flux,ring_flux,ratio")
+                  return f,a1,p1,a2,p2
+              f,r1,rp1,r2,rp2=run([bus])
+              g,s1,sp1,s2,sp2=run([bus]+ring)
+              assert np.allclose(f,g,rtol=0,atol=1e-12)
+              assert np.min(np.abs(r1[:,0]))>1e-8*np.max(np.abs(r1[:,0]))>0
+              assert np.min(np.abs(r2[:,0]))>1e-8*np.max(np.abs(r2[:,0]))>0
+              h1=s1[:,0]/r1[:,0]; h2=s2[:,0]/r2[:,0]
+              arr=np.column_stack([f,r2[:,0].real,r2[:,0].imag,s2[:,0].real,s2[:,0].imag,h1.real,h1.imag,h2.real,h2.imag,abs(h2)**2,abs(h2-h1),rp2,sp2,abs(r2[:,1])**2,abs(s2[:,1])**2])
+              assert arr.shape==(9,15) and np.isfinite(arr).all()
+              np.savetxt(out/f"modal_{res}.csv",arr,delimiter=",",header="frequency,ref_re,ref_im,ring_re,ring_im,H_early_re,H_early_im,H_late_re,H_late_im,T_modal,window_change,ref_flux,ring_flux,ref_backward_power,ring_backward_power")
+              print("completed resolution",res,"maximum time-window change",np.max(abs(h2-h1)),flush=True)
+          a,b=[np.loadtxt(out/f"modal_{r}.csv",delimiter=",") for r in (12,18)]
+          assert np.allclose(a[:,0],b[:,0],rtol=0,atol=1e-12)
+          summary={"status":"NUMERICAL_ESTIMATES_ONLY","commit":os.environ.get("GITHUB_SHA"),"meep":mp.__version__,"max_window_change_12":float(a[:,10].max()),"max_window_change_18":float(b[:,10].max()),"max_mesh_difference":float(np.max(abs((a[:,7]+1j*a[:,8])-(b[:,7]+1j*b[:,8])))),"certified_continuum_error":None,"phase_gauge_independently_certified":False,"pml_error_certified":False}
+          (out/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+          print(json.dumps(summary),flush=True)
           PY
+          test -s qm_ring_results/modal_12.csv
+          test -s qm_ring_results/modal_18.csv
+          test -s qm_ring_results/summary.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: qm-ring-maxwell
+          name: qm-ring-maxwell-modal
           path: qm_ring_results
-          retention-days: 0
+          retention-days: 14
+          if-no-files-found: error
