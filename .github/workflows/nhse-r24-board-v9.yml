@@ -1,0 +1,60 @@
+name: NHSE R24 private KiCad 9 diagnostic
+on:
+  push:
+    branches: ['research/nhse-r24-board-v9-20261212']
+    paths: ['.github/workflows/nhse-r24-board-v9.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pcb:
+    runs-on: ubuntu-24.04
+    container: debian:trixie
+    timeout-minutes: 12
+    steps:
+      - name: Install distribution KiCad 9 and git
+        run: |
+          apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=30
+          apt-get install -y --no-install-recommends -o Acquire::Retries=2 -o Acquire::http::Timeout=30 git ca-certificates kicad xvfb xauth
+          kicad-cli version
+      - uses: actions/checkout@v4
+      - name: Pinned native file, plane refill and DRC
+        run: |
+          mkdir -p evidence
+          echo '964c1719b6b14cf8b423a3b468b62babad35c827f2644c94add868590f1427c1  research/nhse-r24/R24_node_card_candidate.kicad_pcb' | sha256sum -c -
+          git rev-parse HEAD > evidence/commit.txt
+          kicad-cli version > evidence/kicad-version.txt
+          cp research/nhse-r24/R24_node_card_candidate.kicad_pcb evidence/candidate.kicad_pcb
+          set +e
+          xvfb-run -a /usr/bin/python3 -c 'import pcbnew as p; b=p.LoadBoard("evidence/candidate.kicad_pcb"); print("board footprints",len(list(b.GetFootprints()))); p.ZONE_FILLER(b).Fill(b.Zones()); p.SaveBoard("evidence/refilled.kicad_pcb",b)' > evidence/refill.log 2>&1
+          rc=$?
+          echo "$rc" > evidence/refill-rc.txt
+          cat evidence/refill.log
+          if [ "$rc" = 0 ]; then input=evidence/refilled.kicad_pcb; else input=evidence/candidate.kicad_pcb; fi
+          kicad-cli pcb drc --format json --exit-code-violations -o evidence/board-drc.json "$input" > evidence/drc.log 2>&1
+          echo "$?" > evidence/drc-rc.txt
+          cat evidence/drc.log
+          /usr/bin/python3 - <<'PY'
+          import json,pathlib
+          from collections import Counter
+          p=pathlib.Path("evidence/board-drc.json")
+          if p.exists():
+              x=json.loads(p.read_text())
+              v=x.get("violations",[]);u=x.get("unconnected_items",[])
+              print("R24_BOARD_V9",json.dumps(dict(violations=len(v),unconnected=len(u),types=Counter(q.get("type","unknown") for q in v),severity=Counter(q.get("severity","unknown") for q in v))))
+          else:
+              print("R24_BOARD_V9 no report")
+          PY
+          exit 0
+      - name: Preserve diagnostics
+        if: always()
+        run: |
+          mkdir -p evidence
+          find evidence -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > evidence/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nhse-r24-board-v9-evidence
+          path: evidence/
+          retention-days: 14
+          if-no-files-found: warn
