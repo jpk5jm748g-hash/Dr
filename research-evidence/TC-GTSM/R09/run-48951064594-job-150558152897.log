@@ -1,0 +1,210 @@
+﻿2026-12-12T08:14:03.3838064Z Current runner version: '2.338.2'
+2026-12-12T08:14:03.3864904Z ##[group]Runner Image Provisioner
+2026-12-12T08:14:03.3865767Z Hosted Compute Agent
+2026-12-12T08:14:03.3866434Z Version: 20261111.635
+2026-12-12T08:14:03.3867091Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-12T08:14:03.3867854Z Build Date: 2026-11-11T01:49:01Z
+2026-12-12T08:14:03.3868595Z Worker ID: {e72b55d9-e1fc-4b0e-b838-522316c90575}
+2026-12-12T08:14:03.3869295Z Region: eastus
+2026-12-12T08:14:03.3869889Z Cloud: Azure
+2026-12-12T08:14:03.3870481Z ##[endgroup]
+2026-12-12T08:14:03.3872469Z ##[group]Operating System
+2026-12-12T08:14:03.3873186Z Ubuntu
+2026-12-12T08:14:03.3873710Z 24.04.5
+2026-12-12T08:14:03.3874284Z LTS
+2026-12-12T08:14:03.3874806Z ##[endgroup]
+2026-12-12T08:14:03.3875354Z ##[group]Runner Image
+2026-12-12T08:14:03.3876091Z Image: ubuntu-24.04
+2026-12-12T08:14:03.3876674Z Version: 20261129.29.1
+2026-12-12T08:14:03.3877979Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-12T08:14:03.3879993Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-12T08:14:03.3881050Z ##[endgroup]
+2026-12-12T08:14:03.3882580Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T08:14:03.3884900Z Contents: read
+2026-12-12T08:14:03.3885538Z Metadata: read
+2026-12-12T08:14:03.3886240Z ##[endgroup]
+2026-12-12T08:14:03.3888335Z Secret source: Actions
+2026-12-12T08:14:03.3889346Z Cache mode: write
+2026-12-12T08:14:03.3890286Z Prepare workflow directory
+2026-12-12T08:14:03.4284338Z Prepare all required actions
+2026-12-12T08:14:03.4333456Z Getting action download info
+2026-12-12T08:14:03.7356037Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-12T08:14:03.9345547Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-12T08:14:04.1359410Z Complete job name: diagnostic
+2026-12-12T08:14:04.2224172Z ##[group]Run actions/setup-python@v5
+2026-12-12T08:14:04.2225132Z with:
+2026-12-12T08:14:04.2225578Z   python-version: 3.11
+2026-12-12T08:14:04.2226070Z   check-latest: false
+2026-12-12T08:14:04.2230022Z   token: ***
+2026-12-12T08:14:04.2230479Z   update-environment: true
+2026-12-12T08:14:04.2230984Z   allow-prereleases: false
+2026-12-12T08:14:04.2231706Z   freethreaded: false
+2026-12-12T08:14:04.2232420Z env:
+2026-12-12T08:14:04.2232846Z   OMP_NUM_THREADS: 2
+2026-12-12T08:14:04.2233314Z   OPENBLAS_NUM_THREADS: 2
+2026-12-12T08:14:04.2233788Z   MKL_NUM_THREADS: 2
+2026-12-12T08:14:04.2234225Z ##[endgroup]
+2026-12-12T08:14:04.5624963Z ##[group]Installed versions
+2026-12-12T08:14:04.5694513Z (node:2205) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T08:14:04.5696097Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T08:14:04.5697388Z Successfully set up CPython (3.11.18)
+2026-12-12T08:14:04.5698662Z ##[endgroup]
+2026-12-12T08:14:04.6095808Z ##[group]Run python -m pip install --disable-pip-version-check pyscf==2.8.0 numpy==1.26.4 scipy==1.13.1
+2026-12-12T08:14:04.6097988Z [36;1mpython -m pip install --disable-pip-version-check pyscf==2.8.0 numpy==1.26.4 scipy==1.13.1[0m
+2026-12-12T08:14:04.6541521Z shell: /usr/bin/bash -e {0}
+2026-12-12T08:14:04.6542100Z env:
+2026-12-12T08:14:04.6542526Z   OMP_NUM_THREADS: 2
+2026-12-12T08:14:04.6543021Z   OPENBLAS_NUM_THREADS: 2
+2026-12-12T08:14:04.6543522Z   MKL_NUM_THREADS: 2
+2026-12-12T08:14:04.6544107Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T08:14:04.6545012Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-12T08:14:04.6545889Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T08:14:04.6546662Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T08:14:04.6547441Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T08:14:04.6548273Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-12T08:14:04.6549240Z ##[endgroup]
+2026-12-12T08:14:07.2091182Z Collecting pyscf==2.8.0
+2026-12-12T08:14:07.2589792Z   Downloading pyscf-2.8.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.4 kB)
+2026-12-12T08:14:07.4686877Z Collecting numpy==1.26.4
+2026-12-12T08:14:07.4730939Z   Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+2026-12-12T08:14:07.6045436Z Collecting scipy==1.13.1
+2026-12-12T08:14:07.6088390Z   Downloading scipy-1.13.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (60 kB)
+2026-12-12T08:14:07.6620114Z Collecting h5py>=2.7 (from pyscf==2.8.0)
+2026-12-12T08:14:07.6663336Z   Downloading h5py-3.16.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+2026-12-12T08:14:07.6697317Z Requirement already satisfied: setuptools in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from pyscf==2.8.0) (79.0.1)
+2026-12-12T08:14:07.6904192Z Downloading pyscf-2.8.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (50.9 MB)
+2026-12-12T08:14:08.0186030Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.9/50.9 MB 162.1 MB/s  0:00:00
+2026-12-12T08:14:08.0226626Z Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.3 MB)
+2026-12-12T08:14:08.0839858Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.3/18.3 MB 309.3 MB/s  0:00:00
+2026-12-12T08:14:08.0906588Z Downloading scipy-1.13.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (38.6 MB)
+2026-12-12T08:14:08.2662870Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 38.6/38.6 MB 221.5 MB/s  0:00:00
+2026-12-12T08:14:08.2726012Z Downloading h5py-3.16.0-cp311-cp311-manylinux_2_28_x86_64.whl (5.0 MB)
+2026-12-12T08:14:08.2941469Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.0/5.0 MB 254.7 MB/s  0:00:00
+2026-12-12T08:14:08.6177631Z Installing collected packages: numpy, scipy, h5py, pyscf
+2026-12-12T08:14:17.8187544Z 
+2026-12-12T08:14:17.8197133Z Successfully installed h5py-3.16.0 numpy-1.26.4 pyscf-2.8.0 scipy-1.13.1
+2026-12-12T08:14:17.8828703Z ##[group]Run python -u - <<'PY'
+2026-12-12T08:14:17.8829095Z [36;1mpython -u - <<'PY'[0m
+2026-12-12T08:14:17.8829507Z [36;1mimport numpy as np, scipy, scipy.linalg as la, pyscf, json, os, math, platform[0m
+2026-12-12T08:14:17.8829944Z [36;1mfrom pyscf import gto,dft[0m
+2026-12-12T08:14:17.8830302Z [36;1mfrom scipy.constants import atomic_mass,c,physical_constants[0m
+2026-12-12T08:14:17.8831583Z [36;1mx=np.array([[.00475271954,.007141365,-.01187399936],[-.1502147867,.0909788442,2.3865102039],[1.9995034444,.1736699842,-.5004345812],[-1.1099431581,1.6290115069,-.6237826958],[-.8175265444,-1.8030843412,-.5515249837],[.0602550332,.1060078271,4.7174510604],[1.7927408966,-.5083542381,4.8980033173]])[0m
+2026-12-12T08:14:17.8832624Z [36;1msy=['C','H','H','H','H','O','H'][0m
+2026-12-12T08:14:17.8833759Z [36;1mout=dict(pyscf=pyscf.__version__,numpy=np.__version__,scipy=scipy.__version__,python=platform.python_version(),platform=platform.platform(),sha=os.environ['GITHUB_SHA'],run_id=os.environ['GITHUB_RUN_ID'],method='UKS B3LYP/6-31G*, fixed geometry except terminal OH azimuth',scan=[])[0m
+2026-12-12T08:14:17.8834841Z [36;1mdef save():[0m
+2026-12-12T08:14:17.8835243Z [36;1m    with open('torsion-diagnostic.json','w') as f:json.dump(out,f,indent=2)[0m
+2026-12-12T08:14:17.8835669Z [36;1mdef mf(x,lev):[0m
+2026-12-12T08:14:17.8836027Z [36;1m    m=gto.M(atom=list(zip(sy,x)),unit='Bohr',basis='6-31g*',spin=1,verbose=0)[0m
+2026-12-12T08:14:17.8836575Z [36;1m    f=dft.UKS(m); f.xc='b3lyp';f.grids.level=lev;f.conv_tol=1e-10;f.max_cycle=100;f.kernel()[0m
+2026-12-12T08:14:17.8837010Z [36;1m    if not f.converged:[0m
+2026-12-12T08:14:17.8837423Z [36;1m        n=f.newton();n.max_cycle=60;n.kernel(f.mo_coeff,f.mo_occ);f.kernel(dm0=n.make_rdm1())[0m
+2026-12-12T08:14:17.8837932Z [36;1m    if not f.converged:raise RuntimeError('SCF not converged')[0m
+2026-12-12T08:14:17.8838268Z [36;1m    return f[0m
+2026-12-12T08:14:17.8838649Z [36;1mf=mf(x,5);m=f.mol;mass=m.atom_mass_list(isotope_avg=True);root=np.repeat(np.sqrt(mass),3)[0m
+2026-12-12T08:14:17.8839401Z [36;1mxc=x-(mass[:,None]*x).sum(axis=0)/mass.sum()[0m
+2026-12-12T08:14:17.8839988Z [36;1mB=np.column_stack([np.tile(e,(len(x),1)).ravel() for e in np.eye(3)]+[np.cross(np.tile(e,(len(x),1)),xc).ravel() for e in np.eye(3)])[0m
+2026-12-12T08:14:17.8840589Z [36;1mQ=la.null_space((root[:,None]*B).T)[0m
+2026-12-12T08:14:17.8840948Z [36;1mH=f.Hessian().kernel().transpose(0,2,1,3).reshape(21,21)[0m
+2026-12-12T08:14:17.8841483Z [36;1mM=Q.T@(H/root[:,None]/root[None,:])@Q;lam,U=la.eigh((M+M.T)/2)[0m
+2026-12-12T08:14:17.8841896Z [36;1maxis=x[5]-x[0];axis=axis/la.norm(axis);v=x[6]-x[5][0m
+2026-12-12T08:14:17.8842283Z [36;1mtangent=np.zeros_like(x);tangent[6]=np.cross(axis,v)[0m
+2026-12-12T08:14:17.8842646Z [36;1ma=Q.T@(root*tangent.ravel());I=float(a@a)[0m
+2026-12-12T08:14:17.8843253Z [36;1mconv=math.sqrt(physical_constants['Hartree energy'][0]/(atomic_mass*physical_constants['Bohr radius'][0]**2))/(2*math.pi*c*100)[0m
+2026-12-12T08:14:17.8844776Z [36;1mout.update(reference_E_Ha=float(f.e_tot),reference_gradient_max=float(abs(f.nuc_grad_method().kernel()).max()),frequencies_cm1=(np.sign(lam)*np.sqrt(abs(lam))*conv).tolist(),projected_inertia_amu_bohr2=I,soft_mode_squared_overlap=float((U[:,1]@a)**2/I),negative_mode_squared_overlap=float((U[:,0]@a)**2/I),geometry_bohr=x.tolist())[0m
+2026-12-12T08:14:17.8845955Z [36;1msave()[0m
+2026-12-12T08:14:17.8846161Z [36;1mfor lev,n in [(3,24),(5,6)]:[0m
+2026-12-12T08:14:17.8846419Z [36;1m    for j in range(n):[0m
+2026-12-12T08:14:17.8846677Z [36;1m        t=2*math.pi*j/n;y=x.copy()[0m
+2026-12-12T08:14:17.8847094Z [36;1m        y[6]=x[5]+v*math.cos(t)+np.cross(axis,v)*math.sin(t)+axis*(axis@v)*(1-math.cos(t))[0m
+2026-12-12T08:14:17.8847614Z [36;1m        row=dict(grid_level=lev,angle_deg=j*360/n)[0m
+2026-12-12T08:14:17.8847912Z [36;1m        try:[0m
+2026-12-12T08:14:17.8848535Z [36;1m            g=mf(y,lev);row.update(energy_Ha=float(g.e_tot),spin_squared=float(g.spin_square()[0]),converged=True)[0m
+2026-12-12T08:14:17.8849149Z [36;1m        except Exception as e:row.update(error=str(e),converged=False)[0m
+2026-12-12T08:14:17.8849622Z [36;1m        out['scan'].append(row);save();print(json.dumps(row),flush=True)[0m
+2026-12-12T08:14:17.8850040Z [36;1massert all(r['converged'] for r in out['scan'])[0m
+2026-12-12T08:14:17.8850375Z [36;1mprint(json.dumps(out),flush=True)[0m
+2026-12-12T08:14:17.8850634Z [36;1mPY[0m
+2026-12-12T08:14:17.8894625Z shell: /usr/bin/bash -e {0}
+2026-12-12T08:14:17.8894891Z env:
+2026-12-12T08:14:17.8895087Z   OMP_NUM_THREADS: 2
+2026-12-12T08:14:17.8895311Z   OPENBLAS_NUM_THREADS: 2
+2026-12-12T08:14:17.8895532Z   MKL_NUM_THREADS: 2
+2026-12-12T08:14:17.8895802Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T08:14:17.8896241Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-12T08:14:17.8896677Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T08:14:17.8897068Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T08:14:17.8897449Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T08:14:17.8897877Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-12T08:14:17.8898196Z ##[endgroup]
+2026-12-12T08:14:18.2307418Z /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pyscf/dft/libxc.py:512: UserWarning: Since PySCF-2.3, B3LYP (and B3P86) are changed to the VWN-RPA variant, corresponding to the original definition by Stephens et al. (issue 1480) and the same as the B3LYP functional in Gaussian. To restore the VWN5 definition, you can put the setting "B3LYP_WITH_VWN5 = True" in pyscf_conf.py
+2026-12-12T08:14:58.9053543Z   warnings.warn('Since PySCF-2.3, B3LYP (and B3P86) are changed to the VWN-RPA variant, '
+2026-12-12T08:14:58.9055131Z {"grid_level": 3, "angle_deg": 0.0, "energy_Ha": -116.23229197102896, "spin_squared": 0.7570554740920823, "converged": true}
+2026-12-12T08:15:01.1066467Z {"grid_level": 3, "angle_deg": 15.0, "energy_Ha": -116.23227815671605, "spin_squared": 0.7570542595031089, "converged": true}
+2026-12-12T08:15:03.4490278Z {"grid_level": 3, "angle_deg": 30.0, "energy_Ha": -116.23223543391389, "spin_squared": 0.7570615200950552, "converged": true}
+2026-12-12T08:15:05.7982054Z {"grid_level": 3, "angle_deg": 45.0, "energy_Ha": -116.23216136053816, "spin_squared": 0.7570772329887827, "converged": true}
+2026-12-12T08:15:08.1395174Z {"grid_level": 3, "angle_deg": 60.0, "energy_Ha": -116.23203172194066, "spin_squared": 0.7571008636523917, "converged": true}
+2026-12-12T08:15:10.4755083Z {"grid_level": 3, "angle_deg": 75.0, "energy_Ha": -116.23182410250429, "spin_squared": 0.7571313955687575, "converged": true}
+2026-12-12T08:15:12.8378161Z {"grid_level": 3, "angle_deg": 90.0, "energy_Ha": -116.2315248576565, "spin_squared": 0.757167422362846, "converged": true}
+2026-12-12T08:15:15.1782956Z {"grid_level": 3, "angle_deg": 105.0, "energy_Ha": -116.23113846908795, "spin_squared": 0.7572070291643964, "converged": true}
+2026-12-12T08:15:17.7255349Z {"grid_level": 3, "angle_deg": 120.0, "energy_Ha": -116.23069889002689, "spin_squared": 0.7572478351573491, "converged": true}
+2026-12-12T08:15:20.2823847Z {"grid_level": 3, "angle_deg": 135.0, "energy_Ha": -116.23025513112103, "spin_squared": 0.7572867881635013, "converged": true}
+2026-12-12T08:15:22.7152069Z {"grid_level": 3, "angle_deg": 150.0, "energy_Ha": -116.22986689249839, "spin_squared": 0.7573203745560466, "converged": true}
+2026-12-12T08:15:25.0709707Z {"grid_level": 3, "angle_deg": 165.0, "energy_Ha": -116.22958666513219, "spin_squared": 0.7573452113245658, "converged": true}
+2026-12-12T08:15:27.3826565Z {"grid_level": 3, "angle_deg": 180.0, "energy_Ha": -116.22944970799435, "spin_squared": 0.7573585755492296, "converged": true}
+2026-12-12T08:15:29.9480654Z {"grid_level": 3, "angle_deg": 195.0, "energy_Ha": -116.22946827688224, "spin_squared": 0.7573589653167154, "converged": true}
+2026-12-12T08:15:32.2843751Z {"grid_level": 3, "angle_deg": 210.0, "energy_Ha": -116.22963218660718, "spin_squared": 0.757346418019381, "converged": true}
+2026-12-12T08:15:34.6310220Z {"grid_level": 3, "angle_deg": 225.0, "energy_Ha": -116.2299167605082, "spin_squared": 0.7573224316630238, "converged": true}
+2026-12-12T08:15:36.9692036Z {"grid_level": 3, "angle_deg": 240.0, "energy_Ha": -116.23028553495658, "spin_squared": 0.7572895551983958, "converged": true}
+2026-12-12T08:15:39.4681742Z {"grid_level": 3, "angle_deg": 255.0, "energy_Ha": -116.23069939206158, "spin_squared": 0.7572511250213978, "converged": true}
+2026-12-12T08:15:41.9999339Z {"grid_level": 3, "angle_deg": 270.0, "energy_Ha": -116.23111606338138, "spin_squared": 0.7572106917235804, "converged": true}
+2026-12-12T08:15:44.3221928Z {"grid_level": 3, "angle_deg": 285.0, "energy_Ha": -116.23150095282432, "spin_squared": 0.7571714637189757, "converged": true}
+2026-12-12T08:15:46.8707741Z {"grid_level": 3, "angle_deg": 300.0, "energy_Ha": -116.2318165009719, "spin_squared": 0.7571358913490815, "converged": true}
+2026-12-12T08:15:49.2144021Z {"grid_level": 3, "angle_deg": 315.0, "energy_Ha": -116.23205151894709, "spin_squared": 0.7571056877035822, "converged": true}
+2026-12-12T08:15:51.7413360Z {"grid_level": 3, "angle_deg": 330.0, "energy_Ha": -116.23219892105918, "spin_squared": 0.7570817751149441, "converged": true}
+2026-12-12T08:15:54.2632731Z {"grid_level": 3, "angle_deg": 345.0, "energy_Ha": -116.23227231871874, "spin_squared": 0.7570648416389893, "converged": true}
+2026-12-12T08:15:59.4163187Z {"grid_level": 5, "angle_deg": 0.0, "energy_Ha": -116.23229406320937, "spin_squared": 0.7570555337003988, "converged": true}
+2026-12-12T08:16:05.0536536Z {"grid_level": 5, "angle_deg": 60.0, "energy_Ha": -116.23203404636918, "spin_squared": 0.7571009015067176, "converged": true}
+2026-12-12T08:16:10.5441788Z {"grid_level": 5, "angle_deg": 120.0, "energy_Ha": -116.23069981851201, "spin_squared": 0.7572478844270041, "converged": true}
+2026-12-12T08:16:16.1098409Z {"grid_level": 5, "angle_deg": 180.0, "energy_Ha": -116.22945129223419, "spin_squared": 0.7573586372457601, "converged": true}
+2026-12-12T08:16:21.5572021Z {"grid_level": 5, "angle_deg": 240.0, "energy_Ha": -116.23028716822537, "spin_squared": 0.7572896220125873, "converged": true}
+2026-12-12T08:16:27.0954965Z {"grid_level": 5, "angle_deg": 300.0, "energy_Ha": -116.23181839724957, "spin_squared": 0.7571359761937337, "converged": true}
+2026-12-12T08:16:27.1007680Z {"pyscf": "2.8.0", "numpy": "1.26.4", "scipy": "1.13.1", "python": "3.11.18", "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39", "sha": "7182122005136121daaa0c0be6188e2972ef5f0c", "run_id": "48951064594", "method": "UKS B3LYP/6-31G*, fixed geometry except terminal OH azimuth", "scan": [{"grid_level": 3, "angle_deg": 0.0, "energy_Ha": -116.23229197102896, "spin_squared": 0.7570554740920823, "converged": true}, {"grid_level": 3, "angle_deg": 15.0, "energy_Ha": -116.23227815671605, "spin_squared": 0.7570542595031089, "converged": true}, {"grid_level": 3, "angle_deg": 30.0, "energy_Ha": -116.23223543391389, "spin_squared": 0.7570615200950552, "converged": true}, {"grid_level": 3, "angle_deg": 45.0, "energy_Ha": -116.23216136053816, "spin_squared": 0.7570772329887827, "converged": true}, {"grid_level": 3, "angle_deg": 60.0, "energy_Ha": -116.23203172194066, "spin_squared": 0.7571008636523917, "converged": true}, {"grid_level": 3, "angle_deg": 75.0, "energy_Ha": -116.23182410250429, "spin_squared": 0.7571313955687575, "converged": true}, {"grid_level": 3, "angle_deg": 90.0, "energy_Ha": -116.2315248576565, "spin_squared": 0.757167422362846, "converged": true}, {"grid_level": 3, "angle_deg": 105.0, "energy_Ha": -116.23113846908795, "spin_squared": 0.7572070291643964, "converged": true}, {"grid_level": 3, "angle_deg": 120.0, "energy_Ha": -116.23069889002689, "spin_squared": 0.7572478351573491, "converged": true}, {"grid_level": 3, "angle_deg": 135.0, "energy_Ha": -116.23025513112103, "spin_squared": 0.7572867881635013, "converged": true}, {"grid_level": 3, "angle_deg": 150.0, "energy_Ha": -116.22986689249839, "spin_squared": 0.7573203745560466, "converged": true}, {"grid_level": 3, "angle_deg": 165.0, "energy_Ha": -116.22958666513219, "spin_squared": 0.7573452113245658, "converged": true}, {"grid_level": 3, "angle_deg": 180.0, "energy_Ha": -116.22944970799435, "spin_squared": 0.7573585755492296, "converged": true}, {"grid_level": 3, "angle_deg": 195.0, "energy_Ha": -116.22946827688224, "spin_squared": 0.7573589653167154, "converged": true}, {"grid_level": 3, "angle_deg": 210.0, "energy_Ha": -116.22963218660718, "spin_squared": 0.757346418019381, "converged": true}, {"grid_level": 3, "angle_deg": 225.0, "energy_Ha": -116.2299167605082, "spin_squared": 0.7573224316630238, "converged": true}, {"grid_level": 3, "angle_deg": 240.0, "energy_Ha": -116.23028553495658, "spin_squared": 0.7572895551983958, "converged": true}, {"grid_level": 3, "angle_deg": 255.0, "energy_Ha": -116.23069939206158, "spin_squared": 0.7572511250213978, "converged": true}, {"grid_level": 3, "angle_deg": 270.0, "energy_Ha": -116.23111606338138, "spin_squared": 0.7572106917235804, "converged": true}, {"grid_level": 3, "angle_deg": 285.0, "energy_Ha": -116.23150095282432, "spin_squared": 0.7571714637189757, "converged": true}, {"grid_level": 3, "angle_deg": 300.0, "energy_Ha": -116.2318165009719, "spin_squared": 0.7571358913490815, "converged": true}, {"grid_level": 3, "angle_deg": 315.0, "energy_Ha": -116.23205151894709, "spin_squared": 0.7571056877035822, "converged": true}, {"grid_level": 3, "angle_deg": 330.0, "energy_Ha": -116.23219892105918, "spin_squared": 0.7570817751149441, "converged": true}, {"grid_level": 3, "angle_deg": 345.0, "energy_Ha": -116.23227231871874, "spin_squared": 0.7570648416389893, "converged": true}, {"grid_level": 5, "angle_deg": 0.0, "energy_Ha": -116.23229406320937, "spin_squared": 0.7570555337003988, "converged": true}, {"grid_level": 5, "angle_deg": 60.0, "energy_Ha": -116.23203404636918, "spin_squared": 0.7571009015067176, "converged": true}, {"grid_level": 5, "angle_deg": 120.0, "energy_Ha": -116.23069981851201, "spin_squared": 0.7572478844270041, "converged": true}, {"grid_level": 5, "angle_deg": 180.0, "energy_Ha": -116.22945129223419, "spin_squared": 0.7573586372457601, "converged": true}, {"grid_level": 5, "angle_deg": 240.0, "energy_Ha": -116.23028716822537, "spin_squared": 0.7572896220125873, "converged": true}, {"grid_level": 5, "angle_deg": 300.0, "energy_Ha": -116.23181839724957, "spin_squared": 0.7571359761937337, "converged": true}], "reference_E_Ha": -116.2322940632096, "reference_gradient_max": 2.185440480584333e-06, "frequencies_cm1": [-1432.9763136621877, 20.20761116028862, 320.7237358881122, 381.20537646917967, 610.8764426468807, 904.5967827346418, 1113.0325168562308, 1253.009387954439, 1452.622352378457, 1467.417582486984, 1504.6707292931228, 3089.629299550542, 3214.8538965274274, 3218.694826303086, 3684.2974348716875], "projected_inertia_amu_bohr2": 2.518381483593668, "soft_mode_squared_overlap": 0.9888870497982475, "negative_mode_squared_overlap": 4.238084713090947e-07, "geometry_bohr": [[0.00475271954, 0.007141365, -0.01187399936], [-0.1502147867, 0.0909788442, 2.3865102039], [1.9995034444, 0.1736699842, -0.5004345812], [-1.1099431581, 1.6290115069, -0.6237826958], [-0.8175265444, -1.8030843412, -0.5515249837], [0.0602550332, 0.1060078271, 4.7174510604], [1.7927408966, -0.5083542381, 4.8980033173]]}
+2026-12-12T08:16:27.1612980Z ##[group]Run actions/upload-artifact@v4
+2026-12-12T08:16:27.1613288Z with:
+2026-12-12T08:16:27.1613484Z   name: torsion-diagnostic
+2026-12-12T08:16:27.1613732Z   path: torsion-diagnostic.json
+2026-12-12T08:16:27.1613976Z   retention-days: 90
+2026-12-12T08:16:27.1614180Z   if-no-files-found: warn
+2026-12-12T08:16:27.1614405Z   compression-level: 6
+2026-12-12T08:16:27.1614616Z   overwrite: false
+2026-12-12T08:16:27.1614818Z   include-hidden-files: false
+2026-12-12T08:16:27.1615041Z env:
+2026-12-12T08:16:27.1615208Z   OMP_NUM_THREADS: 2
+2026-12-12T08:16:27.1615414Z   OPENBLAS_NUM_THREADS: 2
+2026-12-12T08:16:27.1615628Z   MKL_NUM_THREADS: 2
+2026-12-12T08:16:27.1615890Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T08:16:27.1616361Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-12T08:16:27.1616791Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T08:16:27.1617197Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T08:16:27.1617577Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T08:16:27.1617955Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-12T08:16:27.1618281Z ##[endgroup]
+2026-12-12T08:16:27.3334940Z (node:2320) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T08:16:27.3335858Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T08:16:27.3394220Z With the provided path, there will be 1 file uploaded
+2026-12-12T08:16:27.3411867Z Artifact name is valid!
+2026-12-12T08:16:27.3412718Z Root directory input is valid!
+2026-12-12T08:16:27.5781843Z Beginning upload of artifact content to blob storage
+2026-12-12T08:16:27.5974653Z (node:2320) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-12T08:16:27.6473945Z Uploaded bytes 1589
+2026-12-12T08:16:27.6653666Z Finished uploading artifact content to blob storage!
+2026-12-12T08:16:27.6654881Z SHA256 digest of uploaded artifact zip is 6c3d2e8f86f14a8679fa3a46c9f93bea958ec4fc245c19a33e34a76fdbb4da8e
+2026-12-12T08:16:27.6656473Z Finalizing artifact upload
+2026-12-12T08:16:27.9577146Z Artifact torsion-diagnostic.zip successfully finalized. Artifact ID 16606858575
+2026-12-12T08:16:27.9578153Z Artifact torsion-diagnostic has been successfully uploaded! Final size is 1589 bytes. Artifact ID is 16606858575
+2026-12-12T08:16:27.9584709Z Artifact download URL: https://github.com/jpk5jm748g-hash/miracle-solver/actions/runs/48951064594/artifacts/16606858575
+2026-12-12T08:16:27.9803935Z Post job cleanup.
+2026-12-12T08:16:28.1045904Z (node:2333) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T08:16:28.1046766Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T08:16:28.1204239Z Cleaning up orphan processes
+2026-12-12T08:16:28.1813415Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
