@@ -1,0 +1,81 @@
+name: EA4G R9 private reference verification
+on:
+  push:
+    branches: [ea4g-r9-private-20261212]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  reference:
+    if: github.head_ref == 'ea4g-r9-private-20261212' || github.ref == 'refs/heads/ea4g-r9-private-20261212'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Install standard simulator
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ngspice
+          mkdir -p evidence
+          ngspice --version | tee evidence/version.txt
+          uname -a >> evidence/version.txt
+          printf '%s\n' "${GITHUB_SHA}" > evidence/commit.txt
+      - name: Run target reference cases
+        run: |
+          cat > evidence/generate.py <<'PY'
+          import math,re,subprocess,json,pathlib
+          p=pathlib.Path("evidence")
+          results=[]
+          # R8 original circuit and R9 independent robust early/late cases.
+          for case,delay,width,h in [('r8',57600,28199.998,939.12),('r9_early',58200,28199.998,939.12),('r9_fault',58200,28199.998,830.76),('r9_24',58200,28199.998,866.88)]:
+              for dt in (10,2):
+                  name=f'{case}_{dt}'
+                  deck=f"""* EA4G {name}, reference behavioral bus, NOT commercial IC
+          Vlight light 0 PULSE(0 1 {delay} 1m 1m {width} 86400)
+          Bharv 0 bus I=V(light)*{h}u/max(V(bus),0.5)
+          Bload bus 0 I=135u/max(V(bus),0.5)
+          Rser bus cap 2
+          Cstore cap 0 3.15 IC=4.4
+          Bleak cap 0 I=45u
+          Bage cap 0 I=2u/max(V(cap),0.5)
+          Bspill bus 0 I=max(0,(V(cap)-4.4)*0.1)
+          .tran {dt} 86400 0 {dt} uic
+          .measure tran vmin MIN v(cap)
+          .measure tran vmax MAX v(cap)
+          .measure tran vfinal FIND v(cap) AT=86400
+          .measure tran harvest INTEG par('v(bus)*v(light)*{h}u/max(v(bus),0.5)')
+          .measure tran demand INTEG par('v(bus)*135u/max(v(bus),0.5)')
+          .measure tran esr INTEG par('(v(bus)-v(cap))*(v(bus)-v(cap))/2')
+          .measure tran leak INTEG par('v(cap)*45u')
+          .measure tran age INTEG par('v(cap)*2u/max(v(cap),0.5)')
+          .measure tran spill INTEG par('v(bus)*max(0,(v(cap)-4.4)*0.1)')
+          .end
+          """
+                  path=p/(name+'.cir');path.write_text(deck)
+                  s=subprocess.check_output(['ngspice','-b','-r',str(p/(name+'.raw')),str(path)],stderr=subprocess.STDOUT,text=True)
+                  # ngspice batch -r can skip .measure. Run separate identical measurement pass.
+                  (p/(name+'_raw.log')).write_text(s)
+                  s=subprocess.check_output(['ngspice','-b',str(path)],stderr=subprocess.STDOUT,text=True)
+                  (p/(name+'.log')).write_text(s)
+                  def val(k):return float(re.search(r'(?m)^'+k+r'\s*=\s*([\d.eE+-]+)',s).group(1))
+                  r={k:val(k) for k in ('vmin','vmax','vfinal','harvest','demand','esr','leak','age','spill')}
+                  r.update(case=case,dt=dt)
+                  r['ledger_J']=r['harvest']-sum(r[k] for k in ('demand','esr','leak','age','spill'))-1.575*(r['vfinal']**2-4.4**2)
+                  assert abs(r['ledger_J'])<0.005
+                  assert r['vmax']<4.41
+                  if case in ('r8','r9_early'):assert r['vmin']>2.4
+                  results.append(r)
+          for a,b in zip(results[::2],results[1::2]):
+              assert abs(a['vfinal']-b['vfinal'])<.005
+          (p/'results.json').write_text(json.dumps(results,indent=2))
+          print(json.dumps(results,sort_keys=True))
+          PY
+          python3 evidence/generate.py
+          (cd evidence && sha256sum * > SHA256SUMS.txt)
+      - name: Preserve all raw outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ea4g-r9-raw
+          path: evidence/
+          retention-days: 400
