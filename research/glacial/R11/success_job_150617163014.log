@@ -1,0 +1,325 @@
+﻿2026-12-12T11:37:37.6423525Z Current runner version: '2.338.2'
+2026-12-12T11:37:37.6439793Z ##[group]Runner Image Provisioner
+2026-12-12T11:37:37.6440427Z Hosted Compute Agent
+2026-12-12T11:37:37.6440833Z Version: 20261111.635
+2026-12-12T11:37:37.6441316Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-12T11:37:37.6441845Z Build Date: 2026-11-11T01:49:01Z
+2026-12-12T11:37:37.6442303Z Worker ID: {cbfa6391-481b-47b0-9120-399940e9e17a}
+2026-12-12T11:37:37.6442765Z Region: centralus
+2026-12-12T11:37:37.6443174Z Cloud: Azure
+2026-12-12T11:37:37.6443565Z ##[endgroup]
+2026-12-12T11:37:37.6444846Z ##[group]Operating System
+2026-12-12T11:37:37.6445268Z Ubuntu
+2026-12-12T11:37:37.6445611Z 26.04.1
+2026-12-12T11:37:37.6445983Z LTS
+2026-12-12T11:37:37.6446338Z ##[endgroup]
+2026-12-12T11:37:37.6446727Z ##[group]Runner Image
+2026-12-12T11:37:37.6447141Z Image: ubuntu-26.04
+2026-12-12T11:37:37.6447524Z Version: 20261129.15.1
+2026-12-12T11:37:37.6448747Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-12T11:37:37.6449823Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-12T11:37:37.6450474Z ##[endgroup]
+2026-12-12T11:37:37.6451249Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T11:37:37.6452774Z Contents: read
+2026-12-12T11:37:37.6453173Z Metadata: read
+2026-12-12T11:37:37.6453683Z ##[endgroup]
+2026-12-12T11:37:37.6455130Z Secret source: Actions
+2026-12-12T11:37:37.6455754Z Cache mode: write
+2026-12-12T11:37:37.6456244Z Prepare workflow directory
+2026-12-12T11:37:37.6694463Z Prepare all required actions
+2026-12-12T11:37:37.6730141Z Getting action download info
+2026-12-12T11:37:37.9967263Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-12T11:37:38.1367008Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-12T11:37:38.2983145Z Complete job name: reference
+2026-12-12T11:37:38.3536856Z ##[group]Run actions/setup-python@v5
+2026-12-12T11:37:38.3537557Z with:
+2026-12-12T11:37:38.3537909Z   python-version: 3.12
+2026-12-12T11:37:38.3538580Z   check-latest: false
+2026-12-12T11:37:38.3541363Z   token: ***
+2026-12-12T11:37:38.3541727Z   update-environment: true
+2026-12-12T11:37:38.3542162Z   allow-prereleases: false
+2026-12-12T11:37:38.3542554Z   freethreaded: false
+2026-12-12T11:37:38.3543042Z ##[endgroup]
+2026-12-12T11:37:38.5951045Z ##[group]Installed versions
+2026-12-12T11:37:38.6011256Z (node:2074) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T11:37:38.6012824Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T11:37:38.6013777Z Successfully set up CPython (3.12.16)
+2026-12-12T11:37:38.6014980Z ##[endgroup]
+2026-12-12T11:37:38.6271111Z ##[group]Run pip install gravity-toolkit==1.2.7 requests==2.32.3
+2026-12-12T11:37:38.6272197Z [36;1mpip install gravity-toolkit==1.2.7 requests==2.32.3[0m
+2026-12-12T11:37:38.6312796Z shell: /usr/bin/bash -e {0}
+2026-12-12T11:37:38.6313459Z env:
+2026-12-12T11:37:38.6314138Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T11:37:38.6315113Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-12T11:37:38.6316015Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T11:37:38.6316875Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T11:37:38.6317722Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T11:37:38.6318880Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-12T11:37:38.6319646Z ##[endgroup]
+2026-12-12T11:37:39.3281609Z Collecting gravity-toolkit==1.2.7
+2026-12-12T11:37:39.3848557Z   Downloading gravity_toolkit-1.2.7-py3-none-any.whl.metadata (10 kB)
+2026-12-12T11:37:39.4213790Z Collecting requests==2.32.3
+2026-12-12T11:37:39.4333944Z   Downloading requests-2.32.3-py3-none-any.whl.metadata (4.6 kB)
+2026-12-12T11:37:39.6463928Z Collecting boto3 (from gravity-toolkit==1.2.7)
+2026-12-12T11:37:39.6585203Z   Downloading boto3-1.44.23-py3-none-any.whl.metadata (7.6 kB)
+2026-12-12T11:37:39.6807243Z Collecting future (from gravity-toolkit==1.2.7)
+2026-12-12T11:37:39.6928570Z   Downloading future-1.0.0-py3-none-any.whl.metadata (4.0 kB)
+2026-12-12T11:37:39.8523402Z Collecting lxml (from gravity-toolkit==1.2.7)
+2026-12-12T11:37:39.8644916Z   Downloading lxml-6.2.1-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (4.6 kB)
+2026-12-12T11:37:39.9516049Z Collecting matplotlib (from gravity-toolkit==1.2.7)
+2026-12-12T11:37:39.9637355Z   Downloading matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+2026-12-12T11:37:40.0537107Z Collecting netCDF4 (from gravity-toolkit==1.2.7)
+2026-12-12T11:37:40.0658871Z   Downloading netcdf4-1.7.5.1.post1-cp311-abi3-manylinux_2_28_x86_64.whl.metadata (1.7 kB)
+2026-12-12T11:37:40.2338652Z Collecting numpy (from gravity-toolkit==1.2.7)
+2026-12-12T11:37:40.2460286Z   Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+2026-12-12T11:37:40.2749331Z Collecting platformdirs (from gravity-toolkit==1.2.7)
+2026-12-12T11:37:40.2871184Z   Downloading platformdirs-4.14.10-py3-none-any.whl.metadata (5.7 kB)
+2026-12-12T11:37:40.3102422Z Collecting python-dateutil (from gravity-toolkit==1.2.7)
+2026-12-12T11:37:40.3224083Z   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+2026-12-12T11:37:40.3607871Z Collecting pyyaml (from gravity-toolkit==1.2.7)
+2026-12-12T11:37:40.3729537Z   Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+2026-12-12T11:37:40.4602002Z Collecting scipy>=1.10.1 (from gravity-toolkit==1.2.7)
+2026-12-12T11:37:40.4722718Z   Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-12-12T11:37:40.5718869Z Collecting charset-normalizer<4,>=2 (from requests==2.32.3)
+2026-12-12T11:37:40.5840429Z   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-12T11:37:40.6098919Z Collecting idna<4,>=2.5 (from requests==2.32.3)
+2026-12-12T11:37:40.6219688Z   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+2026-12-12T11:37:40.6495987Z Collecting urllib3<3,>=1.21.1 (from requests==2.32.3)
+2026-12-12T11:37:40.6617199Z   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-12-12T11:37:40.7063200Z Collecting certifi>=2017.4.17 (from requests==2.32.3)
+2026-12-12T11:37:40.7229300Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-12T11:37:40.8918005Z Collecting botocore<1.45.0,>=1.44.23 (from boto3->gravity-toolkit==1.2.7)
+2026-12-12T11:37:40.9039847Z   Downloading botocore-1.44.23-py3-none-any.whl.metadata (5.6 kB)
+2026-12-12T11:37:40.9338262Z Collecting jmespath<2.0.0,>=0.7.1 (from boto3->gravity-toolkit==1.2.7)
+2026-12-12T11:37:40.9458515Z   Downloading jmespath-1.1.0-py3-none-any.whl.metadata (7.6 kB)
+2026-12-12T11:37:40.9702309Z Collecting s3transfer<0.20.0,>=0.19.0 (from boto3->gravity-toolkit==1.2.7)
+2026-12-12T11:37:40.9822224Z   Downloading s3transfer-0.19.3-py3-none-any.whl.metadata (1.7 kB)
+2026-12-12T11:37:40.9868304Z Collecting python-dateutil (from gravity-toolkit==1.2.7)
+2026-12-12T11:37:40.9989557Z   Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+2026-12-12T11:37:41.0239154Z Collecting six>=1.5 (from python-dateutil->gravity-toolkit==1.2.7)
+2026-12-12T11:37:41.0358784Z   Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+2026-12-12T11:37:41.0905358Z Collecting contourpy>=1.0.1 (from matplotlib->gravity-toolkit==1.2.7)
+2026-12-12T11:37:41.1026703Z   Downloading contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+2026-12-12T11:37:41.1246012Z Collecting cycler>=0.10 (from matplotlib->gravity-toolkit==1.2.7)
+2026-12-12T11:37:41.1367237Z   Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+2026-12-12T11:37:41.2360350Z Collecting fonttools>=4.28.2 (from matplotlib->gravity-toolkit==1.2.7)
+2026-12-12T11:37:41.2481410Z   Downloading fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+2026-12-12T11:37:41.3189230Z Collecting kiwisolver>=1.3.1 (from matplotlib->gravity-toolkit==1.2.7)
+2026-12-12T11:37:41.3310199Z   Downloading kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+2026-12-12T11:37:41.3560451Z Collecting packaging>=20.0 (from matplotlib->gravity-toolkit==1.2.7)
+2026-12-12T11:37:41.3681985Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-12T11:37:41.4839300Z Collecting pillow>=9 (from matplotlib->gravity-toolkit==1.2.7)
+2026-12-12T11:37:41.4960553Z   Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+2026-12-12T11:37:41.5526104Z Collecting pyparsing>=3 (from matplotlib->gravity-toolkit==1.2.7)
+2026-12-12T11:37:41.5648589Z   Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+2026-12-12T11:37:41.6090327Z Collecting cftime (from netCDF4->gravity-toolkit==1.2.7)
+2026-12-12T11:37:41.6212242Z   Downloading cftime-1.6.6.1-cp311-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.8 kB)
+2026-12-12T11:37:41.6526863Z Downloading gravity_toolkit-1.2.7-py3-none-any.whl (1.6 MB)
+2026-12-12T11:37:41.6932216Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 38.3 MB/s  0:00:00
+2026-12-12T11:37:41.7053028Z Downloading requests-2.32.3-py3-none-any.whl (64 kB)
+2026-12-12T11:37:41.7224718Z Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+2026-12-12T11:37:41.7382242Z Downloading idna-3.22-py3-none-any.whl (70 kB)
+2026-12-12T11:37:41.7533928Z Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-12T11:37:41.7685410Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-12T11:37:41.7837507Z Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+2026-12-12T11:37:42.0407502Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 137.5 MB/s  0:00:00
+2026-12-12T11:37:42.0530992Z Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+2026-12-12T11:37:42.1784786Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 125.4 MB/s  0:00:00
+2026-12-12T11:37:42.1908003Z Downloading boto3-1.44.23-py3-none-any.whl (140 kB)
+2026-12-12T11:37:42.2066111Z Downloading botocore-1.44.23-py3-none-any.whl (17.6 MB)
+2026-12-12T11:37:42.3231772Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.6/17.6 MB 150.9 MB/s  0:00:00
+2026-12-12T11:37:42.3351814Z Downloading jmespath-1.1.0-py3-none-any.whl (20 kB)
+2026-12-12T11:37:42.3492544Z Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+2026-12-12T11:37:42.3647151Z Downloading s3transfer-0.19.3-py3-none-any.whl (90 kB)
+2026-12-12T11:37:42.3793051Z Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+2026-12-12T11:37:42.3936381Z Downloading future-1.0.0-py3-none-any.whl (491 kB)
+2026-12-12T11:37:42.4267775Z Downloading lxml-6.2.1-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.3 MB)
+2026-12-12T11:37:42.4616893Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 150.4 MB/s  0:00:00
+2026-12-12T11:37:42.4736902Z Downloading matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+2026-12-12T11:37:42.5418186Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 144.4 MB/s  0:00:00
+2026-12-12T11:37:42.5542268Z Downloading contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (383 kB)
+2026-12-12T11:37:42.5705617Z Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+2026-12-12T11:37:42.5848804Z Downloading fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.7 MB)
+2026-12-12T11:37:42.6507191Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.7/6.7 MB 102.0 MB/s  0:00:00
+2026-12-12T11:37:42.6628658Z Downloading kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+2026-12-12T11:37:42.6752080Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 114.0 MB/s  0:00:00
+2026-12-12T11:37:42.6872548Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-12T11:37:42.7023555Z Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+2026-12-12T11:37:42.7527601Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 141.2 MB/s  0:00:00
+2026-12-12T11:37:42.7647841Z Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+2026-12-12T11:37:42.7850343Z Downloading netcdf4-1.7.5.1.post1-cp311-abi3-manylinux_2_28_x86_64.whl (10.6 MB)
+2026-12-12T11:37:42.8878198Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.6/10.6 MB 101.8 MB/s  0:00:00
+2026-12-12T11:37:42.9000396Z Downloading cftime-1.6.6.1-cp311-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (1.7 MB)
+2026-12-12T11:37:42.9136756Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 116.9 MB/s  0:00:00
+2026-12-12T11:37:42.9256382Z Downloading platformdirs-4.14.10-py3-none-any.whl (94 kB)
+2026-12-12T11:37:42.9406360Z Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+2026-12-12T11:37:42.9496882Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 79.9 MB/s  0:00:00
+2026-12-12T11:37:43.2156726Z Installing collected packages: urllib3, six, pyyaml, pyparsing, platformdirs, pillow, packaging, numpy, lxml, kiwisolver, jmespath, idna, future, fonttools, cycler, charset-normalizer, certifi, scipy, requests, python-dateutil, contourpy, cftime, netCDF4, matplotlib, botocore, s3transfer, boto3, gravity-toolkit
+2026-12-12T11:37:50.5933067Z 
+2026-12-12T11:37:50.5953998Z Successfully installed boto3-1.44.23 botocore-1.44.23 certifi-2026.11.20 cftime-1.6.6.1 charset-normalizer-3.5.3 contourpy-1.4.0 cycler-0.12.1 fonttools-4.69.1 future-1.0.0 gravity-toolkit-1.2.7 idna-3.22 jmespath-1.1.0 kiwisolver-1.5.1 lxml-6.2.1 matplotlib-3.11.2 netCDF4-1.7.5.1.post1 numpy-2.5.5 packaging-26.4 pillow-13.0.0 platformdirs-4.14.10 pyparsing-3.3.3 python-dateutil-2.9.0.post0 pyyaml-6.0.4 requests-2.32.3 s3transfer-0.19.3 scipy-1.18.1 six-1.17.0 urllib3-2.8.0
+2026-12-12T11:37:50.5960930Z 
+2026-12-12T11:37:50.5961930Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-12T11:37:50.5962328Z [notice] To update, run: pip install --upgrade pip
+2026-12-12T11:37:50.7250819Z ##[group]Run mkdir -p result
+2026-12-12T11:37:50.7251253Z [36;1mmkdir -p result[0m
+2026-12-12T11:37:50.7251523Z [36;1mpython - <<'PY'[0m
+2026-12-12T11:37:50.7251980Z [36;1mimport gravity_toolkit as gt, numpy as np, requests, pathlib, json, hashlib, concurrent.futures, importlib.metadata as md, shutil[0m
+2026-12-12T11:37:50.7252449Z [36;1mp=pathlib.Path('result')[0m
+2026-12-12T11:37:50.7252931Z [36;1maudit={'versions':{k:md.version(k) for k in ['gravity-toolkit','numpy','scipy','requests']},'files':{},'downloads':{}}[0m
+2026-12-12T11:37:50.7253397Z [36;1mf=gt.utilities.get_data_path(['data','landsea_hd.nc'])[0m
+2026-12-12T11:37:50.7253752Z [36;1mshutil.copy(f,p/'landsea_hd.nc')[0m
+2026-12-12T11:37:50.7254088Z [36;1mlandsea=gt.spatial().from_netCDF4(f,date=False,varname='LSMASK')[0m
+2026-12-12T11:37:50.7254449Z [36;1mlon=np.array(landsea.lon); lat=np.array(landsea.lat)[0m
+2026-12-12T11:37:50.7254793Z [36;1mmask=(np.array(landsea.data)!=0).astype(float)[0m
+2026-12-12T11:37:50.7255215Z [36;1mif mask.shape==(len(lat),len(lon)): mask=mask.T[0m
+2026-12-12T11:37:50.7255535Z [36;1massert mask.shape==(len(lon),len(lat))[0m
+2026-12-12T11:37:50.7255940Z [36;1m# Standard published solver, idealized negative 1000 Gt point surface load[0m
+2026-12-12T11:37:50.7256389Z [36;1m# at 69 N, 50 W. Coefficients are fully normalized, total potential.[0m
+2026-12-12T11:37:50.7256716Z [36;1mfor L in [24,48]:[0m
+2026-12-12T11:37:50.7257051Z [36;1m    love=gt.load_love_numbers(L,LOVE_NUMBERS=0,REFERENCE='CF',FORMAT='tuple')[0m
+2026-12-12T11:37:50.7257399Z [36;1m    h,k,l=love[0m
+2026-12-12T11:37:50.7257768Z [36;1m    u=gt.units(lmax=L); rho=u.rho_e; rad=u.rad_e[0m
+2026-12-12T11:37:50.7258312Z [36;1m    P=gt.plm_holmes(L,np.array([np.sin(np.deg2rad(69.))]))[0][:,:,0][0m
+2026-12-12T11:37:50.7258750Z [36;1m    m=np.arange(L+1)[0m
+2026-12-12T11:37:50.7259044Z [36;1m    mass=-1e18 # grams[0m
+2026-12-12T11:37:50.7259436Z [36;1m    c=P*np.cos(m*np.deg2rad(-50.))[None,:]*(3*mass/(4*np.pi*rho*rad**3))*((1+k)/(2*np.arange(L+1)+1))[:,None][0m
+2026-12-12T11:37:50.7259920Z [36;1m    s=P*np.sin(m*np.deg2rad(-50.))[None,:]*(3*mass/(4*np.pi*rho*rad**3))*((1+k)/(2*np.arange(L+1)+1))[:,None][0m
+2026-12-12T11:37:50.7260281Z [36;1m    c[0,0]=3*mass/(4*np.pi*rho*rad**3)[0m
+2026-12-12T11:37:50.7260563Z [36;1m    sea={}[0m
+2026-12-12T11:37:50.7260808Z [36;1m    for pol in [False,True]:[0m
+2026-12-12T11:37:50.7261197Z [36;1m        z=gt.sea_level_equation(c,s,lon,lat,mask,LMAX=L,LOVE=love,DENSITY=1.028,POLAR=pol,ITERATIONS=20)[0m
+2026-12-12T11:37:50.7261690Z [36;1m        assert np.isfinite(z).all(), ('nonfinite sea level', L, pol)[0m
+2026-12-12T11:37:50.7262014Z [36;1m        sea['polar_'+str(pol)]=z[0m
+2026-12-12T11:37:50.7262461Z [36;1m    np.savez_compressed(p/f'reference_L{L}.npz',lon=lon,lat=lat,mask=mask,c=c,s=s,h=h,k=k,l=l,rad_cm=rad,rho_gcc=rho,**sea)[0m
+2026-12-12T11:37:50.7263001Z [36;1m    print('REFERENCE',L,rad,rho,[(k,float(v.min()),float(v.max())) for k,v in sea.items()])[0m
+2026-12-12T11:37:50.7263359Z [36;1mdef acquire(spec):[0m
+2026-12-12T11:37:50.7263791Z [36;1m    doi,names=spec[0m
+2026-12-12T11:37:50.7264039Z [36;1m    try:[0m
+2026-12-12T11:37:50.7264368Z [36;1m        base='https://dataverse.geus.dk'[0m
+2026-12-12T11:37:50.7264855Z [36;1m        r=requests.get(base+'/api/datasets/:persistentId/',params={'persistentId':'doi:'+doi},timeout=30);r.raise_for_status()[0m
+2026-12-12T11:37:50.7265408Z [36;1m        meta=r.json(); (p/('metadata_'+doi.split('/')[-1]+'.json')).write_text(json.dumps(meta,indent=2))[0m
+2026-12-12T11:37:50.7265789Z [36;1m        found=[][0m
+2026-12-12T11:37:50.7266067Z [36;1m        for f in meta['data']['latestVersion']['files']:[0m
+2026-12-12T11:37:50.7266511Z [36;1m            d=f['dataFile'];name=d['filename'][0m
+2026-12-12T11:37:50.7266801Z [36;1m            if name not in names: continue[0m
+2026-12-12T11:37:50.7267097Z [36;1m            if d.get('filesize',0)>60000000: continue[0m
+2026-12-12T11:37:50.7267617Z [36;1m            r=requests.get(base+'/api/access/datafile/'+str(d['id']),timeout=90);r.raise_for_status()[0m
+2026-12-12T11:37:50.7268167Z [36;1m            b=r.content; (p/name).write_bytes(b)[0m
+2026-12-12T11:37:50.7268846Z [36;1m            found.append({'name':name,'id':d['id'],'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'md5':hashlib.md5(b).hexdigest(),'expected_checksum':d.get('checksum'),'head':b[:500].decode(errors='replace')})[0m
+2026-12-12T11:37:50.7269485Z [36;1m        return doi,found[0m
+2026-12-12T11:37:50.7269772Z [36;1m    except Exception as e:return doi,{'error':str(e)}[0m
+2026-12-12T11:37:50.7270230Z [36;1mspecs=[('10.22008/FK2/OHI23Z',['MB_SMB_D_BMB_ann.csv','MB_region.nc']),('10.22008/FK2/GQJJEA',['GR_2011_2020.txt'])][0m
+2026-12-12T11:37:50.7270793Z [36;1mwith concurrent.futures.ThreadPoolExecutor(max_workers=2) as e:audit['downloads']=dict(e.map(acquire,specs))[0m
+2026-12-12T11:37:50.7271340Z [36;1mfor f in p.iterdir():audit['files'][f.name]=hashlib.sha256(f.read_bytes()).hexdigest()[0m
+2026-12-12T11:37:50.7271743Z [36;1m(p/'audit.json').write_text(json.dumps(audit,indent=2))[0m
+2026-12-12T11:37:50.7272088Z [36;1mprint(json.dumps(audit,indent=2))[0m
+2026-12-12T11:37:50.7272355Z [36;1mPY[0m
+2026-12-12T11:37:50.7293441Z shell: /usr/bin/bash -e {0}
+2026-12-12T11:37:50.7293732Z env:
+2026-12-12T11:37:50.7294012Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T11:37:50.7294398Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-12T11:37:50.7294765Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T11:37:50.7295242Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T11:37:50.7295612Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T11:37:50.7295946Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-12T11:37:50.7296249Z ##[endgroup]
+2026-12-12T11:38:02.2081813Z REFERENCE 24 637100079.0009159 5.513407397554864 [('polar_False', -6.135654323215313, 0.3892004059308185), ('polar_True', -6.170067861497938, 0.40952307271017196)]
+2026-12-12T11:38:02.2083904Z REFERENCE 48 637100079.0009159 5.513407397554864 [('polar_False', -14.354344676745844, 0.3908245889966604), ('polar_True', -14.388896857918791, 0.40332583492070995)]
+2026-12-12T11:38:02.2085386Z {
+2026-12-12T11:38:02.2086120Z   "versions": {
+2026-12-12T11:38:02.2086609Z     "gravity-toolkit": "1.2.7",
+2026-12-12T11:38:02.2087215Z     "numpy": "2.5.5",
+2026-12-12T11:38:02.2087689Z     "scipy": "1.18.1",
+2026-12-12T11:38:02.2088398Z     "requests": "2.32.3"
+2026-12-12T11:38:02.2088946Z   },
+2026-12-12T11:38:02.2089384Z   "files": {
+2026-12-12T11:38:02.2090284Z     "reference_L48.npz": "46616b5a7c907d0298ff660b59172f4b98fa870b1f2990600614c994712649e2",
+2026-12-12T11:38:02.2091508Z     "MB_SMB_D_BMB_ann.csv": "ef9d8e4b0207b8f5985f0a02452260356f44f803605469603d212b89ab5a916a",
+2026-12-12T11:38:02.2092719Z     "metadata_OHI23Z.json": "ccb4fcb0c8d80da7b5f0c026bd5c1c1d84ff0d6fcf0720a98a39d6518b721296",
+2026-12-12T11:38:02.2094084Z     "metadata_GQJJEA.json": "376f33771447794febeaa3c1fd6591f747a6ecc9f4abc83a0dee7cfe4572b8ae",
+2026-12-12T11:38:02.2095300Z     "GR_2011_2020.txt": "fbe6ae27fb2c719a7ea7e45b0b9853b17554bce798132a9626b038ac1e255604",
+2026-12-12T11:38:02.2096498Z     "landsea_hd.nc": "ed5c4f85ffdfe1f00f7150a0de4efd3348ea8ffb1a62ea15cd23b5bc2e35e37e",
+2026-12-12T11:38:02.2097670Z     "reference_L24.npz": "a50854afe5884ae9b2130c80717354a553847a2e4240f8c75cf63d4125bbd65f",
+2026-12-12T11:38:02.2098964Z     "MB_region.nc": "94aac3e477c9fc658c20f66220389394298baadd2ae600726f633ae61e84db41"
+2026-12-12T11:38:02.2099848Z   },
+2026-12-12T11:38:02.2100303Z   "downloads": {
+2026-12-12T11:38:02.2100794Z     "10.22008/FK2/OHI23Z": [
+2026-12-12T11:38:02.2101317Z       {
+2026-12-12T11:38:02.2101766Z         "name": "MB_region.nc",
+2026-12-12T11:38:02.2102313Z         "id": 110410,
+2026-12-12T11:38:02.2102789Z         "bytes": 7609358,
+2026-12-12T11:38:02.2103930Z         "sha256": "94aac3e477c9fc658c20f66220389394298baadd2ae600726f633ae61e84db41",
+2026-12-12T11:38:02.2104875Z         "md5": "544251e0b82d45bf8a1a0615f4e0b55d",
+2026-12-12T11:38:02.2105512Z         "expected_checksum": {
+2026-12-12T11:38:02.2106107Z           "type": "MD5",
+2026-12-12T11:38:02.2106687Z           "value": "544251e0b82d45bf8a1a0615f4e0b55d"
+2026-12-12T11:38:02.2107252Z         },
+2026-12-12T11:38:02.2123259Z         "head": "\ufffdHDF\r\n\u001a\n\u0002\b\b\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\u000e\u001ct\u0000\u0000\u0000\u0000\u00000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\ufffd[\ufffd\ufffdOHDR\u0002\r\ufffd\u0002\u0002\"\u0000\u0000\u0000\u0000\u0000\u0003+\u0000\u0000\u0000\u0000\u0000\u0000\u0000j\ufffd\u0003\u0000\u0000\u0000\u0000\u0000\ufffd\ufffd\u0003\u0000\u0000\u0000\u0000\u0000\"\ufffd\u0003\u0000\u0000\u0000\u0000\u0000\n\u0002\u0000\u0001\u0000\u0000\u0000\u0000\u0015\u001c\u0000\u0004\u0000\u0000\u0000\u0003\u000f\u0000\ufffd\u0002\u0000\u0000\u0000\u0000\u0000\u0000]\u0003\u0000\u0000\u0000\u0000\u0000\u0000\ufffd\u0003\u0000\u0000\u0000\u0000\u0000\u0000\u00007\u0002\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0006\u0019\u0000\u0000\u0007\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0006\u0015\u0000\u0000\u0007\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0006\u0019\u0000\u0000\u0007\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0006\u001c\u0000\u0000\u0007\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0006 \u0000\u0000\u0007\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0006\u0019\u0000\u0000\u0007\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0006\u001d\u0000\u0000\u0007\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00007\u0001\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+2026-12-12T11:38:02.2139521Z       },
+2026-12-12T11:38:02.2140020Z       {
+2026-12-12T11:38:02.2140539Z         "name": "MB_SMB_D_BMB_ann.csv",
+2026-12-12T11:38:02.2141089Z         "id": 110414,
+2026-12-12T11:38:02.2141565Z         "bytes": 29134,
+2026-12-12T11:38:02.2142333Z         "sha256": "ef9d8e4b0207b8f5985f0a02452260356f44f803605469603d212b89ab5a916a",
+2026-12-12T11:38:02.2143139Z         "md5": "98d117dd0c140343890ca96ccbe86494",
+2026-12-12T11:38:02.2143767Z         "expected_checksum": {
+2026-12-12T11:38:02.2144344Z           "type": "MD5",
+2026-12-12T11:38:02.2144863Z           "value": "98d117dd0c140343890ca96ccbe86494"
+2026-12-12T11:38:02.2145470Z         },
+2026-12-12T11:38:02.2148732Z         "head": "time,MB,MB_err,MB_HIRHAM,MB_MAR,MB_RACMO,SMB,SMB_err,SMB_HIRHAM,SMB_MAR,SMB_RACMO,D,D_err,BMB,BMB_err\n1840,106.640688,144.862800,106.640688,106.640688,106.640688,515.317752,110.867988,515.317752,515.317752,515.317752,386.273472,92.183322,22.403592,13.988520\n1841,118.408920,138.972655,118.408920,118.408920,118.408920,524.962345,103.732635,524.962345,524.962345,524.962345,385.218080,91.471555,21.335710,13.634940\n1842,-94.872990,139.016090,-94.872990,-94.872990,-94.872990,312.836025,102.580695,312."
+2026-12-12T11:38:02.2152022Z       }
+2026-12-12T11:38:02.2152347Z     ],
+2026-12-12T11:38:02.2152627Z     "10.22008/FK2/GQJJEA": [
+2026-12-12T11:38:02.2153007Z       {
+2026-12-12T11:38:02.2153264Z         "name": "GR_2011_2020.txt",
+2026-12-12T11:38:02.2153588Z         "id": 52788,
+2026-12-12T11:38:02.2153892Z         "bytes": 49479738,
+2026-12-12T11:38:02.2154324Z         "sha256": "fbe6ae27fb2c719a7ea7e45b0b9853b17554bce798132a9626b038ac1e255604",
+2026-12-12T11:38:02.2154848Z         "md5": "d45a637972ab8a47f4956dd3f4f5f9f2",
+2026-12-12T11:38:02.2155214Z         "expected_checksum": {
+2026-12-12T11:38:02.2155531Z           "type": "MD5",
+2026-12-12T11:38:02.2155867Z           "value": "d45a637972ab8a47f4956dd3f4f5f9f2"
+2026-12-12T11:38:02.2156247Z         },
+2026-12-12T11:38:02.2157695Z         "head": "% elevation changes and associated error for each year from 15th April to 15 april April\n% The first interval is 15 april 2011 to 15 april 2012\n% the distance between each grid point is: 2500 m \n%    lat        long         2011-2012        2012-2013        2013-2014        2014-2015        2015-2016        2016-2017        2017-2018        2018-2019        2019-2020\n%                           dh/dt   err      dh/dt   err      dh/dt   err      dh/dt   err      dh/dt   err      dh/dt   err      "
+2026-12-12T11:38:02.2159473Z       }
+2026-12-12T11:38:02.2159730Z     ]
+2026-12-12T11:38:02.2160008Z   }
+2026-12-12T11:38:02.2160252Z }
+2026-12-12T11:38:02.3334027Z ##[group]Run actions/upload-artifact@v4
+2026-12-12T11:38:02.3334371Z with:
+2026-12-12T11:38:02.3334596Z   name: public-ocean-reference
+2026-12-12T11:38:02.3334916Z   path: result/
+2026-12-12T11:38:02.3335153Z   retention-days: 90
+2026-12-12T11:38:02.3335427Z   if-no-files-found: warn
+2026-12-12T11:38:02.3335683Z   compression-level: 6
+2026-12-12T11:38:02.3335922Z   overwrite: false
+2026-12-12T11:38:02.3336201Z   include-hidden-files: false
+2026-12-12T11:38:02.3336462Z env:
+2026-12-12T11:38:02.3336759Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T11:38:02.3337157Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-12T11:38:02.3337552Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T11:38:02.3337937Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T11:38:02.3338607Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-12T11:38:02.3339099Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-12T11:38:02.3339408Z ##[endgroup]
+2026-12-12T11:38:02.4550047Z (node:2138) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T11:38:02.4550870Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T11:38:02.4647144Z With the provided path, there will be 9 files uploaded
+2026-12-12T11:38:02.4647815Z Artifact name is valid!
+2026-12-12T11:38:02.4648298Z Root directory input is valid!
+2026-12-12T11:38:02.7431466Z Beginning upload of artifact content to blob storage
+2026-12-12T11:38:04.0310648Z (node:2138) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-12T11:38:04.5477822Z Uploaded bytes 8388608
+2026-12-12T11:38:04.8271663Z Uploaded bytes 16777216
+2026-12-12T11:38:04.9456148Z Uploaded bytes 20764152
+2026-12-12T11:38:04.9936365Z Finished uploading artifact content to blob storage!
+2026-12-12T11:38:04.9937252Z SHA256 digest of uploaded artifact zip is 9307f5281b4c1df900bc2db7dee08530ccb176d195c3eaa6b2d24493c9d60f3d
+2026-12-12T11:38:04.9938859Z Finalizing artifact upload
+2026-12-12T11:38:05.3160230Z Artifact public-ocean-reference.zip successfully finalized. Artifact ID 16614233593
+2026-12-12T11:38:05.3161109Z Artifact public-ocean-reference has been successfully uploaded! Final size is 20764152 bytes. Artifact ID is 16614233593
+2026-12-12T11:38:05.3165370Z Artifact download URL: https://github.com/jpk5jm748g-hash/miracle-solver/actions/runs/48969606551/artifacts/16614233593
+2026-12-12T11:38:05.3352844Z Post job cleanup.
+2026-12-12T11:38:05.4222480Z (node:2151) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T11:38:05.4223235Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T11:38:05.4329632Z Cleaning up orphan processes
+2026-12-12T11:38:05.4639360Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
