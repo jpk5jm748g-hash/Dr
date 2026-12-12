@@ -1,0 +1,44 @@
+name: Duodecimal V10 private exact synthesis
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Use included private Actions minutes only; verify zero-spend ceiling before dispatch"
+        type: choice
+        options: [gray8, word18, word19]
+        default: gray8
+      case:
+        description: "Gray code representative 0--5"
+        type: choice
+        options: ['0','1','2','3','4','5']
+        default: '1'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install exact solver
+        run: python3 -m pip install z3-solver==4.15.4.0
+      - name: Verify bounded problem
+        env:
+          MODE: ${{ inputs.mode }}
+          CASE: ${{ inputs.case }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          cp research/duodecimal/v10/exact.py evidence/
+          cd evidence
+          printf '%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > provenance.txt
+          python3 --version >> provenance.txt
+          python3 -m pip freeze > packages.txt
+          python3 exact.py --mode "$MODE" --case "$CASE" --ms 120000 | tee solver.log
+          sha256sum * > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: private-v10-exact-evidence
+          path: evidence/
+          retention-days: 400
