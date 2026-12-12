@@ -1,0 +1,81 @@
+name: Private EP R6 target validation
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/ep-r6-target.yml'
+permissions:
+  contents: read
+jobs:
+  target:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Install ngspice
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ngspice python3-numpy python3-scipy
+          ngspice --version
+      - name: Simulate nominal and finite-bandwidth readout circuits
+        run: |
+          mkdir -p output
+          cd output
+          /usr/bin/python3 - <<'PY'
+          import numpy as np, scipy, sys, json, pathlib, subprocess
+          from scipy.linalg import expm
+          from scipy.optimize import brentq
+          a,b,r,m=1/64,1/8,20.,.01
+          def f(s): return s+a+1/(s+b)+m*r*s/(s+r)
+          def fp(s): return 1-1/(s+b)**2+m*r*r/(s+r)**2
+          def fpp(s): return 2/(s+b)**3-2*m*r*r/(s+r)**3
+          h=brentq(lambda h:f(-h)*fpp(-h)-2*fp(-h)**2,1.865,1.866,xtol=1e-14)
+          c=h-f(-h)/fp(-h); P=f(-h)**2/fp(-h)
+          print("ENV",sys.version, np.__version__,scipy.__version__)
+          print("RETUNED",h,c,P)
+          results=[]
+          for label,Cp,Rf,L2,R2 in [('nominal',0.,0.,1.1397723794418011e-5,62.509391435011274),('readout',1e-10,500.,1e-4/P,100*c/P)]:
+              C,L1,Rp,R1=1e-8,1e-4,6400.,12.5
+              A=np.array([[-1/(Rp*C),-1/C,-1/C],[1/L1,-R1/L1,0],[1/L2,0,-R2/L2]])
+              if Cp:
+                  A=np.pad(A,((0,1),(0,1)))
+                  A[0,0]-=1/(Rf*C); A[0,3]=1/(Rf*C); A[3,0]=1/(Rf*Cp); A[3,3]=-1/(Rf*Cp)
+              w=np.sqrt([C,L1,L2]+([Cp] if Cp else []))
+              B=w[:,None]*A/w[None,:]
+              for ns in (2,1):
+                  tag=f"{label}_{ns}ns"
+                  extra=f"Rf n p {Rf:.17g}\nCp p 0 {Cp:.17g} ic=0\n" if Cp else ""
+                  deck=f"""Private target EP circuit
+          C1 n 0 {C:.17g} ic=1
+          Rp n 0 {Rp:.17g}
+          R1 n a {R1:.17g}
+          L1 a 0 {L1:.17g} ic=0
+          R2 n b {R2:.17g}
+          L2 b 0 {L2:.17g} ic=0
+          {extra}.options reltol=1e-10 abstol=1e-13 vntol=1e-11 method=gear maxord=2
+          .control
+          set wr_singlescale
+          set numdgt=15
+          tran {ns}n 8u 0 {ns}n uic
+          wrdata {tag}.dat v(n) i(L1) i(L2) {'v(p)' if Cp else ''}
+          quit
+          .endc
+          .end
+          """
+                  pathlib.Path(tag+".cir").write_text(deck)
+                  proc=subprocess.run(["ngspice","-b",tag+".cir"],capture_output=True,text=True)
+                  pathlib.Path(tag+".log").write_text(proc.stdout+proc.stderr)
+                  assert proc.returncode==0,proc.stderr
+                  d=np.loadtxt(tag+".dat"); t=d[:,0]; y=d[:,1:]*w/np.sqrt(C)
+                  ref=np.array([expm(B*ti)[:,0] for ti in t])
+                  err=float(np.max(np.linalg.norm(y-ref,axis=1)))
+                  energy=np.sum(y*y,axis=1)
+                  row=dict(case=label,step_ns=ns,samples=len(t),energy_norm_error=err,voltage_error=float(max(abs(y[:,0]-ref[:,0]))),max_energy=float(max(energy)),end_energy=float(energy[-1]))
+                  assert np.isfinite(d).all() and err<2e-4 and max(energy)<=1.0001
+                  results.append(row)
+                  print("TARGET_RESULT",json.dumps(row),flush=True)
+          pathlib.Path("results.json").write_text(json.dumps(results,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: private-ep-r6-target
+          path: output/
+          retention-days: 400
