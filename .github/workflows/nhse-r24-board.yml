@@ -1,0 +1,55 @@
+name: NHSE R24 private native PCB diagnostic
+on:
+  push:
+    branches: ['research/nhse-r24-board-20261212']
+    paths: ['.github/workflows/nhse-r24-board.yml','research/nhse-r24/R24_node_card_candidate.kicad_pcb']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pcb:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare pinned candidate
+        run: |
+          mkdir -p evidence
+          echo '964c1719b6b14cf8b423a3b468b62babad35c827f2644c94add868590f1427c1  research/nhse-r24/R24_node_card_candidate.kicad_pcb' | sha256sum -c -
+          git rev-parse HEAD > evidence/commit.txt
+          cp research/nhse-r24/R24_node_card_candidate.kicad_pcb evidence/
+      - name: Install KiCad from distribution
+        run: |
+          sudo apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=30
+          sudo apt-get install -y --no-install-recommends -o Acquire::Retries=2 -o Acquire::http::Timeout=30 kicad
+          kicad-cli version | tee evidence/kicad-version.txt
+      - name: Native DRC diagnostic without changing the candidate
+        run: |
+          set +e
+          kicad-cli pcb drc --format json -o evidence/board-drc.json evidence/R24_node_card_candidate.kicad_pcb > evidence/drc.log 2>&1
+          rc=$?
+          cat evidence/drc.log
+          echo "$rc" > evidence/drc-returncode.txt
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('evidence/board-drc.json')
+          if p.exists():
+              try:
+                  x=json.loads(p.read_text())
+                  from collections import Counter
+                  v=x.get('violations',[]);u=x.get('unconnected_items',[])
+                  print('R24_BOARD_DRC',json.dumps(dict(violations=len(v),unconnected=len(u),types=Counter(q.get('type','unknown') for q in v))))
+              except Exception as e: print('DRC parsing error',repr(e))
+          else: print('R24_BOARD_DRC report absent')
+          PY
+          exit 0
+      - name: Preserve diagnostics
+        if: always()
+        run: find evidence -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > evidence/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nhse-r24-board-evidence
+          path: evidence/
+          retention-days: 14
+          if-no-files-found: warn
