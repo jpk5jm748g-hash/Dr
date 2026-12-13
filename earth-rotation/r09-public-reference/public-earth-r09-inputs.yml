@@ -1,0 +1,117 @@
+name: Public Earth reference inputs and datum RHS diagnostic
+on:
+  pull_request:
+    paths: ['.github/workflows/public-earth-r09-inputs.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 jplephem==2.23 requests==2.32.3
+      - name: Public ephemeris states, archive and datum diagnostics
+        run: |
+          python - <<'PY'
+          import numpy as np, jplephem, requests, hashlib, json, re
+          from pathlib import Path
+          from datetime import date,datetime
+          from jplephem.spk import SPK
+          def emit(k,v): print(k,json.dumps(v,separators=(',',':')),flush=True)
+          def get(url):
+              r=requests.get(url,timeout=35);r.raise_for_status();return r.content
+          url='https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp'
+          raw=get(url);Path('de440s.bsp').write_bytes(raw);k=SPK.open('de440s.bsp')
+          ids=[10,1,2,399,301,4,5,6,7,8]
+          states=[]
+          for i in ids:
+              if i in [399,301]:
+                  a,b=k[0,3].compute_and_differentiate(2451545.)
+                  c,d=k[3,i].compute_and_differentiate(2451545.)
+                  r,v=a+c,b+d
+              else:r,v=k[0,i].compute_and_differentiate(2451545.)
+              states.append([i,*r.tolist(),*v.tolist()])
+          emit('STATES',dict(sha256=hashlib.sha256(raw).hexdigest(),version=jplephem.__version__,jd_tdb=2451545.,units=['km','km/day'],rows=states))
+          epoch=date(1858,11,17)
+          def publication(t):
+              q=re.search(r'\b(\d{1,2}\s+[A-Za-z]+\s+20\d\d)\b',t[:2000]);assert q
+              for fmt in ('%d %B %Y','%d %b %Y'):
+                  try:return (datetime.strptime(q.group(1),fmt).date()-epoch).days
+                  except ValueError:pass
+              raise ValueError(q.group(1))
+          final={}
+          for j in (465,466):
+              try:
+                  raw=get(f'https://datacenter.iers.org/products/eop/bulletinb/format_2009/bulletinb-{j}.txt')
+                  t=raw.decode('ascii','replace');pub=publication(t);v={}
+                  for l in re.split(r'Preliminary extension',t,flags=re.I)[0].splitlines():
+                      a=l.split()
+                      try:
+                          if len(a)==14 and int(a[0])==2026:
+                              d=int(a[3]);assert d<pub
+                              v[d]=[float(x) for x in a[4:7]]
+                      except ValueError:pass
+                  assert 27<=len(v)<=32
+                  for d,x in v.items():
+                      if d not in final or pub<final[d][0]:final[d]=(pub,x)
+                  emit('B_NEW',dict(issue=j,pub=pub,n=len(v),mjd=[min(v),max(v)],sha256=hashlib.sha256(raw).hexdigest()))
+              except Exception as e:emit('B_ERROR',[j,repr(e)])
+          for j in range(30,51):
+              try:
+                  raw=get(f'https://datacenter.iers.org/products/eop/rapid/bulletina/39-volume-xxxix/bulletina-xxxix-{j:03d}.txt')
+                  t=raw.decode('ascii','replace');pub=publication(t);q=[];f={}
+                  for l in t.splitlines():
+                      a=l.split()
+                      try:
+                          if len(a)==10 and a[0]=='26' and 61200<=int(a[3])<=61450:q.append([int(a[3]),float(a[4])*1000,float(a[6])*1000,float(a[8])*1000])
+                          if len(a)==7 and a[0] in ['2026','2027'] and 61200<=int(a[3])<=61800:f[int(a[3])]=[float(x)*1000 for x in a[4:7]]
+                      except ValueError:pass
+                  q=np.array(q);o=int(q[-1,0]);assert len(q)==7 and min(f)==o+1 and np.all(np.diff(q[:,0])==1)
+                  w=np.exp(-.5*(np.arange(6)/2)**2);w/=w.sum();sl=q[-1,1:]-q[-2,1:];gs=w@np.diff(q[:,1:],axis=0)[::-1]
+                  for h in (1,7,30):
+                      d=o+h
+                      if d in final:
+                          release,v=final[d];b=np.array(f[d]);e=b-np.array(v)
+                          emit('NEW_TARGET',[2026,j,pub,o,h,release,*e.tolist(),*(q[-1,1:]+h*sl-b).tolist(),*(q[-1,1:]+h*gs-b).tolist(),hashlib.sha256(raw).hexdigest()])
+              except Exception as e:emit('A_ERROR',[j,repr(e)])
+          root='https://www.referenzsysteme.de/data/vlbi_analysis/ivsproducts/daily_sinex/bkg2025b/'
+          def block(txt,typ):
+              l=txt.splitlines();a=next(i for i,x in enumerate(l) if x.startswith('+'+typ) and (len(x)==len(typ)+1 or x[len(typ)+1].isspace()))
+              b=next(i for i in range(a+1,len(l)) if l[i].startswith('-'+typ))
+              return [x.split() for x in l[a+1:b] if x.strip() and not x.startswith('*')]
+          def num(x):return float(x.replace('D','E'))
+          def matrix(rows,p,q,sym=False):
+              a=np.zeros((p,q))
+              for v in rows:
+                  i,j=int(v[0])-1,int(v[1])-1
+                  for k,z in enumerate(v[2:]):
+                      a[i,j+k]=num(z)
+                      if sym:a[j+k,i]=num(z)
+              return a
+          for name in ['20260105-r11241_bkg2025b.snx','20260112-r11242_bkg2025b.snx','20260202-r11245_bkg2025b.snx']:
+              try:
+                  raw=get(root+name);txt=raw.decode('ascii','replace')
+                  est=block(txt,'SOLUTION/ESTIMATE');apr=block(txt,'SOLUTION/APRIORI');p=max(int(v[0]) for v in est)
+                  br=block(txt,'SOLUTION/CONSTRAINT_EQUATION_MATRIX');vr=block(txt,'SOLUTION/CONSTRAINT_EQUATION_VECTOR');k=max(max(int(v[0]) for v in br),max(int(v[0]) for v in vr))
+                  N=matrix(block(txt,'SOLUTION/DECOMPOSED_NORMAL_MATRIX'),p,p,True);C=matrix(block(txt,'SOLUTION/MATRIX_ESTIMATE'),p,p,True)
+                  B=matrix(br,k,p);W=matrix(block(txt,'SOLUTION/CONSTRAINT_WEIGHT_MATRIX'),k,k,True);P=B.T@W@B;H=N+P
+                  b=np.zeros(p);z=np.zeros(k);es=np.zeros(p);ap=np.zeros(p)
+                  from decimal import Decimal
+                  ed={int(v[0])-1:Decimal(v[-2].replace('D','E')) for v in est}
+                  ad={int(v[0])-1:Decimal(v[-2].replace('D','E')) for v in apr}
+                  for v in block(txt,'SOLUTION/DECOMPOSED_NORMAL_VECTOR'):b[int(v[0])-1]=num(v[-1])
+                  for v in vr:z[int(v[0])-1]=num(v[1])
+                  for i in range(p):es[i]=float(ed[i]);ap[i]=float(ad[i])
+                  x=np.array([float(ed[i]-ad[i]) for i in range(p)])
+                  d=np.sqrt(np.diag(C));hs=d[:,None]*H*d[None,:];bt=B.T@W@z
+                  vals={}
+                  for key,res in [('decomposed_delta',N@x-b),('decomposed_absolute',N@es-b),('constrained_delta',H@x-b-bt),('constrained_absolute',H@es-b-bt)]:
+                      e=np.linalg.solve(hs,d*res)
+                      vals[key]=dict(relative_scaled_rhs=float(np.linalg.norm(d*res)/max(np.linalg.norm(d*(b+bt)),1e-300)),correction_sigma_max=float(np.max(abs(e))),correction_sigma_rms=float(np.sqrt(np.mean(e*e))),eop_correction_sigma=e[-8:].tolist())
+                  emit('RHS',dict(name=name,sha256=hashlib.sha256(raw).hexdigest(),dimension=p,diagnostics=vals))
+              except Exception as e:emit('RHS_ERROR',[name,repr(e)])
+          PY
