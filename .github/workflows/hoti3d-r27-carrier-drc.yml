@@ -1,0 +1,40 @@
+name: Private HOTI R27 exact archived carrier DRC
+on:
+  workflow_dispatch:
+    inputs:
+      free_allowance_confirmed:
+        description: Confirm included free private runner minutes and artifact storage; do not incur paid usage
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  drc:
+    if: ${{ inputs.free_allowance_confirmed }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          mkdir -p results
+          python3 research/HOTI3D/R27/carrier_native_inputs.py results/inputs | tee results/input-hashes.txt
+          sudo add-apt-repository --yes ppa:kicad/kicad-9.0-releases
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends kicad
+          kicad-cli version | tee results/kicad-version.txt
+          rc=0
+          for f in results/inputs/*.kicad_pcb; do
+            kicad-cli pcb drc --exit-code-violations --output "results/$(basename "$f").rpt" "$f" || rc=1
+          done
+          sha256sum results/inputs/* > results/sha256-inputs.txt
+          exit "$rc"
+      - if: always()
+        run: cat results/*.rpt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r27-native-carrier-drc
+          path: results/
+          retention-days: 400
