@@ -1,0 +1,58 @@
+name: NHSE R25 private unfactored MNA diagnostic
+on:
+  push:
+    branches: ['research/nhse-r25-mna-20261213']
+    paths: ['.github/workflows/nhse-r25-mna.yml','research/nhse-r25/mna/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-mna:
+    runs-on: ubuntu-24.04
+    container: debian:trixie
+    timeout-minutes: 15
+    steps:
+      - name: Install open compiler and source retrieval
+        run: |
+          apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=30
+          apt-get install -y --no-install-recommends git ca-certificates build-essential autoconf automake libtool bison flex python3 pkg-config
+      - uses: actions/checkout@v4
+      - name: Acquire distribution source and instrument diagnostic
+        run: |
+          set -eu
+          mkdir -p evidence sources
+          git -c safe.directory="$PWD" rev-parse HEAD > evidence/commit.txt
+          cp research/nhse-r25/mna/*.py evidence/
+          cp .github/workflows/nhse-r25-mna.yml evidence/
+          printf '%s\n' 'deb-src http://deb.debian.org/debian trixie main' > /etc/apt/sources.list.d/r25-src.list
+          apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=30
+          cd sources
+          apt-get source ngspice > ../evidence/source-download.log 2>&1
+          sha256sum *.dsc *.tar.* > ../evidence/source-sha256.txt
+          cd ..
+          src=$(find sources -maxdepth 1 -type d -name 'ngspice-*' | head -1)
+          test -n "$src"
+          python3 research/nhse-r25/mna/patch.py "$src"
+          echo "$src" > evidence/source-path.txt
+          cd "$src"
+          test -f configure || ./autogen.sh
+          ./configure --without-x --enable-xspice --with-readline=no --disable-debug > ../../evidence/configure.log 2>&1
+          make -j2 > ../../evidence/build.log 2>&1
+          test -x src/ngspice
+          src/ngspice --version > ../../evidence/ngspice-version.txt
+      - name: Export actual nominal linearized matrices
+        run: |
+          src=$(cat evidence/source-path.txt)
+          python3 research/nhse-r25/mna/probe.py "$src/src/ngspice"
+      - name: Hash outputs
+        if: always()
+        run: |
+          mkdir -p evidence
+          find evidence -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > evidence/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nhse-r25-mna-evidence
+          path: evidence/
+          retention-days: 400
+          if-no-files-found: error
