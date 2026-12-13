@@ -1,0 +1,40 @@
+name: NHSE R25 native board warning repair
+on:
+  push:
+    branches: ['research/nhse-r25-board-20261213']
+    paths: ['.github/workflows/nhse-r25-board.yml','research/nhse-r25/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pcb:
+    runs-on: ubuntu-24.04
+    container: debian:trixie
+    timeout-minutes: 12
+    steps:
+      - name: Install free distribution KiCad
+        run: |
+          apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=30
+          apt-get install -y --no-install-recommends git ca-certificates kicad xvfb xauth
+      - uses: actions/checkout@v4
+      - name: Verify and repair candidate
+        run: |
+          mkdir -p evidence
+          echo '964c1719b6b14cf8b423a3b468b62babad35c827f2644c94add868590f1427c1  research/nhse-r24/R24_node_card_candidate.kicad_pcb' | sha256sum -c -
+          git -c safe.directory="$PWD" rev-parse HEAD > evidence/commit.txt
+          kicad-cli version > evidence/version.txt
+          cp research/nhse-r25/repair.py evidence/
+          cp .github/workflows/nhse-r25-board.yml evidence/
+          xvfb-run -a /usr/bin/python3 research/nhse-r25/repair.py
+      - name: Retain evidence hashes
+        if: always()
+        run: |
+          mkdir -p evidence
+          find evidence -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > evidence/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nhse-r25-board-evidence
+          path: evidence/
+          retention-days: 400
+          if-no-files-found: error
