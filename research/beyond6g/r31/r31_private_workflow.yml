@@ -40,4 +40,4 @@ jobs:
         with:
           name: original-O-local-diagnostic
           path: evidence/
-          retention-days: 14
+          retention-days: 400
