@@ -27,7 +27,7 @@ jobs:
           printf '%s\n' 'deb-src http://deb.debian.org/debian trixie main' > /etc/apt/sources.list.d/r25-src.list
           apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=30
           cd sources
-          apt-get source ngspice > ../evidence/source-download.log 2>&1
+          apt-get source ngspice=44.2+ds-1 > ../evidence/source-download.log 2>&1
           sha256sum *.dsc *.tar.* > ../evidence/source-sha256.txt
           cd ..
           src=$(find sources -maxdepth 1 -type d -name 'ngspice-*' | head -1)

@@ -1,12 +1,14 @@
 from pathlib import Path
 import re,sys
-p=Path(sys.argv[1])/"src/maths/ni/niaciter.c"
-s=p.read_text()
-pattern=r'(\berror\s*=\s*CKTacLoad\s*\(\s*ckt\s*\)\s*;)'
-assert len(re.findall(pattern,s))==1
+files=list(Path(sys.argv[1]).rglob("cktacld.c"))
+assert len(files)==1,files
+p=files[0];s=p.read_text()
+Path("evidence/cktacld_before.c").write_text(s)
+pattern=r"return\s*\(?\s*(?:OK|0)\s*\)?\s*;"
+matches=list(re.finditer(pattern,s));assert matches,s[-3000:]
 hook=r'''
     /* R25 diagnostic only: export after AC loading and before LU factorization. */
-    if (!error && getenv("NHSE_MNA_DUMP")) {
+    if (getenv("NHSE_MNA_DUMP")) {
         static unsigned long dump_id = 0;
         char matrix_name[128], rhs_name[128], map_name[128];
         FILE *map;
@@ -26,5 +28,6 @@ hook=r'''
         }
     }
 '''
-s=re.sub(pattern,lambda m:m.group(1)+hook,s,count=1)
+m=matches[-1];s=s[:m.start()]+hook+"\n    "+s[m.start():]
+Path("evidence/cktacld_after.c").write_text(s)
 p.write_text(s)
