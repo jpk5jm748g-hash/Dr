@@ -11,7 +11,8 @@ for f in b.GetFootprints():
     pos=f.GetPosition();x=p.ToMM(pos.x);y=p.ToMM(pos.y)
     name=f.GetReference()
     if name.startswith(("IN","OUT")):ref.SetPosition(pt(x,y-2.6))
-    elif name in ("PPLUS","PMINUS"):ref.SetPosition(pt(x,y-3.4))
+    elif name=="PPLUS":ref.SetPosition(pt(x+4,y))
+    elif name=="PMINUS":ref.SetPosition(pt(x,y-3.4))
     # Preserve readable silk and actual copper; library definition is based on this prototype.
     # The convenience wrapper fails to select a plugin for an empty directory.
     # Generate independent project-local modules from the original board's
@@ -26,7 +27,8 @@ for f in b.GetFootprints():
     mod=mod.replace('(fp_text reference "'+name+'"','(fp_text reference "REF**"',1)
     mod=mod.replace('(size 0.7 0.7) (thickness 0.12)','(size 0.85 0.85) (thickness 0.14)',1)
     if name.startswith(("IN","OUT")):mod=mod.replace('(at 0 -2) (layer "F.SilkS")','(at 0 -2.6) (layer "F.SilkS")',1)
-    elif name in ("PPLUS","PMINUS"):mod=mod.replace('(at 0 -2) (layer "F.SilkS")','(at 0 -3.4) (layer "F.SilkS")',1)
+    elif name=="PPLUS":mod=mod.replace('(at 0 -2) (layer "F.SilkS")','(at 4 0) (layer "F.SilkS")',1)
+    elif name=="PMINUS":mod=mod.replace('(at 0 -2) (layer "F.SilkS")','(at 0 -3.4) (layer "F.SilkS")',1)
     mod=mod.replace('(footprint "'+name+'"','(footprint "'+name+'" (version 20240108) (generator pcbnew)',1)
     (lib/(name+".kicad_mod")).write_text(mod+"\n")
 (d/"fp-lib-table").write_text('(fp_lib_table\n (version 7)\n (lib (name "R24")(type "KiCad")(uri "${KIPRJMOD}/R24.pretty")(options "")(descr "Project-local prototype pads, not vendor land-pattern qualification"))\n)\n')
