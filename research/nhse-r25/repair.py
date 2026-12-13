@@ -13,7 +13,22 @@ for f in b.GetFootprints():
     if name.startswith(("IN","OUT")):ref.SetPosition(pt(x,y-2.6))
     elif name in ("PPLUS","PMINUS"):ref.SetPosition(pt(x,y-3.4))
     # Preserve readable silk and actual copper; library definition is based on this prototype.
-    p.FootprintSave(str(lib),f)
+    # The convenience wrapper fails to select a plugin for an empty directory.
+    # Generate independent project-local modules from the original board's
+    # literal footprint blocks, keeping every pad coordinate/dimension.
+    import re
+    source=Path("research/nhse-r24/R24_node_card_candidate.kicad_pcb").read_text()
+    pattern=r'(?m)^\(footprint "R24:'+re.escape(name)+r'"[^\n]*\n(?:[^\n]*\n)*?^\)'
+    match=re.search(pattern,source);assert match,name
+    mod=match.group(0).replace('"R24:'+name+'"','"'+name+'"',1)
+    mod=re.sub(r'\(at [-\d.]+ [-\d.]+\) \(tstamp [a-f0-9-]+\)', '',mod,count=1)
+    mod=re.sub(r'\s*\(net \d+ "[^"]*"\)','',mod)
+    mod=mod.replace('(fp_text reference "'+name+'"','(fp_text reference "REF**"',1)
+    mod=mod.replace('(size 0.7 0.7) (thickness 0.12)','(size 0.85 0.85) (thickness 0.14)',1)
+    if name.startswith(("IN","OUT")):mod=mod.replace('(at 0 -2) (layer "F.SilkS")','(at 0 -2.6) (layer "F.SilkS")',1)
+    elif name in ("PPLUS","PMINUS"):mod=mod.replace('(at 0 -2) (layer "F.SilkS")','(at 0 -3.4) (layer "F.SilkS")',1)
+    mod=mod.replace('(footprint "'+name+'"','(footprint "'+name+'" (version 20240108) (generator pcbnew)',1)
+    (lib/(name+".kicad_mod")).write_text(mod+"\n")
 (d/"fp-lib-table").write_text('(fp_lib_table\n (version 7)\n (lib (name "R24")(type "KiCad")(uri "${KIPRJMOD}/R24.pretty")(options "")(descr "Project-local prototype pads, not vendor land-pattern qualification"))\n)\n')
 p.ZONE_FILLER(b).Fill(b.Zones())
 board=d/"R25_node_card.kicad_pcb";p.SaveBoard(str(board),b)
