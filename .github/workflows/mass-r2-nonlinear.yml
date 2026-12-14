@@ -1,0 +1,118 @@
+name: Mass R2 nonlinear saturation FEM
+on:
+  push:
+    branches: [mass-r2-cert-20261214]
+    paths: ['.github/workflows/mass-r2-nonlinear.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  nonlinear:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Solve monotone saturation benchmark
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p result
+          python -m pip install numpy==2.2.6 scipy==1.15.3 scikit-fem==11.0.0 > result/install.log 2>&1
+          python -m pip freeze > result/versions.txt
+          cat > result/nonlinear.py <<'PY'
+          import math,json
+          from pathlib import Path
+          import numpy as np
+          from skfem import MeshTri,Basis,ElementTriP1,BilinearForm,LinearForm,Functional,asm,condense,solve
+          from skfem.helpers import dot,grad
+          P=Path(__file__).parent
+          MS=1.6
+          HS=MS/999.
+          def axis(edges,h,inner_min,inner_max):
+              a=[]
+              for x,y in zip(edges[:-1],edges[1:]):
+                  step=h if inner_min<=(x+y)/2<=inner_max else max(h*4,1.)
+                  a.extend(np.linspace(x,y,math.ceil((y-x)/step)+1)[:-1])
+              return np.r_[a,edges[-1]]*1e-3
+          def mat(x):
+              r,z=x[0]*1000,x[1]*1000
+              magnet=(r>=9.4)&(r<=12)&(z>=-16)&(z<=-8)
+              steel=((r>=2.2)&(r<=12)&(z>=-20)&(z<=-16))|((r>=2.2)&(r<=7.8)&(z>=-16)&(z<=9))|((r>=9.4)&(r<=12)&(z>=-8)&(z<=9))
+              return steel,magnet
+          def coef(x,g):
+              steel,mag=mat(x)
+              q=dot(g,g);s=np.sqrt(q+HS*HS)
+              mu=1.+.05*mag+MS*steel/s
+              d=MS*steel/s**3
+              return mu,d,steel,mag
+          @Functional
+          def energy(w):
+              g=w.p.grad;q=dot(g,g)
+              steel,mag=mat(w.x)
+              # sqrt(q+HS^2)-HS = q/(sqrt(q+HS^2)+HS), avoids cancellation.
+              return w.x[0]*(.5*(1+.05*mag)*q+MS*steel*q/(np.sqrt(q+HS*HS)+HS)-1.2*mag*g[1])
+          @LinearForm
+          def res(v,w):
+              g=w.p.grad;mu,d,steel,mag=coef(w.x,g)
+              return w.x[0]*(mu*dot(g,grad(v))-1.2*mag*grad(v)[1])
+          @BilinearForm
+          def jac(u,v,w):
+              g=w.p.grad;mu,d,steel,mag=coef(w.x,g)
+              return w.x[0]*(mu*dot(grad(u),grad(v))-d*dot(g,grad(u))*dot(g,grad(v)))
+          records=[]
+          for label,h,outer in [('coarse',.5,45.),('medium',.25,45.),('fine',.125,45.),('outer_check',.25,70.)]:
+              r=axis([0,2.2,7.8,9.4,12,16,30,outer],h,0,16)
+              z=axis([-outer,-30,-20,-16,-8,9,16,30,outer],h,-20,16)
+              mesh=MeshTri.init_tensor(r,z);basis=Basis(mesh,ElementTriP1())
+              D=basis.get_dofs(lambda x:np.isclose(x[0],outer*1e-3)|np.isclose(np.abs(x[1]),outer*1e-3)).all()
+              free=np.setdiff1d(np.arange(basis.N),D)
+              p=np.zeros(basis.N);R=asm(res,basis,p=basis.interpolate(p));scale=np.linalg.norm(R[free]);hist=[]
+              for it in range(100):
+                  field=basis.interpolate(p);R=asm(res,basis,p=field);E=float(asm(energy,basis,p=field));rn=np.linalg.norm(R[free])/scale
+                  hist.append([it,rn,E]);print(label,it,rn,E,flush=True)
+                  if rn<1e-8:break
+                  J=asm(jac,basis,p=field);step=solve(*condense(J,-R,D=D));der=float(R@step)
+                  assert der<0
+                  alpha=1.
+                  for ls in range(40):
+                      trial=p+alpha*step;tr=basis.interpolate(trial);Et=float(asm(energy,basis,p=tr))
+                      if Et<=E+1e-4*alpha*der or (abs(Et-E)<1e-14*max(1.,abs(E)) and np.linalg.norm(asm(res,basis,p=tr)[free])<np.linalg.norm(R[free])):
+                          p=trial;break
+                      alpha*=.5
+                  else:raise RuntimeError('line search failed')
+              else:raise RuntimeError('Newton failed')
+              assert rn<1e-8
+              np.savetxt(P/(label+'_newton.csv'),hist,delimiter=',',header='iteration,relative_residual,energy',comments='')
+              g=basis.interpolate(p).grad[:,:,0];cent=mesh.p[:,mesh.t].mean(axis=1)
+              steel,mag=mat(cent)
+              mu=1.+.05*mag+MS*steel/np.sqrt(np.sum(g*g,axis=0)+HS*HS)
+              B=-mu[None,:]*g;B[1]+=1.2*mag
+              finder=mesh.element_finder()
+              rr,zz=np.meshgrid((8.6+.21*np.arange(-2,3))*1e-3,.21*(np.arange(20)-9.5)*1e-3,indexing='ij')
+              rr=rr.ravel();zz=zz.ravel();centers=np.linspace(-4.5,5.5,101)*1e-3
+              kt=np.array([abs(2*np.pi*np.sum(rr*B[0,finder(rr,zz+c)])) for c in centers])
+              local=kt[(centers>=.2e-3)&(centers<=.8e-3)]
+              np.savetxt(P/(label+'_coil.csv'),np.c_[centers*1e3,kt],delimiter=',',header='center_mm,Kt_N_A',comments='')
+              zaxis=np.linspace(-7.8,8.8,167)*1e-3;ie=finder(np.full_like(zaxis,8.6e-3),zaxis)
+              np.savetxt(P/(label+'_gap.csv'),np.c_[zaxis*1e3,B[0,ie],B[1,ie]],delimiter=',',header='z_mm,Br_T,Bz_T',comments='')
+              tri=mesh.p[:,mesh.t]
+              area=np.abs((tri[0,1]-tri[0,0])*(tri[1,2]-tri[1,0])-(tri[0,2]-tri[0,0])*(tri[1,1]-tri[1,0]))/2
+              bm=np.linalg.norm(B[:,steel],axis=0);vol=area[steel]*cent[0,steel];idx=np.argsort(bm)
+              record=dict(label=label,nodes=int(basis.N),elements=int(mesh.nelements),h_mm=h,outer_mm=outer,iterations=it,relative_free_residual=float(rn),energy=E,Kt_center_N_A=float(kt[50]),Kt_min_N_A=float(kt.min()),Kt_max_N_A=float(kt.max()),Kt_local_min_N_A=float(local.min()),Kt_local_max_N_A=float(local.max()),steel_B_volume_weighted_q99_T=float(bm[idx][np.searchsorted(np.cumsum(vol[idx]),.99*vol.sum())]),steel_B_max_mesh_T=float(bm.max()),Ms_T=MS,hs_T=HS)
+              records.append(record);print(json.dumps(record),flush=True)
+              if label=='fine':np.savez_compressed(P/'fine_mesh_field.npz',points=mesh.p,triangles=mesh.t,psi=p,B=B,steel=steel,magnet=mag)
+          (P/'summary.json').write_text(json.dumps(records,indent=2))
+          PY
+          OPENBLAS_NUM_THREADS=1 python result/nonlinear.py > result/solver.log 2>&1
+          cat result/solver.log
+          printf '%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > result/run.txt
+          (cd result && sha256sum *.py *.csv *.json *.npz *.log *.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mass-r2-nonlinear
+          path: result/
+          retention-days: 400
