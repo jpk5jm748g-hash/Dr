@@ -39,11 +39,13 @@ jobs:
           ./configure --without-x --enable-xspice --with-readline=no --disable-debug > ../../evidence/configure.log 2>&1
           make -j4 > ../../evidence/build.log 2>&1
           test -x src/ngspice
-          src/ngspice --version > ../../evidence/ngspice-version.txt
+          make install > ../../evidence/install.log 2>&1
+          /usr/local/bin/ngspice --version > ../../evidence/ngspice-version.txt
+          find /usr/local -name spinit -o -name '*.cm' | sort > ../../evidence/installed-models.txt
+          test -s ../../evidence/installed-models.txt
       - name: Export actual nominal linearized matrices
         run: |
-          src=$(cat evidence/source-path.txt)
-          python3 research/nhse-r26/mna/probe.py "$src/src/ngspice"
+          python3 research/nhse-r26/mna/probe.py /usr/local/bin/ngspice
       - name: Hash outputs
         if: always()
         run: |
