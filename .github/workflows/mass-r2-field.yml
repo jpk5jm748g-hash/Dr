@@ -88,7 +88,7 @@ jobs:
               steel=mu>100; mag=np.linalg.norm(B[:,steel],axis=0); weights=area[steel]*cent[0,steel]
               ix=np.argsort(mag); weighted_q=float(mag[ix][np.searchsorted(np.cumsum(weights[ix]),.99*weights.sum())])
               local=kt[(centers>=.2e-3)&(centers<=.8e-3)]
-              record=dict(label=label,h_mm=h,outer_mm=outer,nodes=basis.N,elements=mesh.nelements,relative_free_residual=residual,Kt_center_N_A=float(kt[50]),Kt_min_N_A=float(kt.min()),Kt_max_N_A=float(kt.max()),Kt_local_min_N_A=float(local.min()),Kt_local_max_N_A=float(local.max()),steel_B_volume_weighted_q99_T=weighted_q,steel_B_max_mesh_T=float(mag.max()),linear_model=True)
+              record=dict(label=label,h_mm=h,outer_mm=outer,nodes=int(basis.N),elements=int(mesh.nelements),relative_free_residual=residual,Kt_center_N_A=float(kt[50]),Kt_min_N_A=float(kt.min()),Kt_max_N_A=float(kt.max()),Kt_local_min_N_A=float(local.min()),Kt_local_max_N_A=float(local.max()),steel_B_volume_weighted_q99_T=weighted_q,steel_B_max_mesh_T=float(mag.max()),linear_model=True)
               allres.append(record); print(json.dumps(record),flush=True)
               if label=='fine':
                   np.savez_compressed(P/'fine_mesh_field.npz',points=mesh.p,triangles=mesh.t,psi=psi,B=B,mu=mu,Br=br)
