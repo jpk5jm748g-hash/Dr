@@ -1,0 +1,66 @@
+name: Mass R2 reciprocal circuit benchmark
+on:
+  push:
+    branches: [mass-r2-cert-20261214]
+    paths: ['.github/workflows/mass-r2-cert.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ngspice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install and run independent circuit solver
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p result
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version > result/version.txt
+          cat > result/benchmark.cir <<'EOF'
+          * Positive-mass reciprocal mobility analogy; force=current, velocity=voltage
+          Idrive 0 x AC 1
+          Cshell x 0 0.5
+          Cinternal y 0 0.25
+          Lspring x y 0.0010132118364233778
+          Rcoil x z 6.366197723675814
+          Lcoil z y 0.00025
+          Rsupport x 0 0.5
+          Lsupport x 0 0.0005
+          .control
+          set wr_singlescale
+          set wr_vecnames
+          ac lin 501 10.5 14
+          wrdata result/phasor.dat v(x) v(y)
+          quit
+          .endc
+          .end
+          EOF
+          ngspice -b result/benchmark.cir > result/ngspice.log 2>&1
+          python3 - <<'PY' | tee result/verification.txt
+          import math, cmath, pathlib
+          rows=pathlib.Path('result/phasor.dat').read_text().splitlines()[1:]
+          err=0.0
+          for line in rows:
+              f, xr, xi, yr, yi=map(float,line.split())
+              s=2j*math.pi*f
+              A=1/0.0010132118364233778+s/(6.366197723675814+s*0.00025)
+              H=0.5+0.25*A/(A+0.25*s*s)
+              vx=1/(2+2000/s+s*H)
+              vy=vx*A/(A+0.25*s*s)
+              err=max(err,abs(complex(xr,xi)-vx)/max(abs(vx),1e-15),abs(complex(yr,yi)-vy)/max(abs(vy),1e-15))
+          assert len(rows)==501
+          print('points',len(rows),'max relative phasor error',err)
+          assert err<1e-5
+          PY
+          printf '%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > result/run.txt
+          (cd result && sha256sum *.cir *.dat *.txt *.log > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mass-r2-ngspice
+          path: result/
+          retention-days: 400
