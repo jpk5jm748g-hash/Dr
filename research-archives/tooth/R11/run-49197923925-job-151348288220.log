@@ -1,0 +1,108 @@
+﻿2026-12-14T02:22:10.2252931Z Current runner version: '2.338.2'
+2026-12-14T02:22:10.2278738Z ##[group]Runner Image Provisioner
+2026-12-14T02:22:10.2279652Z Hosted Compute Agent
+2026-12-14T02:22:10.2280199Z Version: 20261111.635
+2026-12-14T02:22:10.2280928Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-14T02:22:10.2281699Z Build Date: 2026-11-11T01:49:01Z
+2026-12-14T02:22:10.2282368Z Worker ID: {a329352e-130a-49d5-82e5-c5f1ac2436ef}
+2026-12-14T02:22:10.2283076Z Region: southcentralus
+2026-12-14T02:22:10.2283610Z Cloud: Azure
+2026-12-14T02:22:10.2284089Z ##[endgroup]
+2026-12-14T02:22:10.2285481Z ##[group]Operating System
+2026-12-14T02:22:10.2286068Z Ubuntu
+2026-12-14T02:22:10.2286556Z 26.04.1
+2026-12-14T02:22:10.2287055Z LTS
+2026-12-14T02:22:10.2287574Z ##[endgroup]
+2026-12-14T02:22:10.2288536Z ##[group]Runner Image
+2026-12-14T02:22:10.2289124Z Image: ubuntu-26.04
+2026-12-14T02:22:10.2289652Z Version: 20261129.15.1
+2026-12-14T02:22:10.2290847Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-14T02:22:10.2292267Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-14T02:22:10.2293196Z ##[endgroup]
+2026-12-14T02:22:10.2294257Z ##[group]GITHUB_TOKEN Permissions
+2026-12-14T02:22:10.2296663Z Contents: read
+2026-12-14T02:22:10.2297532Z Metadata: read
+2026-12-14T02:22:10.2298424Z ##[endgroup]
+2026-12-14T02:22:10.2300545Z Secret source: Actions
+2026-12-14T02:22:10.2301463Z Cache mode: write
+2026-12-14T02:22:10.2302113Z Prepare workflow directory
+2026-12-14T02:22:10.2675490Z Prepare all required actions
+2026-12-14T02:22:10.2726118Z Getting action download info
+2026-12-14T02:22:10.6215667Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-14T02:22:10.8276313Z Complete job name: archive
+2026-12-14T02:22:10.8984678Z ##[group]Run set -eu
+2026-12-14T02:22:10.8985366Z [36;1mset -eu[0m
+2026-12-14T02:22:10.8985962Z [36;1mmkdir -p geo[0m
+2026-12-14T02:22:10.8986567Z [36;1mcd geo[0m
+2026-12-14T02:22:10.8987336Z [36;1mbase=https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5596nnn/GSM5596823/suppl[0m
+2026-12-14T02:22:10.8988798Z [36;1mfor suffix in cell_annotations.txt.gz gene_annotations.txt.gz umi_counts.matrix.gz; do[0m
+2026-12-14T02:22:10.8989748Z [36;1m  f="GSM5596823_Incisors_17_19w_${suffix}"[0m
+2026-12-14T02:22:10.8990660Z [36;1m  curl --fail --location --retry 2 --connect-timeout 15 --max-time 100 "$base/$f" -o "$f"[0m
+2026-12-14T02:22:10.8991541Z [36;1m  gzip -t "$f"[0m
+2026-12-14T02:22:10.8992089Z [36;1mdone[0m
+2026-12-14T02:22:10.8992637Z [36;1mcat > SHA256SUMS.txt <<'EOF'[0m
+2026-12-14T02:22:10.8993707Z [36;1m9fa193860076a4d8c9a68b64521dc388d01b6b7faf241edde9add901c83bace2  GSM5596823_Incisors_17_19w_cell_annotations.txt.gz[0m
+2026-12-14T02:22:10.8995374Z [36;1maacef109bf0f338ea9f0bbc5233d7fd375b6124b1ec4458fa50ca79413ae959e  GSM5596823_Incisors_17_19w_gene_annotations.txt.gz[0m
+2026-12-14T02:22:10.8996927Z [36;1mbee3632cb34578918459733aba3302407a414a0cea6d4bee90224acf0e0b0dfe  GSM5596823_Incisors_17_19w_umi_counts.matrix.gz[0m
+2026-12-14T02:22:10.8998111Z [36;1mEOF[0m
+2026-12-14T02:22:10.8998625Z [36;1msha256sum -c SHA256SUMS.txt[0m
+2026-12-14T02:22:10.8999203Z [36;1mwc -c *.gz[0m
+2026-12-14T02:22:10.9024121Z shell: /usr/bin/bash -e {0}
+2026-12-14T02:22:10.9024992Z ##[endgroup]
+2026-12-14T02:22:10.9256781Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-14T02:22:10.9258148Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-12-14T02:22:10.9258948Z 
+2026-12-14T02:22:11.5540876Z   0      0   0      0   0      0      0      0                              0
+2026-12-14T02:22:11.5542064Z 100  1.74M 100  1.74M   0      0  2.77M      0                              0
+2026-12-14T02:22:11.5840535Z 100  1.74M 100  1.74M   0      0  2.77M      0                              0
+2026-12-14T02:22:11.5841598Z 100  1.74M 100  1.74M   0      0  2.77M      0                              0
+2026-12-14T02:22:11.5843180Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-14T02:22:11.5844537Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-12-14T02:22:11.5845415Z 
+2026-12-14T02:22:11.8332556Z   0      0   0      0   0      0      0      0                              0
+2026-12-14T02:22:11.8450146Z 100 274.7k 100 274.7k   0      0  1.07M      0                              0
+2026-12-14T02:22:11.8452301Z 100 274.7k 100 274.7k   0      0  1.07M      0                              0
+2026-12-14T02:22:11.8454583Z 100 274.7k 100 274.7k   0      0  1.07M      0                              0
+2026-12-14T02:22:11.8456503Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-14T02:22:11.8458911Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-12-14T02:22:11.8459964Z 
+2026-12-14T02:22:12.8442332Z   0      0   0      0   0      0      0      0                              0
+2026-12-14T02:22:12.8463599Z  92 18.83M  92 17.44M   0      0 17.46M      0   00:01           00:01 17.44M
+2026-12-14T02:22:12.8464545Z 100 18.83M 100 18.83M   0      0 18.80M      0   00:01   00:01         17.44M
+2026-12-14T02:22:12.8465402Z 100 18.83M 100 18.83M   0      0 18.80M      0   00:01   00:01         17.44M
+2026-12-14T02:22:12.8466197Z 100 18.83M 100 18.83M   0      0 18.80M      0   00:01   00:01         17.44M
+2026-12-14T02:22:13.1301457Z GSM5596823_Incisors_17_19w_cell_annotations.txt.gz: OK
+2026-12-14T02:22:13.1302779Z GSM5596823_Incisors_17_19w_gene_annotations.txt.gz: OK
+2026-12-14T02:22:13.1468669Z GSM5596823_Incisors_17_19w_umi_counts.matrix.gz: OK
+2026-12-14T02:22:13.1500659Z  1834021 GSM5596823_Incisors_17_19w_cell_annotations.txt.gz
+2026-12-14T02:22:13.1502039Z   281387 GSM5596823_Incisors_17_19w_gene_annotations.txt.gz
+2026-12-14T02:22:13.1503130Z 19750442 GSM5596823_Incisors_17_19w_umi_counts.matrix.gz
+2026-12-14T02:22:13.1503875Z 21865850 total
+2026-12-14T02:22:13.1670137Z ##[group]Run actions/upload-artifact@v4
+2026-12-14T02:22:13.1670726Z with:
+2026-12-14T02:22:13.1671133Z   name: public-geo-gsm5596823-raw
+2026-12-14T02:22:13.1671574Z   path: geo/
+2026-12-14T02:22:13.1672006Z   retention-days: 90
+2026-12-14T02:22:13.1672406Z   if-no-files-found: error
+2026-12-14T02:22:13.1672816Z   compression-level: 6
+2026-12-14T02:22:13.1673191Z   overwrite: false
+2026-12-14T02:22:13.1673568Z   include-hidden-files: false
+2026-12-14T02:22:13.1673964Z ##[endgroup]
+2026-12-14T02:22:13.4717283Z (node:2297) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-14T02:22:13.4718669Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-14T02:22:13.4802688Z With the provided path, there will be 4 files uploaded
+2026-12-14T02:22:13.4808610Z Artifact name is valid!
+2026-12-14T02:22:13.4809168Z Root directory input is valid!
+2026-12-14T02:22:13.8175346Z Beginning upload of artifact content to blob storage
+2026-12-14T02:22:14.1214647Z (node:2297) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-14T02:22:14.5834195Z Uploaded bytes 8388608
+2026-12-14T02:22:14.8630256Z Uploaded bytes 16777216
+2026-12-14T02:22:15.0303214Z Uploaded bytes 21842637
+2026-12-14T02:22:15.0730113Z Finished uploading artifact content to blob storage!
+2026-12-14T02:22:15.0731370Z SHA256 digest of uploaded artifact zip is 917219bb7588e470cbf8a0ef7a1843c62366dfabe5b463fed1548d77a67c5cd3
+2026-12-14T02:22:15.0732818Z Finalizing artifact upload
+2026-12-14T02:22:15.4363263Z Artifact public-geo-gsm5596823-raw.zip successfully finalized. Artifact ID 16711551056
+2026-12-14T02:22:15.4364912Z Artifact public-geo-gsm5596823-raw has been successfully uploaded! Final size is 21842637 bytes. Artifact ID is 16711551056
+2026-12-14T02:22:15.4367838Z Artifact download URL: https://github.com/jpk5jm748g-hash/miracle-solver/actions/runs/49197923925/artifacts/16711551056
+2026-12-14T02:22:15.4554257Z Cleaning up orphan processes
+2026-12-14T02:22:15.4885147Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
