@@ -1,0 +1,106 @@
+name: Mass R2 finite-gap magnetostatic FEM
+on:
+  push:
+    branches: [mass-r2-cert-20261214]
+    paths: ['.github/workflows/mass-r2-field.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  field:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install FEM solver and solve
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p result
+          python -m pip install numpy==2.2.6 scipy==1.15.3 scikit-fem==11.0.0 > result/install.log 2>&1
+          python -m pip freeze > result/versions.txt
+          cat > result/field.py <<'PY'
+          import numpy as np, json, math
+          from pathlib import Path
+          from skfem import MeshTri, Basis, ElementTriP1, BilinearForm, LinearForm, asm, condense, solve
+          from skfem.helpers import dot, grad
+          from scipy.sparse.linalg import spsolve
+          P=Path(__file__).parent
+          def axis(edges, h, inner_min, inner_max):
+              a=[]
+              for x,y in zip(edges[:-1],edges[1:]):
+                  mid=(x+y)/2
+                  step=h if inner_min<=mid<=inner_max else max(h*4,1.)
+                  a.extend(np.linspace(x,y,math.ceil((y-x)/step)+1)[:-1])
+              return np.r_[a,edges[-1]]*1e-3
+          def mat(x):
+              r,z=x[0]*1000,x[1]*1000
+              magnet=(r>=9.4)&(r<=12)&(z>=-16)&(z<=-8)
+              steel=((r>=2.2)&(r<=12)&(z>=-20)&(z<=-16))|((r>=2.2)&(r<=7.8)&(z>=-16)&(z<=9))|((r>=9.4)&(r<=12)&(z>=-8)&(z<=9))
+              mu=np.where(steel,1000.,np.where(magnet,1.05,1.))
+              return mu,1.2*magnet
+          @BilinearForm
+          def stiffness(u,v,w):
+              mu,br=mat(w.x)
+              return w.x[0]*mu*dot(grad(u),grad(v))
+          @LinearForm
+          def load(v,w):
+              mu,br=mat(w.x)
+              return w.x[0]*br*grad(v)[1]
+          allres=[]
+          for label,h,outer in [('coarse',.5,45.),('medium',.25,45.),('fine',.125,45.),('outer_check',.25,70.)]:
+              r=axis([0,2.2,7.8,9.4,12,16,30,outer],h,0,16)
+              z=axis([-outer,-30,-20,-16,-8,9,16,30,outer],h,-20,16)
+              mesh=MeshTri.init_tensor(r,z)
+              basis=Basis(mesh,ElementTriP1())
+              K=asm(stiffness,basis); F=asm(load,basis)
+              D=basis.get_dofs(lambda x: np.isclose(x[0],outer*1e-3)|np.isclose(np.abs(x[1]),outer*1e-3)).all()
+              psi=solve(*condense(K,F,D=D))
+              free=np.setdiff1d(np.arange(basis.N),D)
+              residual=float(np.linalg.norm((K@psi-F)[free])/np.linalg.norm(F[free]))
+              assert residual<1e-7
+              gradpsi=basis.interpolate(psi).grad[:,:,0]
+              cent=mesh.p[:,mesh.t].mean(axis=1)
+              mu,br=mat(cent)
+              B=-mu[None,:]*gradpsi
+              B[1]+=br
+              finder=mesh.element_finder()
+              radii=(8.6+.21*np.arange(-2,3))*1e-3
+              zturn=.21*(np.arange(20)-9.5)*1e-3
+              rr,zz=np.meshgrid(radii,zturn,indexing='ij')
+              rr=rr.ravel();zz=zz.ravel()
+              centers=np.linspace(-4.5,5.5,101)*1e-3
+              kt=[]
+              for center in centers:
+                  ie=finder(rr,zz+center)
+                  kt.append(abs(2*np.pi*np.sum(rr*B[0,ie])))
+              kt=np.array(kt)
+              zaxis=np.linspace(-7.8,8.8,167)*1e-3
+              ie=finder(np.full_like(zaxis,8.6e-3),zaxis)
+              np.savetxt(P/(label+'_coil.csv'),np.c_[centers*1e3,kt],delimiter=',',header='coil_center_mm,Kt_N_per_A',comments='')
+              np.savetxt(P/(label+'_gap.csv'),np.c_[zaxis*1e3,B[0,ie],B[1,ie]],delimiter=',',header='z_mm,Br_T,Bz_T',comments='')
+              # Steel induction area-weighted statistics; sharp corner peaks not certified.
+              tri=mesh.p[:,mesh.t]
+              area=np.abs((tri[0,1]-tri[0,0])*(tri[1,2]-tri[1,0])-(tri[0,2]-tri[0,0])*(tri[1,1]-tri[1,0]))/2
+              steel=mu>100; mag=np.linalg.norm(B[:,steel],axis=0); weights=area[steel]*cent[0,steel]
+              ix=np.argsort(mag); weighted_q=float(mag[ix][np.searchsorted(np.cumsum(weights[ix]),.99*weights.sum())])
+              local=kt[(centers>=.2e-3)&(centers<=.8e-3)]
+              record=dict(label=label,h_mm=h,outer_mm=outer,nodes=basis.N,elements=mesh.nelements,relative_free_residual=residual,Kt_center_N_A=float(kt[50]),Kt_min_N_A=float(kt.min()),Kt_max_N_A=float(kt.max()),Kt_local_min_N_A=float(local.min()),Kt_local_max_N_A=float(local.max()),steel_B_volume_weighted_q99_T=weighted_q,steel_B_max_mesh_T=float(mag.max()),linear_model=True)
+              allres.append(record); print(json.dumps(record),flush=True)
+              if label=='fine':
+                  np.savez_compressed(P/'fine_mesh_field.npz',points=mesh.p,triangles=mesh.t,psi=psi,B=B,mu=mu,Br=br)
+          (P/'summary.json').write_text(json.dumps(allres,indent=2))
+          PY
+          OPENBLAS_NUM_THREADS=1 python result/field.py > result/solver.log 2>&1
+          cat result/solver.log
+          printf '%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > result/run.txt
+          (cd result && sha256sum *.py *.csv *.json *.npz *.log *.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mass-r2-field
+          path: result/
+          retention-days: 400
