@@ -1,0 +1,18 @@
+name: Exact two-store viability kernel (chapter 8)
+on:
+  push:
+    branches: [solver/two-store-kernel-20261224]
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        g0: [0, 20000, 40000, 60000, 80000, 120000, 160000, 200000, 300000, 400000]
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -O3 -march=native -o two-store-kernel/k two-store-kernel/kernel.cpp
+      - run: cd two-store-kernel && sha256sum kernel.cpp inputs.txt && time ./k ${{ matrix.g0 }}
