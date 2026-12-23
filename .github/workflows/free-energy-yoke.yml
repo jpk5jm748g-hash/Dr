@@ -1,0 +1,20 @@
+name: Free Energy degree-one yoke circuit
+on:
+  push:
+    branches: [free-energy-yoke]
+    paths: ['research/free-energy-yoke/yoke.py', '.github/workflows/free-energy-yoke.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  yoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy
+      - run: python research/free-energy-yoke/yoke.py results.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yoke-results
+          path: results.json
