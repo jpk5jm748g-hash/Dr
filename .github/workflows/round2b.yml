@@ -1,0 +1,77 @@
+name: round2b-certificates
+# Part 2 of the round-2 certifications (Part 11): item 179 only; see round2/README_round2b.md.
+# The paths filter means this workflow runs only when its own files change (part 1, round2.yml, is not re-run).
+on:
+  workflow_dispatch:
+  push:
+    branches: [round2-certs]
+    paths:
+      - 'round2/179/**'
+      - '.github/workflows/round2b.yml'
+permissions:
+  contents: read
+env:
+  PYTHONUNBUFFERED: "1"
+  OMP_NUM_THREADS: "2"
+  OPENBLAS_NUM_THREADS: "2"
+
+jobs:
+  # ------------------------------------------------ 179: analytic pencil vs rational polygon, 16 shards x 12 base segments
+  c179:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy
+      - name: check archived inputs
+        working-directory: round2/179/data
+        run: sha256sum -c SHA256SUMS
+      - name: exact tolerances, rigorous Gram data, shard certificate
+        working-directory: round2/179
+        run: |
+          mkdir -p out && cd out
+          python3 -I ../tol179.py ../data | tee tol.log
+          python3 -I ../build179.py ../data | tee build.log
+          DEADLINE_S=840 python3 -I ../cert179.py ../data build179.npz tol179.json ${{ matrix.shard }} 16 16 | tee cert.log
+          rm -f build179.npz
+      - name: verify shard
+        working-directory: round2/179/out
+        run: python3 ../verify.py shard result_${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cert-179-${{ matrix.shard }}
+          path: round2/179/out/
+  m179:
+    needs: c179
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cert-179-*
+          path: shards
+      - name: archived exact polygon winding (wind det P_n = 2)
+        run: |
+          mkdir -p poly && cp round2/179/data/contour_samples_r10.npz round2/179/data/verify_polygon_r10.py poly/
+          cd poly && python3 -I verify_polygon_r10.py | tee ../polygon_r10.log
+      - name: merge (every shard certified, 192 segments covered, winding 2)
+        run: python3 round2/179/verify.py merge 16 shards polygon_r10.log | tee merge_179.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cert-179-merge
+          path: |
+            merge_179.log
+            polygon_r10.log
