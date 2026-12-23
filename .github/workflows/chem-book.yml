@@ -5,14 +5,9 @@ on:
 permissions:
   contents: read
 jobs:
-  spray:
+  probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        case: ["coat 137.0 9.81", "agri 329.3 11.34", "phar 102.8 9.20", "cool 200.2 10.48"]
-        level: [9, 10]
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - name: basilisk
@@ -21,11 +16,17 @@ jobs:
           for u in http://basilisk.fr/basilisk/basilisk.tar.gz https://basilisk.fr/basilisk/basilisk.tar.gz; do curl -sSL --retry 3 -o b.tgz $u && tar tzf b.tgz > /dev/null && break; done
           tar xzf b.tgz; cd basilisk/src; ln -sf config.gcc config; export BASILISK=$PWD PATH=$PATH:$PWD
           make qcc > /tmp/mk.log 2>&1 || make -k > /tmp/mk.log 2>&1 || true; tail -8 /tmp/mk.log; ls -la qcc
-      - name: run
-        run: |
-          export BASILISK=$PWD/basilisk/src; export PATH=$PATH:$BASILISK OMP_NUM_THREADS=4; mkdir o; cd o
-          qcc -O2 -fopenmp -disable-dimensions ../chem-book/spray/jet.c -o jet -lm
-          set -- ${{ matrix.case }}; ./jet $2 $3 ${{ matrix.level }} 60 1380 > out.txt 2> err.txt || true; tail -5 err.txt; grep ^S out.txt | tail -2; rm -f jet; test -s out.txt
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: "spray-${{ strategy.job-index }}", path: o}
+      - run: |
+          export BASILISK=$PWD/basilisk/src; export PATH=$PATH:$BASILISK; J=chem-book/spray/jet.c; mkdir o
+          ulimit -s; ls $BASILISK/*.o $BASILISK/ast/*.a $BASILISK/ast/*.o 2>/dev/null | head
+          t(){ echo "== $*"; ( "$@" ) 2>&1 | tail -5; echo "rc ${PIPESTATUS[0]}"; }
+          set +e
+          t qcc -O2 basilisk/src/examples/atomisation.c -o o/a -lm
+          t qcc -O2 -disable-dimensions $J -o o/b -lm
+          t qcc -O2 $J -o o/c -lm
+          ulimit -s unlimited; ulimit -s
+          t qcc -O2 -disable-dimensions $J -o o/d -lm
+          t qcc -O2 -fopenmp -disable-dimensions $J -o o/e -lm
+          sed '/event iface/d;/event stop/d' $J > o/x.c; t qcc -O2 -disable-dimensions o/x.c -o o/f -lm
+          sed '/event drops/,/^}/d' $J > o/y.c; t qcc -O2 -disable-dimensions o/y.c -o o/g -lm
+          ls -la o; tail -30 /tmp/mk.log
