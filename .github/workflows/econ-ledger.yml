@@ -1,0 +1,25 @@
+name: econ-ledger-test
+on:
+  push:
+    branches: [econ-ledger-test-20261224]
+    paths: ['econ-ledger/run.py','econ-ledger/PREDICTIONS.md']
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: data
+        run: |
+          git clone https://github.com/Itay1616/Strategies-in-the-Repeated-Prisoner-s-Dilemma-A-Cluster-Analysis.git /tmp/d
+          git -C /tmp/d checkout 6ec2c5464a067e24f1e113e749f5866dbbe5b33c
+      - run: pip -q install numpy==2.2.6 openpyxl==3.1.5
+      - name: run
+        run: cd econ-ledger && (sha256sum /tmp/d/DATA.xlsx; echo "commit $GITHUB_SHA run $GITHUB_RUN_ID"; python -u run.py /tmp/d/DATA.xlsx) 2>&1 | tee results.txt
+      - name: store
+        if: always()
+        run: |
+          git config user.name "Han Jae Jun"; git config user.email tobloqibs@icloud.com
+          git add econ-ledger/results.*; git commit -m "Economics: results of the ledger test"; git push
