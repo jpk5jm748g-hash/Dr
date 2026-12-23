@@ -54,12 +54,13 @@ static void test(int k,int S,int *a){
 }
 
 static int SHARD=0, NSHARD=1;
+static long long prefix_counter=0;
 static void dfs(int k,int S,int i,int used,int *a){
     nodes++;
     if(i==k-1){ a[i]=S-used; if(a[i]>=1) test(k,S,a); return; }
     int rem=k-1-i;                 /* entries after this one */
     for(int e=1; used+e+rem<=S; e++){
-        if(i==0 && NSHARD>1 && ((e-1)%NSHARD)!=SHARD) continue;   /* shard on a_1 */
+        if(i==2 && NSHARD>1 && (prefix_counter++ % NSHARD)!=SHARD) continue;  /* shard on the third exponent, balanced */
         a[i]=e; dfs(k,S,i+1,used+e,a);
     }
 }

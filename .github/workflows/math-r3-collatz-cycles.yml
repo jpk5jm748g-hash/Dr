@@ -10,7 +10,7 @@ on:
       k:
         description: 'Number of odd terms in the cycle to rule out'
         type: choice
-        options: ['22','23','24','25']
+        options: ['22','23','24','25','26']
         default: '22'
 permissions:
   contents: read
@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63]
     steps:
       - uses: actions/checkout@v4
       - name: Build
@@ -34,8 +34,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p evidence
-          printf '%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "k=$K shard=$S/16" > evidence/provenance.txt
-          ./cycles "$K" "$K" "$S" 16 | tee "evidence/collatz_k${K}_shard${S}.log"
+          printf '%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "k=$K shard=$S/64" > evidence/provenance.txt
+          ./cycles "$K" "$K" "$S" 64 | tee "evidence/collatz_k${K}_shard${S}.log"
           grep -q 'cycles found=0' "evidence/collatz_k${K}_shard${S}.log"
           sha256sum evidence/* > evidence/SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
