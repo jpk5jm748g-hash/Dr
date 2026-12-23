@@ -4,10 +4,13 @@ from collections import defaultdict
 rng=np.random.default_rng(20261224)
 # delta,g,l, players, cooperation (Heller-Tubul Table 3)
 T={1:(.9,.33,.11,38,74),2:(.75,.75,1.25,20,42),3:(.75,.83,.5,20,25),4:(.875,2,2,20,24),5:(.75,1,1,20,19),6:(.75,2,2,40,17),7:(.5,2,2,20,14),8:(.875,.5,3.5,20,11),9:(.75,.5,3.5,20,5),10:(.75,1,8,20,1),11:(.8,1.17,.83,36,31),12:(.75,.83,1.17,60,38),13:(.75,1.17,.83,42,36),14:(.75,.09,.57,44,76),15:(.5,.09,.57,46,35),16:(.75,2.57,1.86,44,20),17:(.5,.67,.87,50,18),18:(.5,2.57,1.86,44,10),19:(.75,.67,.87,38,59),20:(.75,.09,.57,164,62),21:(.95,2.57,1.86,36,50),22:(.5,.09,.57,140,48),23:(.9,2.57,1.86,168,33),24:(.75,2.57,1.86,114,21),25:(.5,2.57,1.86,50,9),26:(.75,1,1,22,43),27:(.75,2,2,28,21),28:(.9,1,1,102,54),29:(.75,.4,.4,50,65),30:(.875,.33,.33,48,74),31:(.75,1,.5,114,48),32:(.75,1,.25,56,55)}
+# codes of the data file -> rows of the table, by paper, number of subjects and delta (checked below)
+C={4:25,5:22,6:18,7:17,8:15,9:7,10:27,11:26,12:31,13:32,14:9,15:10,16:2,17:3,18:13,19:12,20:24,21:20,22:16,23:19,24:14,25:29,26:6,27:5,28:11,29:30,30:8,31:4,32:28,33:23,34:1,35:21}
+assert sorted(C.values())==list(range(1,33))
 ws=openpyxl.load_workbook(sys.argv[1],read_only=True).worksheets[0]
 R=[]
 for i,r in enumerate(ws.iter_rows(values_only=True)):
-    if i and r[2] is not None: R.append((int(r[2]),r[1],r[3],int(r[4]),int(r[5]),r[6]=='coop',r[7]=='coop'))
+    if i and r[2] is not None: R.append((C[int(r[2])],r[1],r[3],int(r[4]),int(r[5]),r[6]=='coop',r[7]=='coop'))
 print('rows',len(R))
 M=defaultdict(list);pap=defaultdict(set)
 for t,p,i,s,k,a,b in R: M[t,p,i,s].append((k,a,b));pap[t].add(p)
@@ -27,6 +30,7 @@ for t in sorted({k[0] for k in M}):
         a=np.array([x[1] for x in v]);b=np.array([x[2] for x in v])
         cc=(a&b).sum();cd=(a&~b).sum();dc=(~a&b).sum();dd=(~a&~b).sum()
         sub[p,i].append((len(v),cc,cd,dc,dd,a[0],cc-l*cd+(1+g)*dc,(~a[0])&b[0],(~a[0])&~b[0],b[1:].sum(),len(v)-1))
+    assert len(sub)==np_,(t,len(sub),np_)
     ids=list(sub);A=[np.array(sub[i],float) for i in ids]
     # per subject sums
     def sums(x):

@@ -14,3 +14,6 @@ Full cooperation therefore needs g <= delta*(1+g).
 - P3. (People choose what is best for themselves.) Let D be the mean earnings in a match of those who start with cooperation less those who start with defection. Across treatments the share that starts with cooperation rises with D (rank correlation, one-sided permutation test).
 - P4. (Who loses what.) By Theorem 1 the lost surplus is the sum of the social costs of the choices. For first-round defections we split it into the part that also hurt the defector (mistake) and the part that only hurt the other. No number is predicted; if mistakes were most of it, incentives would be the wrong place to look.
 - Rival. The usual index delta - (g+l)/(1+g+l) (risk dominance) is reported next to ours. We expect it to predict better, because our bound ignores l.
+
+## Correction after the first run
+The first run stopped at its own check: the treatment codes of the data file are not the row numbers of the table. Codes were matched again by paper, number of subjects and length of play; for eight treatments of one paper with 20 subjects each, also by the cooperation rate. No prediction was changed and none had been evaluated.
