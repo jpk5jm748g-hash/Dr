@@ -24,7 +24,10 @@ static double massf(I H){return max(0.,(iexp(-(b*I(H.h)))-Eb).lo());}
 struct B{double f0,f1,t0,t1,a0,a1;int d;};
 int main(int c,char**v){N=atoi(v[2]);fesetround(FE_UPWARD);I T=I(atof(v[1]));{/*target as decimal*/T=I(atof(v[1]));}tgt=T.lo();
  S=I(16)/I(3);b=I(40)/I(3);D=I(1)/I(10);Eb=iexp(-b);double Sh=S.h;
- vector<B>st{{0,2,0,Sh,0,Sh,0}};long cnt[6]={0};long split=0;int dep=0;vector<Bin>bn;
+ int sh=c>3?atoi(v[3]):0,ns=c>4?atoi(v[4]):1;vector<B>st;
+ // root cover: 32 x 16 x 16 cells with shared endpoints, cell number mod ns selects the shard
+ {auto e=[&](int k){return k==16?Sh:Sh*(k/16.);};int id=0;for(int i=0;i<32;i++)for(int j=0;j<16;j++)for(int k=0;k<16;k++,id++)if((id*2654435761u>>8)%ns==(unsigned)sh)st.push_back({i/16.,(i+1)/16.,e(j),e(j+1),e(k),e(k+1),0});}
+ long cells=st.size();long cnt[6]={0};long split=0;int dep=0;vector<Bin>bn;
  while(!st.empty()){B q=st.back();st.pop_back();dep=max(dep,q.d);
   I g0=I(2)-I(q.f1),g1=I(2)-I(q.f0);if(q.t0>q.a1){cnt[0]++;continue;}
   I R1=g1+I(min(q.t1,q.a1));if(R1.h<=2){cnt[1]++;continue;}
@@ -49,8 +52,8 @@ int main(int c,char**v){N=atoi(v[2]);fesetround(FE_UPWARD);I T=I(atof(v[1]));{/*
     if(cc.lo()>g1.h){ex=true;break;}I H=(g1-I(cc.lo()))/(g1+y);double hh=min(1.,max(0.,H.h));cor=cor+I(max(0.,((yh-y)*I(massf(I(hh)))/((g1+y)*(g1+yh))).lo()));}
   if(ex){cnt[2]++;continue;}
   I fin=I(q.f1)*pos(I(1)-I(2)/R1-I(2)*I(cor.lo()));if(fin.h<=(I(tgt)*den).lo()){cnt[4]++;continue;}
-  if(q.d>=60||split>20000000){printf("FAIL %g %g %g %g %g %g d%d\n",q.f0,q.f1,q.t0,q.t1,q.a0,q.a1,q.d);return 1;}
+  if(q.d>=60||split>2000000000L){printf("FAIL %g %g %g %g %g %g d%d\n",q.f0,q.f1,q.t0,q.t1,q.a0,q.a1,q.d);return 1;}
   split++;double s0=(q.f1-q.f0)/2,s1=(q.t1-q.t0)/Sh,s2=(q.a1-q.a0)/Sh;B p=q;p.d=++q.d;
   if(s0>=s1&&s0>=s2){double m=.5*(q.f0+q.f1);q.f1=m;p.f0=m;}else if(s1>=s2){double m=.5*(q.t0+q.t1);q.t1=m;p.t0=m;}else{double m=.5*(q.a0+q.a1);q.a1=m;p.a0=m;}
   st.push_back(q);st.push_back(p);}
- printf("target %s N %d leaves %ld depth %d span %ld elem %ld mean %ld jensen %ld conc %ld\n",v[1],N,split+1,dep,cnt[0],cnt[1],cnt[2],cnt[3],cnt[4]);}
+ printf("shard %d/%d cells %ld target %s N %d leaves %ld depth %d span %ld elem %ld mean %ld jensen %ld conc %ld\n",sh,ns,cells,v[1],N,split+cells,dep,cnt[0],cnt[1],cnt[2],cnt[3],cnt[4]);}
