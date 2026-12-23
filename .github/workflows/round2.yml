@@ -16,7 +16,7 @@ jobs:
   # ---------------------------------------------------------------- 054: interval B&B, T = 1.05 / 1.06 / 1.07 mW
   c054:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -64,7 +64,7 @@ jobs:
   # ---------------------------------------------------------------- 156: n = 128 / 256 / 512 phi-subintervals
   c156:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -115,7 +115,7 @@ jobs:
   # ---------------------------------------------------------------- 138: independent re-run of the c138 B&B
   c138:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -151,7 +151,7 @@ jobs:
   # ---------------------------------------------------------------- 005: Q30 rows (s = 1, 21/20; Omega_.01, Omega_.014)
   c005:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -209,7 +209,7 @@ jobs:
   # ---------------------------------------------------------------- 441: 149-151 K
   c441:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -237,7 +237,7 @@ jobs:
   # ---------------------------------------------------------------- 056: more traversal bins / more R7 rounds
   c056:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -254,9 +254,9 @@ jobs:
       - name: replay Group-I start state (540 certificates, NBINS=4)
         working-directory: round2/056
         run: NBINS=4 python3 rtd/i_refine.py --replay
-      - name: run (deadline 4 h)
+      - name: run (deadline 20 min)
         working-directory: round2/056
-        run: NBINS=${{ matrix.nb }} R7STEPS=${{ matrix.steps }} python3 rtd/i_bins.py run 14400 2>&1 | tee run_${{ matrix.nb }}_${{ matrix.steps }}.log
+        run: NBINS=${{ matrix.nb }} R7STEPS=${{ matrix.steps }} python3 rtd/i_bins.py run 1200 2>&1 | tee run_${{ matrix.nb }}_${{ matrix.steps }}.log
       - name: verify (no-LP replay of every new certificate)
         working-directory: round2/056
         run: NBINS=${{ matrix.nb }} python3 verify.py 2>&1 | tee verify_${{ matrix.nb }}_${{ matrix.steps }}.log
@@ -271,7 +271,7 @@ jobs:
   # ---------------------------------------------------------------- 051: Meep resolution study (numerical evidence only)
   c051:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:

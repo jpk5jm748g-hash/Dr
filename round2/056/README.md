@@ -17,7 +17,7 @@ them worst-first (reweight each leaf once, then split).
 verifier (integer floor/ceil at scale 1e15, exact Fraction dot products). Coverage and inheritance as in R8/Group I.
 
 **Runtime.** About 10 s per leaf reweight at (4 bins, 40 rounds); each matrix entry runs up to its deadline
-(~5 h) and saves after every step, then replays.
+(20 min) and saves after every step, then replays.
 
 **Acceptance (`verify.py`).** (1) `NBINS=4 python3 rtd/i_refine.py --replay` re-verifies the Group-I start state;
 (2) `i_bins.py --replay` re-verifies every new certificate with no LP; (3) exit 0 iff the new exact bound is ≤ the
