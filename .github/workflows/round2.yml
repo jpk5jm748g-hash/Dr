@@ -1,0 +1,320 @@
+name: round2-certificates
+# Long certifications / simulations of Part 11, round 2. See README.md (repo root of this package) and round2/<ID>/README.md.
+on:
+  workflow_dispatch:
+  push:
+    branches: [round2-certs]
+permissions:
+  contents: read
+env:
+  PYTHONUNBUFFERED: "1"
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  CFLAGS_CERT: "-O3 -march=native -ffp-contract=off"
+
+jobs:
+  # ---------------------------------------------------------------- 054: interval B&B, T = 1.05 / 1.06 / 1.07 mW
+  c054:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        T: ["0.00105", "0.00106", "0.00107"]
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31]
+    steps:
+      - uses: actions/checkout@v4
+      - name: build
+        run: gcc $CFLAGS_CERT -o round2/054/cert054s round2/054/cert054s.c -lm
+      - name: run shard
+        working-directory: round2/054
+        run: |
+          mkdir -p out && cd out
+          ../cert054s ${{ matrix.T }} ${{ matrix.shard }} 32 19500 2> progress.log | tee run.log || true
+      - name: verify shard
+        working-directory: round2/054/out
+        run: python3 ../verify.py shard result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cert-054-${{ matrix.T }}-${{ matrix.shard }}
+          path: round2/054/out/
+  m054:
+    needs: c054
+    if: always()
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        T: ["0.00105", "0.00106", "0.00107"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cert-054-${{ matrix.T }}-*
+          path: shards
+      - name: merge (every shard must be certified)
+        run: python3 round2/054/verify.py merge ${{ matrix.T }} 32 shards | tee merge_054_${{ matrix.T }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cert-054-merge-${{ matrix.T }}
+          path: merge_054_*.log
+
+  # ---------------------------------------------------------------- 156: n = 128 / 256 / 512 phi-subintervals
+  c156:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [128, 256, 512]
+        shard: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: run shard
+        working-directory: round2/156
+        run: |
+          mkdir -p out
+          python3 s156_shard.py ${{ matrix.n }} ${{ matrix.shard }} 8 out/shard_${{ matrix.shard }}.json | tee out/run_${{ matrix.shard }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cert-156-n${{ matrix.n }}-${{ matrix.shard }}
+          path: round2/156/out/
+  m156:
+    needs: c156
+    if: always()
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [128, 256, 512]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cert-156-n${{ matrix.n }}-*
+          path: shards
+      - name: merge + verify
+        run: |
+          python3 round2/156/verify.py ${{ matrix.n }} 8 shards | tee merge_156_n${{ matrix.n }}.log
+          mv merged_156.json merged_156_n${{ matrix.n }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cert-156-merge-n${{ matrix.n }}
+          path: |
+            merge_156_*.log
+            merged_156_*.json
+
+  # ---------------------------------------------------------------- 138: independent re-run of the c138 B&B
+  c138:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: full-gcc,   cc: gcc,   prog: bb138m, arg: "",      mode: full}
+          - {name: full-clang, cc: clang, prog: bb138m, arg: "",      mode: full}
+          - {name: t0.31,      cc: gcc,   prog: bb138,  arg: "0.31",  mode: "target:0.31"}
+          - {name: t0.313,     cc: gcc,   prog: bb138,  arg: "0.313", mode: "target:0.313"}
+          - {name: t0.314,     cc: gcc,   prog: bb138,  arg: "0.314", mode: "target:0.314"}
+    steps:
+      - uses: actions/checkout@v4
+      - name: build
+        working-directory: round2/138
+        run: |
+          ${{ matrix.cc }} --version | head -1
+          ${{ matrix.cc }} $CFLAGS_CERT -o ${{ matrix.prog }} ${{ matrix.prog }}.c -lm
+          ${{ matrix.cc }} $CFLAGS_CERT -o gradcheck gradcheck.c -lm
+      - name: run
+        working-directory: round2/138
+        run: |
+          mkdir -p out
+          ./gradcheck | tee out/gradcheck.log
+          ( time ./${{ matrix.prog }} ${{ matrix.arg }} ) 2>&1 | tee out/${{ matrix.name }}.log || true
+      - name: verify
+        working-directory: round2/138
+        run: python3 verify.py "${{ matrix.mode }}" out/${{ matrix.name }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cert-138-${{ matrix.name }}
+          path: round2/138/out/
+
+  # ---------------------------------------------------------------- 005: Q30 rows (s = 1, 21/20; Omega_.01, Omega_.014)
+  c005:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        sc: ["1", "21_20"]
+        r: ["0.01", "0.014"]
+        edge: [0, 1, 2, 3]
+        half: ["0 0.5", "0.5 1"]
+    env:
+      MINSTEP: "1e-13"
+      OPENBLAS_NUM_THREADS: "4"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy scipy
+      - name: run shard
+        working-directory: round2/005
+        run: |
+          mkdir -p out && cd out
+          SC=$(echo "${{ matrix.sc }}" | tr '_' '/')
+          python3 ../q30.py "$SC" 1/30 ${{ matrix.r }} ${{ matrix.edge }} ${{ matrix.half }} 2>&1 | tee run.log
+          rm -f eig_sc*.npz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cert-005-${{ matrix.sc }}-${{ matrix.r }}-e${{ matrix.edge }}-${{ strategy.job-index }}
+          path: round2/005/out/
+  m005:
+    needs: c005
+    if: always()
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        sc: ["1", "21_20"]
+        r: ["0.01", "0.014"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cert-005-${{ matrix.sc }}-${{ matrix.r }}-*
+          path: shards
+      - name: merge + verify (count must be 4)
+        run: |
+          SC=$(echo "${{ matrix.sc }}" | tr '_' '/')
+          python3 round2/005/verify.py "$SC" 1/30 ${{ matrix.r }} 4 shards | tee merge_005_${{ matrix.sc }}_${{ matrix.r }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cert-005-merge-${{ matrix.sc }}-${{ matrix.r }}
+          path: |
+            merge_005_*.log
+            merged_005_*.json
+
+  # ---------------------------------------------------------------- 441: 149-151 K
+  c441:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        T: ["149", "149.5", "150", "150.5", "151"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy scipy
+      - name: run
+        working-directory: round2/441
+        run: T441=${{ matrix.T }} ./run.sh 2>&1 | tee run_T${{ matrix.T }}.log
+      - name: verify
+        working-directory: round2/441
+        run: T441=${{ matrix.T }} python3 verify.py ${{ matrix.T }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cert-441-T${{ matrix.T }}
+          path: |
+            round2/441/*.log
+            round2/441/*.out
+            round2/441/*.json
+
+  # ---------------------------------------------------------------- 056: more traversal bins / more R7 rounds
+  c056:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {nb: 4,  steps: 40}
+          - {nb: 4,  steps: 80}
+          - {nb: 8,  steps: 60}
+          - {nb: 16, steps: 80}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy scipy
+      - name: replay Group-I start state (540 certificates, NBINS=4)
+        working-directory: round2/056
+        run: NBINS=4 python3 rtd/i_refine.py --replay
+      - name: run (deadline 4 h)
+        working-directory: round2/056
+        run: NBINS=${{ matrix.nb }} R7STEPS=${{ matrix.steps }} python3 rtd/i_bins.py run 14400 2>&1 | tee run_${{ matrix.nb }}_${{ matrix.steps }}.log
+      - name: verify (no-LP replay of every new certificate)
+        working-directory: round2/056
+        run: NBINS=${{ matrix.nb }} python3 verify.py 2>&1 | tee verify_${{ matrix.nb }}_${{ matrix.steps }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cert-056-${{ matrix.nb }}-${{ matrix.steps }}
+          path: |
+            round2/056/*.log
+            round2/056/data/i_bins*.json
+
+  # ---------------------------------------------------------------- 051: Meep resolution study (numerical evidence only)
+  c051:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        res: [24, 32, 44, 56, 64]
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          channels: conda-forge
+          activate-environment: meep
+          python-version: "3.11"
+      - run: conda install -y -c conda-forge pymeep && python -c "import meep; print(meep.__version__)"
+      - name: run (NUMERICAL EVIDENCE, NOT A PROOF)
+        working-directory: round2/051
+        run: |
+          mkdir -p out && cd out
+          python ../fdtd051.py ${{ matrix.res }} 2>&1 | tail -80 | tee run_res${{ matrix.res }}.log
+          python ../verify.py run fdtd051_res${{ matrix.res }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cert-051-res${{ matrix.res }}
+          path: round2/051/out/
+  m051:
+    needs: c051
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cert-051-res*
+          path: runs
+      - name: convergence table (numerical evidence, not a proof)
+        run: python3 round2/051/verify.py table runs | tee convergence_051.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cert-051-table
+          path: |
+            convergence_051.log
+            convergence_051.json
