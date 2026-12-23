@@ -1,0 +1,45 @@
+name: Mathematics R3 Study 34 Hadamard 2676 base-sequence search
+on:
+  workflow_dispatch:
+    inputs:
+      free_allowance_confirmed:
+        description: 'Confirm remaining included private Actions minutes; do not run if chargeable'
+        type: boolean
+        required: true
+        default: false
+      seconds:
+        description: 'Annealing seconds per shard'
+        type: choice
+        options: ['300','600','900']
+        default: '600'
+permissions:
+  contents: read
+jobs:
+  seed:
+    if: ${{ inputs.free_allowance_confirmed }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [1,2,3,4,5,6,7,8,9,10,11,12]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: gcc -O3 -march=x86-64-v3 -o had research/mathematics-r3/hadamard2676.c -lm
+      - name: Anneal one seed
+        env:
+          SEED: ${{ matrix.seed }}
+          SEC: ${{ inputs.seconds }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          printf '%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "seed=$SEED seconds=$SEC" > evidence/provenance.txt
+          ./had "$SEED" "$SEC" | tee "evidence/hadamard_seed${SEED}.log"
+          sha256sum evidence/* > evidence/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hadamard-2676-seed-${{ matrix.seed }}
+          path: evidence/
+          retention-days: 400

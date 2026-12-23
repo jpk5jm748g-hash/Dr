@@ -1,0 +1,45 @@
+name: Mathematics R3 Study 72 SU(2) lattice gap scan
+on:
+  workflow_dispatch:
+    inputs:
+      free_allowance_confirmed:
+        description: 'Confirm remaining included private Actions minutes; do not run if chargeable'
+        type: boolean
+        required: true
+        default: false
+      sweeps:
+        description: 'Measurement sweeps per beta'
+        type: choice
+        options: ['40','80','160']
+        default: '80'
+permissions:
+  contents: read
+jobs:
+  beta:
+    if: ${{ inputs.free_allowance_confirmed }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        b: ['1.8','2.0','2.2','2.3','2.4','2.5','2.6','2.7','2.8']
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: gcc -O3 -march=x86-64-v3 -ffast-math -o su2 research/mathematics-r3/su2_gap.c -lm
+      - name: Heatbath run at one beta
+        env:
+          B: ${{ matrix.b }}
+          M: ${{ inputs.sweeps }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          printf '%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "beta=$B sweeps=$M" > evidence/provenance.txt
+          ./su2 "$B" 60 "$M" | tee "evidence/su2_beta${B}.log"
+          sha256sum evidence/* > evidence/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: su2-beta-${{ matrix.b }}
+          path: evidence/
+          retention-days: 400

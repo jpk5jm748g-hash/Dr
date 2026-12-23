@@ -1,0 +1,44 @@
+name: Mathematics R3 Study 26 torus hyperplane capacity
+on:
+  workflow_dispatch:
+    inputs:
+      free_allowance_confirmed:
+        description: 'Confirm remaining included private Actions minutes; do not run if chargeable'
+        type: boolean
+        required: true
+        default: false
+      k:
+        description: 'Box radius K of D_K'
+        type: choice
+        options: ['5','6']
+        default: '5'
+permissions:
+  contents: read
+jobs:
+  height:
+    if: ${{ inputs.free_allowance_confirmed }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        h: [13,14,15,16,17,18,19,20,21,22,23,24]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact capacity at one height
+        env:
+          K: ${{ inputs.k }}
+          H: ${{ matrix.h }}
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet numpy
+          mkdir -p evidence && cd evidence
+          printf '%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "K=$K H=$H" > provenance.txt
+          python3 ../research/mathematics-r3/torus_capacity.py "$K" "$H" 3 | tee "capacity_K${K}_H${H}.log"
+          sha256sum * > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: torus-capacity-K${{ inputs.k }}-H${{ matrix.h }}
+          path: evidence/
+          retention-days: 400
