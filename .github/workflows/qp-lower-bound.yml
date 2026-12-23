@@ -1,41 +1,51 @@
-name: quasipotential lower bound
+name: qp lower bound (chapter 1 quasipotential)
 
 on:
-  workflow_dispatch:
-    inputs:
-      hours:
-        description: "wall-clock budget per job (hours)"
-        default: "5"
-      dens:
-        description: "comma separated mesh densities"
-        default: "1,2,3"
   push:
-    branches: [ qp-bound ]
+    branches: [qp-bound]
+    paths: ['tools/qp-quasipotential/**', '.github/workflows/qp-lower-bound.yml']
+  workflow_dispatch:
 
 jobs:
-  bound:
+  coarse:
+    name: coarse certificate (100x60, eps=0.004)
     runs-on: ubuntu-latest
-    timeout-minutes: 350
-    strategy:
-      fail-fast: false
-      matrix:
-        dens: [1, 2, 3]
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - run: pip install numpy scipy
-      - name: solve
-        run: python tools/qp_lp.py --dens ${{ matrix.dens }} --hours ${{ github.event.inputs.hours || 5 }} --out qp_d${{ matrix.dens }}
-      - name: verify in exact rational arithmetic
-        if: always()
-        run: python tools/qp_verify.py qp_d${{ matrix.dens }}_U.npy qp_d${{ matrix.dens }}_mesh.npy
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: qp-dens-${{ matrix.dens }}
-          path: |
-            qp_d*_U.npy
-            qp_d*_mesh.npy
-            qp_d*_status.json
-            qp_certificate.json
+        with: { python-version: '3.12' }
+      - run: pip install --quiet numpy scipy
+      - name: verify
+        working-directory: tools/qp-quasipotential
+        run: |
+          python3 -I verify4.py certified_U_100x60.npy 100 60 0.004 16 5 | tee out.txt
+          grep -q "SHARD OK" out.txt
+          grep -q "W >= 0.397691" out.txt
+
+  fine:
+    name: fine certificate shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install --quiet numpy scipy
+      - name: verify shard ${{ matrix.shard }} of 12
+        working-directory: tools/qp-quasipotential
+        run: |
+          python3 -I verify4.py certified_U_140x84.npy 140 84 0.0025 16 5 ${{ matrix.shard }} 12 | tee out.txt
+          grep -q "SHARD OK" out.txt
+          grep -q "W >= 0.406683" out.txt
+
+  conclude:
+    name: enclosure 0.406683 < W < 0.42161199
+    needs: [coarse, fine]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "all shards certified; W >= 0.406683 (upper bound 0.42161199 unchanged)"
