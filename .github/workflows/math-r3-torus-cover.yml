@@ -1,0 +1,54 @@
+name: Mathematics R3 Study 26 torus cover search
+on:
+  workflow_dispatch:
+    inputs:
+      free_allowance_confirmed:
+        description: 'Confirm remaining included private Actions minutes; do not run if chargeable'
+        type: boolean
+        required: true
+        default: false
+      hmax:
+        description: 'Largest normal height in the instance'
+        type: choice
+        options: ['5','8','12']
+        default: '12'
+      iters:
+        description: 'Restarts of the local search'
+        type: choice
+        options: ['200','1000','5000']
+        default: '1000'
+permissions:
+  contents: read
+jobs:
+  search:
+    if: ${{ inputs.free_allowance_confirmed }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [1,2,3,4,5,6,7,8,9,10,11,12]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build instance and search
+        env:
+          HMAX: ${{ inputs.hmax }}
+          ITERS: ${{ inputs.iters }}
+          SEED: ${{ matrix.seed }}
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet numpy
+          gcc -O3 -march=x86-64-v3 -o cover research/mathematics-r3/torus_cover.c
+          mkdir -p evidence && cd evidence
+          printf '%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "hmax=$HMAX iters=$ITERS seed=$SEED" > provenance.txt
+          python3 ../research/mathematics-r3/torus_sets.py 5 "$HMAX" 3 | tee build.log
+          timeout 900 ../cover "$ITERS" "$SEED" 2>&1 | tee search.log || true
+          cat best_cover.txt >> search.log || true
+          rm -f sets.bin
+          sha256sum * > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: torus-cover-h${{ inputs.hmax }}-seed-${{ matrix.seed }}
+          path: evidence/
+          retention-days: 400

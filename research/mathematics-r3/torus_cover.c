@@ -4,9 +4,10 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
-#define W 109          /* 6928 bits -> 109 words */
+static int W;            /* words per row, read from sets.bin */
 static int NP, NS;
 static uint64_t *S;    /* NS * W */
+#define WMAX 256
 static int *HGT, *CNT;
 
 static inline int popcnt_and_not(const uint64_t *a, const uint64_t *cov){
@@ -38,15 +39,17 @@ static int greedy(int *out, uint64_t *cov, int start){
 int main(int argc,char**argv){
     FILE*f=fopen("sets.bin","rb");
     fread(&NP,4,1,f); fread(&NS,4,1,f);
+    W=(NP+63)/64;
     S=malloc((size_t)NS*W*8); HGT=malloc(NS*4); CNT=malloc(NS*4);
     fread(HGT,4,NS,f); fread(CNT,4,NS,f); fread(S,8,(size_t)NS*W,f); fclose(f);
     fprintf(stderr,"points %d sets %d\n",NP,NS);
-    uint64_t full[W]; memset(full,0,sizeof full);
+    uint64_t full[WMAX]; memset(full,0,sizeof(uint64_t)*W);
     for(int i=0;i<NP;i++) full[i>>6]|=1ULL<<(i&63);
     int bestk=1000, bestsol[256];
     long iters = argc>1? atol(argv[1]) : 200;
+    if(argc>2) rng_s = strtoull(argv[2],0,10)*6364136223846793005ULL+1442695040888963407ULL;
     for(long it=0; it<iters; it++){
-        uint64_t cov[W]; for(int i=0;i<W;i++) cov[i]=~full[i];
+        uint64_t cov[WMAX]; for(int i=0;i<W;i++) cov[i]=~full[i];
         int sol[256];
         int k=greedy(sol,cov,0);
         if(k<0) continue;
@@ -57,7 +60,7 @@ int main(int argc,char**argv){
             int keep[256], nk=0;
             char drop[256]; memset(drop,0,sizeof drop);
             for(int t=0;t<r;t++) drop[rnd()%k]=1;
-            uint64_t cov2[W]; for(int i=0;i<W;i++) cov2[i]=~full[i];
+            uint64_t cov2[WMAX]; for(int i=0;i<W;i++) cov2[i]=~full[i];
             for(int t=0;t<k;t++) if(!drop[t]){ keep[nk++]=sol[t]; for(int i=0;i<W;i++) cov2[i]|=S[(size_t)sol[t]*W+i]; }
             int k2=greedy(keep,cov2,nk);
             if(k2>0 && k2<=k){ memcpy(sol,keep,k2*sizeof(int)); k=k2; }

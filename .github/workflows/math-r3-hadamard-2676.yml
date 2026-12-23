@@ -12,6 +12,11 @@ on:
         type: choice
         options: ['300','600','900']
         default: '600'
+      symmetric:
+        description: 'Restrict to symmetric (Williamson-type) sequences'
+        type: choice
+        options: ['0','1']
+        default: '0'
 permissions:
   contents: read
 jobs:
@@ -31,11 +36,12 @@ jobs:
         env:
           SEED: ${{ matrix.seed }}
           SEC: ${{ inputs.seconds }}
+          SYM: ${{ inputs.symmetric }}
         run: |
           set -euo pipefail
           mkdir -p evidence
-          printf '%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "seed=$SEED seconds=$SEC" > evidence/provenance.txt
-          ./had "$SEED" "$SEC" | tee "evidence/hadamard_seed${SEED}.log"
+          printf '%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "seed=$SEED seconds=$SEC symmetric=$SYM" > evidence/provenance.txt
+          ./had "$SEED" "$SEC" "$SYM" | tee "evidence/hadamard_seed${SEED}.log"
           sha256sum evidence/* > evidence/SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         if: always()
