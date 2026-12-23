@@ -1,0 +1,41 @@
+name: quasipotential lower bound
+
+on:
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "wall-clock budget per job (hours)"
+        default: "5"
+      dens:
+        description: "comma separated mesh densities"
+        default: "1,2,3"
+  push:
+    branches: [ qp-bound ]
+
+jobs:
+  bound:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        dens: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install numpy scipy
+      - name: solve
+        run: python tools/qp_lp.py --dens ${{ matrix.dens }} --hours ${{ github.event.inputs.hours || 5 }} --out qp_d${{ matrix.dens }}
+      - name: verify in exact rational arithmetic
+        if: always()
+        run: python tools/qp_verify.py qp_d${{ matrix.dens }}_U.npy qp_d${{ matrix.dens }}_mesh.npy
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qp-dens-${{ matrix.dens }}
+          path: |
+            qp_d*_U.npy
+            qp_d*_mesh.npy
+            qp_d*_status.json
+            qp_certificate.json
