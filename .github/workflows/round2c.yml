@@ -1,0 +1,1007 @@
+name: round2c-certificates
+# Part 3 of the round-2 certifications (Part 11). Short jobs (<= 20 min each, ~8-10 min of work), many shards, and
+# branch-and-bound rounds chained across workflow runs: every run handles ONE item and ONE round (so a run never has
+# more than 256 matrix jobs), and a round's merge job dispatches the next round with the previous run id.
+# A push (or a manual run with item = all) only launches one run per item.  See round2/<ID>/README.md.
+on:
+  workflow_dispatch:
+    inputs:
+      item:
+        description: "all | 005 | 056 | 156 | 051 | 103 | 334 | 408 | 451 | 470"
+        default: "all"
+      round:
+        description: "round number (B&B items 005, 056, 408)"
+        default: "1"
+      prev_run:
+        description: "run id of the previous round (set by the chain)"
+        default: ""
+  push:
+    branches: [round2-certs]
+    paths:
+      - "round2/005/sharded/**"
+      - "round2/056/sharded/**"
+      - "round2/051/sharded/**"
+      - "round2/156/sharded/**"
+      - "round2/103/**"
+      - "round2/334/**"
+      - "round2/408/**"
+      - "round2/451/**"
+      - "round2/470/**"
+      - "round2/036/**"
+      - ".github/workflows/round2c.yml"
+permissions:
+  contents: read
+  actions: write          # dispatch the next round; read artifacts of the previous run; delete used caches
+env:
+  PYTHONUNBUFFERED: "1"
+  OMP_NUM_THREADS: "4"
+  OPENBLAS_NUM_THREADS: "1"
+  CFLAGS_CERT: "-O3 -march=native -ffp-contract=off"
+  MAXROUND: "4"
+
+jobs:
+  # ===================================================================== launcher
+  launch:
+    if: github.event_name == 'push' || inputs.item == 'all'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: one run per item (round 1)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for it in 005 056 156 051 103 334 408 451 470; do
+            gh workflow run round2c.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f item=$it -f round=1 -f prev_run=
+            sleep 2
+          done
+
+  # ===================================================================== 005: Q30 rows s = 21/20, arcs, <= 4 rounds
+  p005:
+    if: github.event_name == 'workflow_dispatch' && inputs.item == '005'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy scipy
+      - name: previous state (arc certificates + eigen-congruence)
+        if: inputs.round != '1'
+        uses: actions/download-artifact@v4
+        with: {name: state005, path: state, run-id: "${{ inputs.prev_run }}", github-token: "${{ github.token }}"}
+      - name: eigen-congruence (computed once per chain, then carried)
+        env: {OPENBLAS_NUM_THREADS: "4"}
+        run: |
+          mkdir -p eig state
+          if [ -f state/eig_sc21_20.npz ]; then cp state/eig_sc21_20.npz eig/
+          else EIG_ONLY=1 EIGCACHE_DIR=eig python3 round2/005/sharded/q30s.py 21/20 1/30 0.01 0 0 1; fi
+          sha256sum eig/eig_sc21_20.npz
+      - id: plan
+        run: |
+          if [ "${{ inputs.round }}" = "1" ]; then python3 round2/005/sharded/plan005.py init 256 plan.json | tee plan.log
+          else python3 round2/005/sharded/plan005.py next state 256 plan.json | tee plan.log; fi
+          echo "matrix=$(grep '^MATRIX=' plan.log | cut -d= -f2-)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: {name: work005, path: "eig/\nplan.json\nplan.log", retention-days: 3}
+  s005:
+    needs: p005
+    if: ${{ !cancelled() && needs.p005.result == 'success' && needs.p005.outputs.matrix != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.p005.outputs.matrix) }}
+    env: {OPENBLAS_NUM_THREADS: "4", MINSTEP: "1e-13"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy scipy
+      - uses: actions/download-artifact@v4
+        with: {name: work005, path: work}
+      - name: arcs of this shard (8-min deadline)
+        run: EIGCACHE_DIR=$PWD/work/eig python3 round2/005/sharded/run_shard.py work/plan.json ${{ matrix.shard }} 480 out 2>&1 | tail -40
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "s005-r${{ inputs.round }}-${{ matrix.shard }}", path: out/, retention-days: 3}
+  m005:
+    needs: [p005, s005]
+    if: ${{ !cancelled() && needs.p005.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: previous state
+        if: inputs.round != '1'
+        uses: actions/download-artifact@v4
+        with: {name: state005, path: state, run-id: "${{ inputs.prev_run }}", github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "s005-r${{ inputs.round }}-*", path: "state/r${{ inputs.round }}"}
+      - uses: actions/download-artifact@v4
+        with: {name: work005, path: work}
+      - id: dec
+        run: |
+          mkdir -p state; cp work/eig/eig_sc21_20.npz state/
+          set +e
+          python3 round2/005/sharded/plan005.py final state 4 | tee final_005_r${{ inputs.round }}.log; rc=${PIPESTATUS[0]}
+          python3 round2/005/sharded/plan005.py next state 256 /tmp/p.json > /tmp/p.log
+          m=$(grep '^MATRIX=' /tmp/p.log | cut -d= -f2-)
+          if [ $rc -ne 0 ] && [ "$m" != "[]" ] && [ ${{ inputs.round }} -lt $MAXROUND ]; then echo "next=yes" >> "$GITHUB_OUTPUT"; else echo "next=no" >> "$GITHUB_OUTPUT"; fi
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: {name: state005, path: state/, retention-days: 3}
+      - uses: actions/upload-artifact@v4
+        with: {name: "merge005-r${{ inputs.round }}", path: "final_005_*.log\nmerged_005_*.json"}
+      - name: dispatch next round
+        if: steps.dec.outputs.next == 'yes'
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh workflow run round2c.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f item=005 -f round=$(( ${{ inputs.round }} + 1 )) -f prev_run=${{ github.run_id }}
+      - name: verdict of this round (red only if this is the last round and it is not certified)
+        run: '[ "${{ steps.dec.outputs.rc }}" = "0" ] || [ "${{ steps.dec.outputs.next }}" = "yes" ]'
+
+  # ===================================================================== 056: RTD B&B over leaves, <= 4 rounds
+  p056:
+    if: github.event_name == 'workflow_dispatch' && inputs.item == '056'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    env: {NBINS: "4", R7STEPS: "40", TARGET: "0.20", PER_SHARD: "2"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy scipy
+      - name: previous state
+        if: inputs.round != '1'
+        uses: actions/download-artifact@v4
+        with: {name: state056, path: prev, run-id: "${{ inputs.prev_run }}", github-token: "${{ github.token }}"}
+      - id: plan
+        run: |
+          mkdir -p work; S=-; if [ -f prev/state.json ]; then cp prev/state.json work/state.json; S=work/state.json; fi
+          python3 round2/056/sharded/bb056.py plan $S 256 work/plan.json | tee work/plan.log
+          echo "matrix=$(grep '^MATRIX=' work/plan.log | cut -d= -f2-)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: {name: work056, path: work/, retention-days: 3}
+  s056:
+    needs: p056
+    if: ${{ !cancelled() && needs.p056.result == 'success' && needs.p056.outputs.matrix != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.p056.outputs.matrix) }}
+    env: {NBINS: "4", R7STEPS: "40", TARGET: "0.20"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy scipy
+      - uses: actions/download-artifact@v4
+        with: {name: work056, path: work}
+      - name: local B&B on this shard's leaves (8-min deadline)
+        run: |
+          S=-; [ -f work/state.json ] && S=work/state.json
+          python3 round2/056/sharded/bb056.py shard $S work/plan.json ${{ matrix.shard }} 480 out/bb056_shard_${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "s056-r${{ inputs.round }}-${{ matrix.shard }}", path: out/, retention-days: 3}
+  m056:
+    needs: [p056, s056]
+    if: ${{ !cancelled() && needs.p056.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env: {NBINS: "4", R7STEPS: "40", TARGET: "0.20"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy scipy
+      - uses: actions/download-artifact@v4
+        with: {name: work056, path: work}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "s056-r${{ inputs.round }}-*", path: shards}
+      - name: merge, exact replay (Group I + every new certificate, no LP)
+        id: dec
+        run: |
+          set +e
+          S=-; [ -f work/state.json ] && S=work/state.json
+          mkdir -p st
+          python3 round2/056/sharded/bb056.py merge $S shards st/state.json | tee st/merge_056_r${{ inputs.round }}.log
+          (cd round2/056 && NBINS=4 python3 rtd/i_refine.py --replay) | tee st/groupI_replay.log; g=${PIPESTATUS[0]}
+          python3 round2/056/sharded/bb056.py verify st/state.json st/replay_056.json | tee st/verify_056_r${{ inputs.round }}.log; v=${PIPESTATUS[0]}
+          imp=$(python3 -c "import json;d=json.load(open('st/merge056.json'));print('yes' if d['improved'] and d['above_target'] else 'no')")
+          if [ $g -eq 0 ] && [ $v -eq 0 ] && [ "$imp" = "yes" ] && [ ${{ inputs.round }} -lt $MAXROUND ]; then echo "next=yes" >> "$GITHUB_OUTPUT"; else echo "next=no" >> "$GITHUB_OUTPUT"; fi
+          echo "rc=$(( g + v ))" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: {name: state056, path: st/, retention-days: 7}
+      - name: dispatch next round
+        if: steps.dec.outputs.next == 'yes'
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh workflow run round2c.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f item=056 -f round=$(( ${{ inputs.round }} + 1 )) -f prev_run=${{ github.run_id }}
+      - name: verdict (replays must pass)
+        run: '[ "${{ steps.dec.outputs.rc }}" = "0" ]'
+
+  # ===================================================================== 408: geometry-box cover, <= 4 rounds
+  p408:
+    if: github.event_name == 'workflow_dispatch' && inputs.item == '408'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    env: {GOAL: "6.5", INIT_LEVEL: "2"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy scipy matplotlib mpmath numba
+      - name: previous state
+        if: inputs.round != '1'
+        uses: actions/download-artifact@v4
+        with: {name: state408, path: prev, run-id: "${{ inputs.prev_run }}", github-token: "${{ github.token }}"}
+      - id: plan
+        run: |
+          mkdir -p work; S=-; if [ -f prev/state.json ]; then cp prev/state.json work/state.json; S=work/state.json; fi
+          python3 round2/408/b408.py plan $S 256 work/plan.json | tee work/plan.log
+          echo "matrix=$(grep '^MATRIX=' work/plan.log | cut -d= -f2-)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: {name: work408, path: work/, retention-days: 3}
+  s408:
+    needs: p408
+    if: ${{ !cancelled() && needs.p408.result == 'success' && needs.p408.outputs.matrix != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.p408.outputs.matrix) }}
+    env: {GOAL: "6.5"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy scipy matplotlib mpmath numba
+      - uses: actions/download-artifact@v4
+        with: {name: work408, path: work}
+      - run: python3 round2/408/b408.py shard work/plan.json ${{ matrix.shard }} 480 out/b408_shard_${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "s408-r${{ inputs.round }}-${{ matrix.shard }}", path: out/, retention-days: 3}
+  m408:
+    needs: [p408, s408]
+    if: ${{ !cancelled() && needs.p408.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env: {GOAL: "6.5"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy scipy matplotlib mpmath numba
+      - uses: actions/download-artifact@v4
+        with: {name: work408, path: work}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "s408-r${{ inputs.round }}-*", path: shards}
+      - id: dec
+        run: |
+          set +e
+          S=-; [ -f work/state.json ] && S=work/state.json
+          mkdir -p st
+          python3 round2/408/b408.py merge $S shards st/state.json | tee st/merge_408_r${{ inputs.round }}.log
+          python3 round2/408/b408.py final st/state.json | tee st/final_408_r${{ inputs.round }}.log; rc=${PIPESTATUS[0]}
+          op=$(python3 -c "import json;print(json.load(open('st/merge408.json'))['open'])")
+          if [ "$op" != "0" ] && [ ${{ inputs.round }} -lt $MAXROUND ]; then echo "next=yes" >> "$GITHUB_OUTPUT"; else echo "next=no" >> "$GITHUB_OUTPUT"; fi
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: {name: state408, path: st/, retention-days: 7}
+      - name: dispatch next round
+        if: steps.dec.outputs.next == 'yes'
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh workflow run round2c.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f item=408 -f round=$(( ${{ inputs.round }} + 1 )) -f prev_run=${{ github.run_id }}
+      - name: verdict
+        run: '[ "${{ steps.dec.outputs.rc }}" = "0" ] || [ "${{ steps.dec.outputs.next }}" = "yes" ]'
+
+  # ===================================================================== 156: n = 512 ... 8192, 128 subintervals per shard
+  p156:
+    if: github.event_name == 'workflow_dispatch' && inputs.item == '156'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      inc: ${{ steps.m.outputs.inc }}
+    steps:
+      - id: m
+        run: |
+          python3 -c "import json;print('inc='+json.dumps([dict(n=n,shard=s,K=n//128) for n in [512,1024,2048,4096,8192] for s in range(n//128)]))" >> "$GITHUB_OUTPUT"
+  s156:
+    needs: p156
+    if: ${{ !cancelled() && needs.p156.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.p156.outputs.inc) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - working-directory: round2/156
+        run: |
+          mkdir -p out
+          python3 s156_shard.py ${{ matrix.n }} ${{ matrix.shard }} ${{ matrix.K }} out/shard_${{ matrix.shard }}.json | tail -3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "c156s-n${{ matrix.n }}-${{ matrix.shard }}", path: round2/156/out/, retention-days: 5}
+  m156:
+    needs: s156
+    if: ${{ !cancelled() && needs.s156.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [512, 1024, 2048, 4096, 8192]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "c156s-n${{ matrix.n }}-*", path: shards}
+      - run: |
+          python3 round2/156/verify.py ${{ matrix.n }} $(( ${{ matrix.n }} / 128 )) shards | tee merge_156_n${{ matrix.n }}.log
+          mv merged_156.json merged_156_n${{ matrix.n }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "c156s-merge-n${{ matrix.n }}", path: "merge_156_*.log\nmerged_156_*.json"}
+  f156:
+    needs: m156
+    if: ${{ !cancelled() && needs.m156.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "c156s-merge-n*", path: merges}
+      - run: python3 round2/156/sharded/intersect.py merges | tee intersect_156.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: c156s-final, path: "intersect_156.*"}
+
+  # ===================================================================== 051: Meep chains (numerical evidence)
+  c051:
+    if: github.event_name == 'workflow_dispatch' && inputs.item == '051'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        res: [24, 32, 44, 56, 64, 80]
+        link: [1]
+    defaults: {run: {shell: "bash -el {0}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - name: restore checkpoint of the previous link
+        id: r
+        if: matrix.link > 1
+        uses: actions/cache/restore@v4
+        with: {path: ck, key: "ck051-${{ github.run_id }}-r${{ matrix.res }}-${{ matrix.link }}", restore-keys: "ck051-${{ github.run_id }}-r${{ matrix.res }}-"}
+      - id: st
+        run: |
+          mkdir -p ck
+          if [ -f ck/status.json ] && python3 -c "import json,sys;sys.exit(0 if json.load(open('ck/status.json'))['finished'] else 1)"; then echo "done=yes" >> "$GITHUB_OUTPUT"; else echo "done=no" >> "$GITHUB_OUTPUT"; fi
+      - uses: conda-incubator/setup-miniconda@v3
+        if: steps.st.outputs.done == 'no'
+        with: {miniforge-version: latest, channels: conda-forge, activate-environment: meep, python-version: "3.11"}
+      - if: steps.st.outputs.done == 'no'
+        run: conda install -y -c conda-forge "pymeep=*=mpi_mpich_*" mpi4py && python -c "import meep; print(meep.__version__)"
+      - name: run this link (NUMERICAL EVIDENCE, NOT A PROOF)
+        if: steps.st.outputs.done == 'no'
+        run: mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 720 ck 2>&1 | tail -30
+      - name: result (once finished)
+        id: fin
+        run: |
+          if [ -f ck/fdtd051_res${{ matrix.res }}.json ]; then python3 round2/051/verify.py run ck/fdtd051_res${{ matrix.res }}.json; echo "fin=yes" >> "$GITHUB_OUTPUT"
+          else echo "not finished yet: $(cat ck/status.json 2>/dev/null)"; echo "fin=no" >> "$GITHUB_OUTPUT"; fi
+      - name: shrink the cache entry once finished
+        if: steps.fin.outputs.fin == 'yes'
+        run: rm -rf ck/fields ck/flux_rank*.pkl
+      - uses: actions/cache/save@v4
+        with: {path: ck, key: "ck051-${{ github.run_id }}-r${{ matrix.res }}-${{ matrix.link }}-done"}
+      - name: delete the previous link's cache entry (keeps the 10 GB cache for live checkpoints)
+        if: steps.r.outputs.cache-matched-key != ''
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh cache delete "${{ steps.r.outputs.cache-matched-key }}" -R "$GITHUB_REPOSITORY" || true
+      - uses: actions/upload-artifact@v4
+        if: steps.fin.outputs.fin == 'yes' && steps.st.outputs.done == 'no'
+        with: {name: "r051-res${{ matrix.res }}", path: "ck/fdtd051_res*.json\nck/status.json"}
+  c051_2:
+    needs: c051
+    if: ${{ !cancelled() && inputs.item == '051' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: {fail-fast: false, max-parallel: 6, matrix: {res: [24, 32, 44, 56, 64, 80], link: [2]}}
+    defaults: {run: {shell: "bash -el {0}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - name: restore checkpoint of the previous link
+        id: r
+        if: matrix.link > 1
+        uses: actions/cache/restore@v4
+        with: {path: ck, key: "ck051-${{ github.run_id }}-r${{ matrix.res }}-${{ matrix.link }}", restore-keys: "ck051-${{ github.run_id }}-r${{ matrix.res }}-"}
+      - id: st
+        run: |
+          mkdir -p ck
+          if [ -f ck/status.json ] && python3 -c "import json,sys;sys.exit(0 if json.load(open('ck/status.json'))['finished'] else 1)"; then echo "done=yes" >> "$GITHUB_OUTPUT"; else echo "done=no" >> "$GITHUB_OUTPUT"; fi
+      - uses: conda-incubator/setup-miniconda@v3
+        if: steps.st.outputs.done == 'no'
+        with: {miniforge-version: latest, channels: conda-forge, activate-environment: meep, python-version: "3.11"}
+      - if: steps.st.outputs.done == 'no'
+        run: conda install -y -c conda-forge "pymeep=*=mpi_mpich_*" mpi4py && python -c "import meep; print(meep.__version__)"
+      - name: run this link (NUMERICAL EVIDENCE, NOT A PROOF)
+        if: steps.st.outputs.done == 'no'
+        run: mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 720 ck 2>&1 | tail -30
+      - name: result (once finished)
+        id: fin
+        run: |
+          if [ -f ck/fdtd051_res${{ matrix.res }}.json ]; then python3 round2/051/verify.py run ck/fdtd051_res${{ matrix.res }}.json; echo "fin=yes" >> "$GITHUB_OUTPUT"
+          else echo "not finished yet: $(cat ck/status.json 2>/dev/null)"; echo "fin=no" >> "$GITHUB_OUTPUT"; fi
+      - name: shrink the cache entry once finished
+        if: steps.fin.outputs.fin == 'yes'
+        run: rm -rf ck/fields ck/flux_rank*.pkl
+      - uses: actions/cache/save@v4
+        with: {path: ck, key: "ck051-${{ github.run_id }}-r${{ matrix.res }}-${{ matrix.link }}-done"}
+      - name: delete the previous link's cache entry (keeps the 10 GB cache for live checkpoints)
+        if: steps.r.outputs.cache-matched-key != ''
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh cache delete "${{ steps.r.outputs.cache-matched-key }}" -R "$GITHUB_REPOSITORY" || true
+      - uses: actions/upload-artifact@v4
+        if: steps.fin.outputs.fin == 'yes' && steps.st.outputs.done == 'no'
+        with: {name: "r051-res${{ matrix.res }}", path: "ck/fdtd051_res*.json\nck/status.json"}
+  c051_3:
+    needs: c051_2
+    if: ${{ !cancelled() && inputs.item == '051' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: {fail-fast: false, max-parallel: 6, matrix: {res: [24, 32, 44, 56, 64, 80], link: [3]}}
+    defaults: {run: {shell: "bash -el {0}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - name: restore checkpoint of the previous link
+        id: r
+        if: matrix.link > 1
+        uses: actions/cache/restore@v4
+        with: {path: ck, key: "ck051-${{ github.run_id }}-r${{ matrix.res }}-${{ matrix.link }}", restore-keys: "ck051-${{ github.run_id }}-r${{ matrix.res }}-"}
+      - id: st
+        run: |
+          mkdir -p ck
+          if [ -f ck/status.json ] && python3 -c "import json,sys;sys.exit(0 if json.load(open('ck/status.json'))['finished'] else 1)"; then echo "done=yes" >> "$GITHUB_OUTPUT"; else echo "done=no" >> "$GITHUB_OUTPUT"; fi
+      - uses: conda-incubator/setup-miniconda@v3
+        if: steps.st.outputs.done == 'no'
+        with: {miniforge-version: latest, channels: conda-forge, activate-environment: meep, python-version: "3.11"}
+      - if: steps.st.outputs.done == 'no'
+        run: conda install -y -c conda-forge "pymeep=*=mpi_mpich_*" mpi4py && python -c "import meep; print(meep.__version__)"
+      - name: run this link (NUMERICAL EVIDENCE, NOT A PROOF)
+        if: steps.st.outputs.done == 'no'
+        run: mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 720 ck 2>&1 | tail -30
+      - name: result (once finished)
+        id: fin
+        run: |
+          if [ -f ck/fdtd051_res${{ matrix.res }}.json ]; then python3 round2/051/verify.py run ck/fdtd051_res${{ matrix.res }}.json; echo "fin=yes" >> "$GITHUB_OUTPUT"
+          else echo "not finished yet: $(cat ck/status.json 2>/dev/null)"; echo "fin=no" >> "$GITHUB_OUTPUT"; fi
+      - name: shrink the cache entry once finished
+        if: steps.fin.outputs.fin == 'yes'
+        run: rm -rf ck/fields ck/flux_rank*.pkl
+      - uses: actions/cache/save@v4
+        with: {path: ck, key: "ck051-${{ github.run_id }}-r${{ matrix.res }}-${{ matrix.link }}-done"}
+      - name: delete the previous link's cache entry (keeps the 10 GB cache for live checkpoints)
+        if: steps.r.outputs.cache-matched-key != ''
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh cache delete "${{ steps.r.outputs.cache-matched-key }}" -R "$GITHUB_REPOSITORY" || true
+      - uses: actions/upload-artifact@v4
+        if: steps.fin.outputs.fin == 'yes' && steps.st.outputs.done == 'no'
+        with: {name: "r051-res${{ matrix.res }}", path: "ck/fdtd051_res*.json\nck/status.json"}
+  c051_4:
+    needs: c051_3
+    if: ${{ !cancelled() && inputs.item == '051' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: {fail-fast: false, max-parallel: 6, matrix: {res: [24, 32, 44, 56, 64, 80], link: [4]}}
+    defaults: {run: {shell: "bash -el {0}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - name: restore checkpoint of the previous link
+        id: r
+        if: matrix.link > 1
+        uses: actions/cache/restore@v4
+        with: {path: ck, key: "ck051-${{ github.run_id }}-r${{ matrix.res }}-${{ matrix.link }}", restore-keys: "ck051-${{ github.run_id }}-r${{ matrix.res }}-"}
+      - id: st
+        run: |
+          mkdir -p ck
+          if [ -f ck/status.json ] && python3 -c "import json,sys;sys.exit(0 if json.load(open('ck/status.json'))['finished'] else 1)"; then echo "done=yes" >> "$GITHUB_OUTPUT"; else echo "done=no" >> "$GITHUB_OUTPUT"; fi
+      - uses: conda-incubator/setup-miniconda@v3
+        if: steps.st.outputs.done == 'no'
+        with: {miniforge-version: latest, channels: conda-forge, activate-environment: meep, python-version: "3.11"}
+      - if: steps.st.outputs.done == 'no'
+        run: conda install -y -c conda-forge "pymeep=*=mpi_mpich_*" mpi4py && python -c "import meep; print(meep.__version__)"
+      - name: run this link (NUMERICAL EVIDENCE, NOT A PROOF)
+        if: steps.st.outputs.done == 'no'
+        run: mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 720 ck 2>&1 | tail -30
+      - name: result (once finished)
+        id: fin
+        run: |
+          if [ -f ck/fdtd051_res${{ matrix.res }}.json ]; then python3 round2/051/verify.py run ck/fdtd051_res${{ matrix.res }}.json; echo "fin=yes" >> "$GITHUB_OUTPUT"
+          else echo "not finished yet: $(cat ck/status.json 2>/dev/null)"; echo "fin=no" >> "$GITHUB_OUTPUT"; fi
+      - name: shrink the cache entry once finished
+        if: steps.fin.outputs.fin == 'yes'
+        run: rm -rf ck/fields ck/flux_rank*.pkl
+      - uses: actions/cache/save@v4
+        with: {path: ck, key: "ck051-${{ github.run_id }}-r${{ matrix.res }}-${{ matrix.link }}-done"}
+      - name: delete the previous link's cache entry (keeps the 10 GB cache for live checkpoints)
+        if: steps.r.outputs.cache-matched-key != ''
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh cache delete "${{ steps.r.outputs.cache-matched-key }}" -R "$GITHUB_REPOSITORY" || true
+      - uses: actions/upload-artifact@v4
+        if: steps.fin.outputs.fin == 'yes' && steps.st.outputs.done == 'no'
+        with: {name: "r051-res${{ matrix.res }}", path: "ck/fdtd051_res*.json\nck/status.json"}
+  c051_5:
+    needs: c051_4
+    if: ${{ !cancelled() && inputs.item == '051' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: {fail-fast: false, max-parallel: 6, matrix: {res: [24, 32, 44, 56, 64, 80], link: [5]}}
+    defaults: {run: {shell: "bash -el {0}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - name: restore checkpoint of the previous link
+        id: r
+        if: matrix.link > 1
+        uses: actions/cache/restore@v4
+        with: {path: ck, key: "ck051-${{ github.run_id }}-r${{ matrix.res }}-${{ matrix.link }}", restore-keys: "ck051-${{ github.run_id }}-r${{ matrix.res }}-"}
+      - id: st
+        run: |
+          mkdir -p ck
+          if [ -f ck/status.json ] && python3 -c "import json,sys;sys.exit(0 if json.load(open('ck/status.json'))['finished'] else 1)"; then echo "done=yes" >> "$GITHUB_OUTPUT"; else echo "done=no" >> "$GITHUB_OUTPUT"; fi
+      - uses: conda-incubator/setup-miniconda@v3
+        if: steps.st.outputs.done == 'no'
+        with: {miniforge-version: latest, channels: conda-forge, activate-environment: meep, python-version: "3.11"}
+      - if: steps.st.outputs.done == 'no'
+        run: conda install -y -c conda-forge "pymeep=*=mpi_mpich_*" mpi4py && python -c "import meep; print(meep.__version__)"
+      - name: run this link (NUMERICAL EVIDENCE, NOT A PROOF)
+        if: steps.st.outputs.done == 'no'
+        run: mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 720 ck 2>&1 | tail -30
+      - name: result (once finished)
+        id: fin
+        run: |
+          if [ -f ck/fdtd051_res${{ matrix.res }}.json ]; then python3 round2/051/verify.py run ck/fdtd051_res${{ matrix.res }}.json; echo "fin=yes" >> "$GITHUB_OUTPUT"
+          else echo "not finished yet: $(cat ck/status.json 2>/dev/null)"; echo "fin=no" >> "$GITHUB_OUTPUT"; fi
+      - name: shrink the cache entry once finished
+        if: steps.fin.outputs.fin == 'yes'
+        run: rm -rf ck/fields ck/flux_rank*.pkl
+      - uses: actions/cache/save@v4
+        with: {path: ck, key: "ck051-${{ github.run_id }}-r${{ matrix.res }}-${{ matrix.link }}-done"}
+      - name: delete the previous link's cache entry (keeps the 10 GB cache for live checkpoints)
+        if: steps.r.outputs.cache-matched-key != ''
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh cache delete "${{ steps.r.outputs.cache-matched-key }}" -R "$GITHUB_REPOSITORY" || true
+      - uses: actions/upload-artifact@v4
+        if: steps.fin.outputs.fin == 'yes' && steps.st.outputs.done == 'no'
+        with: {name: "r051-res${{ matrix.res }}", path: "ck/fdtd051_res*.json\nck/status.json"}
+  c051_6:
+    needs: c051_5
+    if: ${{ !cancelled() && inputs.item == '051' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: {fail-fast: false, max-parallel: 6, matrix: {res: [24, 32, 44, 56, 64, 80], link: [6]}}
+    defaults: {run: {shell: "bash -el {0}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - name: restore checkpoint of the previous link
+        id: r
+        if: matrix.link > 1
+        uses: actions/cache/restore@v4
+        with: {path: ck, key: "ck051-${{ github.run_id }}-r${{ matrix.res }}-${{ matrix.link }}", restore-keys: "ck051-${{ github.run_id }}-r${{ matrix.res }}-"}
+      - id: st
+        run: |
+          mkdir -p ck
+          if [ -f ck/status.json ] && python3 -c "import json,sys;sys.exit(0 if json.load(open('ck/status.json'))['finished'] else 1)"; then echo "done=yes" >> "$GITHUB_OUTPUT"; else echo "done=no" >> "$GITHUB_OUTPUT"; fi
+      - uses: conda-incubator/setup-miniconda@v3
+        if: steps.st.outputs.done == 'no'
+        with: {miniforge-version: latest, channels: conda-forge, activate-environment: meep, python-version: "3.11"}
+      - if: steps.st.outputs.done == 'no'
+        run: conda install -y -c conda-forge "pymeep=*=mpi_mpich_*" mpi4py && python -c "import meep; print(meep.__version__)"
+      - name: run this link (NUMERICAL EVIDENCE, NOT A PROOF)
+        if: steps.st.outputs.done == 'no'
+        run: mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 720 ck 2>&1 | tail -30
+      - name: result (once finished)
+        id: fin
+        run: |
+          if [ -f ck/fdtd051_res${{ matrix.res }}.json ]; then python3 round2/051/verify.py run ck/fdtd051_res${{ matrix.res }}.json; echo "fin=yes" >> "$GITHUB_OUTPUT"
+          else echo "not finished yet: $(cat ck/status.json 2>/dev/null)"; echo "fin=no" >> "$GITHUB_OUTPUT"; fi
+      - name: shrink the cache entry once finished
+        if: steps.fin.outputs.fin == 'yes'
+        run: rm -rf ck/fields ck/flux_rank*.pkl
+      - uses: actions/cache/save@v4
+        with: {path: ck, key: "ck051-${{ github.run_id }}-r${{ matrix.res }}-${{ matrix.link }}-done"}
+      - name: delete the previous link's cache entry (keeps the 10 GB cache for live checkpoints)
+        if: steps.r.outputs.cache-matched-key != ''
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh cache delete "${{ steps.r.outputs.cache-matched-key }}" -R "$GITHUB_REPOSITORY" || true
+      - uses: actions/upload-artifact@v4
+        if: steps.fin.outputs.fin == 'yes' && steps.st.outputs.done == 'no'
+        with: {name: "r051-res${{ matrix.res }}", path: "ck/fdtd051_res*.json\nck/status.json"}
+  c051_7:
+    needs: c051_6
+    if: ${{ !cancelled() && inputs.item == '051' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: {fail-fast: false, max-parallel: 6, matrix: {res: [24, 32, 44, 56, 64, 80], link: [7]}}
+    defaults: {run: {shell: "bash -el {0}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - name: restore checkpoint of the previous link
+        id: r
+        if: matrix.link > 1
+        uses: actions/cache/restore@v4
+        with: {path: ck, key: "ck051-${{ github.run_id }}-r${{ matrix.res }}-${{ matrix.link }}", restore-keys: "ck051-${{ github.run_id }}-r${{ matrix.res }}-"}
+      - id: st
+        run: |
+          mkdir -p ck
+          if [ -f ck/status.json ] && python3 -c "import json,sys;sys.exit(0 if json.load(open('ck/status.json'))['finished'] else 1)"; then echo "done=yes" >> "$GITHUB_OUTPUT"; else echo "done=no" >> "$GITHUB_OUTPUT"; fi
+      - uses: conda-incubator/setup-miniconda@v3
+        if: steps.st.outputs.done == 'no'
+        with: {miniforge-version: latest, channels: conda-forge, activate-environment: meep, python-version: "3.11"}
+      - if: steps.st.outputs.done == 'no'
+        run: conda install -y -c conda-forge "pymeep=*=mpi_mpich_*" mpi4py && python -c "import meep; print(meep.__version__)"
+      - name: run this link (NUMERICAL EVIDENCE, NOT A PROOF)
+        if: steps.st.outputs.done == 'no'
+        run: mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 720 ck 2>&1 | tail -30
+      - name: result (once finished)
+        id: fin
+        run: |
+          if [ -f ck/fdtd051_res${{ matrix.res }}.json ]; then python3 round2/051/verify.py run ck/fdtd051_res${{ matrix.res }}.json; echo "fin=yes" >> "$GITHUB_OUTPUT"
+          else echo "not finished yet: $(cat ck/status.json 2>/dev/null)"; echo "fin=no" >> "$GITHUB_OUTPUT"; fi
+      - name: shrink the cache entry once finished
+        if: steps.fin.outputs.fin == 'yes'
+        run: rm -rf ck/fields ck/flux_rank*.pkl
+      - uses: actions/cache/save@v4
+        with: {path: ck, key: "ck051-${{ github.run_id }}-r${{ matrix.res }}-${{ matrix.link }}-done"}
+      - name: delete the previous link's cache entry (keeps the 10 GB cache for live checkpoints)
+        if: steps.r.outputs.cache-matched-key != ''
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh cache delete "${{ steps.r.outputs.cache-matched-key }}" -R "$GITHUB_REPOSITORY" || true
+      - uses: actions/upload-artifact@v4
+        if: steps.fin.outputs.fin == 'yes' && steps.st.outputs.done == 'no'
+        with: {name: "r051-res${{ matrix.res }}", path: "ck/fdtd051_res*.json\nck/status.json"}
+  c051_8:
+    needs: c051_7
+    if: ${{ !cancelled() && inputs.item == '051' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: {fail-fast: false, max-parallel: 6, matrix: {res: [24, 32, 44, 56, 64, 80], link: [8]}}
+    defaults: {run: {shell: "bash -el {0}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - name: restore checkpoint of the previous link
+        id: r
+        if: matrix.link > 1
+        uses: actions/cache/restore@v4
+        with: {path: ck, key: "ck051-${{ github.run_id }}-r${{ matrix.res }}-${{ matrix.link }}", restore-keys: "ck051-${{ github.run_id }}-r${{ matrix.res }}-"}
+      - id: st
+        run: |
+          mkdir -p ck
+          if [ -f ck/status.json ] && python3 -c "import json,sys;sys.exit(0 if json.load(open('ck/status.json'))['finished'] else 1)"; then echo "done=yes" >> "$GITHUB_OUTPUT"; else echo "done=no" >> "$GITHUB_OUTPUT"; fi
+      - uses: conda-incubator/setup-miniconda@v3
+        if: steps.st.outputs.done == 'no'
+        with: {miniforge-version: latest, channels: conda-forge, activate-environment: meep, python-version: "3.11"}
+      - if: steps.st.outputs.done == 'no'
+        run: conda install -y -c conda-forge "pymeep=*=mpi_mpich_*" mpi4py && python -c "import meep; print(meep.__version__)"
+      - name: run this link (NUMERICAL EVIDENCE, NOT A PROOF)
+        if: steps.st.outputs.done == 'no'
+        run: mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 720 ck 2>&1 | tail -30
+      - name: result (once finished)
+        id: fin
+        run: |
+          if [ -f ck/fdtd051_res${{ matrix.res }}.json ]; then python3 round2/051/verify.py run ck/fdtd051_res${{ matrix.res }}.json; echo "fin=yes" >> "$GITHUB_OUTPUT"
+          else echo "not finished yet: $(cat ck/status.json 2>/dev/null)"; echo "fin=no" >> "$GITHUB_OUTPUT"; fi
+      - name: shrink the cache entry once finished
+        if: steps.fin.outputs.fin == 'yes'
+        run: rm -rf ck/fields ck/flux_rank*.pkl
+      - uses: actions/cache/save@v4
+        with: {path: ck, key: "ck051-${{ github.run_id }}-r${{ matrix.res }}-${{ matrix.link }}-done"}
+      - name: delete the previous link's cache entry (keeps the 10 GB cache for live checkpoints)
+        if: steps.r.outputs.cache-matched-key != ''
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh cache delete "${{ steps.r.outputs.cache-matched-key }}" -R "$GITHUB_REPOSITORY" || true
+      - uses: actions/upload-artifact@v4
+        if: steps.fin.outputs.fin == 'yes' && steps.st.outputs.done == 'no'
+        with: {name: "r051-res${{ matrix.res }}", path: "ck/fdtd051_res*.json\nck/status.json"}
+  t051:
+    needs: c051_8
+    if: ${{ !cancelled() && inputs.item == '051' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "r051-res*", path: runs}
+      - run: python3 round2/051/verify.py table runs | tee convergence_051.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: r051-table, path: "convergence_051.*"}
+
+  # ===================================================================== 103: bus + ring Yee benchmark (numerical evidence)
+  c103:
+    if: github.event_name == 'workflow_dispatch' && inputs.item == '103'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        dx: ["0.25", "0.2", "0.1", "0.05", "0.035"]
+        ring: [0, 1]
+        pol: [y, z]
+        cfg: ["0.24 24", "0.12 6", "0.24 6", "0.12 24"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: build + run (one job)
+        run: |
+          set -- ${{ matrix.cfg }}; SD=$1; SG=$2
+          P=""; [ "${{ matrix.dx }}" = "0.035" ] && P="-DSINGLE"
+          L=0; case "${{ matrix.dx }}" in 0.25|0.2|0.1) L=1;; esac
+          gcc -O3 -march=native -fopenmp $P -o fdtd103 round2/103/fdtd103.c -lm
+          mkdir -p out
+          SRC_SD=$SD SIG_MAX=$SG ./fdtd103 ${{ matrix.dx }} ${{ matrix.ring }} ${{ matrix.pol }} 1000 ck.bin out/o103_${{ matrix.dx }}_${{ matrix.ring }}_${{ matrix.pol }}_${SD}_${SG}.json $L
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "r103-${{ strategy.job-index }}", path: out/}
+  c103f:
+    if: github.event_name == 'workflow_dispatch' && inputs.item == '103'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: {fail-fast: false, matrix: {ring: [0, 1], pol: [y, z], link: [1]}}
+    steps:
+      - uses: actions/checkout@v4
+      - name: restore checkpoint
+        id: r
+        if: matrix.link > 1
+        uses: actions/cache/restore@v4
+        with: {path: ck103, key: "ck103-${{ github.run_id }}-${{ matrix.ring }}${{ matrix.pol }}-x", restore-keys: "ck103-${{ github.run_id }}-${{ matrix.ring }}${{ matrix.pol }}-"}
+      - id: run
+        run: |
+          mkdir -p ck103 out
+          if [ -f ck103/done ]; then echo "already finished"; echo "new=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          gcc -O3 -march=native -fopenmp -DSINGLE -o fdtd103 round2/103/fdtd103.c -lm
+          set +e
+          SRC_SD=0.24 SIG_MAX=24 ./fdtd103 0.025 ${{ matrix.ring }} ${{ matrix.pol }} 840 ck103/state.bin out/o103_0.025_${{ matrix.ring }}_${{ matrix.pol }}_0.24_24.json 0; rc=$?
+          if [ $rc -eq 0 ]; then touch ck103/done; cp out/*.json ck103/; echo "new=yes" >> "$GITHUB_OUTPUT"; else echo "new=no" >> "$GITHUB_OUTPUT"; fi
+          [ $rc -eq 0 ] || [ $rc -eq 3 ]
+      - uses: actions/cache/save@v4
+        with: {path: ck103, key: "ck103-${{ github.run_id }}-${{ matrix.ring }}${{ matrix.pol }}-${{ matrix.link }}"}
+      - name: delete the previous link's cache entry (keeps the 10 GB cache for live checkpoints)
+        if: steps.r.outputs.cache-matched-key != ''
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh cache delete "${{ steps.r.outputs.cache-matched-key }}" -R "$GITHUB_REPOSITORY" || true
+      - uses: actions/upload-artifact@v4
+        if: steps.run.outputs.new == 'yes'
+        with: {name: "r103f-${{ matrix.ring }}${{ matrix.pol }}", path: out/}
+  c103f_2:
+    needs: c103f
+    if: ${{ !cancelled() && inputs.item == '103' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: {fail-fast: false, matrix: {ring: [0, 1], pol: [y, z], link: [2]}}
+    steps:
+      - uses: actions/checkout@v4
+      - name: restore checkpoint
+        id: r
+        if: matrix.link > 1
+        uses: actions/cache/restore@v4
+        with: {path: ck103, key: "ck103-${{ github.run_id }}-${{ matrix.ring }}${{ matrix.pol }}-x", restore-keys: "ck103-${{ github.run_id }}-${{ matrix.ring }}${{ matrix.pol }}-"}
+      - id: run
+        run: |
+          mkdir -p ck103 out
+          if [ -f ck103/done ]; then echo "already finished"; echo "new=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          gcc -O3 -march=native -fopenmp -DSINGLE -o fdtd103 round2/103/fdtd103.c -lm
+          set +e
+          SRC_SD=0.24 SIG_MAX=24 ./fdtd103 0.025 ${{ matrix.ring }} ${{ matrix.pol }} 840 ck103/state.bin out/o103_0.025_${{ matrix.ring }}_${{ matrix.pol }}_0.24_24.json 0; rc=$?
+          if [ $rc -eq 0 ]; then touch ck103/done; cp out/*.json ck103/; echo "new=yes" >> "$GITHUB_OUTPUT"; else echo "new=no" >> "$GITHUB_OUTPUT"; fi
+          [ $rc -eq 0 ] || [ $rc -eq 3 ]
+      - uses: actions/cache/save@v4
+        with: {path: ck103, key: "ck103-${{ github.run_id }}-${{ matrix.ring }}${{ matrix.pol }}-${{ matrix.link }}"}
+      - name: delete the previous link's cache entry (keeps the 10 GB cache for live checkpoints)
+        if: steps.r.outputs.cache-matched-key != ''
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh cache delete "${{ steps.r.outputs.cache-matched-key }}" -R "$GITHUB_REPOSITORY" || true
+      - uses: actions/upload-artifact@v4
+        if: steps.run.outputs.new == 'yes'
+        with: {name: "r103f-${{ matrix.ring }}${{ matrix.pol }}", path: out/}
+  c103f_3:
+    needs: c103f_2
+    if: ${{ !cancelled() && inputs.item == '103' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: {fail-fast: false, matrix: {ring: [0, 1], pol: [y, z], link: [3]}}
+    steps:
+      - uses: actions/checkout@v4
+      - name: restore checkpoint
+        id: r
+        if: matrix.link > 1
+        uses: actions/cache/restore@v4
+        with: {path: ck103, key: "ck103-${{ github.run_id }}-${{ matrix.ring }}${{ matrix.pol }}-x", restore-keys: "ck103-${{ github.run_id }}-${{ matrix.ring }}${{ matrix.pol }}-"}
+      - id: run
+        run: |
+          mkdir -p ck103 out
+          if [ -f ck103/done ]; then echo "already finished"; echo "new=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          gcc -O3 -march=native -fopenmp -DSINGLE -o fdtd103 round2/103/fdtd103.c -lm
+          set +e
+          SRC_SD=0.24 SIG_MAX=24 ./fdtd103 0.025 ${{ matrix.ring }} ${{ matrix.pol }} 840 ck103/state.bin out/o103_0.025_${{ matrix.ring }}_${{ matrix.pol }}_0.24_24.json 0; rc=$?
+          if [ $rc -eq 0 ]; then touch ck103/done; cp out/*.json ck103/; echo "new=yes" >> "$GITHUB_OUTPUT"; else echo "new=no" >> "$GITHUB_OUTPUT"; fi
+          [ $rc -eq 0 ] || [ $rc -eq 3 ]
+      - uses: actions/cache/save@v4
+        with: {path: ck103, key: "ck103-${{ github.run_id }}-${{ matrix.ring }}${{ matrix.pol }}-${{ matrix.link }}"}
+      - name: delete the previous link's cache entry (keeps the 10 GB cache for live checkpoints)
+        if: steps.r.outputs.cache-matched-key != ''
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh cache delete "${{ steps.r.outputs.cache-matched-key }}" -R "$GITHUB_REPOSITORY" || true
+      - uses: actions/upload-artifact@v4
+        if: steps.run.outputs.new == 'yes'
+        with: {name: "r103f-${{ matrix.ring }}${{ matrix.pol }}", path: out/}
+  c103f_4:
+    needs: c103f_3
+    if: ${{ !cancelled() && inputs.item == '103' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: {fail-fast: false, matrix: {ring: [0, 1], pol: [y, z], link: [4]}}
+    steps:
+      - uses: actions/checkout@v4
+      - name: restore checkpoint
+        id: r
+        if: matrix.link > 1
+        uses: actions/cache/restore@v4
+        with: {path: ck103, key: "ck103-${{ github.run_id }}-${{ matrix.ring }}${{ matrix.pol }}-x", restore-keys: "ck103-${{ github.run_id }}-${{ matrix.ring }}${{ matrix.pol }}-"}
+      - id: run
+        run: |
+          mkdir -p ck103 out
+          if [ -f ck103/done ]; then echo "already finished"; echo "new=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          gcc -O3 -march=native -fopenmp -DSINGLE -o fdtd103 round2/103/fdtd103.c -lm
+          set +e
+          SRC_SD=0.24 SIG_MAX=24 ./fdtd103 0.025 ${{ matrix.ring }} ${{ matrix.pol }} 840 ck103/state.bin out/o103_0.025_${{ matrix.ring }}_${{ matrix.pol }}_0.24_24.json 0; rc=$?
+          if [ $rc -eq 0 ]; then touch ck103/done; cp out/*.json ck103/; echo "new=yes" >> "$GITHUB_OUTPUT"; else echo "new=no" >> "$GITHUB_OUTPUT"; fi
+          [ $rc -eq 0 ] || [ $rc -eq 3 ]
+      - uses: actions/cache/save@v4
+        with: {path: ck103, key: "ck103-${{ github.run_id }}-${{ matrix.ring }}${{ matrix.pol }}-${{ matrix.link }}"}
+      - name: delete the previous link's cache entry (keeps the 10 GB cache for live checkpoints)
+        if: steps.r.outputs.cache-matched-key != ''
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh cache delete "${{ steps.r.outputs.cache-matched-key }}" -R "$GITHUB_REPOSITORY" || true
+      - uses: actions/upload-artifact@v4
+        if: steps.run.outputs.new == 'yes'
+        with: {name: "r103f-${{ matrix.ring }}${{ matrix.pol }}", path: out/}
+  t103:
+    needs: [c103, c103f_4]
+    if: ${{ !cancelled() && inputs.item == '103' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "r103*", path: runs}
+      - run: python3 round2/103/table103.py runs | tee table103.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: r103-table, path: "table103.*"}
+
+  # ===================================================================== 334: partition / body-size search (exact)
+  s334:
+    if: github.event_name == 'workflow_dispatch' && inputs.item == '334'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: {fail-fast: false, matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy
+      - run: GRID=480 python3 -W ignore round2/334/p334s.py shard ${{ matrix.shard }} 16 out/p334s_${{ matrix.shard }}.json | tail -5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "r334-${{ matrix.shard }}", path: out/}
+  m334:
+    needs: s334
+    if: ${{ !cancelled() && inputs.item == '334' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy
+      - uses: actions/download-artifact@v4
+        with: {pattern: "r334-*", path: runs}
+      - run: python3 round2/334/p334s.py merge runs | tee merge_334.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: r334-best, path: "merge_334.log\nbest334.json"}
+
+  # ===================================================================== 451: validated tube, 6 rows of Table 19
+  c451:
+    if: github.event_name == 'workflow_dispatch' && inputs.item == '451'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        sea: ["8 6", "12 10"]
+        pret: ["5e5", "1e6", "1.5e6"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy scipy numba matplotlib
+      - run: |
+          set -- ${{ matrix.sea }}
+          bash round2/451/run451.sh $1 $2 ${{ matrix.pret }} 0.0025 out451 2>&1 | tail -30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "r451-${{ strategy.job-index }}", path: "out451/*.json\nout451/*.log"}
+  m451:
+    needs: c451
+    if: ${{ !cancelled() && inputs.item == '451' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: "r451-*", path: runs}
+      - name: summary (exit 0 iff the three no-slack rows are certified)
+        run: |
+          python3 - <<'EOF' | tee summary451.log
+          import json, glob, sys
+          rows = []
+          for f in glob.glob('runs/*/result.json'):
+              c = json.load(open(f.replace('result.json', 'case.json'))); d = json.load(open(f))
+              rows.append((c['Hs_m'], c['pretension_N'], d['verdict'], d.get('T_lines_enclosure_N'), d.get('sampled_min_max_N')))
+          for r in sorted(rows): print('Hs %g m, T0 %g N: %s\n   line tension enclosures %s; sampled min/max %s' % r)
+          ok = sum(1 for r in rows if r[2].startswith('CERTIFIED')) >= 3
+          print('at least the three no-slack rows certified:', ok); sys.exit(0 if ok else 1)
+          EOF
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: r451-summary, path: summary451.log}
+
+  # ===================================================================== 470: PM interval quadrature
+  s470:
+    if: github.event_name == 'workflow_dispatch' && inputs.item == '470'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        RL: ["7.456758", "7.516677"]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - run: PANEL_SCALE=0.25 python3 round2/470/i470.py shard ${{ matrix.RL }} ${{ matrix.shard }} 16 out/i470_${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "r470-${{ matrix.RL }}-${{ matrix.shard }}", path: out/}
+  m470:
+    needs: s470
+    if: ${{ !cancelled() && inputs.item == '470' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy: {fail-fast: false, matrix: {RL: ["7.456758", "7.516677"]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "r470-${{ matrix.RL }}-*", path: runs}
+      - run: PANEL_SCALE=0.25 python3 round2/470/i470.py merge ${{ matrix.RL }} runs pm470_RL${{ matrix.RL }}.json 0.8230977946 0.8230978 0.809162 1.2 | tee pm470_RL${{ matrix.RL }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "r470-merge-${{ matrix.RL }}", path: "pm470_*"}

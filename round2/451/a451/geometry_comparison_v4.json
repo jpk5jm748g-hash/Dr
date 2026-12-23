@@ -1,0 +1,244 @@
+{
+  "ellipsoid_half_height_m": 1.1309733552923253,
+  "displacement_mass_kg": 136570.65090007396,
+  "reference_radius_m": 7.5,
+  "station_radius_m": 6.0,
+  "torus_modal_mass": [
+    136570.65090007396,
+    73620.11650082112
+  ],
+  "ellipsoid_modal_mass": [
+    136570.65090007396,
+    43648.81518024488
+  ],
+  "torus_stiffness": [
+    1137221.9830803159,
+    580457.0538639111
+  ],
+  "ellipsoid_stiffness": [
+    1776909.3485629933,
+    678321.5611881964
+  ],
+  "ellipsoid_hydro": {
+    "solves": 124,
+    "max_flux_error": 1.2240365633146005e-14,
+    "max_fine_Haskind_error": 0.005612743380473684
+  },
+  "broadband": [
+    {
+      "d": 0.15,
+      "step": 1,
+      "stroke_m": 2.0,
+      "frequency_nodes": 31,
+      "fixed_index": 12,
+      "heave_index": 15,
+      "fixed_bank": [
+        600000.0,
+        0.5,
+        300000.0,
+        150000.0
+      ],
+      "heave_bank": [
+        600000.0,
+        1.0,
+        600000.0,
+        0.0
+      ],
+      "heave_lower_MWh": 1.7947780053194815,
+      "heave_upper_MWh": 1.795895836167598,
+      "fixed_lower_MWh": 12.51675236306228,
+      "fixed_upper_MWh": 12.528212309264127,
+      "adaptive_lower_MWh": 13.429100074753256,
+      "adaptive_upper_MWh": 13.443576109907646,
+      "adaptive_rounding_lower_model_MWh": [
+        13.385558036306064,
+        13.479357324528756
+      ],
+      "adaptive_rounding_upper_model_MWh": [
+        13.39999092001392,
+        13.49389521393245
+      ],
+      "adaptive_gross_mech_MWh": 39.09542465542098,
+      "fixed_gross_mech_MWh": 37.93966216611329,
+      "adaptive_resource_fraction": 0.21234698235915125,
+      "fixed_resource_fraction": 0.21234698235915125,
+      "eligible_resource_fraction": 0.9603745759023911,
+      "max_active_risk": 4.654053260505395e-05,
+      "relaxed_upper_MWh": 1467.986788648976,
+      "mean_incident_kW_per_m": 23.431071062095985,
+      "mean_dump_upper_kW": 0.0018361558016435518
+    },
+    {
+      "d": 0.3,
+      "step": 1,
+      "stroke_m": 2.0,
+      "frequency_nodes": 31,
+      "fixed_index": 12,
+      "heave_index": 15,
+      "fixed_bank": [
+        600000.0,
+        0.5,
+        300000.0,
+        150000.0
+      ],
+      "heave_bank": [
+        600000.0,
+        1.0,
+        600000.0,
+        0.0
+      ],
+      "heave_lower_MWh": 1.810774285135149,
+      "heave_upper_MWh": 1.811897769879258,
+      "fixed_lower_MWh": 12.533697578937552,
+      "fixed_upper_MWh": 12.545208984761679,
+      "adaptive_lower_MWh": 13.448588369180362,
+      "adaptive_upper_MWh": 13.463132751714875,
+      "adaptive_rounding_lower_model_MWh": [
+        13.405031598498383,
+        13.498792403996783
+      ],
+      "adaptive_rounding_upper_model_MWh": [
+        13.41953265724286,
+        13.513398699485789
+      ],
+      "adaptive_gross_mech_MWh": 39.1201173880157,
+      "fixed_gross_mech_MWh": 37.96112261672926,
+      "adaptive_resource_fraction": 0.21234698235915125,
+      "fixed_resource_fraction": 0.21234698235915125,
+      "eligible_resource_fraction": 0.9603745759023911,
+      "max_active_risk": 4.7172087799790064e-05,
+      "relaxed_upper_MWh": 1468.2230350871994,
+      "mean_incident_kW_per_m": 23.431071062095985,
+      "mean_dump_upper_kW": 0.0018448252318705853
+    },
+    {
+      "d": 0.15,
+      "step": 2,
+      "stroke_m": 2.0,
+      "frequency_nodes": 16,
+      "fixed_index": 12,
+      "heave_index": 15,
+      "fixed_bank": [
+        600000.0,
+        0.5,
+        300000.0,
+        150000.0
+      ],
+      "heave_bank": [
+        600000.0,
+        1.0,
+        600000.0,
+        0.0
+      ],
+      "heave_lower_MWh": 1.7947882189285476,
+      "heave_upper_MWh": 1.795906047928256,
+      "fixed_lower_MWh": 12.516741640863122,
+      "fixed_upper_MWh": 12.52820161711742,
+      "adaptive_lower_MWh": 13.429146663450126,
+      "adaptive_upper_MWh": 13.443622871793206,
+      "adaptive_rounding_lower_model_MWh": [
+        13.38561233277323,
+        13.47938823409411
+      ],
+      "adaptive_rounding_upper_model_MWh": [
+        13.4000454126466,
+        13.493926243780756
+      ],
+      "adaptive_gross_mech_MWh": 39.095483698215,
+      "fixed_gross_mech_MWh": 37.93964866592956,
+      "adaptive_resource_fraction": 0.21234698235915125,
+      "fixed_resource_fraction": 0.21234698235915125,
+      "eligible_resource_fraction": 0.9603745759023911,
+      "max_active_risk": 4.6772098573230963e-05,
+      "relaxed_upper_MWh": 1467.9861513930068,
+      "mean_incident_kW_per_m": 23.430074383027392,
+      "mean_dump_upper_kW": 0.0018361777696794491
+    },
+    {
+      "d": 0.15,
+      "step": 1,
+      "stroke_m": 0.5,
+      "frequency_nodes": 31,
+      "fixed_index": 28,
+      "heave_index": 7,
+      "fixed_bank": [
+        2400000.0,
+        0.5,
+        1200000.0,
+        600000.0
+      ],
+      "heave_bank": [
+        300000.0,
+        1.0,
+        300000.0,
+        0.0
+      ],
+      "heave_lower_MWh": -17.52,
+      "heave_upper_MWh": -17.52,
+      "fixed_lower_MWh": 1.666596429801819,
+      "fixed_upper_MWh": 1.666974628270382,
+      "adaptive_lower_MWh": 2.6133419411945686,
+      "adaptive_upper_MWh": 2.613806475008872,
+      "adaptive_rounding_lower_model_MWh": [
+        2.469880716114247,
+        2.7262636055580427
+      ],
+      "adaptive_rounding_upper_model_MWh": [
+        2.4703398527753437,
+        2.726732460331265
+      ],
+      "adaptive_gross_mech_MWh": 25.42147282207326,
+      "fixed_gross_mech_MWh": 24.225978066085563,
+      "adaptive_resource_fraction": 0.20390935392103926,
+      "fixed_resource_fraction": 0.20390935392103926,
+      "eligible_resource_fraction": 0.9603745759023911,
+      "max_active_risk": 0.009070463437466278,
+      "relaxed_upper_MWh": 1467.986788648976,
+      "mean_incident_kW_per_m": 23.431071062095985,
+      "mean_dump_upper_kW": 5.89210917621143e-05
+    },
+    {
+      "d": 0.15,
+      "step": 1,
+      "stroke_m": 1.0,
+      "frequency_nodes": 31,
+      "fixed_index": 19,
+      "heave_index": 23,
+      "fixed_bank": [
+        1200000.0,
+        0.3333333333333333,
+        400000.0,
+        400000.00000000006
+      ],
+      "heave_bank": [
+        1200000.0,
+        1.0,
+        1200000.0,
+        0.0
+      ],
+      "heave_lower_MWh": -9.294380458901768,
+      "heave_upper_MWh": -9.29429592430437,
+      "fixed_lower_MWh": 11.90124698178001,
+      "fixed_upper_MWh": 11.912522162794561,
+      "adaptive_lower_MWh": 12.826272483830387,
+      "adaptive_upper_MWh": 12.838775366703677,
+      "adaptive_rounding_lower_model_MWh": [
+        12.78273044538321,
+        12.88193223985
+      ],
+      "adaptive_rounding_upper_model_MWh": [
+        12.795190176809948,
+        12.894514065887481
+      ],
+      "adaptive_gross_mech_MWh": 38.33178728798282,
+      "fixed_gross_mech_MWh": 37.162275651007825,
+      "adaptive_resource_fraction": 0.21234698235915125,
+      "fixed_resource_fraction": 0.21234698235915125,
+      "eligible_resource_fraction": 0.9603745759023911,
+      "max_active_risk": 0.003235672508853129,
+      "relaxed_upper_MWh": 1467.986788648976,
+      "mean_incident_kW_per_m": 23.431071062095985,
+      "mean_dump_upper_kW": 0.001585876236936243
+    }
+  ]
+}
