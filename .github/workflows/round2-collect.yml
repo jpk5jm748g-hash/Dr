@@ -1,10 +1,8 @@
 name: round2-collect
 on:
-  workflow_dispatch:
-    inputs:
-      run_id:
-        description: run id whose artifacts are collected
-        required: true
+  push:
+    branches: [round2-certs]
+    paths: [round2/collect_run_ids.txt]
 permissions:
   contents: write
   actions: read
@@ -16,16 +14,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: round2-certs
-      - uses: actions/download-artifact@v4
-        with:
-          run-id: ${{ inputs.run_id }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: results/${{ inputs.run_id }}
+      - name: download artifacts of the listed runs
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          for r in $(grep -o '[0-9]\+' round2/collect_run_ids.txt); do
+            mkdir -p results/$r
+            gh run download $r -R "$GITHUB_REPOSITORY" -D results/$r || echo "partial $r"
+          done
       - name: commit results to branch round2-results
         run: |
           find results -type f -size +20M -delete
           git config user.name "round2-bot"; git config user.email "actions@users.noreply.github.com"
           git checkout -B round2-results
           git add results
-          git commit -m "results of run ${{ inputs.run_id }}" || echo nothing
+          git commit -m "collected results" || echo nothing
           git push -f origin round2-results
