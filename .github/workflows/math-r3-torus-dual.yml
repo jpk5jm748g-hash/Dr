@@ -1,0 +1,32 @@
+name: math-r3-torus-dual
+on:
+  workflow_dispatch:
+    inputs:
+      hmax:
+        description: 'maximum normal height'
+        default: '12'
+      free_allowance_confirmed:
+        description: 'Confirm use of free Actions allowance'
+        type: boolean
+        required: true
+jobs:
+  dual:
+    if: ${{ inputs.free_allowance_confirmed }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install numpy scipy
+      - name: build the instance
+        run: cd research/mathematics-r3 && python3 torus_sets.py 5 ${{ inputs.hmax }}
+      - name: solve the packing LP and certify
+        run: cd research/mathematics-r3 && python3 torus_dual.py sets.bin | tee dual.log
+      - run: cd research/mathematics-r3 && sha256sum dual* > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: torus-dual-h${{ inputs.hmax }}
+          path: |
+            research/mathematics-r3/dual*
+            research/mathematics-r3/SHA256SUMS
