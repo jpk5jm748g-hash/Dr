@@ -1,0 +1,26 @@
+name: levitation-static-check
+on:
+  push:
+    branches: [massless-levitation-static-20261224]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        grid: ["6 20 8 72 1", "8 24 10 72 1", "8 24 10 96 1"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy
+      - run: python static_check.py ${{ matrix.grid }}
+        working-directory: research/massless-levitation
+      - uses: actions/upload-artifact@v4
+        with:
+          name: static-${{ strategy.job-index }}
+          path: research/massless-levitation/static_*.json
