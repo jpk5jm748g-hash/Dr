@@ -4,6 +4,16 @@ on:
   workflow_dispatch:
   push:
     branches: [round2-certs]
+    paths:
+      - ".github/workflows/round2.yml"
+      - "round2/054/*"
+      - "round2/138/**"
+      - "round2/441/**"
+      - "round2/056/*"
+      - "round2/056/rtd/**"
+      - "round2/005/*"
+      - "round2/051/*"
+      - "round2/156/*"
 permissions:
   contents: read
 env:
