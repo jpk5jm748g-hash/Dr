@@ -41,11 +41,12 @@ event adapt (i++) { adapt_wavelet ({f, u}, (double[]){0.005, 0.02, 0.02}, maxl, 
 event drops (t += 0.1; t <= tend) {
   scalar m[]; foreach() m[] = f[] > 1e-2;
   int n = tag (m);
-  double v[n], mx[n], mu_[n], x0[n], x1[n];
-  for (int j = 0; j < n; j++) v[j] = mx[j] = mu_[j] = 0., x0[j] = HUGE, x1[j] = -HUGE;
+  double * v = calloc (5*(n + 1), sizeof(double)), * mx = v + n, * ux = mx + n, * x0 = ux + n, * x1 = x0 + n;
+  for (int j = 0; j < n; j++) v[j] = mx[j] = ux[j] = 0., x0[j] = HUGE, x1[j] = -HUGE;
   foreach (serial) if (m[] > 0) { int j = m[] - 1; double w = 2.*pi*dv()*f[];
-    v[j] += w; mx[j] += w*x; mu_[j] += w*u.x[]; if (x < x0[j]) x0[j] = x; if (x > x1[j]) x1[j] = x; }
-  for (int j = 0; j < n; j++) printf ("D %g %d %.6g %.5g %.5g %.5g %.5g\n", t, j, v[j], mx[j]/v[j], mu_[j]/v[j], x0[j], x1[j]);
+    v[j] += w; mx[j] += w*x; ux[j] += w*u.x[]; if (x < x0[j]) x0[j] = x; if (x > x1[j]) x1[j] = x; }
+  for (int j = 0; j < n; j++) printf ("D %g %d %.6g %.5g %.5g %.5g %.5g\n", t, j, v[j], mx[j]/v[j], ux[j]/v[j], x0[j], x1[j]);
+  free (v);
   printf ("S %g %d %d %ld %.4g %.0f\n", t, i, n, grid->tn, dt, now() - wall0); fflush (stdout);
 }
 event iface (t += 5.; t <= tend) { char nm[80]; sprintf (nm, "if-%g.dat", t); FILE * fp = fopen (nm, "w"); output_facets (f, fp); fclose (fp); }
