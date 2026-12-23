@@ -1,0 +1,17 @@
+{
+  "description": "Synthetic fork-join inference DAG; ms, mJ, W, MiB, arbitrary integer cost and error units. Not a hardware calibration.",
+  "idle_w": 12, "idle_cost_per_ms": 1, "deadline_ms": 32, "error_budget": 3,
+  "device_mem_mib": {"CPU": 64, "GPU": 48, "NPU": 40},
+  "device_dyn_cap_w": {"CPU": 18, "GPU": 40, "NPU": 22, "BUS": 10},
+  "facility_power_envelope_w": 102,
+  "bus_mib_per_ms": 4, "bus_setup_ms": 1, "bus_dyn_w": 8, "bus_cost_per_ms": 1,
+  "tasks": [
+    {"id":"A", "modes":[["CPU","eco",4,8,8,0,2],["CPU","fast",2,16,8,0,3]]},
+    {"id":"B", "modes":[["CPU","eco",15,12,12,0,2],["GPU","eco",6,24,12,0,4],["GPU","fast",3,39,12,0,6],["NPU","int",4,14,10,2,3]]},
+    {"id":"C", "modes":[["CPU","eco",10,10,9,0,2],["GPU","eco",4,23,9,0,4],["NPU","int",3,15,8,2,3]]},
+    {"id":"D", "modes":[["CPU","eco",8,9,8,0,2],["GPU","eco",3,23,9,0,4],["NPU","int",3,11,9,1,3]]},
+    {"id":"E", "modes":[["CPU","eco",5,8,6,0,2],["GPU","eco",3,19,8,0,4]]},
+    {"id":"F", "modes":[["CPU","eco",3,7,4,0,2],["CPU","fast",2,15,4,0,3]]}
+  ],
+  "edges": [["A","B",8],["A","C",4],["B","D",8],["C","D",4],["D","E",4],["E","F",2]]
+}

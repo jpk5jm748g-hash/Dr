@@ -1,0 +1,260 @@
+name: round2d-certificates
+# Part 4 of the round-2 certifications: 117, A24, A26, 032.  Every job does ~10 min of work (timeout-minutes: 20);
+# each run handles ONE item and ONE round (<= 256 matrix jobs); a round's merge job dispatches the next round with the
+# previous run id (117 and 032).  A push (or item = all) launches round 1 of every item.  See round2/<ID>/README.md.
+on:
+  workflow_dispatch:
+    inputs:
+      item:
+        description: "all | 117 | A24 | A26 | 032"
+        default: "all"
+      round:
+        description: "round number (117, 032)"
+        default: "1"
+      prev_run:
+        description: "run id of the previous round (set by the chain)"
+        default: ""
+  push:
+    branches: [round2-certs]
+    paths:
+      - "round2/117/**"
+      - "round2/A24/**"
+      - "round2/A26/**"
+      - "round2/032/**"
+      - ".github/workflows/round2d.yml"
+permissions:
+  contents: read
+  actions: write          # dispatch the next round; read artifacts of the previous run
+env:
+  PYTHONUNBUFFERED: "1"
+  CFLAGS_CERT: "-O3 -march=native -ffp-contract=off"
+  MAXROUND_117: "4"
+  MAXROUND_032: "8"
+
+jobs:
+  launch:
+    if: github.event_name == 'push' || inputs.item == 'all'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: one run per item (round 1)
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          for it in 117 A24 A26 032; do
+            gh workflow run round2d.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f item=$it -f round=1 -f prev_run=
+            sleep 2
+          done
+
+  # ===================================================================== 117: first-order certified quadrature
+  p117:
+    if: github.event_name == 'workflow_dispatch' && inputs.item == '117'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: previous state
+        if: inputs.round != '1'
+        uses: actions/download-artifact@v4
+        with: {name: state117, path: state, run-id: "${{ inputs.prev_run }}", github-token: "${{ github.token }}"}
+      - id: plan
+        run: |
+          if [ "${{ inputs.round }}" = "1" ]; then python3 round2/117/run117.py init 2048 256 state | tee plan.log
+          else grep -c . state/done.jsonl || true; python3 -c "import json;p=json.load(open('state/pending.json'));print('MATRIX='+json.dumps(sorted({x['shard'] for x in p})))" | tee plan.log; fi
+          echo "matrix=$(grep '^MATRIX=' plan.log | cut -d= -f2-)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: {name: work117, path: state/, retention-days: 3}
+  s117:
+    needs: p117
+    if: ${{ !cancelled() && needs.p117.result == 'success' && needs.p117.outputs.matrix != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.p117.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: work117, path: work}
+      - run: gcc $CFLAGS_CERT -o q117t round2/117/q117t.c -lm
+      - name: pieces of this shard (9-min budget, all cores)
+        run: mkdir -p out && PIECE_MAX_S=420 python3 round2/117/run117.py run work/pending.json ${{ matrix.shard }} ./q117t 1 540 out/r${{ inputs.round }}_${{ matrix.shard }}.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "s117-r${{ inputs.round }}-${{ matrix.shard }}", path: out/, retention-days: 3}
+  m117:
+    needs: [p117, s117]
+    if: ${{ !cancelled() && needs.p117.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: work117, path: state}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "s117-r${{ inputs.round }}-*", path: results}
+      - id: dec
+        run: |
+          set +e
+          python3 round2/117/run117.py merge state results 256 | tail -5
+          python3 round2/117/run117.py final state 10 | tee final_117_r${{ inputs.round }}.log; rc=${PIPESTATUS[0]}
+          npend=$(python3 -c "import json;print(len(json.load(open('state/pending.json'))))")
+          if [ $rc -ne 0 ] && [ "$npend" != "0" ] && [ ${{ inputs.round }} -lt $MAXROUND_117 ]; then echo "next=yes" >> "$GITHUB_OUTPUT"; else echo "next=no" >> "$GITHUB_OUTPUT"; fi
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: {name: state117, path: state/, retention-days: 5}
+      - uses: actions/upload-artifact@v4
+        with: {name: "cert-117-merge-r${{ inputs.round }}", path: "final_117_*.log\nstate/final117.json"}
+      - name: dispatch next round
+        if: steps.dec.outputs.next == 'yes'
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh workflow run round2d.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f item=117 -f round=$(( ${{ inputs.round }} + 1 )) -f prev_run=${{ github.run_id }}
+      - name: verdict (red only if this is the last round and it is not certified)
+        run: '[ "${{ steps.dec.outputs.rc }}" = "0" ] || [ "${{ steps.dec.outputs.next }}" = "yes" ]'
+
+  # ===================================================================== A26: phase-derivative bounds (255)
+  s26:
+    if: github.event_name == 'workflow_dispatch' && inputs.item == 'A26'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON('[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,249,250,251,252,253,254,255]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: gcc $CFLAGS_CERT -o a26d round2/A26/a26d.c -lm
+      - name: f-range of this shard (18 f-boxes x 64 phase cells, N = 8)
+        run: |
+          mkdir -p out
+          read LO HI < <(python3 -c "from fractions import Fraction as F;s=${{ matrix.shard }};print('%.7f %.7f'%(1705+90*s/256,1705+90*(s+1)/256))")
+          ./a26d $LO $HI 18 2 8 > out/a26_${{ matrix.shard }}.json || true
+          cat out/a26_${{ matrix.shard }}.json | tail -1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "s26-${{ matrix.shard }}", path: out/, retention-days: 3}
+  m26:
+    needs: s26
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "s26-*", path: results}
+      - run: python3 round2/A26/merge26.py results 256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: cert-A26, path: final_A26.json}
+
+  # ===================================================================== A24: half-power connectedness, 37-box
+  s24:
+    if: github.event_name == 'workflow_dispatch' && inputs.item == 'A24'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON('[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,249,250,251,252,253,254,255]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: gcc $CFLAGS_CERT -I round2/A24 -o a24c round2/A24/a24c.c -lm && ./a24c check
+      - name: 4 window pieces of this shard (parallel, 8-min deadline each)
+        run: python3 round2/A24/run24.py ./a24c ${{ matrix.shard }} 4 1024 480 out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "s24-${{ matrix.shard }}", path: out/, retention-days: 3}
+  m24:
+    needs: s24
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "s24-*", path: results}
+      - name: passivity of the frozen core (exact) and the global label pattern
+        run: |
+          python3 round2/A24/psd24.py round2/A24/core24.json
+          python3 round2/A24/merge24.py results 1024
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: cert-A24, path: final_A24.json}
+
+  # ===================================================================== 032: frontier enumeration, chained rounds
+  p032:
+    if: github.event_name == 'workflow_dispatch' && inputs.item == '032'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: previous state
+        if: inputs.round != '1'
+        uses: actions/download-artifact@v4
+        with: {name: state032, path: state, run-id: "${{ inputs.prev_run }}", github-token: "${{ github.token }}"}
+      - id: plan
+        run: |
+          A=round2/032/author
+          python3 -I round2/032/types032x.py $A types.json
+          python3 -I round2/032/export032.py types.json $A/verification/r10_archive_frontier.csv in032.txt
+          mkdir -p state; cp in032.txt* state/
+          if [ "${{ inputs.round }}" = "1" ]; then python3 round2/032/plan032.py init state in032.txt 256 | tee plan.log
+          else python3 -c "
+          import json,os
+          n=lambda f:sum(1 for _ in open(f)) if os.path.exists(f) else 0
+          k=max(n('state/prefixes.txt'),n('state/open.txt')); print('MATRIX='+json.dumps(list(range(min(256,k)))))" | tee plan.log; fi
+          echo "matrix=$(grep '^MATRIX=' plan.log | cut -d= -f2-)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: {name: work032, path: state/, retention-days: 3}
+  s032:
+    needs: p032
+    if: ${{ !cancelled() && needs.p032.result == 'success' && needs.p032.outputs.matrix != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.p032.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: work032, path: state}
+      - run: gcc -O2 -march=native -o enum032 round2/032/enum032.c
+      - name: enumerate this shard's prefixes (5 min), then exact makespans of its open multisets (4 min)
+        run: bash round2/032/shard032.sh ./enum032 state/in032.txt state ${{ matrix.shard }} X 300 240 2000000 out/s${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "s032-r${{ inputs.round }}-${{ matrix.shard }}", path: "out/**/*.pool\nout/**/*.open\nout/**/*.stat", retention-days: 3}
+  m032:
+    needs: [p032, s032]
+    if: ${{ !cancelled() && needs.p032.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: work032, path: state}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "s032-r${{ inputs.round }}-*", path: results}
+      - id: dec
+        run: |
+          set +e
+          python3 round2/032/plan032.py merge state results state/in032.txt 256 round2/032/author | tail -4; vrc=${PIPESTATUS[0]}
+          python3 round2/032/plan032.py final state state/in032.txt | tee final_032_r${{ inputs.round }}.log; rc=${PIPESTATUS[0]}
+          if [ $vrc -ne 0 ]; then rc=2; fi
+          if [ $rc -eq 1 ] && [ ${{ inputs.round }} -lt $MAXROUND_032 ]; then echo "next=yes" >> "$GITHUB_OUTPUT"; else echo "next=no" >> "$GITHUB_OUTPUT"; fi
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: {name: state032, path: state/, retention-days: 5}
+      - uses: actions/upload-artifact@v4
+        with: {name: "cert-032-merge-r${{ inputs.round }}", path: "final_032_*.log\nstate/final032.json"}
+      - name: dispatch next round
+        if: steps.dec.outputs.next == 'yes'
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh workflow run round2d.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f item=032 -f round=$(( ${{ inputs.round }} + 1 )) -f prev_run=${{ github.run_id }}
+      - name: verdict (red only if this is the last round and it is not certified)
+        run: '[ "${{ steps.dec.outputs.rc }}" = "0" ] || [ "${{ steps.dec.outputs.next }}" = "yes" ]'
