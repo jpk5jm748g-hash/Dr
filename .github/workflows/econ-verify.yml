@@ -19,8 +19,8 @@ jobs:
       - shell: bash
         run: |
           cd econ-verify/table_errors
-          for p in errors risk_and_dirty_money surfacing nash; do [ $p = errors ] && o=table_errors || o=$p; python3 $p.py > ../results/$o.txt 2>&1 & done; wait
-          for o in table_errors risk_and_dirty_money surfacing nash; do echo "runner ${{ matrix.os }}" >> ../results/$o.txt; cat ../results/$o.txt; done
+          for p in errors risk_and_dirty_money surfacing nash five; do [ $p = errors ] && o=table_errors || o=$p; python3 $p.py > ../results/$o.txt 2>&1 & done; wait
+          for o in table_errors risk_and_dirty_money surfacing nash five; do echo "runner ${{ matrix.os }}" >> ../results/$o.txt; cat ../results/$o.txt; done
           git config user.name econ-verify; git config user.email econ-verify@users.noreply.github.com
           git add ../results; git commit -qm "econ: tables, risk, surfacing (${{ matrix.os }})" || true
           for i in 1 2 3 4 5 6; do git pull --rebase -X theirs && git push && exit 0; sleep $((i*7)); done; exit 1

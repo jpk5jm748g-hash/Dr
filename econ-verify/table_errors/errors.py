@@ -43,7 +43,7 @@ for _ in range(20000):
     c[ok]+=1;bad+=win==ok
 print('votes: %d cases where the condition holds, %d where it fails, %d violations'%(c[1],c[0],bad))
 # growth by policy alone (several stocks, elasticities summing to one): the rate solving the equation against simulated rates; bounded output if the sum is below one
-bad=0;worst=0
+bad=0;worst=0;rng=np.random.default_rng(1)
 for _ in range(2000):
     k=rng.integers(1,6);b=rng.uniform(.2,.6);eta=rng.dirichlet(np.ones(k));B=rng.uniform(.3,3);de=rng.uniform(.03,.3);d=rng.uniform(.03,.3,k);sg=rng.uniform(.1,.4);r=rng.uniform(.002,.1,k)
     lhs=lambda g:b*np.log(sg/(g+de))+(1-b)*(np.log(B)+(eta*np.log(r/(g+d))).sum())
