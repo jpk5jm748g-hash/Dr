@@ -115,3 +115,10 @@ for _ in range(5000): # interest rates: one goal per country
     for _k in range(6000):r=(s-bb*(r.sum()-r))/a
     b+=np.abs(s-a*r-bb*(r.sum()-r)).max()>1e-6
 say('interest rates: 5000 worlds, %d in which acting alone misses the goals'%b)
+b=0
+for _ in range(20000): # a government: bound on what it keeps, guarantee, weights
+    n=int(rng.integers(3,12));a=rng.gamma(1,1,n);b+=(a.max()<a.sum()/2)!=all(a.sum()-x>x for x in a)
+    s,u=rng.uniform(0,1,(2,6));b+=abs(np.minimum(s,u).sum()+np.maximum(0,s-u).sum()-s.sum())>1e-9
+from math import lgamma,log,exp,pi,sqrt
+for N in(101,10001,10**8+1):say('  chance to decide among %d: exact %.4e, formula %.4e'%(N,exp(lgamma(N)-2*lgamma((N-1)/2+1)-(N-1)*log(2)),sqrt(2/(pi*N))))
+say('government: 20000 cases, %d violations'%b)
