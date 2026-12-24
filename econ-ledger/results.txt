@@ -1,0 +1,113 @@
+74c3a117192d767a96f526fc346a74dd12157ce35749e5bde8a82f068b9d21fd  /tmp/d/DATA.xlsx
+commit bc786300615cbbc21cbc1b90fb1453ecdcb71005 run 51464237663
+rows 69760
+treatments {1: ['Aoyagi and Frechette 2009'], 2: ['Blonski, Ockenfels, and Spagnolo 2011'], 3: ['Blonski, Ockenfels, and Spagnolo 2011'], 4: ['Blonski, Ockenfels, and Spagnolo 2011'], 5: ['Blonski, Ockenfels, and Spagnolo 2011'], 6: ['Blonski, Ockenfels, and Spagnolo 2011'], 7: ['Blonski, Ockenfels, and Spagnolo 2011'], 8: ['Blonski, Ockenfels, and Spagnolo 2011'], 9: ['Blonski, Ockenfels, and Spagnolo 2011'], 10: ['Blonski, Ockenfels, and Spagnolo 2011'], 11: ['Bruttel and Kamecke 2012'], 12: ['Dal Bo 2005'], 13: ['Dal Bo 2005'], 14: ['Dal Bo and Frechette 2011a'], 15: ['Dal Bo and Frechette 2011a'], 16: ['Dal Bo and Frechette 2011a'], 17: ['Dal Bo and Frechette 2011a'], 18: ['Dal Bo and Frechette 2011a'], 19: ['Dal Bo and Frechette 2011a'], 20: ['Dal Bo and Frechette 2015'], 21: ['Dal Bo and Frechette 2015'], 22: ['Dal Bo and Frechette 2015'], 23: ['Dal Bo and Frechette 2015'], 24: ['Dal Bo and Frechette 2015'], 25: ['Dal Bo and Frechette 2015'], 26: ['Dreber, Rand, Fudenberg, Nowak 2008'], 27: ['Dreber, Rand, Fudenberg, Nowak 2008'], 28: ['Duffy and Ochs 2009'], 29: ['Frechette and Yuksel 2014'], 30: ['Fudenberg, Rand, Dreber 2012'], 31: ['Kagel and Schley 2013'], 32: ['Sherstyuk, Tarui, Saijo 2013']}
+  t delta     g     l | subj  tab  coop   tab rounds(1/(1-d))
+  1 0.900  0.33  0.11 |   38   38  81.6    74   9.01 (10.00) gaps 0
+  2 0.750  0.75  1.25 |   20   20  46.2    42   2.83 (4.00) gaps 0
+  3 0.750  0.83  0.50 |   20   20  25.0    25   6.33 (4.00) gaps 0
+  4 0.875  2.00  2.00 |   20   20  21.4    24  10.67 (8.00) gaps 0
+  5 0.750  1.00  1.00 |   20   20  19.2    19   7.75 (4.00) gaps 0
+  6 0.750  2.00  2.00 |   40   40  18.9    17   4.56 (4.00) gaps 0
+  7 0.500  2.00  2.00 |   20   20  12.1    14   2.40 (2.00) gaps 0
+  8 0.875  0.50  3.50 |   20   20   8.1    11  10.50 (8.00) gaps 0
+  9 0.750  0.50  3.50 |   20   20   2.9     5   2.33 (4.00) gaps 0
+ 10 0.750  1.00  8.00 |   20   20   0.2     1   7.00 (4.00) gaps 0
+ 11 0.800  1.17  0.83 |   36   36  29.8    31   4.30 (5.00) gaps 0
+ 12 0.750  0.83  1.17 |   60   60  38.9    38   3.40 (4.00) gaps 0
+ 13 0.750  1.17  0.83 |   42   42  40.8    36   2.67 (4.00) gaps 0
+ 14 0.750  0.09  0.57 |   44   44  88.2    76   4.34 (4.00) gaps 0
+ 15 0.500  0.09  0.57 |   46   46  36.3    35   2.05 (2.00) gaps 0
+ 16 0.750  2.57  1.86 |   44   44  22.6    20   5.08 (4.00) gaps 0
+ 17 0.500  0.67  0.87 |   50   50  19.9    18   1.97 (2.00) gaps 0
+ 18 0.500  2.57  1.86 |   44   44   7.7    10   2.03 (2.00) gaps 0
+ 19 0.750  0.67  0.87 |   38   38  70.8    59   3.65 (4.00) gaps 0
+ 20 0.750  0.09  0.57 |  164  164  69.2    62   4.16 (4.00) gaps 0
+ 21 0.950  2.57  1.86 |   36   36  53.4    50  23.84 (20.00) gaps 0
+ 22 0.500  0.09  0.57 |  140  140  46.7    48   2.11 (2.00) gaps 0
+ 23 0.900  2.57  1.86 |  168  168  39.7    33  10.82 (10.00) gaps 0
+ 24 0.750  2.57  1.86 |  114  114  23.2    21   4.10 (4.00) gaps 0
+ 25 0.500  2.57  1.86 |   50   50   6.8     9   1.92 (2.00) gaps 0
+ 26 0.750  1.00  1.00 |   22   22  52.7    43   2.79 (4.00) gaps 0
+ 27 0.750  2.00  2.00 |   28   28  13.4    21   3.18 (4.00) gaps 0
+ 28 0.900  1.00  1.00 |  102  102  62.5    54  12.03 (10.00) gaps 14
+ 29 0.750  0.40  0.40 |   50   50  65.5    65   5.65 (4.00) gaps 0
+ 30 0.875  0.33  0.33 |   48   48  78.2    74   8.50 (8.00) gaps 0
+ 31 0.750  1.00  0.50 |  114  114  54.0    48   4.05 (4.00) gaps 0
+ 32 0.750  1.00  0.25 |   56   56  62.8    55   3.52 (4.00) gaps 0
+
+P1  mean cooperation where g>delta(1+g): 0.089 n 3  elsewhere 0.411 n 29  max/min 0.121 0.002
+    permutation p 0.00666
+P2  given up / bound
+    1 give 0.247 [0.221,0.272] bound 1.197 ratio 0.21 
+    2 give 0.415 [0.312,0.512] bound 1.312 ratio 0.32 
+    3 give 0.182 [0.099,0.274] bound 1.373 ratio 0.13 
+    4 give 0.428 [0.200,0.713] bound 2.625 ratio 0.16 
+    5 give 0.192 [0.097,0.316] bound 1.500 ratio 0.13 
+    6 give 0.378 [0.230,0.528] bound 2.250 ratio 0.17 
+    7 give 0.242 [0.100,0.408] bound 1.500 ratio 0.16 
+    8 give 0.212 [0.120,0.324] bound 1.312 ratio 0.16 
+    9 give 0.100 [0.025,0.200] bound 1.125 ratio 0.09 
+   10 give 0.014 [0.000,0.043] bound 1.500 ratio 0.01 
+   11 give 0.311 [0.233,0.390] bound 1.736 ratio 0.18 
+   12 give 0.369 [0.301,0.442] bound 1.373 ratio 0.27 
+   13 give 0.411 [0.314,0.512] bound 1.627 ratio 0.25 
+   14 give 0.097 [0.092,0.102] bound 0.818 ratio 0.12 
+   15 give 0.105 [0.077,0.135] bound 0.545 ratio 0.19 
+   16 give 0.518 [0.354,0.683] bound 2.677 ratio 0.19 
+   17 give 0.160 [0.117,0.209] bound 0.835 ratio 0.19 
+   18 give 0.163 [0.075,0.265] bound 1.785 ratio 0.09 
+   19 give 0.492 [0.427,0.554] bound 1.252 ratio 0.39 
+   20 give 0.103 [0.095,0.110] bound 0.818 ratio 0.13 
+   21 give 1.332 [1.023,1.656] bound 3.391 ratio 0.39 
+   22 give 0.106 [0.093,0.118] bound 0.545 ratio 0.19 
+   23 give 0.964 [0.824,1.104] bound 3.213 ratio 0.30 
+   24 give 0.536 [0.422,0.661] bound 2.677 ratio 0.20 
+   25 give 0.137 [0.073,0.221] bound 1.785 ratio 0.08 
+   26 give 0.527 [0.411,0.632] bound 1.500 ratio 0.35 
+   27 give 0.267 [0.163,0.386] bound 2.250 ratio 0.12 
+   28 give 0.625 [0.554,0.690] bound 1.800 ratio 0.35 
+   29 give 0.262 [0.221,0.299] bound 1.050 ratio 0.25 
+   30 give 0.258 [0.230,0.282] bound 1.164 ratio 0.22 
+   31 give 0.492 [0.436,0.544] bound 1.500 ratio 0.33 
+   32 give 0.535 [0.461,0.610] bound 1.500 ratio 0.36 
+    largest ratio 0.39272964908049895
+P3  D and first-round cooperation
+    1 D 0.208 [-0.080,0.420] first 0.87  others respond 0.29 [0.05,0.52]
+    2 D 0.112 [-0.006,0.226] first 0.63  others respond 0.50 [0.38,0.63]
+    3 D 0.270 [-0.109,0.628] first 0.42  others respond 0.34 [0.14,0.55]
+    4 D -0.101 [-0.604,0.458] first 0.37  others respond 0.29 [0.06,0.57]
+    5 D -0.494 [-0.932,-0.129] first 0.33  others respond 0.05 [-0.09,0.19]
+    6 D -0.152 [-0.436,0.125] first 0.27  others respond 0.31 [0.14,0.47]
+    7 D -0.967 [-1.347,-0.575] first 0.21  others respond 0.20 [-0.01,0.47]
+    8 D -0.622 [-0.820,-0.456] first 0.33  others respond 0.00 [-0.08,0.09]
+    9 D -0.735 [-0.765,0.043] first 0.03  others respond 0.14 [-0.05,0.17]
+   10 D 0.019 [-0.019,0.075] first 0.00  others respond -0.00 [-0.01,0.00]
+   11 D -0.029 [-0.131,0.060] first 0.44  others respond 0.25 [0.15,0.34]
+   12 D -0.014 [-0.119,0.093] first 0.53  others respond 0.45 [0.34,0.57]
+   13 D -0.083 [-0.207,0.031] first 0.49  others respond 0.29 [0.11,0.46]
+   14 D 0.406 [0.085,0.651] first 0.95  others respond 0.55 [0.23,0.80]
+   15 D -0.006 [-0.081,0.064] first 0.41  others respond 0.33 [0.25,0.40]
+   16 D -0.169 [-0.458,0.168] first 0.26  others respond 0.33 [0.19,0.46]
+   17 D -0.379 [-0.458,-0.293] first 0.19  others respond 0.19 [0.11,0.28]
+   18 D -0.728 [-1.224,-0.461] first 0.06  others respond 0.32 [-0.05,0.44]
+   19 D 0.359 [0.228,0.475] first 0.71  others respond 0.48 [0.35,0.61]
+   20 D 0.419 [0.346,0.492] first 0.79  others respond 0.55 [0.47,0.62]
+   21 D 0.317 [-0.009,0.679] first 0.54  others respond 0.36 [0.15,0.57]
+   22 D 0.238 [0.170,0.306] first 0.55  others respond 0.54 [0.48,0.59]
+   23 D 0.250 [0.102,0.411] first 0.40  others respond 0.39 [0.30,0.48]
+   24 D -0.106 [-0.307,0.094] first 0.23  others respond 0.33 [0.24,0.43]
+   25 D -0.894 [-1.077,-0.772] first 0.09  others respond 0.05 [-0.04,0.20]
+   26 D 0.000 [-0.072,0.080] first 0.65  others respond 0.50 [0.42,0.58]
+   27 D -0.397 [-0.490,-0.297] first 0.27  others respond 0.17 [0.11,0.21]
+   28 D 0.340 [0.178,0.508] first 0.70  others respond 0.33 [0.19,0.46]
+   29 D 0.635 [0.403,0.868] first 0.77  others respond 0.63 [0.52,0.74]
+   30 D 0.359 [0.163,0.511] first 0.83  others respond 0.41 [0.21,0.58]
+   31 D 0.174 [0.117,0.230] first 0.71  others respond 0.52 [0.46,0.58]
+   32 D 0.037 [-0.050,0.136] first 0.66  others respond 0.41 [0.29,0.51]
+    rank corr first~D (np.float64(0.8334708127755533), np.float64(0.0))  sign agreement 28 of 32
+    only treatments with D clearly nonzero: 15 of 16
+P4  first-round defections: social cost per match, and own cost if D>0
+    social cost of first-round defection, mean over treatments 0.548  share where defector also lost 0.309
+    treatments where starting with defection earned more: 16 of 32  mean loss of surplus per pair and round 1.241 of 2
+Rival: rank corr of cooperation with slack (np.float64(0.583557146650145), np.float64(0.00015))  with risk dominance index (np.float64(0.8944256693097329), np.float64(0.0))
