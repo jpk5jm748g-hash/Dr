@@ -148,3 +148,16 @@ for p,L,e in((.1,10,.05),(.1,10,.02),(.05,20,.025),(.05,20,.05),(.2,5,.05)):
     print("   ",p,L,e,round((p+e)*L,2),round(q,5),[round(z,1) for z in Z],round(hit.mean(),4))
 rep("70.7(iv) bound on the crisis debt",v,t)
 print("wars: Angola per year",3700/6.5,"RUF per fighter",25e6/24352,125e6/24352,"Renamo",15e6/20000,"FARC income per fighter",300e6/7000,"offer",650+24*240+8e6/(2e6/650))
+# mixed equilibria of the reporting game (69.43): best silence pay against report pay, any beliefs about others
+v=t=0
+for _ in range(200000):
+    m=R.integers(2,9);z=R.uniform(0,2);G=R.uniform(.1,10);r=z+G/m*(1+R.uniform(1e-3,.5));b=R.dirichlet(np.ones(m))*G*R.uniform(0,1)
+    sil=R.uniform(.01,1,m)
+    P=np.array([np.prod(np.delete(sil,i)) for i in range(m)])
+    t+=1;v+=bool((P*b>=P*(r-z)).all())
+rep("69.43(i) no mixed equilibrium with a paying buyer",v,t)
+v=t=0
+for _ in range(50000):
+    n=R.integers(3,8);a=R.uniform(0,1,n);h=a*R.uniform(0,1,n);i,j=R.permutation(n)[:2];own=a[i]-h[i];opp=a[j]-h[j]+h.sum()
+    t+=1;v+=own>opp and a[i]<=a[j]
+rep("69.42(i) attack on one neighbour, others aside",v,t)
