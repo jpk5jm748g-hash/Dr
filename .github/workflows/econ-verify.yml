@@ -8,18 +8,22 @@ permissions:
   contents: write
 jobs:
   tables:
-    runs-on: ubuntu-latest
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-24.04-arm, macos-15, ubuntu-22.04]}}
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip -q install numpy==2.2.6
-      - run: |
-          cd econ-verify/table_errors; python3 errors.py > ../results/table_errors.txt 2>&1; echo "exit $?" >> ../results/table_errors.txt; python3 risk_and_dirty_money.py > ../results/risk_and_dirty_money.txt 2>&1; echo "exit $?" >> ../results/risk_and_dirty_money.txt; cat ../results/risk_and_dirty_money.txt; cat ../results/table_errors.txt
+      - shell: bash
+        run: |
+          cd econ-verify/table_errors
+          for p in errors risk_and_dirty_money surfacing; do [ $p = errors ] && o=table_errors || o=$p; python3 $p.py > ../results/$o.txt 2>&1 & done; wait
+          for o in table_errors risk_and_dirty_money surfacing; do echo "runner ${{ matrix.os }}" >> ../results/$o.txt; cat ../results/$o.txt; done
           git config user.name econ-verify; git config user.email econ-verify@users.noreply.github.com
-          git add ../results/table_errors.txt ../results/risk_and_dirty_money.txt; git commit -qm "econ: errors in the input-output table" || true
-          for i in 1 2 3 4 5 6; do git pull --rebase && git push && exit 0; sleep $((i*7)); done; exit 1
+          git add ../results; git commit -qm "econ: tables, risk, surfacing (${{ matrix.os }})" || true
+          for i in 1 2 3 4 5 6; do git pull --rebase -X theirs && git push && exit 0; sleep $((i*7)); done; exit 1
   proofs:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
@@ -36,9 +40,9 @@ jobs:
       - run: |
           cd econ-verify/independent; sed -i "s/g++ -O2/g++ ${{ matrix.opt }}/" run_all.sh
           bash run_all.sh > /tmp/proofs.txt 2>&1; echo "exit $?" >> /tmp/proofs.txt; tail -3 /tmp/proofs.txt; grep -q "all checks hold" /tmp/proofs.txt
-      - if: always()
+      - if: always() && github.event_name == 'workflow_dispatch'
         run: echo "NAME=proofs$(echo '${{ matrix.opt }}' | tr -cd 'a-zA-Z0-9')" >> $GITHUB_ENV; mkdir -p /tmp/o; cp /tmp/proofs.txt "/tmp/o/proofs_$(echo '${{ matrix.opt }}' | tr -cd 'a-zA-Z0-9').txt"
-      - if: always()
+      - if: always() && github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with: {name: "${{ env.NAME }}", path: /tmp/o}
   second:
@@ -62,9 +66,9 @@ jobs:
             python3 full_use.py ../independent/data/sectors.csv > /tmp/o/full_use.txt 2>&1 || bad=1
           else for p in ${{ matrix.g }}; do timeout 1500 python3 $p.py > /tmp/o/$p.txt 2>&1; e=$?; echo "exit $e" >> /tmp/o/$p.txt; [ $e = 0 ] || bad=1; done; fi
           exit $bad
-      - if: always()
+      - if: always() && github.event_name == 'workflow_dispatch'
         run: echo "NAME=s$(echo '${{ matrix.g }}' | md5sum | cut -c1-6)" >> $GITHUB_ENV
-      - if: always()
+      - if: always() && github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with: {name: "${{ env.NAME }}", path: /tmp/o}
   hunt:
@@ -77,12 +81,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: mkdir -p /tmp/o; (python3 econ-verify/hunt.py ${{ matrix.seed }} 600 > /tmp/o/hunt_${{ matrix.seed }}.txt 2>&1; a=$?; python3 econ-verify/hunt2.py ${{ matrix.seed }} 400 > /tmp/o/hunt2_${{ matrix.seed }}.txt 2>&1; b=$?; [ $a = 0 ] && [ $b = 0 ])
-      - if: always()
+      - if: always() && github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with: {name: "hunt${{ matrix.seed }}", path: /tmp/o}
   store:
     needs: [proofs, second, hunt]
-    if: always()
+    if: always() && github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
