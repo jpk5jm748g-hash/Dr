@@ -56,21 +56,31 @@ for rnd in range(40):
     sub = np.union1d(sub, order)
 print('status', res.status, 'lp value', -res.fun, flush=True)
 
-# ---- exact certificate -------------------------------------------------
+# ---- local repair: scale down only the points of a violated row ------------
 y = np.maximum(res.x, 0.0)
-num = np.floor(y * SCALE).astype(object)                # integer numerators
-numi = np.array([int(v) for v in num], dtype=np.int64)
-load = A.dot(numi)                                      # integer load of each hyperplane
-T = int(load.max())                                     # common denominator
-S = int(numi.sum())
+for it in range(200):
+    load = A.dot(y)
+    bad = np.nonzero(load > 1.0)[0]
+    if len(bad) == 0:
+        break
+    w = bad[np.argmax(load[bad])]
+    row = A.indices[A.indptr[w]:A.indptr[w+1]]
+    y[row] /= load[w]
+    if it % 20 == 0:
+        print('repair', it, 'violated', len(bad), 'value', float(y.sum()), flush=True)
+print('after repair: max load', float(A.dot(y).max()), 'value', float(y.sum()), flush=True)
+
+# ---- exact certificate -------------------------------------------------
+numi = np.floor(y * SCALE).astype(np.int64)
+load = A.dot(numi)
+T = int(load.max()); S = int(numi.sum())
 assert T > 0
 from fractions import Fraction
 val = Fraction(S, T)
-bound = -((-S) // T)                                    # ceil(S/T)
+bound = -((-S) // T)
 print('denominator T', T, 'numerator sum', S)
 print('certified fractional cover >=', float(val), '=', val)
 print('CERTIFIED LOWER BOUND  J >=', bound)
-# re-verify feasibility in pure integer arithmetic
 assert int(A.dot(numi).max()) <= T, 'certificate infeasible'
 print('feasibility verified exactly over all', NS, 'hyperplanes')
 np.save('dual_numerators.npy', numi)
