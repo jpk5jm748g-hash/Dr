@@ -5,6 +5,7 @@ d=pd.read_excel(io.BytesIO(urllib.request.urlopen(urllib.request.Request(u,heade
 print(d.shape,list(d.columns)[:90])
 t0=pd.to_datetime(d['pa_date'],errors='coerce');t1=pd.to_datetime(d['duration'],errors='coerce');e=pd.to_numeric(d['ended'],errors='coerce')
 yrs=(t1-t0).dt.days/365.25;print('ended',e.value_counts().to_dict(),'end date known',int(((e==1)&yrs.notna()).sum()))
+e=e.mask(e.isna()&d['duration'].isna()&d['c_duration'].isna(),0);print('after reading blanks as not ended',e.value_counts(dropna=False).to_dict(),'blank but with a comment on duration',int((e.isna()).sum()));e=e.fillna(0)
 d['fail']=np.where((e==1)&(yrs<=5),1.,np.where((e==0)|((e==1)&(yrs>5)),0.,np.nan))
 g=lambda c:(pd.to_numeric(d[c],errors='coerce')).where(lambda x:x>=0)
 d['all_in']=(g('inclusive')==1).astype(float);d['pk']=(g('pko')==1).astype(float);d['worth']=((g('shagov')==1)|(g('shaloc')==1)|(g('regdev')==1)).astype(float);d['commission']=(g('co_impl')==1).astype(float)
@@ -25,7 +26,7 @@ B=np.array(B)
 for j,n in enumerate(P):
     m1,m0=y[X[:,j]==1],y[X[:,j]==0];q=np.nanpercentile(B[:,4+j],[2.5,97.5])*100
     print('%-11s with %3d fail %.1f%% | without %3d fail %.1f%% | difference %.1f points, 95%% range %.1f to %.1f | odds ratio with controls %.2f, range %.2f to %.2f, share of samples with the predicted sign %.3f'%(n,len(m1),100*m1.mean(),len(m0),100*m0.mean(),100*(m1.mean()-m0.mean()),*q,np.exp(b[j]),*np.exp(np.percentile(B[:,j],[2.5,97.5])),(B[:,j]<0).mean()))
-s=a[P].sum(1);print('number of the four present -> agreements, failed percent',[(int(k),int((s==k).sum()),round(100*y[s==k].mean(),1)) for k in sorted(s.unique())])
+s=a[P].sum(axis=1);print('number of the four present -> agreements, failed percent',[(int(k),int((s==k).sum()),round(100*y[s==k].mean(),1)) for k in sorted(s.unique())])
 f=[];n=0
 for _ in range(1000):
     pass
