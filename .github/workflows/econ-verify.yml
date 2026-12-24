@@ -7,6 +7,19 @@ on:
 permissions:
   contents: write
 jobs:
+  tables:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip -q install numpy==2.2.6
+      - run: |
+          cd econ-verify/table_errors; python3 errors.py > ../results/table_errors.txt 2>&1; echo "exit $?" >> ../results/table_errors.txt; cat ../results/table_errors.txt
+          git config user.name econ-verify; git config user.email econ-verify@users.noreply.github.com
+          git add ../results/table_errors.txt; git commit -qm "econ: errors in the input-output table" || true
+          for i in 1 2 3 4 5 6; do git pull --rebase && git push && exit 0; sleep $((i*7)); done; exit 1
   proofs:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
@@ -29,6 +42,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with: {name: "${{ env.NAME }}", path: /tmp/o}
   second:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
@@ -54,6 +68,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with: {name: "${{ env.NAME }}", path: /tmp/o}
   hunt:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
