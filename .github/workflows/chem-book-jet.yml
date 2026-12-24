@@ -1,8 +1,5 @@
 name: chem-book-jet
-on:
-  push:
-    branches: [chem-book-sims]
-    paths: ['.github/workflows/chem-book-jet.yml', 'chem-book/spray/**']
+on: workflow_dispatch
 permissions:
   contents: read
 jobs:
