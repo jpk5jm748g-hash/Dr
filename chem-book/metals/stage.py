@@ -23,11 +23,13 @@ if __name__=='__main__':
         for f in sorted(glob.glob(f'{prev}/**/open{ID}_*.pkl',recursive=True)):st+=pickle.load(open(f,'rb'))
     else:
         C=roots();st=[(r,(C[r],0,'')) for r in json.load(open('todo.json'))[str(ID)]]
-    tot=len(st);st=st[sh::T][::-1];out={};n=0
+    tot=len(st);st.sort(key=lambda q:(len(q[1][2]),q[0]));st=st[sh::T];out={};n=0
+    import heapq,itertools;ct=itertools.count();H=[(len(q[1][2]),next(ct),q) for q in st];heapq.heapify(H)
+    vol=lambda:sum(2.**-h[0] for h in H);print('START',ID,sh,'open',len(H),'volume',round(vol(),4),flush=True)
     with Pool(NP) as p:
         run=[]
-        while st or run:
-            while st and len(run)<NP and time.time()-t0<LIM:run.append(p.apply_async(step,(st.pop(),)))
+        while H or run:
+            while H and len(run)<NP and time.time()-t0<LIM:run.append(p.apply_async(step,(heapq.heappop(H)[2],)))
             if not run:break
             q=[r for r in run if r.ready()]
             if not q:time.sleep(.02);continue
@@ -35,7 +37,8 @@ if __name__=='__main__':
                 run.remove(r);k,(e,key,ch)=r.get();n+=1
                 for b,(x,(t,res)) in enumerate(ch):
                     if t<0:out.setdefault(k,[]).append(res)
-                    else:st.append((k,(x,e+1,key+str(b))))
-                if n%200==0:print(n,'open',len(st)+len(run),'leaves',sum(map(len,out.values())),round(time.time()-t0),flush=True)
+                    else:heapq.heappush(H,(len(key)+1,next(ct),(k,(x,e+1,key+str(b)))))
+                if n%200==0:print(n,'open',len(H)+len(run),'leaves',sum(map(len,out.values())),round(time.time()-t0),flush=True)
+    v=vol();st=[h[2] for h in H]
     os.makedirs('res',exist_ok=True);pickle.dump(out,open(f'res/leaf{ID}_{sh}.pkl','wb'));pickle.dump(st,open(f'res/open{ID}_{sh}.pkl','wb'))
-    print('STAGE',ID,sh,'of',tot,'steps',n,'leaves',sum(map(len,out.values())),'open',len(st),'open roots',len({k for k,_ in st}),round(time.time()-t0),flush=True)
+    print('STAGE',ID,sh,'of',tot,'steps',n,'leaves',sum(map(len,out.values())),'open',len(st),'open roots',len({k for k,_ in st}),'volume',round(v,4),round(time.time()-t0),flush=True)

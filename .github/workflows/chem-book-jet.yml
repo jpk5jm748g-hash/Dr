@@ -6,24 +6,184 @@ on:
 permissions:
   contents: read
 jobs:
-  jet:
+  j1:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        case: ["coat 137.0 9.81", "agri 329.3 11.34", "phar 102.8 9.20", "cool 200.2 10.48"]
-        level: [8, 9]
+        include:
+          - {n: agri10, a: "329.3 11.34 10"}
+          - {n: cool10, a: "200.2 10.48 10"}
+          - {n: coat9, a: "137.0 9.81 9"}
+          - {n: phar9, a: "102.8 9.20 9"}
     steps:
       - uses: actions/checkout@v4
       - run: |
-          set +e
-          sudo apt-get update -qq; sudo apt-get install -y -qq flex bison gawk make gcc gdb >/dev/null 2>&1; ulimit -s unlimited
+          set +e; mkdir -p prev
+          sudo apt-get update -qq; sudo apt-get install -y -qq flex bison gawk make gcc >/dev/null 2>&1; ulimit -s unlimited
           curl -sSL --retry 3 -o b.tgz https://basilisk.fr/basilisk/basilisk.tar.gz; tar xzf b.tgz; cd basilisk/src; export BASILISK=$PWD PATH=$PATH:$PWD; ln -sf config.gcc config
-          (cd ast; make > ../a.log 2>&1; echo "ast rc $?"; tail -4 ../a.log; ls *.a); make qcc > mk.log 2>&1; echo "qcc rc $?"; tail -4 mk.log
-          cd ../..; mkdir o; cd o; cp ../chem-book/spray/jet.c .; J=jet.c   # qcc crashes on a source path with ../
-          qcc -O2 -fopenmp -disable-dimensions $J -o jet -lm > cc.log 2>&1; echo "jet rc $?"; tail -5 cc.log
-          [ -x jet ] || { qcc -O2 -disable-dimensions $J -o jet -lm > cc.log 2>&1; echo "serial rc $?"; tail -5 cc.log; }
-          [ -x jet ] || { gdb -batch -ex run -ex bt --args qcc -O2 -disable-dimensions $J -o jet -lm 2>&1 | tail -25; exit 1; }
-          set -- ${{ matrix.case }}; export OMP_NUM_THREADS=4; ./jet $2 $3 ${{ matrix.level }} 60 720 > out.txt 2> err.txt; tail -5 err.txt; grep ^S out.txt | tail -2
-          python3 ../chem-book/spray/stat.py out.txt; echo DUMP; tail -c 12000 out.txt
+          (cd ast; make > ../a.log 2>&1); make qcc > mk.log 2>&1
+          cd ../..; mkdir o; cd o; cp ../chem-book/spray/jet.c .; cp ../prev/* . 2>/dev/null; cat out.txt > old.txt 2>/dev/null; touch old.txt
+          if grep -q '^S 59.9' old.txt || grep -q '^S 60 ' old.txt; then cp old.txt out.txt; else
+          qcc -O2 -fopenmp -disable-dimensions jet.c -o jet -lm > cc.log 2>&1; tail -3 cc.log
+          export OMP_NUM_THREADS=4; ./jet ${{ matrix.a }} 60 1500 > new.txt 2> err.txt; echo rc $?; tail -5 err.txt; cat old.txt new.txt > out.txt; fi
+          ls -la; grep ^S out.txt | tail -2; python3 ../chem-book/spray/stat.py out.txt; rm -f jet b.tgz *.c
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'j1-${{ matrix.n }}', path: o}
+  j2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    needs: j1
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: agri10, a: "329.3 11.34 10"}
+          - {n: cool10, a: "200.2 10.48 10"}
+          - {n: coat9, a: "137.0 9.81 9"}
+          - {n: phar9, a: "102.8 9.20 9"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {path: prev, name: 'j1-${{ matrix.n }}'}
+      - run: |
+          set +e; mkdir -p prev
+          sudo apt-get update -qq; sudo apt-get install -y -qq flex bison gawk make gcc >/dev/null 2>&1; ulimit -s unlimited
+          curl -sSL --retry 3 -o b.tgz https://basilisk.fr/basilisk/basilisk.tar.gz; tar xzf b.tgz; cd basilisk/src; export BASILISK=$PWD PATH=$PATH:$PWD; ln -sf config.gcc config
+          (cd ast; make > ../a.log 2>&1); make qcc > mk.log 2>&1
+          cd ../..; mkdir o; cd o; cp ../chem-book/spray/jet.c .; cp ../prev/* . 2>/dev/null; cat out.txt > old.txt 2>/dev/null; touch old.txt
+          if grep -q '^S 59.9' old.txt || grep -q '^S 60 ' old.txt; then cp old.txt out.txt; else
+          qcc -O2 -fopenmp -disable-dimensions jet.c -o jet -lm > cc.log 2>&1; tail -3 cc.log
+          export OMP_NUM_THREADS=4; ./jet ${{ matrix.a }} 60 1500 > new.txt 2> err.txt; echo rc $?; tail -5 err.txt; cat old.txt new.txt > out.txt; fi
+          ls -la; grep ^S out.txt | tail -2; python3 ../chem-book/spray/stat.py out.txt; rm -f jet b.tgz *.c
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'j2-${{ matrix.n }}', path: o}
+  j3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    needs: j2
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: agri10, a: "329.3 11.34 10"}
+          - {n: cool10, a: "200.2 10.48 10"}
+          - {n: coat9, a: "137.0 9.81 9"}
+          - {n: phar9, a: "102.8 9.20 9"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {path: prev, name: 'j2-${{ matrix.n }}'}
+      - run: |
+          set +e; mkdir -p prev
+          sudo apt-get update -qq; sudo apt-get install -y -qq flex bison gawk make gcc >/dev/null 2>&1; ulimit -s unlimited
+          curl -sSL --retry 3 -o b.tgz https://basilisk.fr/basilisk/basilisk.tar.gz; tar xzf b.tgz; cd basilisk/src; export BASILISK=$PWD PATH=$PATH:$PWD; ln -sf config.gcc config
+          (cd ast; make > ../a.log 2>&1); make qcc > mk.log 2>&1
+          cd ../..; mkdir o; cd o; cp ../chem-book/spray/jet.c .; cp ../prev/* . 2>/dev/null; cat out.txt > old.txt 2>/dev/null; touch old.txt
+          if grep -q '^S 59.9' old.txt || grep -q '^S 60 ' old.txt; then cp old.txt out.txt; else
+          qcc -O2 -fopenmp -disable-dimensions jet.c -o jet -lm > cc.log 2>&1; tail -3 cc.log
+          export OMP_NUM_THREADS=4; ./jet ${{ matrix.a }} 60 1500 > new.txt 2> err.txt; echo rc $?; tail -5 err.txt; cat old.txt new.txt > out.txt; fi
+          ls -la; grep ^S out.txt | tail -2; python3 ../chem-book/spray/stat.py out.txt; rm -f jet b.tgz *.c
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'j3-${{ matrix.n }}', path: o}
+  j4:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    needs: j3
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: agri10, a: "329.3 11.34 10"}
+          - {n: cool10, a: "200.2 10.48 10"}
+          - {n: coat9, a: "137.0 9.81 9"}
+          - {n: phar9, a: "102.8 9.20 9"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {path: prev, name: 'j3-${{ matrix.n }}'}
+      - run: |
+          set +e; mkdir -p prev
+          sudo apt-get update -qq; sudo apt-get install -y -qq flex bison gawk make gcc >/dev/null 2>&1; ulimit -s unlimited
+          curl -sSL --retry 3 -o b.tgz https://basilisk.fr/basilisk/basilisk.tar.gz; tar xzf b.tgz; cd basilisk/src; export BASILISK=$PWD PATH=$PATH:$PWD; ln -sf config.gcc config
+          (cd ast; make > ../a.log 2>&1); make qcc > mk.log 2>&1
+          cd ../..; mkdir o; cd o; cp ../chem-book/spray/jet.c .; cp ../prev/* . 2>/dev/null; cat out.txt > old.txt 2>/dev/null; touch old.txt
+          if grep -q '^S 59.9' old.txt || grep -q '^S 60 ' old.txt; then cp old.txt out.txt; else
+          qcc -O2 -fopenmp -disable-dimensions jet.c -o jet -lm > cc.log 2>&1; tail -3 cc.log
+          export OMP_NUM_THREADS=4; ./jet ${{ matrix.a }} 60 1500 > new.txt 2> err.txt; echo rc $?; tail -5 err.txt; cat old.txt new.txt > out.txt; fi
+          ls -la; grep ^S out.txt | tail -2; python3 ../chem-book/spray/stat.py out.txt; rm -f jet b.tgz *.c
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'j4-${{ matrix.n }}', path: o}
+  j5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    needs: j4
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: agri10, a: "329.3 11.34 10"}
+          - {n: cool10, a: "200.2 10.48 10"}
+          - {n: coat9, a: "137.0 9.81 9"}
+          - {n: phar9, a: "102.8 9.20 9"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {path: prev, name: 'j4-${{ matrix.n }}'}
+      - run: |
+          set +e; mkdir -p prev
+          sudo apt-get update -qq; sudo apt-get install -y -qq flex bison gawk make gcc >/dev/null 2>&1; ulimit -s unlimited
+          curl -sSL --retry 3 -o b.tgz https://basilisk.fr/basilisk/basilisk.tar.gz; tar xzf b.tgz; cd basilisk/src; export BASILISK=$PWD PATH=$PATH:$PWD; ln -sf config.gcc config
+          (cd ast; make > ../a.log 2>&1); make qcc > mk.log 2>&1
+          cd ../..; mkdir o; cd o; cp ../chem-book/spray/jet.c .; cp ../prev/* . 2>/dev/null; cat out.txt > old.txt 2>/dev/null; touch old.txt
+          if grep -q '^S 59.9' old.txt || grep -q '^S 60 ' old.txt; then cp old.txt out.txt; else
+          qcc -O2 -fopenmp -disable-dimensions jet.c -o jet -lm > cc.log 2>&1; tail -3 cc.log
+          export OMP_NUM_THREADS=4; ./jet ${{ matrix.a }} 60 1500 > new.txt 2> err.txt; echo rc $?; tail -5 err.txt; cat old.txt new.txt > out.txt; fi
+          ls -la; grep ^S out.txt | tail -2; python3 ../chem-book/spray/stat.py out.txt; rm -f jet b.tgz *.c
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'j5-${{ matrix.n }}', path: o}
+  j6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    needs: j5
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: agri10, a: "329.3 11.34 10"}
+          - {n: cool10, a: "200.2 10.48 10"}
+          - {n: coat9, a: "137.0 9.81 9"}
+          - {n: phar9, a: "102.8 9.20 9"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {path: prev, name: 'j5-${{ matrix.n }}'}
+      - run: |
+          set +e; mkdir -p prev
+          sudo apt-get update -qq; sudo apt-get install -y -qq flex bison gawk make gcc >/dev/null 2>&1; ulimit -s unlimited
+          curl -sSL --retry 3 -o b.tgz https://basilisk.fr/basilisk/basilisk.tar.gz; tar xzf b.tgz; cd basilisk/src; export BASILISK=$PWD PATH=$PATH:$PWD; ln -sf config.gcc config
+          (cd ast; make > ../a.log 2>&1); make qcc > mk.log 2>&1
+          cd ../..; mkdir o; cd o; cp ../chem-book/spray/jet.c .; cp ../prev/* . 2>/dev/null; cat out.txt > old.txt 2>/dev/null; touch old.txt
+          if grep -q '^S 59.9' old.txt || grep -q '^S 60 ' old.txt; then cp old.txt out.txt; else
+          qcc -O2 -fopenmp -disable-dimensions jet.c -o jet -lm > cc.log 2>&1; tail -3 cc.log
+          export OMP_NUM_THREADS=4; ./jet ${{ matrix.a }} 60 1500 > new.txt 2> err.txt; echo rc $?; tail -5 err.txt; cat old.txt new.txt > out.txt; fi
+          ls -la; grep ^S out.txt | tail -2; python3 ../chem-book/spray/stat.py out.txt; rm -f jet b.tgz *.c
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'j6-${{ matrix.n }}', path: o}

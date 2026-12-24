@@ -33,9 +33,11 @@ int main (int argc, char ** argv) {
   TOLERANCE = 1e-4; wall0 = now(); run();
 }
 event init (t = 0) {
+  if (!restore (file = "dump")) {
   refine (x < 0.6 && y < 0.8 && level < maxl);
   fraction (f, min (0.5 - y, 0.3 - x));
   foreach() u.x[] = f[];
+  }
 }
 event adapt (i++) { adapt_wavelet ({f, u}, (double[]){0.005, 0.02, 0.02}, maxl, 5); }
 event drops (t += 0.1; t <= tend) {
@@ -50,4 +52,4 @@ event drops (t += 0.1; t <= tend) {
   printf ("S %g %d %d %ld %.4g %.0f\n", t, i, n, grid->tn, dt, now() - wall0); fflush (stdout);
 }
 event iface (t += 5.; t <= tend) { char nm[80]; sprintf (nm, "if-%g.dat", t); FILE * fp = fopen (nm, "w"); output_facets (f, fp); fclose (fp); }
-event stop (i++) { if (now() - wall0 > wlim) { char nm[80]; sprintf (nm, "if-last.dat"); FILE * fp = fopen (nm, "w"); output_facets (f, fp); fclose (fp); printf ("STOP %g\n", t); return 1; } }
+event stop (i++) { if (now() - wall0 > wlim) { char nm[80]; sprintf (nm, "if-last.dat"); FILE * fp = fopen (nm, "w"); output_facets (f, fp); fclose (fp); printf ("STOP %g\n", t); fflush (stdout); dump ("dump"); return 1; } }
