@@ -1,0 +1,15 @@
+name: chem-book-jetstat
+on:
+  push:
+    branches: [chem-book-sims]
+    paths: ['.github/workflows/chem-book-jetstat.yml']
+permissions: {contents: read, actions: read}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: prev, pattern: 'j4-*', run-id: 51558903681, github-token: '${{ github.token }}'}
+      - run: for n in agri10 coat9 phar9; do echo "SAT == $n"; python3 chem-book/spray/sat.py prev/j4-$n/out.txt; done
