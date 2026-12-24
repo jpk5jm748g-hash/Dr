@@ -40,10 +40,20 @@ rows = np.concatenate(rows); cols = np.concatenate(cols)
 A = coo_matrix((np.ones(len(rows), np.int8), (rows, cols)), shape=(NS, NP)).tocsr()
 print('nnz', A.nnz, flush=True)
 
+# row generation: start from the low heights, then add violated rows until none remain
 sub = np.nonzero(hts <= HSOLVE)[0]
-print('solving on', len(sub), 'of', NS, 'hyperplanes (height <=', HSOLVE, ')', flush=True)
-As = A[sub]
-res = linprog(-np.ones(NP), A_ub=As, b_ub=np.ones(len(sub)), bounds=(0, None), method='highs')
+print('starting on', len(sub), 'of', NS, 'hyperplanes (height <=', HSOLVE, ')', flush=True)
+for rnd in range(40):
+    As = A[sub]
+    res = linprog(-np.ones(NP), A_ub=As, b_ub=np.ones(len(sub)), bounds=(0, None), method='highs')
+    load = A.dot(np.maximum(res.x, 0.0))
+    viol = np.nonzero(load > 1 + 1e-9)[0]
+    print('round', rnd, 'rows', len(sub), 'lp', -res.fun, 'violated', len(viol),
+          'max load', float(load.max()), flush=True)
+    if len(viol) == 0:
+        break
+    order = viol[np.argsort(-load[viol])][:20000]
+    sub = np.union1d(sub, order)
 print('status', res.status, 'lp value', -res.fun, flush=True)
 
 # ---- exact certificate -------------------------------------------------
