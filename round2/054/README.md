@@ -15,7 +15,7 @@ Compiled with `-ffp-contract=off` so the compiler cannot fuse operations behind 
 Neighbouring shards use the bit-identical endpoint, and `mk()` widens every box outward, so the union covers [1, 6].
 
 **Runtime.** 1.0 mW: about 1 min total on one core. 1.05 mW: about 1 min per hard shard (K = 16) locally.
-1.06 / 1.07 mW: unknown; each shard has a 330-min internal deadline (it then stops and reports
+1.06 / 1.07 mW: unknown; each shard has a 9-min internal deadline (it then stops and reports
 "TIMEOUT: NOT certified" with the certified volume fraction).
 
 **Acceptance.** Shard: `result.json` has `"certified": true` (every leaf box has a strictly positive outward lower

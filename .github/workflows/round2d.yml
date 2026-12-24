@@ -1,5 +1,5 @@
 name: round2d-certificates
-# Part 4 of the round-2 certifications: 117, A24, A26, 032.  Every job does ~10 min of work (timeout-minutes: 20);
+# Part 4 of the round-2 certifications: 117, A24, A26, 032.  Every job does ~10 min of work (timeout-minutes: 12);
 # each run handles ONE item and ONE round (<= 256 matrix jobs); a round's merge job dispatches the next round with the
 # previous run id (117 and 032).  A push (or item = all) launches round 1 of every item.  See round2/<ID>/README.md.
 on:
@@ -49,7 +49,7 @@ jobs:
   p117:
     if: github.event_name == 'workflow_dispatch' && inputs.item == '117'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
     steps:
@@ -69,7 +69,7 @@ jobs:
     needs: p117
     if: ${{ !cancelled() && needs.p117.result == 'success' && needs.p117.outputs.matrix != '[]' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
@@ -88,7 +88,7 @@ jobs:
     needs: [p117, s117]
     if: ${{ !cancelled() && needs.p117.result == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -118,7 +118,7 @@ jobs:
   s26:
     if: github.event_name == 'workflow_dispatch' && inputs.item == 'A26'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
@@ -139,7 +139,7 @@ jobs:
     needs: s26
     if: ${{ !cancelled() && inputs.item == 'A26' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -153,7 +153,7 @@ jobs:
   s24:
     if: github.event_name == 'workflow_dispatch' && inputs.item == 'A24'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
@@ -170,7 +170,7 @@ jobs:
     needs: s24
     if: ${{ !cancelled() && inputs.item == 'A24' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -187,7 +187,7 @@ jobs:
   p032:
     if: github.event_name == 'workflow_dispatch' && inputs.item == '032'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
     steps:
@@ -215,7 +215,7 @@ jobs:
     needs: p032
     if: ${{ !cancelled() && needs.p032.result == 'success' && needs.p032.outputs.matrix != '[]' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     strategy:
       fail-fast: false
       max-parallel: 16        # 64 jobs of about 5 min: one round takes about 20 min
@@ -244,7 +244,7 @@ jobs:
     needs: [p032, s032]
     if: ${{ !cancelled() && needs.p032.result == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -274,7 +274,7 @@ jobs:
   f032:
     if: github.event_name == 'workflow_dispatch' && inputs.item == '032-merge'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

@@ -59,7 +59,7 @@ jobs:
   p005:
     if: github.event_name == 'workflow_dispatch' && inputs.item == '005'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
     steps:
@@ -89,7 +89,7 @@ jobs:
     needs: p005
     if: ${{ !cancelled() && needs.p005.result == 'success' && needs.p005.outputs.matrix != '[]' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
@@ -111,7 +111,7 @@ jobs:
     needs: [p005, s005]
     if: ${{ !cancelled() && needs.p005.result == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -148,7 +148,7 @@ jobs:
   p056:
     if: github.event_name == 'workflow_dispatch' && inputs.item == '056'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
     env: {NBINS: "4", R7STEPS: "40", TARGET: "0.20", PER_SHARD: "2"}
@@ -172,7 +172,7 @@ jobs:
     needs: p056
     if: ${{ !cancelled() && needs.p056.result == 'success' && needs.p056.outputs.matrix != '[]' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
@@ -196,7 +196,7 @@ jobs:
     needs: [p056, s056]
     if: ${{ !cancelled() && needs.p056.result == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     env: {NBINS: "4", R7STEPS: "40", TARGET: "0.20"}
     steps:
       - uses: actions/checkout@v4
@@ -232,7 +232,7 @@ jobs:
   p408:
     if: github.event_name == 'workflow_dispatch' && inputs.item == '408'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
     env: {GOAL: "6.5", INIT_LEVEL: "2"}
@@ -256,7 +256,7 @@ jobs:
     needs: p408
     if: ${{ !cancelled() && needs.p408.result == 'success' && needs.p408.outputs.matrix != '[]' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
@@ -277,7 +277,7 @@ jobs:
     needs: [p408, s408]
     if: ${{ !cancelled() && needs.p408.result == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     env: {GOAL: "6.5"}
     steps:
       - uses: actions/checkout@v4
@@ -322,7 +322,7 @@ jobs:
     needs: p156
     if: ${{ !cancelled() && needs.p156.result == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
@@ -342,7 +342,7 @@ jobs:
     needs: s156
     if: ${{ !cancelled() && needs.s156.result != 'skipped' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
@@ -377,7 +377,7 @@ jobs:
   c051:
     if: github.event_name == 'workflow_dispatch' && inputs.item == '051'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     strategy:
       fail-fast: false
       max-parallel: 6
@@ -425,7 +425,7 @@ jobs:
     needs: c051
     if: ${{ !cancelled() && inputs.item == '051' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     strategy: {fail-fast: false, max-parallel: 6, matrix: {res: [24, 32, 44, 56, 64, 80], link: [2]}}
     defaults: {run: {shell: "bash -el {0}"}}
     steps:
@@ -468,7 +468,7 @@ jobs:
     needs: c051_2
     if: ${{ !cancelled() && inputs.item == '051' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     strategy: {fail-fast: false, max-parallel: 6, matrix: {res: [24, 32, 44, 56, 64, 80], link: [3]}}
     defaults: {run: {shell: "bash -el {0}"}}
     steps:
@@ -511,7 +511,7 @@ jobs:
     needs: c051_3
     if: ${{ !cancelled() && inputs.item == '051' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     strategy: {fail-fast: false, max-parallel: 6, matrix: {res: [24, 32, 44, 56, 64, 80], link: [4]}}
     defaults: {run: {shell: "bash -el {0}"}}
     steps:
@@ -554,7 +554,7 @@ jobs:
     needs: c051_4
     if: ${{ !cancelled() && inputs.item == '051' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     strategy: {fail-fast: false, max-parallel: 6, matrix: {res: [24, 32, 44, 56, 64, 80], link: [5]}}
     defaults: {run: {shell: "bash -el {0}"}}
     steps:
@@ -597,7 +597,7 @@ jobs:
     needs: c051_5
     if: ${{ !cancelled() && inputs.item == '051' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     strategy: {fail-fast: false, max-parallel: 6, matrix: {res: [24, 32, 44, 56, 64, 80], link: [6]}}
     defaults: {run: {shell: "bash -el {0}"}}
     steps:
@@ -640,7 +640,7 @@ jobs:
     needs: c051_6
     if: ${{ !cancelled() && inputs.item == '051' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     strategy: {fail-fast: false, max-parallel: 6, matrix: {res: [24, 32, 44, 56, 64, 80], link: [7]}}
     defaults: {run: {shell: "bash -el {0}"}}
     steps:
@@ -683,7 +683,7 @@ jobs:
     needs: c051_7
     if: ${{ !cancelled() && inputs.item == '051' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     strategy: {fail-fast: false, max-parallel: 6, matrix: {res: [24, 32, 44, 56, 64, 80], link: [8]}}
     defaults: {run: {shell: "bash -el {0}"}}
     steps:
@@ -740,7 +740,7 @@ jobs:
   c103:
     if: github.event_name == 'workflow_dispatch' && inputs.item == '103'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
@@ -764,7 +764,7 @@ jobs:
   c103f:
     if: github.event_name == 'workflow_dispatch' && inputs.item == '103'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     strategy: {fail-fast: false, matrix: {ring: [0, 1], pol: [y, z], link: [1]}}
     steps:
       - uses: actions/checkout@v4
@@ -779,7 +779,7 @@ jobs:
           if [ -f ck103/done ]; then echo "already finished"; echo "new=no" >> "$GITHUB_OUTPUT"; exit 0; fi
           gcc -O3 -march=native -fopenmp -DSINGLE -o fdtd103 round2/103/fdtd103.c -lm
           set +e
-          SRC_SD=0.24 SIG_MAX=24 ./fdtd103 0.025 ${{ matrix.ring }} ${{ matrix.pol }} 840 ck103/state.bin out/o103_0.025_${{ matrix.ring }}_${{ matrix.pol }}_0.24_24.json 0; rc=$?
+          SRC_SD=0.24 SIG_MAX=24 ./fdtd103 0.025 ${{ matrix.ring }} ${{ matrix.pol }} 540 ck103/state.bin out/o103_0.025_${{ matrix.ring }}_${{ matrix.pol }}_0.24_24.json 0; rc=$?
           if [ $rc -eq 0 ]; then touch ck103/done; cp out/*.json ck103/; echo "new=yes" >> "$GITHUB_OUTPUT"; else echo "new=no" >> "$GITHUB_OUTPUT"; fi
           [ $rc -eq 0 ] || [ $rc -eq 3 ]
       - uses: actions/cache/save@v4
@@ -795,7 +795,7 @@ jobs:
     needs: c103f
     if: ${{ !cancelled() && inputs.item == '103' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     strategy: {fail-fast: false, matrix: {ring: [0, 1], pol: [y, z], link: [2]}}
     steps:
       - uses: actions/checkout@v4
@@ -810,7 +810,7 @@ jobs:
           if [ -f ck103/done ]; then echo "already finished"; echo "new=no" >> "$GITHUB_OUTPUT"; exit 0; fi
           gcc -O3 -march=native -fopenmp -DSINGLE -o fdtd103 round2/103/fdtd103.c -lm
           set +e
-          SRC_SD=0.24 SIG_MAX=24 ./fdtd103 0.025 ${{ matrix.ring }} ${{ matrix.pol }} 840 ck103/state.bin out/o103_0.025_${{ matrix.ring }}_${{ matrix.pol }}_0.24_24.json 0; rc=$?
+          SRC_SD=0.24 SIG_MAX=24 ./fdtd103 0.025 ${{ matrix.ring }} ${{ matrix.pol }} 540 ck103/state.bin out/o103_0.025_${{ matrix.ring }}_${{ matrix.pol }}_0.24_24.json 0; rc=$?
           if [ $rc -eq 0 ]; then touch ck103/done; cp out/*.json ck103/; echo "new=yes" >> "$GITHUB_OUTPUT"; else echo "new=no" >> "$GITHUB_OUTPUT"; fi
           [ $rc -eq 0 ] || [ $rc -eq 3 ]
       - uses: actions/cache/save@v4
@@ -826,7 +826,7 @@ jobs:
     needs: c103f_2
     if: ${{ !cancelled() && inputs.item == '103' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     strategy: {fail-fast: false, matrix: {ring: [0, 1], pol: [y, z], link: [3]}}
     steps:
       - uses: actions/checkout@v4
@@ -841,7 +841,7 @@ jobs:
           if [ -f ck103/done ]; then echo "already finished"; echo "new=no" >> "$GITHUB_OUTPUT"; exit 0; fi
           gcc -O3 -march=native -fopenmp -DSINGLE -o fdtd103 round2/103/fdtd103.c -lm
           set +e
-          SRC_SD=0.24 SIG_MAX=24 ./fdtd103 0.025 ${{ matrix.ring }} ${{ matrix.pol }} 840 ck103/state.bin out/o103_0.025_${{ matrix.ring }}_${{ matrix.pol }}_0.24_24.json 0; rc=$?
+          SRC_SD=0.24 SIG_MAX=24 ./fdtd103 0.025 ${{ matrix.ring }} ${{ matrix.pol }} 540 ck103/state.bin out/o103_0.025_${{ matrix.ring }}_${{ matrix.pol }}_0.24_24.json 0; rc=$?
           if [ $rc -eq 0 ]; then touch ck103/done; cp out/*.json ck103/; echo "new=yes" >> "$GITHUB_OUTPUT"; else echo "new=no" >> "$GITHUB_OUTPUT"; fi
           [ $rc -eq 0 ] || [ $rc -eq 3 ]
       - uses: actions/cache/save@v4
@@ -857,7 +857,7 @@ jobs:
     needs: c103f_3
     if: ${{ !cancelled() && inputs.item == '103' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     strategy: {fail-fast: false, matrix: {ring: [0, 1], pol: [y, z], link: [4]}}
     steps:
       - uses: actions/checkout@v4
@@ -872,7 +872,7 @@ jobs:
           if [ -f ck103/done ]; then echo "already finished"; echo "new=no" >> "$GITHUB_OUTPUT"; exit 0; fi
           gcc -O3 -march=native -fopenmp -DSINGLE -o fdtd103 round2/103/fdtd103.c -lm
           set +e
-          SRC_SD=0.24 SIG_MAX=24 ./fdtd103 0.025 ${{ matrix.ring }} ${{ matrix.pol }} 840 ck103/state.bin out/o103_0.025_${{ matrix.ring }}_${{ matrix.pol }}_0.24_24.json 0; rc=$?
+          SRC_SD=0.24 SIG_MAX=24 ./fdtd103 0.025 ${{ matrix.ring }} ${{ matrix.pol }} 540 ck103/state.bin out/o103_0.025_${{ matrix.ring }}_${{ matrix.pol }}_0.24_24.json 0; rc=$?
           if [ $rc -eq 0 ]; then touch ck103/done; cp out/*.json ck103/; echo "new=yes" >> "$GITHUB_OUTPUT"; else echo "new=no" >> "$GITHUB_OUTPUT"; fi
           [ $rc -eq 0 ] || [ $rc -eq 3 ]
       - uses: actions/cache/save@v4
@@ -902,7 +902,7 @@ jobs:
   s334:
     if: github.event_name == 'workflow_dispatch' && inputs.item == '334'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     strategy: {fail-fast: false, matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}}
     steps:
       - uses: actions/checkout@v4
@@ -934,7 +934,7 @@ jobs:
   c451:
     if: github.event_name == 'workflow_dispatch' && inputs.item == '451'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
@@ -979,7 +979,7 @@ jobs:
   s470:
     if: github.event_name == 'workflow_dispatch' && inputs.item == '470'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:

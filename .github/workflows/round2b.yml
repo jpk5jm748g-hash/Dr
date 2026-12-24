@@ -19,7 +19,7 @@ jobs:
   # ------------------------------------------------ 179: analytic pencil vs rational polygon, 16 shards x 12 base segments
   c179:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
@@ -52,7 +52,7 @@ jobs:
     needs: c179
     if: always()
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
