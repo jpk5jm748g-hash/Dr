@@ -66,3 +66,4 @@ for _ in range(500):
         y=s[0]**b*(B*np.prod(s[1:]**eta))**(1-b);n_=np.r_[(1-de)*s[0]+sg*y,(1-d)*s[1:]+r*y];q=n_.sum()/s.sum();s=n_
     top=max(top,q-1)
 print('sum below one: largest growth left after 6000 years in 500 economies %.2e'%top)
+# inputs: Bank of Korea, 2024 extension table, 380 sectors and their sum to 33
