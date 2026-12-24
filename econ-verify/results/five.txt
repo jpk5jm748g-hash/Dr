@@ -1,0 +1,7 @@
+insurers: 3000 populations, 0 violations
+tax reforms: 20000 economies, 0 violations; proportional cuts with a loss of the treasury 0
+holdouts: n up to 30, 0 violations; with 10 owners the builder keeps 0.000977
+dismissals: 1000000 jobs, wrong ends 0
+   free end instead: jobs worth keeping that are ended 0.294 of all
+data: 3000 value functions, 0 violations; share for a=0.1, n=1000: 0.10005
+runner ubuntu-latest

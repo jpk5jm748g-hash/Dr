@@ -20,9 +20,6 @@ eps 0.10: value added 0.8362 to 1.1935 of the central value (bound by rounds 0.8
    independent errors: relative sd 0.00834, first order 0.00819, bound R*sqrt(w) 0.02254; demand 99 percent range 393.0 to 408.8
 long-run growth by (64.1): kappa .10 0.1143  .105 0.1201  .13 0.1497  .17 0.1978 ; .10 with own growth of 0.6 percent 0.1209
 votes: 10439 cases where the condition holds, 9561 where it fails, 0 violations
-Traceback (most recent call last):
-  File "/home/runner/work/Dr/Dr/econ-verify/table_errors/errors.py", line 48, in <module>
-    k=rng.integers(1,6);b=rng.uniform(.2,.6);eta=rng.dirichlet(np.ones(k));B=rng.uniform(.3,3);de=rng.uniform(.03,.3);d=rng.uniform(.03,.3,k);sg=rng.uniform(.1,.4);r=rng.uniform(.002,.1,k)
-      ^^^
-NameError: name 'rng' is not defined
+policy alone: 2000 random economies, largest distance between predicted and simulated growth 1.35e-06, wrong answers to "at least 12 percent" 0
+sum below one: largest growth left after 6000 years in 500 economies 2.03e-12
 runner ubuntu-latest
