@@ -1,0 +1,33 @@
+name: math-r3-hadamard-profiles
+on:
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: 'anneal seconds per job'
+        default: '900'
+      free_allowance_confirmed:
+        description: 'Confirm use of free Actions allowance'
+        type: boolean
+        required: true
+jobs:
+  anneal:
+    if: ${{ inputs.free_allowance_confirmed }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,
+                  22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42]
+    steps:
+      - uses: actions/checkout@v4
+      - run: gcc -O3 -march=native -o h26 research/mathematics-r3/hadamard2676.c -lm
+      - name: anneal inside the fixed row-sum class
+        run: ./h26 ${{ matrix.profile }}1 ${{ inputs.seconds }} 0 ${{ matrix.profile }} | tee out-p${{ matrix.profile }}.txt
+      - run: sha256sum out-p${{ matrix.profile }}.txt > SHA256SUMS-p${{ matrix.profile }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hadamard-profile-${{ matrix.profile }}
+          path: |
+            out-p${{ matrix.profile }}.txt
+            SHA256SUMS-p${{ matrix.profile }}
