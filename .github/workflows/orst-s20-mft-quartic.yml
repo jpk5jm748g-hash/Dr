@@ -1,0 +1,31 @@
+name: ORST S20 MFT quartic certificate e in [160,230]
+on:
+  push:
+    branches: [orst-s20-closing-20261225]
+    paths: ['research/orst/mft_*.py','.github/workflows/orst-s20-mft-quartic.yml']
+permissions:
+  contents: read
+jobs:
+  cert:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [[1600,1700],[1700,1800],[1800,1900],[1900,2000],[2000,2100],[2100,2200],[2200,2300]]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact rational certificate
+        run: |
+          set -euo pipefail
+          mkdir -p ev && cd ev
+          printf '%s\n%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > provenance.txt
+          python3 ../research/orst/mft_loss_160.py | tee loss.log
+          python3 ../research/orst/mft_quartic_160.py ${{ matrix.shard[0] }} ${{ matrix.shard[1] }} | tee cert.log
+          sha256sum * > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orst-s20-mft-${{ matrix.shard[0] }}
+          path: ev/
+          retention-days: 400
