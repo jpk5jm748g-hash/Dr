@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       item:
-        description: "all | 117 | A24 | A26 | 032"
+        description: "all | 117 | A24 | A26 | 032 | 032-merge (fold the finished shards of prev_run, no new computation)"
         default: "all"
       round:
         description: "round number (117, 032)"
@@ -29,7 +29,7 @@ env:
   PYTHONUNBUFFERED: "1"
   CFLAGS_CERT: "-O3 -march=native -ffp-contract=off"
   MAXROUND_117: "4"
-  MAXROUND_032: "8"
+  MAXROUND_032: "1"        # short version: one round
 
 jobs:
   launch:
@@ -218,7 +218,7 @@ jobs:
     timeout-minutes: 20
     strategy:
       fail-fast: false
-      max-parallel: 6         # leave the other 14 of the 20 account-wide slots to the other workflows
+      max-parallel: 16        # 64 jobs of about 5 min: one round takes about 20 min
       matrix:
         shards: ${{ fromJSON(needs.p032.outputs.matrix) }}
     steps:
@@ -226,11 +226,11 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: work032, path: state}
       - run: gcc -O2 -march=native -o enum032 round2/032/enum032.c
-      - name: 4 shards in parallel - prefixes (8 min), then exact makespans of the open multisets (6.4 min)
+      - name: 4 shards in parallel - short version - prefixes (2.5 min), then open multisets (1.7 min)
         run: |
           mkdir -p out tmp; bad=0; declare -A pid
           for k in ${{ matrix.shards }}; do
-            bash round2/032/shard032.sh ./enum032 state/in032.txt state $k X 480 384 2000000 tmp/s$k > tmp/$k.log 2>&1 & pid[$k]=$!
+            bash round2/032/shard032.sh ./enum032 state/in032.txt state $k X 150 100 2000000 tmp/s$k > tmp/$k.log 2>&1 & pid[$k]=$!
           done
           for k in ${{ matrix.shards }}; do          # only a completed shard is handed to the merge
             if wait ${pid[$k]}; then mv tmp/s$k out/s$k; else echo "shard $k FAILED"; bad=1; fi
@@ -269,3 +269,27 @@ jobs:
         run: gh workflow run round2d.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f item=032 -f round=$(( ${{ inputs.round }} + 1 )) -f prev_run=${{ github.run_id }}
       - name: verdict (red only if this is the last round and it is not certified)
         run: '[ "${{ steps.dec.outputs.rc }}" = "0" ] || [ "${{ steps.dec.outputs.next }}" = "yes" ]'
+
+  # 032-merge: fold the shards that finished in prev_run (whatever its final state) and stop
+  f032:
+    if: github.event_name == 'workflow_dispatch' && inputs.item == '032-merge'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: work032, path: state, run-id: "${{ inputs.prev_run }}", github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "s032-r${{ inputs.round }}-*", path: results, run-id: "${{ inputs.prev_run }}", github-token: "${{ github.token }}"}
+      - name: keep only shards whose job succeeded, merge, final state
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/${{ inputs.prev_run }}/jobs?per_page=100" --jq '.jobs[]|select(.conclusion=="success")|.name' | sed -n 's/^s032 (\([0-9]*\))$/\1/p' | sort -n > ok.txt
+          for d in results/s032-r*; do k=${d##*-}; grep -qx "$k" ok.txt || { echo "dropped unfinished shard $k"; rm -rf "$d"; }; done
+          echo "shards of round ${{ inputs.round }} merged: $(ls results | wc -l) of $(cat state/nsh.txt)" | tee final_032.log
+          python3 round2/032/plan032.py merge state results state/in032.txt 256 round2/032/author | grep -v '^MATRIX' | tail -4 | tee -a final_032.log
+          (python3 round2/032/plan032.py final state state/in032.txt || true) | tee -a final_032.log
+      - uses: actions/upload-artifact@v4
+        with: {name: state032, path: state/, retention-days: 30}
+      - uses: actions/upload-artifact@v4
+        with: {name: cert-032-short, path: "final_032.log\nstate/final032.json", retention-days: 90}
