@@ -1,9 +1,9 @@
-spectral radius 0.4515  sum of final demand 18.9  value added nan  negative entries down to -0.00118 set to 0
-mean number of rounds R = nan   check of the weights nan   largest share w = nan  sqrt nan
-needed demand for +12 percent: nan
 Traceback (most recent call last):
-  File "/home/runner/work/Dr/Dr/econ-verify/table_errors/errors.py", line 16, in <module>
-    assert J<=lo<=V<=hi
-           ^^^^^^^^^^^^
-AssertionError
+  File "/home/runner/work/Dr/Dr/econ-verify/table_errors/errors.py", line 26, in <module>
+    A33=np.loadtxt('Ad_2024.csv',delimiter=',');f33,v33=np.loadtxt('fd_va_2024.csv',delimiter=',',skiprows=1).T;z=np.load('io2024_380.npz')
+                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py", line 451, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'io2024_380.npz'
 runner ubuntu-latest
