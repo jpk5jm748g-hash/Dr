@@ -1,0 +1,18 @@
+A 400 economies; surplus beyond Delta in the worst one, largest 0.0e+00 ; with flexible tastes on average 77.14 ; losers under frozen prices 0
+B supply slope 2 price 3.0 q [6. 6.] cs [5. 5. 4.] profit 18.0
+B supply slope 3 price 2.5 q [7.5 7.5] cs [7.25 7.25 6.25] profit 14.75
+  Delta 2.0 per head 0.6666666666666666   surplus with known tastes 3.5 per head 1.1666666666666667
+C baseline equilibria [(0.5, 1.4602, 1.7783), (1.0, 1.6467, 1.6467), (2.0, 1.7783, 1.4602)]
+  after half a percent more of both goods [(0.6583, -0.09, 0.0981), (1.0, 0.0139, 0.0139), (1.5191, 0.0981, -0.09)]
+  frozen prices: gains 0.0139 0.0139 resources x 2.785548134110686 of 2.785548134110686  y 2.785548134110686 of 2.785548134110686
+D sigma 0.6 x 0.100 national 1.0000  plain lottery: mean error -1.3690 worst 1.5333   corrected: mean -0.06686 worst 0.07448
+D sigma 0.6 x 0.010 national 1.0000  plain lottery: mean error -1.3518 worst 1.5575   corrected: mean -0.00675 worst 0.00776
+D sigma 0.6 x 0.001 national 1.0000  plain lottery: mean error -1.3729 worst 1.5291   corrected: mean -0.00069 worst 0.00076
+D sigma 1.5 x 0.100 national 1.0000  plain lottery: mean error -0.4685 worst 0.6666   corrected: mean -0.02214 worst 0.03150
+D sigma 1.5 x 0.010 national 1.0000  plain lottery: mean error -0.4845 worst 0.6783   corrected: mean -0.00241 worst 0.00337
+D sigma 1.5 x 0.001 national 1.0000  plain lottery: mean error -0.5072 worst 0.6606   corrected: mean -0.00025 worst 0.00033
+D sigma 4.0 x 0.100 national 1.0000  plain lottery: mean error -0.1691 worst 0.2587   corrected: mean -0.00792 worst 0.01211
+D sigma 4.0 x 0.010 national 1.0000  plain lottery: mean error -0.1724 worst 0.2292   corrected: mean -0.00086 worst 0.00114
+D sigma 4.0 x 0.001 national 1.0000  plain lottery: mean error -0.1920 worst 0.2642   corrected: mean -0.00010 worst 0.00013
+E largest difference in observed outcomes 1.4e-14
+exit 0

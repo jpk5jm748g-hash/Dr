@@ -1,0 +1,9 @@
+ok 5.2 5.3 6.5 6.6 6.7 | best replies, 2,000-point grids and joint maximization | 120 markets, quantity error 6.7e-16, no better point on any grid | 3.1 s
+ok 5.4 6.17 11.6 20.5* | permutations against dividends, core tests by enumeration | 200 games, max error 8.4e-15 | 0.0 s
+ok 5.5 5.6 | payoff streams summed term by term | 4000 parameter sets, no disagreement | 3.8 s
+ok 6.1 6.3 6.2 | clearing by bisection, budget-constrained demand by projected search | 300 markets, price error 4.9e-15; all 13824 interval cases agree | 1.1 s
+ok 6.4 | exact three-household economy with free transfers | 6,601 cost and capacity pairs, exact baseline utilities | 4.8 s
+ok 6.12 24.6 24.4 | LP over all truthful random rules on type grids | best random rule on grids of 6: 0.1389 (posted price 0.1389), 8: 0.1367 (posted price 0.1367), 11: 0.1352 (posted price 0.1352); minimax ratios equal 1/k | 0.0 s
+ok 6.13 6.14 | greatest fixed point over all 50 states | 39 safe states (14 old, 25 clean) after 6 rounds | 0.0 s
+ok 6.15 6.9 | random monotone utilities; veto game enumerated | 2000 draws | 0.1 s
+exit 0

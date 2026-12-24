@@ -1,0 +1,12 @@
+ok 7.1 7.2 7.6 7.7 7.11 7.12 7.13 7.16 7.18 18.1 18.6 | ledger replayed payment by payment in rational arithmetic | 300 random ledgers with exact turnover, 9 rounds of the six-agent economy, 3000 input paths | 0.1 s
+ok 7.3 7.4 7.9 7.10 7.14 | LP unboundedness, long dynamic programs and enumeration of simple cycles | 103 unbounded and 1006 bounded networks; growth rate of the best 240-tick walk equals the best cycle ratio | 3.9 s
+ok 7.5 7.17 | direct recursion | 2000 parameter sets | 0.1 s
+ok 7.8 | search over all orders of unit payments | 447 connected flows executed, 53 disconnected ones impossible | 0.0 s
+ok 7.15 | partial sums and a Hölder test on 40,000 pairs per exponent | four exponents within the bound; variation grows by 9.210 per factor 100 (2 ln 100 = 9.210) | 0.1 s
+ok 8.18 | numerical integration of the minimum | 60 phase triples, max error 3.8e-11 | 0.4 s
+ok 9.1 9.2 9.4 | LP for the common expansion; sampled boxes | 300 economies, max error 6.4e-15 | 1.7 s
+ok 10.1 10.2 10.4 10.5 | least squares on finite profile grids | 60 random welfare tables, max error 3.8e-15 | 0.0 s
+ok 10.6 | all actions and all opposing profiles on finite metric spaces | 300 games, target strictly dominant everywhere, budgets balance | 0.4 s
+ok 10.8 10.9 | LP over Bayesian mechanisms and exact quadrature of the payment rule | grid 8: 0.1531, grid 16: 0.1481, grid 24: 0.1459 (continuum 9/64 = 0.1406); price inside [c, b] at all 1891 trading grid pairs | 0.1 s
+ok 10.11 10.12 10.13 10.14 | duality on random programs; Fourier multipliers; finite-difference diffusion | 60 resource programs; 20 potentials with the gap above the stated bound | 9.8 s
+exit 0

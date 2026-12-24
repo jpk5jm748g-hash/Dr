@@ -1,0 +1,5 @@
+68.32 cases 437400 violations 0
+68.33 games 3000 equilibria 3985 violations 0
+68.34 countries 2000 violations 0
+68.9 forgetful decisions 100000 violations 0
+no violation

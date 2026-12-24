@@ -1,0 +1,28 @@
+seed 5
+68.1 identity: 361379 cases, 0 violations
+68.1 mean: 1944323 cases, 0 violations
+68.10(i) identity: 3522867 cases, 0 violations
+68.10(ii) existence: 31323 cases, 0 violations
+68.10(ii) order in the books: 120007 cases, 0 violations
+68.10(iii) loss equals the price of not seeing: 67672 cases, 0 violations
+68.11 prices keep the ledger: 869062 cases, 0 violations
+68.12(iii) wrong prices: 178612 cases, 0 violations
+68.13 compensation through links: 248115 cases, 0 violations
+68.15 wrong values: 48592 cases, 0 violations
+68.19 certain claims: 361379 cases, 0 violations
+68.3 an equilibrium exists: 48592 cases, 0 violations
+68.3(i) balance: 361379 cases, 0 violations
+68.3(ii) claims: 1944323 cases, 0 violations
+68.3(iii) equilibrium is best: 275758 cases, 0 violations
+68.31 no group leaves: 3229510 cases, 0 violations
+68.31(ii) shares: 869062 cases, 0 violations
+68.8 two forces, on the path: 631938 cases, 0 violations
+68.8 two forces, total: 347686 cases, 0 violations
+68.9 three forces: 280300 cases, 0 violations
+CONTROL compensation, limits not from links: 83228 cases, 2463 violations
+CONTROL order, chance not known: 28654 cases, 25280 violations
+CONTROL three forces without the price of not seeing: 280300 cases, 269 violations
+CONTROL two forces with factor 1 for tau: 631938 cases, 8 violations
+CONTROL two forces, off the path: 981504 cases, 144286 violations
+What a levy can pay: at least one half: 241204 cases, 0 violations
+TOTAL violations of theorems 0

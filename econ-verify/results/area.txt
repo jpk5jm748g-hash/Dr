@@ -1,0 +1,5 @@
+area fees: price less marginal cost, largest 0.0010 (grid step .001); seller at least as well off as a monopolist, smallest gain 2.4e-01; markets with a losing customer 0; share that accepts when tastes differ 0.42
+Korea: share of knowledge that stays 0.0: evidence for 0.11 against 0 by the factor 2.18 (nation alone 2.18); chance needed after the record 0.083, before it 0.040
+Korea: share of knowledge that stays 0.5: evidence for 0.11 against 0 by the factor 0.74 (nation alone 2.18); chance needed after the record 0.083, before it 0.110
+Korea: share of knowledge that stays 1.0: evidence for 0.11 against 0 by the factor 0.09 (nation alone 2.18); chance needed after the record 0.033, before it 0.275
+exit 0

@@ -1,0 +1,5 @@
+last year's trades cost the same net amount on 4000 arbitrary price paths, largest difference 2.1e-14
+different beliefs: bound violated 0 ; loss relative to the bound at most 1.000000
+single seller, accumulated records: value of price 2 50.000000, formula 50.000000, best of 4000 other paths minus it -2.2e-11; optimizer from 2.7: value 49.999635, effective price 1.9906 to 2.0040
+fund after settlement at present value: assets minus value of all later payments, largest 1.2e-10
+exit 0

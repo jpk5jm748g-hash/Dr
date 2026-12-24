@@ -1,0 +1,4 @@
+economies used 1105
+effective price minus competitive price 2.7e-14; excess demand 2.1e-13; best deviation of a buyer 3.6e-15
+mean flow from any year on minus the flow of the year before: persons -3.6e-15, firms 8.5e-05 (smallest)
+exit 0

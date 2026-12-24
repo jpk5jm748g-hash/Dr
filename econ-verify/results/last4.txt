@@ -1,0 +1,18 @@
+cartel, demand p^-2, cost 1 discount 0.5 : price less marginal cost: monopoly 1.000, years 1,3,5,10,200: [0.365 0.15  0.067 0.01  0.   ]
+cartel, demand p^-2, cost 1 discount 0.8 : price less marginal cost: monopoly 1.000, years 1,3,5,10,200: [0.495 0.257 0.142 0.036 0.   ]
+cartel, demand exp(-p), cost .3 discount 0.5 : price less marginal cost: monopoly 1.000, years 1,3,5,10,200: [0.546 0.239 0.11  0.016 0.   ]
+cartel, demand exp(-p), cost .3 discount 0.8 : price less marginal cost: monopoly 1.000, years 1,3,5,10,200: [0.586 0.327 0.188 0.05  0.   ]
+cartel, linear, rising cost discount 0.5 : price less marginal cost: monopoly 1.000, years 1,3,5,10,200: [ 0.4    0.121  0.041  0.002 -0.   ]
+cartel, linear, rising cost discount 0.8 : price less marginal cost: monopoly 1.000, years 1,3,5,10,200: [ 0.55   0.242  0.107  0.013 -0.   ]
+successor: profit from the old trades after all payments minus the old profit, smallest 1.0e-04 ; surcharge at 3 percent failures: all lost 0.720, a tenth lost 0.072
+auction of hours, 2 bidders: best offer 0.684, fund receives 0.470, shortfall 0.214
+auction of hours, 5 bidders: best offer 0.813, fund receives 0.664, shortfall 0.150
+auction of hours, 10 bidders: best offer 0.896, fund receives 0.784, shortfall 0.113
+auction of hours, 30 bidders: best offer 0.979, fund receives 0.934, shortfall 0.045
+trial: cost factor 1.0, chance to find it 0.8, effect 0.110: gain of doubling research for good 2.41 years of output, cost if useless 0.83, trial 0.0025; worth it if that effect has a chance of at least 2.3%
+trial: cost factor 1.0, chance to find it 0.3, effect 0.110: gain of doubling research for good 2.41 years of output, cost if useless 0.83, trial 0.0025; worth it if that effect has a chance of at least 5.8%
+trial: cost factor 1.3, chance to find it 0.8, effect 0.110: gain of doubling research for good 2.16 years of output, cost if useless 1.08, trial 0.0032; worth it if that effect has a chance of at least 3.3%
+trial: cost factor 1.3, chance to find it 0.3, effect 0.110: gain of doubling research for good 2.16 years of output, cost if useless 1.08, trial 0.0032; worth it if that effect has a chance of at least 8.3%
+trial: cost factor 2.0, chance to find it 0.8, effect 0.110: gain of doubling research for good 1.58 years of output, cost if useless 1.66, trial 0.0049; worth it if that effect has a chance of at least 6.6%
+trial: cost factor 2.0, chance to find it 0.3, effect 0.110: gain of doubling research for good 1.58 years of output, cost if useless 1.66, trial 0.0049; worth it if that effect has a chance of at least 16.0%
+exit 0

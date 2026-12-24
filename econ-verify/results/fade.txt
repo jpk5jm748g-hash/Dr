@@ -1,0 +1,15 @@
+price lemma: 60000 paths, identity error 3.4e-14; 22938 with a value of at least zero: price less marginal cost never below 1.8e-02 (below the efficient quantity), never above -3.1e-02 (above it)
+discount 0.50: factor a year without memory 0.5858, slowest geometric path held up by fear of it 0.7586, half gone after 2.5 years; sum of v 0.59 <= bound 2.0
+discount 0.80: factor a year without memory 0.6910, slowest geometric path held up by fear of it 0.9406, half gone after 11.3 years; sum of v 2.17 <= bound 12.5
+discount 0.90: factor a year without memory 0.7597, slowest geometric path held up by fear of it 0.9807, half gone after 35.5 years; sum of v 6.53 <= bound 50.0
+discount 0.96: factor a year without memory 0.8333, slowest geometric path held up by fear of it 0.9955, half gone after 153.2 years; sum of v 27.76 <= bound 312.5
+discount 0.99: factor a year without memory 0.9091, slowest geometric path held up by fear of it 0.9995, half gone after 1310.7 years; sum of v 236.50 <= bound 5000.0
+records of any trades, 2000 economies: least change of utility 7.9e-09; largest move in the next year and gap between marginal rates 7.7e-12
+records traded at any quoted price: largest loss of total gain 2.1e-14
+99 audits: mean share below the lowest audited gain, chance that it exceeds one percent, three laws: [0.01   0.3771 0.01   0.3688 0.0101 0.3708] ; theory 0.0100 0.3697
+299 audits: mean share below the lowest audited gain, chance that it exceeds one percent, three laws: [0.0033 0.0491 0.0033 0.0486 0.0033 0.0486] ; theory 0.0033 0.0495
+gas: old bill 1412, extra cost of the old quantity 2596, German payment 1286 (49.6%), payment from records 2596
+  gas saved 0%: bill after German payment 2722, after payment from records 1412
+  gas saved 10%: bill after German payment 2321, after payment from records 1011
+  gas saved 20%: bill after German payment 1920, after payment from records 610
+exit 0

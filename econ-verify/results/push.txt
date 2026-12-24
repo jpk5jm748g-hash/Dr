@@ -1,0 +1,8 @@
+all equilibria of 150 small games over 14 years, 746 pairs of profit and price: never empty; least profit 0.0e+00; least profit less v 0.0e+00; least distance of price on the claimed side of marginal cost 5.5e-03
+push: seller income equals total gain on 3000 arbitrary paths, prices and beliefs (error 2.5e-14); best path is the efficient quantity at once (least advantage 3.7e-02)
+example: yearly gain 2.00, value 50.0; one payment 50.0; gain without push: plans without memory 45.8, slowest 9.2; old profit a year 4, value 100
+  value of new sales to the seller without a push (no memory) 8.3
+sample of 200 people: mean loss of total gain 0.00459 a year, of 2
+sample of 1000 people: mean loss of total gain 0.00092 a year, of 2
+sample of 5000 people: mean loss of total gain 0.00018 a year, of 2
+exit 0

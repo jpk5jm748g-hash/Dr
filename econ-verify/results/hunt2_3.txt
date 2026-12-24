@@ -1,0 +1,20 @@
+seed 3
+CONTROL error bound divided by ten: 65122 cases, 4495 violations
+CONTROL noise bound divided by three: 36292 cases, 2494 violations
+Compensation: exact test for any limits: 50437 cases, 0 violations
+Compensation: one group at a time, decreasing increments: 22377 cases, 0 violations
+Lotteries with rising cost: 49700 cases, 0 violations
+Lottery: missing part is the effect on others: 56200 cases, 0 violations
+Moving baseline: 168452 cases, 0 violations
+Nothing to lose: price equals cost: 14850 cases, 0 violations
+One push: share kept and loss: 56200 cases, 0 violations
+Payments from records: nobody loses: 168452 cases, 0 violations
+Power without victims: distance halves: 45300 cases, 0 violations
+Repeated markets: marginal gain against regret: 49700 cases, 0 violations
+Ring paper, noise: errors in equilibrium: 36292 cases, 0 violations
+Ring paper, noise: gain over truth: 562000 cases, 0 violations
+Ring paper: no group gains: 1405000 cases, 0 violations
+Ring paper: truth strictly dominant: 4215000 cases, 0 violations
+Settlement: gain is minus the loss: 562000 cases, 0 violations
+Small errors, small threats: 65122 cases, 0 violations
+TOTAL violations of theorems 0

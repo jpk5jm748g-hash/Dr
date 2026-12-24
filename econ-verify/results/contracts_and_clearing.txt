@@ -1,0 +1,12 @@
+ok 13.1 13.2 | LP for the largest margin over all gain schedules | 74 feasible, 126 infeasible, max error 8.9e-16 | 0.2 s
+ok 13.4 21.1 21.5 | LP over all installation and retention paths | 300 projects by LP, max error 2.1e-14; margin 161 reproduced | 0.5 s
+ok 13.5 14.3 14.4 | enumeration and iteration | 3000 conversions, 500 debt networks reduced to acyclic ones | 0.1 s
+ok 14.6 14.7 | simulated populations and exact matrix exponentials | 300 linear systems; 3000 simulated populations of 50 and of 400 agents stay below the bound | 0.4 s
+ok 15.1 15.2 15.3 15.4 | LP duality written out separately and breakpoint search | 300 technologies, max error 7.3e-15 | 4.4 s
+ok 15.6 20.6 22.6 | LP over all replacement networks | 300 networks, max error 1.6e-13 | 1.3 s
+ok 16.1 16.3 16.8 | iteration against LP and a direct default-set solve | 300 networks, max error 8.1e-14; 241 floor tests agree | 0.5 s
+ok 16.4 16.5 | LP over transfers and over ownership shares | 500 pairs of problems (127 transfer problems feasible), no disagreement | 1.1 s
+ok 17.2 17.3 17.4 | LP for reserves on dated networks | 300 networks, max error 1.8e-15 | 1.6 s
+ok 17.5 17.6 | every policy tree enumerated | 150 information trees, 12081 policies, exact | 0.3 s
+ok 17.7 | heat smoothing on a grid | 50 functions, the worked certificate and 50 cut expansions | 0.0 s
+exit 0

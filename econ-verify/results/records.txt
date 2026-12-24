@@ -1,0 +1,8 @@
+A 1000 markets: with a loser 0 ; fund minus Delta, smallest 1.26e-06 ; total gain minus largest surplus 4.4e-14
+B equilibria with payments from records 1 price 1.0000 gains 0.0139 0.0139
+C own distance from equilibrium at start 0.431, middle 1.039, end 1.03e+00; largest in last tenth 1.354
+C records distance from equilibrium at start 0.431, middle 0.000, end 1.50e-08; largest in last tenth 0.000
+D sigma 0.6 national 1.1594 plain 0.0242 direct 0.9087 formula 1.1586 largest error 1.1e-03 hours term 0.1591
+D sigma 1.5 national 1.1594 plain 0.2593 direct 0.9089 formula 1.1588 largest error 6.5e-04 hours term 0.1591
+D sigma 4.0 national 1.1594 plain 0.5317 direct 0.9092 formula 1.1591 largest error 2.8e-04 hours term 0.1591
+exit 0

@@ -1,0 +1,11 @@
+ok 18.2 18.3 18.7 18.8 | journal entries replayed in rational arithmetic | 2000 balance sheets, every entry balances | 0.1 s
+ok 18.4 18.5 18.11 45.13 | all orders of up to six payments | 150 ledgers, 26364 orders, frontier identical | 0.1 s
+ok 18.9 18.10 18.12 18.13 18.15 | exhaustive orders on small ledgers | 300 reversals, 200 Euler ledgers, 60 disconnected ledgers, the 2-against-3 example and the lattice examples | 0.5 s
+ok 18.14 18.16 18.17 18.22 | count recursion, block formula and buckets against all orders | 150 typed ledgers, 200 two-block ledgers, 200 acyclic ledgers, 150 dated ledgers | 0.8 s
+ok 18.18 18.19 | 3-PARTITION instances solved both ways | 55 solvable and 25 unsolvable instances, minimum funding B0 exactly on the solvable ones | 0.0 s
+ok 18.20 18.21 | exact minimum by search and the greedy orbit | 80 random ledgers; all pairs of sizes up to 7 | 0.0 s
+ok 20.1 20.3 21.3 21.4 | LP and brute force | 300 economies, max error 4.7e-13 | 1.2 s
+ok 20.7 | audited reports on finite types | 800 audit rules | 0.0 s
+ok 22.1 22.2 22.3 22.5 | LP on two-stage trees against the closed interval tests | 400 trees (174 feasible), 200 signed systems, no disagreement | 8.3 s
+ok 22.7 | arithmetic | full use adds 30.2748%, doubling needs capacity x 1.535216 | 0.0 s
+exit 0

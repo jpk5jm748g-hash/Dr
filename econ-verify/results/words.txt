@@ -1,0 +1,6 @@
+error 0%: least cost 300.460815, delivery 35.172707, minimising words 3
+error 5%: least cost 373.760188, delivery 44.748853, minimising words 3
+error 10%: least cost 472.003291, delivery 57.871542, minimising words 3
+error 20%: least cost 795.563854, delivery 102.607339, minimising words 3
+period 1980: relative loss at least 1.001083e-04
+first period with a pair bound below 1e-4: 1981 (9.997359e-05); full loss at offsets (0,1,0): 9.997359e-05; stated 9.997359e-05

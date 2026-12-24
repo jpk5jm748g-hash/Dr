@@ -1,0 +1,7 @@
+push without public money: 14590 sellers and paths; a target that pays for itself always exists (margin 0.0e+00); with concave profit no path with the same value has a larger total gain (least difference -1.3e-04)
+  linear demand, decisions yearly: share of the gain the seller must keep 0.1667, levy as share of the old gap 0.0918, share of the gain lost 0.00842
+  linear demand, decisions monthly: share of the gain the seller must keep 0.0551, levy as share of the old gap 0.0283, share of the gain lost 0.00080
+  linear demand, decisions weekly: share of the gain the seller must keep 0.0272, levy as share of the old gap 0.0138, share of the gain lost 0.00019
+general equilibrium with income effects: 8994 years; least change of utility from year to year -3.2e-15; payments balance to 1.1e-13; largest move in a year without growth 1.4e-14
+many sellers paid their contributions, 400 markets with substitutes and complements: total gain at their equilibrium below the largest by at most 5.3e-15
+exit 0

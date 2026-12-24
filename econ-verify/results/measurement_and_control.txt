@@ -1,0 +1,16 @@
+ok 27.13 | quadrature of both terms, root, and random covariances by simulation | sigma*/A = 0.47961710919 | 0.6 s
+ok 28.3 37.3 37.4 | random rank-deficient records; phase solves | 200 records, endpoint error 7.1e-15; the alias pair is separated by quarters 1 and 5 and by no single quarter | 2.1 s
+ok 29.1 29.2 29.3 | exact arithmetic and all orders | 1000 price constructions; both timing orders | 0.8 s
+ok 30.2 31.5 36.4 | LP over all completions | 300 tables, max error 5.3e-15 | 1.4 s
+ok 35.7 35.8 | spending LP | 300 programs, max error 2.9e-15 | 0.9 s
+ok 38.5 | simulated joint quantiles with singular covariance | 20 rank-two covariances | 1.0 s
+ok 40.5 40.6 | all simple cycles of the 27-edge graph in integers | 148 simple cycles; radius 651475/3 and 412735 in units of 1/1122000000 | 0.1 s
+ok 41.1 41.2 41.3 41.4 41.5 41.7 | spectral evolution, simulated packets and finite clocks | 40 spectral runs, 500 packet sets, 4000 diffusing phases, 375 clock triples | 1.0 s
+ok 41.6 | slot permutations on small ledgers | 500 repeated batches, total winding equals the money stock | 0.0 s
+ok 42.5 | bisection with the archived baseline | bracket confirmed exactly; least stock at zero error 216.776570 | 0.0 s
+ok 43.2 45.10 | step controls against the enclosure; worst histories | 300 controls, largest share of the bound used 0.43 | 0.0 s
+ok 44.3 44.10 44.12 | direct formulas on random households, menus and moment tests | 300 tax lines, 18000 receipts, 200 finite maps | 0.4 s
+ok 45.9 | finite truncations of a public-history chain | 400 periodic chains, 142 sustainable; prefix test and infinite simulation agree | 0.0 s
+ok 56.1 | LP on the three-block table | 300 tables, max error 4.4e-16 | 0.3 s
+ok 50.7 | iteration rounded down | k10 = 23.4766, r10 = 31.2389, least reserve 31.2389; margins covered by the interval program of Chapter 58 | 0.0 s
+exit 0

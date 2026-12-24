@@ -1,0 +1,27 @@
+target level [1.04       1.1024     1.190592   1.3096512  1.46680934] 
+min starting use, potential 2.4: [0.98461538 0.95117562 0.9018554  0.83954539 0.76758436] 
+ baseline of Part III: [0.98875115 0.95381914 0.9020567  0.83566467 0.76020941]
+0.75 [ 4.  6.  8. 10. 12.]
+0.7676 [ 4.  6.  8. 10. 12.]
+0.8 [ 4.    6.    8.   10.    7.46]
+0.85 [4.   6.   8.   8.65 2.4 ]
+0.9 [4.   6.   8.   2.61 2.4 ]
+1 [2.4 2.4 2.4 2.4 2.4]
+cost 0.25 sqrt n: limit 0.86564 [np.float64(0.8627), np.float64(0.86578), np.float64(0.86566), np.float64(0.86564), np.float64(0.86564)]
+cost 0.5 sqrt n: limit 0.69774 [np.float64(0.69156), np.float64(0.69795), np.float64(0.69767), np.float64(0.69773), np.float64(0.69774)]
+cost 1 sqrt n: limit 0.38109 [np.float64(0.38911), np.float64(0.38238), np.float64(0.38099), np.float64(0.38107), np.float64(0.38108)]
+cost 2 sqrt n: limit 0.05799 [np.float64(0.05713), np.float64(0.05682), np.float64(0.05788), np.float64(0.05799), np.float64(0.05799)]
+fixed cost 5: [np.float64(0.1328), np.float64(0.3127), np.float64(0.5599), np.float64(0.6979), np.float64(0.922), np.float64(0.9797), np.float64(0.9945)]
+cost .1 n: ['0.826', '0.56', '0.382', '0.0325', '0.00204', '1.01e-05']
+worst gain .02, cost 5: [np.float64(0.1479), np.float64(0.6444), np.float64(0.8288), np.float64(0.9996), np.float64(1.0), np.float64(1.0), np.float64(1.0)]
+LP difference 1.163155660677262e-08
+equilibria [np.float64(0.2), np.float64(0.4), np.float64(0.6000000000000001)] repaid [array([0.66666667, 0.66666667]), array([1., 1.]), array([1., 1.])]
+floor 0.25 prices [0.25 0.4  0.6 ] spent [0.0312 0.     0.    ] capacity 0.0312
+floor 0.39 prices [0.39 0.4  0.6 ] spent [0.0052 0.     0.    ] capacity 0.1853
+floor 0.4 prices [0.4 0.6] spent [0. 0.] capacity 0.2
+floor 0.41 prices [0.6] spent [0.] capacity 0.2152
+floor 0.5 prices [0.6] spent [0.] capacity 0.375
+floor 0.6 prices [0.6] spent [0.] capacity 0.6
+floor 0.65 prices [0.65] spent [0.0313] capacity 0.7313
+random markets with several prices 52 free backstop works 52
+exit 0

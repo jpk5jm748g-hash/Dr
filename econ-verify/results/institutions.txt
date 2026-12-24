@@ -1,0 +1,11 @@
+discount 0.00: factor per year 0.5000, effective markup in years 1-5 of a former monopolist (0.5): [0.25  0.125 0.062 0.031 0.016] ; best one-time deviation gains 0.0e+00; with a binding promise 0.25 for ever
+discount 0.50: factor per year 0.5858, effective markup in years 1-5 of a former monopolist (0.5): [0.293 0.172 0.101 0.059 0.034] ; best one-time deviation gains -4.9e-08; with a binding promise 0.25 for ever
+discount 0.90: factor per year 0.7597, effective markup in years 1-5 of a former monopolist (0.5): [0.38  0.289 0.219 0.167 0.127] ; best one-time deviation gains -9.4e-10; with a binding promise 0.25 for ever
+discount 0.96: factor per year 0.8333, effective markup in years 1-5 of a former monopolist (0.5): [0.417 0.347 0.289 0.241 0.201] ; best one-time deviation gains -2.9e-07; with a binding promise 0.25 for ever
+job offers: reference wage 0.50: loser share 0, cost 0.508 of the old wage bill (least possible 0.313), 90% take the fixed payment, share of the possible value of time and work reached 0.999
+job offers: reference wage 0.69: loser share 0, cost 0.372 of the old wage bill (least possible 0.313), 64% take the fixed payment, share of the possible value of time and work reached 0.987
+job offers: reference wage 0.80: loser share 0, cost 0.323 of the old wage bill (least possible 0.313), 45% take the fixed payment, share of the possible value of time and work reached 0.970
+job offers: reference wage 1.00: loser share 0, cost 0.313 of the old wage bill (least possible 0.313), 0% take the fixed payment, share of the possible value of time and work reached 0.908
+quality: decisions that differ from the efficient one 0 of 20000
+cash: surcharge 0.720; fund after 400 years relative to the present value of all it had to pay 0.0045
+exit 0

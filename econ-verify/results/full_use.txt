@@ -1,0 +1,30 @@
+book start (check: sum near 2.98)
+  total dose 2.9815, tax 2.4908, words ['DKLD', 'KLDK', 'LDKL', 'DKLD', 'KLDK']
+  year 1 dose 0.000 growth 15.17% productivity +0.00% capital next year +12.39% tax/GDP 0.012 hours 8.680
+  year 2 dose 0.301 growth 6.00% productivity +1.25% capital next year +12.06% tax/GDP 0.021 hours 8.465
+  year 3 dose 0.559 growth 8.00% productivity +1.58% capital next year +10.44% tax/GDP 0.028 hours 8.539
+  year 4 dose 0.902 growth 10.00% productivity +4.05% capital next year +9.87% tax/GDP 0.038 hours 8.641
+  year 5 dose 1.220 growth 12.00% productivity +6.25% capital next year +10.15% tax/GDP 0.046 hours 8.738
+rest point: growth zero, capital 28.634 output 37.305 research stock 1.047 margin 0.190
+start at the rest point, no idle factor, no catching up
+  total dose 6.9303, tax 4.4651, words ['KLDK', 'KLDK', 'LDKL', 'DKLD', 'KLDK']
+  year 1 dose 0.964 growth 4.00% productivity +2.55% capital next year +0.19% tax/GDP 0.039 hours 8.678
+  year 2 dose 1.486 growth 6.00% productivity +5.02% capital next year +1.17% tax/GDP 0.053 hours 8.824
+  year 3 dose 1.712 growth 8.00% productivity +6.93% capital next year +2.70% tax/GDP 0.059 hours 8.897
+  year 4 dose 1.393 growth 10.00% productivity +8.94% capital next year +4.96% tax/GDP 0.051 hours 8.832
+  year 5 dose 1.375 growth 12.00% productivity +9.32% capital next year +6.99% tax/GDP 0.050 hours 8.833
+balanced path: growth without policy 2.400%
+start on a balanced path that grows 2.4 percent, full use
+  total dose 5.1915, tax 3.5957, words ['DKLD', 'KLDK', 'LDKL', 'DKLD', 'KLDK']
+  year 1 dose 0.612 growth 4.00% productivity +1.86% capital next year +2.27% tax/GDP 0.029 hours 8.590
+  year 2 dose 0.794 growth 6.00% productivity +4.48% capital next year +3.07% tax/GDP 0.035 hours 8.646
+  year 3 dose 1.321 growth 8.00% productivity +5.53% capital next year +3.90% tax/GDP 0.049 hours 8.785
+  year 4 dose 1.218 growth 10.00% productivity +7.98% capital next year +5.67% tax/GDP 0.046 hours 8.775
+  year 5 dose 1.247 growth 12.00% productivity +8.86% capital next year +7.47% tax/GDP 0.047 hours 8.790
+least conversion, rest point      0.222
+least conversion, balanced 2.4%   0.161
+rest output ratio for m 1.2 -> 1.32: 1.210000 (1.1 squared = 1.21)
+rounded doses [0.966, 1.489, 1.715, 1.396, 1.378] sum 6.944
+ shock 0.95 ['4.011', '6.015', '8.019', '10.032', '12.036'] smallest margin 0.658
+ shock 1.0 ['4.147', '6.302', '8.445', '10.619', '12.720'] smallest margin 0.658
+ shock 1.05 ['4.284', '6.588', '8.872', '11.208', '13.408'] smallest margin 0.658

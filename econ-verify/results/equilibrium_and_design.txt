@@ -1,0 +1,6 @@
+ok 43.9 | equilibrium found by iterating prices and revenues, not by the formula | 300 economies, max error 4.4e-16 | 16.7 s
+ok 44.9 | every balanced transfer on the price lattice tried directly | 467 supported and 3533 unsupported candidates, no disagreement | 1.8 s
+ok 12.7 12.8 | best lottery by LP against all deterministic rules with their charges | 40 projects; lotteries gain up to 0.158 over the best deterministic rule | 0.5 s
+ok 43.3 43.5 | a control problem with a known optimum, outer and pure bounds by refinement | true value 0.55; outer bounds 0.8000, 0.6750, 0.6125, 0.5813, 0.5656, 0.5578, 0.5539; pure schedule 0.5421 | 0.0 s
+ok 22.8 | two economies with one recorded history | after nine periods 100 against 288 | 0.0 s
+exit 0

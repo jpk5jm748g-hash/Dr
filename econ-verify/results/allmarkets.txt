@@ -1,0 +1,8 @@
+400 economies with income effects (0 not solved, 0 with demand that does not fall everywhere): best price of a seller differs from the competitive one by at most 2.8e-08, and from marginal cost at other prices of rivals by 3.8e-08;
+  most that a departure leaves after the charge -1.9e-08; least yearly balance of the fund in a market 6.0e-04; least change of utility of a person 3.6e-04
+  right to serve new sales, 2 bidders: net expense of the fund as share of the gain 0.1331
+  right to serve new sales, 3 bidders: net expense of the fund as share of the gain 0.1001
+  right to serve new sales, 5 bidders: net expense of the fund as share of the gain 0.0667
+  right to serve new sales, 10 bidders: net expense of the fund as share of the gain 0.0364
+  right to serve new sales, 30 bidders: net expense of the fund as share of the gain 0.0129
+exit 0

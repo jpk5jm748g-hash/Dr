@@ -1,0 +1,8 @@
+ok 23.1 23.2 23.7 | fixed points by linear programming, simulated Gaussian losses | 200 networks; worst simulated success rate 0.994 against a target of 0.95 | 0.5 s
+ok 23.3 23.5 | all policies enumerated on random trees | 300 robust programs and 200 scenario trees, exact | 0.1 s
+ok 23.4 23.6 | optimisation over reserve splits and one-dimensional quadrature | simulated and integrated probabilities differ by at most 1.5e-03 (400,000 draws) | 6.0 s
+ok 23.8 23.9 | all price regimes enumerated against a fine price grid | 250 markets, 7 with several equilibria; regimes, iteration and grid agree | 140.2 s
+ok 24.5 24.8 | LP over lotteries against the price formula; Bayesian LP | 300 menus, max error 1.3e-15 | 0.3 s
+ok 24.7 | matchings and price lotteries on random graphs | 300 graphs, smallest ratio to the guarantee 1.00 | 0.3 s
+ok 24.9 | maximum matchings at random prices | 200 markets with the worst tie-break, smallest ratio to the guarantee 1.43 | 0.3 s
+exit 0

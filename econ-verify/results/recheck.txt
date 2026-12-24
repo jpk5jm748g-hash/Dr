@@ -1,0 +1,3 @@
+stocks: some good needs more on the way than at the end in 0.83 of the cases; largest need relative to |p0-p*| 1.000 (bound 2)
+trial: elasticity that repays a small step 0.0267, a doubling 0.0376; loss of a doubling at the first 0.316 years of output; chance to find 0.11 with the same clusters 0.70, clusters needed for 0.80: 1.32 times as many; needed chance 0.0371 and 0.0325
+exit 0
