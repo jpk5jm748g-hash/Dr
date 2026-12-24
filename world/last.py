@@ -17,3 +17,17 @@ for t in range(60):
     k=int(np.ceil((np.log(1/eta)+(t+1)*np.log(2))/np.log(1/pi)));alive&=~(r.random((n,k))<pi).all(1) if k<40 else True
 print('  simulated: chance that all places are ever lost %.4f, bound %.2f'%(1-alive.mean(),eta))
 print('  constant danger of one in a thousand a year: chance to live 10000 years %.2e'%(.999**10000))
+from math import comb,exp
+b=0
+for _ in range(20000): # option to give up, repeated tries; keys
+    q,G,D=r.uniform(.02,.9),r.uniform(.1,100),r.uniform(.1,5);T=int(r.integers(1,60));V=G
+    for _k in range(T):V=max(0,(1-q)*V-q*D)
+    u=(1-q)**T;b+=(V>1e-12)!=(u*G-(1-u)*D>1e-12) and abs(u*G-(1-u)*D)>1e-9
+for _ in range(1500):
+    N=int(r.integers(3,60));bb,th,a=np.sort(r.uniform(0,1,3));m=int(np.ceil(th*N));P=lambda p:sum(comb(N,k)*p**k*(1-p)**(N-k) for k in range(m,N+1))
+    b+=1-P(a)>exp(-2*N*(a-th)**2)+1e-12;b+=P(bb)>exp(-2*N*(th-bb)**2)+1e-12
+print('giving up, trying again, keys: %d violations'%b)
+b=0
+for _ in range(300):
+    pi,K=r.uniform(.2,.8),int(r.integers(1,5));t=r.geometric(pi**K,40000).mean();b+=t<.97*pi**-K
+print('few places: %d violations'%b);t=np.arange(10**6);print('danger 1/(t+2): chance to live a million years %.1e; danger 1/(t+2)^2: %.4f'%(np.prod(1-1/(t+2.)),np.prod(1-1/(t+2.)**2)))
