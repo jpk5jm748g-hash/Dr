@@ -1,0 +1,231 @@
+name: chem-book-jet3
+on:
+  push:
+    branches: [chem-book-sims]
+    paths: ['.github/workflows/chem-book-jet3.yml']
+permissions: {contents: read, actions: read}
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix: {i: [1,2,3,4]}
+    steps:
+      - run: curl -sSL --connect-timeout 60 --retry 3 -o b.tgz https://basilisk.fr/basilisk/basilisk.tar.gz; tar tzf b.tgz > /dev/null
+      - uses: actions/upload-artifact@v4
+        with: {name: 'src-${{ matrix.i }}', path: b.tgz}
+  w1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    needs: [get]
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: agri9, a: "329.3 11.34 9"}
+          - {n: cool9, a: "200.2 10.48 9"}
+          - {n: coat9, a: "137.0 9.81 9"}
+          - {n: phar9, a: "102.8 9.20 9"}
+          - {n: agri10, a: "329.3 11.34 10"}
+          - {n: cool10, a: "200.2 10.48 10"}
+          - {n: coat10, a: "137.0 9.81 10"}
+          - {n: phar10, a: "102.8 9.20 10"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: src, pattern: 'src-*', merge-multiple: true}
+      - run: |
+          set +e; W=$PWD; mkdir -p prev o
+          cp prev/* o/ 2>/dev/null; cd o; cat out.txt > old.txt 2>/dev/null; touch old.txt
+          if grep -qE '^S (45|44.9) ' old.txt; then cp old.txt out.txt; else
+          cd $W; sudo apt-get update -qq; sudo apt-get install -y -qq flex bison gawk make gcc >/dev/null 2>&1; ulimit -s unlimited
+          tar xzf src/b.tgz; cd basilisk/src; export BASILISK=$PWD PATH=$PATH:$PWD; ln -sf config.gcc config; (cd ast; make > ../a.log 2>&1); make qcc > mk.log 2>&1
+          cd $W/o; cp ../chem-book/spray/jet.c .; qcc -O2 -fopenmp -disable-dimensions jet.c -o jet -lm > cc.log 2>&1; tail -3 cc.log
+          export OMP_NUM_THREADS=4; ./jet ${{ matrix.a }} 45 1620 16 > new.txt 2> err.txt; echo rc $?; tail -5 err.txt; cat old.txt new.txt > out.txt; fi
+          grep ^S out.txt | tail -1; python3 ../chem-book/spray/sat.py out.txt 12.5 15; rm -f jet jet.c
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'w1-${{ matrix.n }}', path: o}
+  w2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    needs: [get, w1]
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: agri9, a: "329.3 11.34 9"}
+          - {n: cool9, a: "200.2 10.48 9"}
+          - {n: coat9, a: "137.0 9.81 9"}
+          - {n: phar9, a: "102.8 9.20 9"}
+          - {n: agri10, a: "329.3 11.34 10"}
+          - {n: cool10, a: "200.2 10.48 10"}
+          - {n: coat10, a: "137.0 9.81 10"}
+          - {n: phar10, a: "102.8 9.20 10"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: src, pattern: 'src-*', merge-multiple: true}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {path: prev, name: 'w1-${{ matrix.n }}'}
+      - run: |
+          set +e; W=$PWD; mkdir -p prev o
+          cp prev/* o/ 2>/dev/null; cd o; cat out.txt > old.txt 2>/dev/null; touch old.txt
+          if grep -qE '^S (45|44.9) ' old.txt; then cp old.txt out.txt; else
+          cd $W; sudo apt-get update -qq; sudo apt-get install -y -qq flex bison gawk make gcc >/dev/null 2>&1; ulimit -s unlimited
+          tar xzf src/b.tgz; cd basilisk/src; export BASILISK=$PWD PATH=$PATH:$PWD; ln -sf config.gcc config; (cd ast; make > ../a.log 2>&1); make qcc > mk.log 2>&1
+          cd $W/o; cp ../chem-book/spray/jet.c .; qcc -O2 -fopenmp -disable-dimensions jet.c -o jet -lm > cc.log 2>&1; tail -3 cc.log
+          export OMP_NUM_THREADS=4; ./jet ${{ matrix.a }} 45 1620 16 > new.txt 2> err.txt; echo rc $?; tail -5 err.txt; cat old.txt new.txt > out.txt; fi
+          grep ^S out.txt | tail -1; python3 ../chem-book/spray/sat.py out.txt 12.5 15; rm -f jet jet.c
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'w2-${{ matrix.n }}', path: o}
+  w3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    needs: [get, w2]
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: agri9, a: "329.3 11.34 9"}
+          - {n: cool9, a: "200.2 10.48 9"}
+          - {n: coat9, a: "137.0 9.81 9"}
+          - {n: phar9, a: "102.8 9.20 9"}
+          - {n: agri10, a: "329.3 11.34 10"}
+          - {n: cool10, a: "200.2 10.48 10"}
+          - {n: coat10, a: "137.0 9.81 10"}
+          - {n: phar10, a: "102.8 9.20 10"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: src, pattern: 'src-*', merge-multiple: true}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {path: prev, name: 'w2-${{ matrix.n }}'}
+      - run: |
+          set +e; W=$PWD; mkdir -p prev o
+          cp prev/* o/ 2>/dev/null; cd o; cat out.txt > old.txt 2>/dev/null; touch old.txt
+          if grep -qE '^S (45|44.9) ' old.txt; then cp old.txt out.txt; else
+          cd $W; sudo apt-get update -qq; sudo apt-get install -y -qq flex bison gawk make gcc >/dev/null 2>&1; ulimit -s unlimited
+          tar xzf src/b.tgz; cd basilisk/src; export BASILISK=$PWD PATH=$PATH:$PWD; ln -sf config.gcc config; (cd ast; make > ../a.log 2>&1); make qcc > mk.log 2>&1
+          cd $W/o; cp ../chem-book/spray/jet.c .; qcc -O2 -fopenmp -disable-dimensions jet.c -o jet -lm > cc.log 2>&1; tail -3 cc.log
+          export OMP_NUM_THREADS=4; ./jet ${{ matrix.a }} 45 1620 16 > new.txt 2> err.txt; echo rc $?; tail -5 err.txt; cat old.txt new.txt > out.txt; fi
+          grep ^S out.txt | tail -1; python3 ../chem-book/spray/sat.py out.txt 12.5 15; rm -f jet jet.c
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'w3-${{ matrix.n }}', path: o}
+  w4:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    needs: [get, w3]
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: agri9, a: "329.3 11.34 9"}
+          - {n: cool9, a: "200.2 10.48 9"}
+          - {n: coat9, a: "137.0 9.81 9"}
+          - {n: phar9, a: "102.8 9.20 9"}
+          - {n: agri10, a: "329.3 11.34 10"}
+          - {n: cool10, a: "200.2 10.48 10"}
+          - {n: coat10, a: "137.0 9.81 10"}
+          - {n: phar10, a: "102.8 9.20 10"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: src, pattern: 'src-*', merge-multiple: true}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {path: prev, name: 'w3-${{ matrix.n }}'}
+      - run: |
+          set +e; W=$PWD; mkdir -p prev o
+          cp prev/* o/ 2>/dev/null; cd o; cat out.txt > old.txt 2>/dev/null; touch old.txt
+          if grep -qE '^S (45|44.9) ' old.txt; then cp old.txt out.txt; else
+          cd $W; sudo apt-get update -qq; sudo apt-get install -y -qq flex bison gawk make gcc >/dev/null 2>&1; ulimit -s unlimited
+          tar xzf src/b.tgz; cd basilisk/src; export BASILISK=$PWD PATH=$PATH:$PWD; ln -sf config.gcc config; (cd ast; make > ../a.log 2>&1); make qcc > mk.log 2>&1
+          cd $W/o; cp ../chem-book/spray/jet.c .; qcc -O2 -fopenmp -disable-dimensions jet.c -o jet -lm > cc.log 2>&1; tail -3 cc.log
+          export OMP_NUM_THREADS=4; ./jet ${{ matrix.a }} 45 1620 16 > new.txt 2> err.txt; echo rc $?; tail -5 err.txt; cat old.txt new.txt > out.txt; fi
+          grep ^S out.txt | tail -1; python3 ../chem-book/spray/sat.py out.txt 12.5 15; rm -f jet jet.c
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'w4-${{ matrix.n }}', path: o}
+  w5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    needs: [get, w4]
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: agri9, a: "329.3 11.34 9"}
+          - {n: cool9, a: "200.2 10.48 9"}
+          - {n: coat9, a: "137.0 9.81 9"}
+          - {n: phar9, a: "102.8 9.20 9"}
+          - {n: agri10, a: "329.3 11.34 10"}
+          - {n: cool10, a: "200.2 10.48 10"}
+          - {n: coat10, a: "137.0 9.81 10"}
+          - {n: phar10, a: "102.8 9.20 10"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: src, pattern: 'src-*', merge-multiple: true}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {path: prev, name: 'w4-${{ matrix.n }}'}
+      - run: |
+          set +e; W=$PWD; mkdir -p prev o
+          cp prev/* o/ 2>/dev/null; cd o; cat out.txt > old.txt 2>/dev/null; touch old.txt
+          if grep -qE '^S (45|44.9) ' old.txt; then cp old.txt out.txt; else
+          cd $W; sudo apt-get update -qq; sudo apt-get install -y -qq flex bison gawk make gcc >/dev/null 2>&1; ulimit -s unlimited
+          tar xzf src/b.tgz; cd basilisk/src; export BASILISK=$PWD PATH=$PATH:$PWD; ln -sf config.gcc config; (cd ast; make > ../a.log 2>&1); make qcc > mk.log 2>&1
+          cd $W/o; cp ../chem-book/spray/jet.c .; qcc -O2 -fopenmp -disable-dimensions jet.c -o jet -lm > cc.log 2>&1; tail -3 cc.log
+          export OMP_NUM_THREADS=4; ./jet ${{ matrix.a }} 45 1620 16 > new.txt 2> err.txt; echo rc $?; tail -5 err.txt; cat old.txt new.txt > out.txt; fi
+          grep ^S out.txt | tail -1; python3 ../chem-book/spray/sat.py out.txt 12.5 15; rm -f jet jet.c
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'w5-${{ matrix.n }}', path: o}
+  w6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    needs: [get, w5]
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: agri9, a: "329.3 11.34 9"}
+          - {n: cool9, a: "200.2 10.48 9"}
+          - {n: coat9, a: "137.0 9.81 9"}
+          - {n: phar9, a: "102.8 9.20 9"}
+          - {n: agri10, a: "329.3 11.34 10"}
+          - {n: cool10, a: "200.2 10.48 10"}
+          - {n: coat10, a: "137.0 9.81 10"}
+          - {n: phar10, a: "102.8 9.20 10"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: src, pattern: 'src-*', merge-multiple: true}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {path: prev, name: 'w5-${{ matrix.n }}'}
+      - run: |
+          set +e; W=$PWD; mkdir -p prev o
+          cp prev/* o/ 2>/dev/null; cd o; cat out.txt > old.txt 2>/dev/null; touch old.txt
+          if grep -qE '^S (45|44.9) ' old.txt; then cp old.txt out.txt; else
+          cd $W; sudo apt-get update -qq; sudo apt-get install -y -qq flex bison gawk make gcc >/dev/null 2>&1; ulimit -s unlimited
+          tar xzf src/b.tgz; cd basilisk/src; export BASILISK=$PWD PATH=$PATH:$PWD; ln -sf config.gcc config; (cd ast; make > ../a.log 2>&1); make qcc > mk.log 2>&1
+          cd $W/o; cp ../chem-book/spray/jet.c .; qcc -O2 -fopenmp -disable-dimensions jet.c -o jet -lm > cc.log 2>&1; tail -3 cc.log
+          export OMP_NUM_THREADS=4; ./jet ${{ matrix.a }} 45 1620 16 > new.txt 2> err.txt; echo rc $?; tail -5 err.txt; cat old.txt new.txt > out.txt; fi
+          grep ^S out.txt | tail -1; python3 ../chem-book/spray/sat.py out.txt 12.5 15; rm -f jet jet.c
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'w6-${{ matrix.n }}', path: o}

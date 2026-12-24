@@ -28,7 +28,8 @@ int main (int argc, char ** argv) {
   if (argc > 3) maxl = atoi (argv[3]);
   if (argc > 4) tend = atof (argv[4]);
   if (argc > 5) wlim = atof (argv[5]);
-  size (24.); origin (0., 0.); init_grid (64);
+  double Lx = argc > 6 ? atof (argv[6]) : 24.;
+  size (Lx); origin (0., 0.); init_grid (64);
   rho1 = 1.; rho2 = 1.204/998.2; mu1 = 1./Re; mu2 = mu1*1.81e-5/1.002e-3; f.sigma = 1./We;
   TOLERANCE = 1e-4; wall0 = now(); run();
 }
