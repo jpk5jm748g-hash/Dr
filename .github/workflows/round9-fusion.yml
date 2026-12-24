@@ -2,7 +2,7 @@ name: round9-FUSION continuous R02/R28 boundary residual certificate
 on:
   push:
     branches: [round2-certs]
-    paths: ['round9/FUSION/**', '.github/workflows/round9-FUSION.yml']
+    paths: ['round9/FUSION/**', '.github/workflows/round9-fusion.yml']
   workflow_dispatch:
 permissions: {contents: read}
 jobs:
