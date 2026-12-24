@@ -12,3 +12,7 @@ migration, last mile, tax floor, chains: 20000 cases each, 0 violations
 power and location contests: 1500 cases, 0 violations
 sources: 20000 cases, 0 violations
 interest rates: 5000 worlds, 0 in which acting alone misses the goals
+  chance to decide among 101: exact 7.9589e-02, formula 7.9392e-02
+  chance to decide among 10001: exact 7.9786e-03, formula 7.9784e-03
+  chance to decide among 100000001: exact 7.9788e-05, formula 7.9788e-05
+government: 20000 cases, 0 violations
