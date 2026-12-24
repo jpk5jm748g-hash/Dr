@@ -1,0 +1,49 @@
+# 132 stage 10: full-delay nonlinear R21 white-torque model, stable-well occupancy, slips and
+# lifted-phase diffusion versus torque-noise scale s. Numerical estimates (no SDE error certificate).
+# Install: copy this folder to round10/132/ and this file to .github/workflows/round10-132.yml.
+name: round10-132
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [round2-certs]
+    paths:
+      - "round10/132/**"
+      - ".github/workflows/round10-132.yml"
+permissions:
+  contents: read
+jobs:
+  sim:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        s: [1, 100, 200, 300, 400, 500, 600, 700]
+        twist: [1, 0]
+        seed: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - name: simulate (12-min wall budget, partial JSON rewritten every 30 s)
+        run: |
+          set -uo pipefail
+          mkdir -p out
+          (cd round10/132 && sha256sum -c SHA256SUMS) > out/sha.log 2>&1
+          gcc -O2 -o slip round10/132/slip.c -lm
+          timeout 900 ./slip ${{ matrix.s }} ${{ matrix.twist }} ${{ matrix.seed }} 720 out/r_s${{ matrix.s }}_t${{ matrix.twist }}_k${{ matrix.seed }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "r10-132-s${{ matrix.s }}-t${{ matrix.twist }}-k${{ matrix.seed }}", path: out/, retention-days: 30}
+  verify:
+    needs: [sim]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "r10-132-*", path: logs}
+      - name: verify and summarise
+        run: python3 round10/132/verify.py logs | tee verdict_132.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "cert-132-r10", path: verdict_132.txt, retention-days: 30}
