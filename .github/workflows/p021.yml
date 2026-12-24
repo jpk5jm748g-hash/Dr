@@ -26,7 +26,15 @@ jobs:
       options: --user root
     steps:
       - uses: actions/checkout@v4
-      - run: git clone --depth 1 https://github.com/malb/lattice-estimator.git && git -C lattice-estimator rev-parse HEAD > commit.txt
+      - name: lattice-estimator source (the sage image has no git; install it, else fetch the tarball of the current HEAD)
+        run: |
+          if ! command -v git >/dev/null; then (apt-get update -qq && apt-get install -y -qq git ca-certificates) >/dev/null 2>&1 || true; fi
+          if command -v git >/dev/null; then git clone --depth 1 https://github.com/malb/lattice-estimator.git && git -C lattice-estimator rev-parse HEAD > commit.txt
+          else
+            sage -python -c "import json,urllib.request as u;print(json.load(u.urlopen('https://api.github.com/repos/malb/lattice-estimator/commits/HEAD'))['sha'])" > commit.txt
+            sage -python -c "import urllib.request as u,io,tarfile,sys;c=open('commit.txt').read().strip();t=tarfile.open(fileobj=io.BytesIO(u.urlopen('https://codeload.github.com/malb/lattice-estimator/tar.gz/'+c).read()));t.extractall('.');import os;os.rename('lattice-estimator-'+c,'lattice-estimator')"
+          fi
+          cat commit.txt; ls lattice-estimator | head
       - run: timeout 870 sage est.sage ${{ matrix.inst }} ${{ matrix.attack }} || echo "timeout or failure" > out_${{ matrix.inst }}_${{ matrix.attack }}.fail
       - uses: actions/upload-artifact@v4
         with: {name: "r-${{ matrix.inst }}-${{ matrix.attack }}", path: "part11/021/out_*\npart11/021/commit.txt"}

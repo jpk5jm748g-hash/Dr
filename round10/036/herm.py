@@ -10,6 +10,25 @@ import math,json,argparse,numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import spsolve
 import os,signal
+def nd_order(m1,leaf=8):
+ # nested-dissection order of the nodes of the m1 x m1 node grid (node = jy*m1+ix); 2D fill O(N log N)
+ out=[]
+ def rec(x0,x1,y0,y1):
+  w=x1-x0;hg=y1-y0
+  if w<=0 or hg<=0:return
+  if w*hg<=leaf*leaf:
+   jy,ix=np.meshgrid(np.arange(y0,y1),np.arange(x0,x1),indexing='ij');out.append((jy*m1+ix).ravel());return
+  if w>=hg:
+   c=(x0+x1)//2;rec(x0,c,y0,y1);rec(c+1,x1,y0,y1);out.append(np.arange(y0,y1)*m1+c)
+  else:
+   c=(y0+y1)//2;rec(x0,x1,y0,c);rec(x0,x1,c+1,y1);out.append(c*m1+np.arange(x0,x1))
+ rec(0,m1,0,m1);o=np.concatenate(out);assert len(o)==m1*m1 and len(np.unique(o))==m1*m1;return o
+def nd_solve(A,rhs,m1):
+ # Hermitian positive definite normal equations: LU in nested-dissection order, no pivoting (memory ~1/2+ of COLAMD)
+ from scipy.sparse.linalg import splu
+ o=nd_order(m1);p=(4*o[:,None]+np.arange(4)[None,:]).ravel();Ap=A[p][:,p].tocsc()
+ lu=splu(Ap,permc_spec='NATURAL',diag_pivot_thresh=0.0,options=dict(SymmetricMode=True))
+ zp=lu.solve(rhs[p]);z=np.empty_like(zp);z[p]=zp;return z
 signal.signal(signal.SIGALRM,lambda *a:(_ for _ in ()).throw(SystemExit('DEADLINE')));signal.alarm(int(os.environ.get('DEADLINE_S','870')))
 ROOT=Path(os.environ.get('HROOT','.'));S=10**12;k=4;beta=50;sig=16;bw=200
 # 1D Hermite coefficients, endpoint values and reference-coordinate derivatives.
@@ -78,7 +97,7 @@ def run(n,replay=False):
   zr=wit['real'];zi=wit['imag'];assert zr.shape==zi.shape==(nd,)
   z=zr.astype(float)/S+1j*zi.astype(float)/S
  else:
-  z=spsolve(A,rhs);assert np.all(np.isfinite(z));zr=np.rint(z.real*S).astype(np.int64);zi=np.rint(z.imag*S).astype(np.int64)
+  z=nd_solve(A,rhs,m+1) if os.environ.get('SOLVER','nd')=='nd' else spsolve(A,rhs);assert np.all(np.isfinite(z));zr=np.rint(z.real*S).astype(np.int64);zi=np.rint(z.imag*S).astype(np.int64)
   np.savez_compressed(wp,real=zr,imag=zi,scale=S,n=n)
  # exact field polynomial coefficients / S
  ur=zr.astype(object)[ids]@P.T.astype(object);ui=zi.astype(object)[ids]@P.T.astype(object)

@@ -10,6 +10,12 @@ floor/ceil at scale 1e15 and exact Fraction dot products).  The final check is a
   bb056.py shard  <state.json> <plan.json> <idx> <deadline_s> <out.json>
   bb056.py merge  <state.json> <shard_dir> <out_state.json>      concatenate shard steps (disjoint subtrees)
   bb056.py verify <state.json> <report.json>                     exact replay of Group I + all steps; exit 0 iff OK
+  bb056.py verifyshards <state.json> <shard_dir> <group> <ngroups> <out_dir>
+                                    exact replay (no LP) of the steps of every shard file with index % ngroups == group,
+                                    each on top of the (already verified) leaves of state.json; one report per shard
+  bb056.py checkreports <state.json> <out_state.json> <report_dir>
+                                    every shard merged into out_state.json must have an OK report with the same
+                                    SHA-256; prints the global exact upper bound of the merged leaf set; exit 0 iff OK
 Environment: NBINS (default 4), R7STEPS (default 40), TARGET (default 0.20 = the R7 solver's own floor),
              PER_SHARD (leaves per shard in the plan, default 2)."""
 import sys, os, json, time
@@ -33,14 +39,17 @@ def load_state(p):
 
 def leaves_of(X):
     """Apply the steps without verification (as i_bins.run does) -> current leaves and the 'tried' set."""
-    L = ib.start_leaves(); tried = set()
+    D = {}; tried = set()                 # insertion-ordered dict = same order as list pop/append, O(1) lookup
+    for l in ib.start_leaves(): D[key(l)] = l
     for st in X['steps']:
-        j = ib.find(L, st['Vs'], st['Gr_mS']); par = L.pop(j)
+        par = D.pop((tuple(st['Vs']), tuple(st['Gr_mS'])))     # KeyError if the leaf is absent (overlapping shards)
         if st['type'] == 'reweight':
-            L.append(ib.apply_reweight(par, st['weighted'])); tried.add(key(par))
+            n = ib.apply_reweight(par, st['weighted']); D[key(n)] = n; tried.add(key(par))
         else:
-            L.extend(ir.leaf_of(r) for r in st['children']); tried.update(key(r) for r in st['children'])
-    return L, tried
+            for r in st['children']:
+                n = ir.leaf_of(r); D[key(n)] = n
+            tried.update(key(r) for r in st['children'])
+    return list(D.values()), tried
 
 
 def plan(state, nsh, out):
@@ -97,18 +106,18 @@ def shard(state, planf, idx, deadline, out):
 
 def merge(state, d, out):
     X = load_state(state); L, _ = leaves_of(X); keys = {key(l) for l in L}
-    fs = sorted(Path(d).rglob('bb056_shard_*.json')); n = 0; seen = set()
+    fs = sorted(Path(d).rglob('bb056_shard_*.json')); n = 0; seen = set(); H = {}
     for f in fs:
         S = json.load(open(f)); assert S['nbins'] == NB
         if S['shard'] in seen: continue
-        seen.add(S['shard'])
+        seen.add(S['shard']); H[str(S['shard'])] = _sha(f)
         for st in S['steps']: X['steps'].append(st); n += 1
     leaves_of(X)          # raises if two shards touched the same leaf (cannot happen with disjoint plans)
     json.dump(X, open(out, 'w'), indent=1)
     L2, _ = leaves_of(X)
     U0 = max(Q(l['up']) for l in L); U1 = max(Q(l['up']) for l in L2)
     print('merged %d shard files, %d new steps; global upper %.9f %% -> %.9f %% (%d leaves)' % (len(seen), n, 100 * float(U0), 100 * float(U1), len(L2)))
-    json.dump(dict(before=str(U0), after=str(U1), new_steps=n, improved=U1 < U0, above_target=U1 > TARGET),
+    json.dump(dict(before=str(U0), after=str(U1), new_steps=n, improved=U1 < U0, above_target=U1 > TARGET, shards=H),
               open(os.path.join(os.path.dirname(os.path.abspath(out)), 'merge056.json'), 'w'), indent=1)
 
 
@@ -123,10 +132,59 @@ def verify(state, rep):
     sys.exit(0 if Q(r['upper_exact']) <= old else 1)
 
 
+def _sha(f):
+    import hashlib
+    return hashlib.sha256(open(f, 'rb').read()).hexdigest()
+
+
+def verifyshards(state, d, g, ng, outd):
+    import tempfile
+    X = load_state(state); base, _ = leaves_of(X)
+    os.makedirs(outd, exist_ok=True); bad = 0
+    for f in sorted(Path(d).rglob('bb056_shard_*.json')):
+        S = json.load(open(f)); assert S['nbins'] == NB
+        if S['shard'] % ng != g: continue
+        t = time.time()
+        tmp = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False)
+        json.dump(dict(nbins=NB, steps=S['steps']), tmp); tmp.close()
+        ib.OUT = Path(tmp.name)
+        ib.start_leaves = lambda: [dict(l) for l in base]   # previous rounds' leaves (verified by their own rounds)
+        try:
+            r = ib.replay(); ok = True; err = ''
+        except Exception as e:
+            r = {}; ok = False; err = repr(e); bad += 1
+        rep = dict(shard=S['shard'], sha256=_sha(f), steps=len(S['steps']), ok=ok, error=err,
+                   certificates=r.get('certificates'), seconds=time.time() - t)
+        json.dump(rep, open(os.path.join(outd, 'verify_shard_%d.json' % S['shard']), 'w'), indent=1)
+        print(rep, flush=True)
+        os.unlink(tmp.name)
+    sys.exit(1 if bad else 0)
+
+
+def checkreports(state, merged, repd):
+    X = load_state(merged); L, _ = leaves_of(X)
+    R = {}
+    for f in Path(repd).rglob('verify_shard_*.json'):
+        r = json.load(open(f)); R[r['shard']] = r
+    M = json.load(open(os.path.join(os.path.dirname(os.path.abspath(merged)), 'merge056.json')))
+    miss = [k for k, h in M['shards'].items() if int(k) not in R or not R[int(k)]['ok'] or R[int(k)]['sha256'] != h]
+    U = max(Q(l['up']) for l in L); cert = sum(R[int(k)]['certificates'] or 0 for k in M['shards'] if int(k) in R)
+    old = Q(5543060289477609, 25 * 10 ** 15)
+    out = dict(shards=len(M['shards']), unverified=miss, certificates=cert, upper_exact=str(U),
+               upper_percent=float(100 * U), group_I_upper=str(old), improved=U < old, leaves=len(L))
+    json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(merged)), 'replay_056.json'), 'w'), indent=1)
+    print(out)
+    print('sup eta_port <= %s = %.9f %% (Group I %.9f %%), %d shards, %d not verified'
+          % (out['upper_exact'], 100 * float(U), 100 * float(old), len(M['shards']), len(miss)))
+    sys.exit(0 if not miss and U <= old else 1)
+
+
 if __name__ == '__main__':
     m = sys.argv[1]
     if m == 'plan': plan(sys.argv[2], int(sys.argv[3]), sys.argv[4])
     elif m == 'shard': shard(sys.argv[2], sys.argv[3], int(sys.argv[4]), float(sys.argv[5]), sys.argv[6])
     elif m == 'merge': merge(sys.argv[2], sys.argv[3], sys.argv[4])
     elif m == 'verify': verify(sys.argv[2], sys.argv[3])
+    elif m == 'verifyshards': verifyshards(sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5]), sys.argv[6])
+    elif m == 'checkreports': checkreports(sys.argv[2], sys.argv[3], sys.argv[4])
     else: sys.exit(__doc__)

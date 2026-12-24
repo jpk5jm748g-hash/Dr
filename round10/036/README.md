@@ -8,3 +8,8 @@ SciPy only proposes coefficients; residuals of the rounded witness are exact rat
 Shards: n=40,48,56,64 (one job each, about 3-12 min). Local results: n=24 replay and fresh n=32
 (95 s): T in [0.0589403, 0.1104154] at h=1/32. verify.py rechecks the interval arithmetic and prints the tightest interval.
 Install: copy folder to round10/036/, workflow.yml to .github/workflows/round10-036.yml; push to round2-certs.
+
+Stage-11 fix: the n=64 job of the first run was stopped by the runner (memory; SuperLU with the default COLAMD
+order). The proposal solve now uses a nested-dissection node order with unpivoted LU of the Hermitian positive definite
+normal matrix (SOLVER=nd, default; SOLVER=spsolve restores the old call). Peak memory measured locally: n=16 0.59 GB
+(was 1.1 GB), n=32 2.4 GB. The exact residual verification is unchanged.

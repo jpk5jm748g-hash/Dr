@@ -16,6 +16,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
       - run: python3 -m pip install --quiet "numpy==1.26.4"
       - name: fetch archive (pinned SHA-256), parse all S4P files, 14-min internal deadline with partial save
         run: |
@@ -31,6 +33,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
       - run: python3 -m pip install --quiet "numpy==1.26.4"
       - uses: actions/download-artifact@v4
         with: {name: "r9-066-s4p", path: "out"}

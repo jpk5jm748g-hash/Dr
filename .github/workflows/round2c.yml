@@ -16,6 +16,9 @@ on:
       prev_run:
         description: "run id of the previous round (set by the chain)"
         default: ""
+      shards_run:
+        description: "056 only: reuse plan + shard artifacts of this earlier run of the same round (skip p056/s056)"
+        default: ""
   push:
     branches: [round2-certs]
     paths:
@@ -53,14 +56,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           BEFORE: ${{ github.event.before }}
+          MSG: ${{ github.event.head_commit.message }}
         run: |
           ALL="005 056 156 051 103 334 408 451 470"
           if [ "${{ github.event_name }}" != push ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then items=$ALL
           else
             ch=$(git diff --name-only "$BEFORE" "${{ github.sha }}")
-            if echo "$ch" | grep -q '^.github/workflows/round2c.yml$'; then items=$ALL
-            else items=$(for it in $ALL; do echo "$ch" | grep -q "^round2/$it/" && echo $it; done | tr '\n' ' '); fi
+            # a workflow-file edit alone no longer relaunches every item (that duplicated runs); dispatch by hand
+            items=$(for it in $ALL; do echo "$ch" | grep -q "^round2/$it/" && echo $it; done | tr '\n' ' ')
           fi
+          if [ "${{ github.event_name }}" = push ] && echo "$MSG" | grep -q '\[no-launch\]'; then items=""; fi
           echo "items: $items"
           for it in $items; do
             gh workflow run round2c.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f item=$it -f round=1 -f prev_run=
@@ -163,7 +168,7 @@ jobs:
 
   # ===================================================================== 056: RTD B&B over leaves, <= 4 rounds
   p056:
-    if: github.event_name == 'workflow_dispatch' && inputs.item == '056'
+    if: github.event_name == 'workflow_dispatch' && inputs.item == '056' && inputs.shards_run == ''
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
@@ -212,9 +217,37 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "s056-r${{ inputs.round }}-${{ matrix.shard }}", path: out/, retention-days: 7, if-no-files-found: error}
-  m056:
+  v056:
+    # exact replay (no LP) of every shard's new certificates, 32 groups (one shard replay ~ 1/20 of its search time)
     needs: [p056, s056]
-    if: ${{ !cancelled() && needs.p056.result == 'success' }}
+    if: ${{ !cancelled() && inputs.item == '056' && (inputs.shards_run != '' || needs.p056.result == 'success') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+    env: {NBINS: "4", R7STEPS: "40", TARGET: "0.20"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy scipy
+      - uses: actions/download-artifact@v4
+        with: {name: work056, path: work, run-id: "${{ inputs.shards_run || github.run_id }}", github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {pattern: "s056-r${{ inputs.round }}-*", path: shards, run-id: "${{ inputs.shards_run || github.run_id }}", github-token: "${{ github.token }}"}
+      - name: exact replay of this group's shards (15-min internal deadline)
+        run: |
+          mkdir -p shards rep; S=-; [ -f work/state.json ] && S=work/state.json
+          timeout 900 python3 round2/056/sharded/bb056.py verifyshards $S shards ${{ matrix.group }} 32 rep
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "v056-r${{ inputs.round }}-${{ matrix.group }}", path: rep/, retention-days: 30, if-no-files-found: warn}
+  m056:
+    needs: [v056]
+    if: ${{ !cancelled() && inputs.item == '056' && needs.v056.result != 'skipped' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env: {NBINS: "4", R7STEPS: "40", TARGET: "0.20"}
@@ -224,27 +257,30 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install numpy scipy
       - uses: actions/download-artifact@v4
-        with: {name: work056, path: work}
+        with: {name: work056, path: work, run-id: "${{ inputs.shards_run || github.run_id }}", github-token: "${{ github.token }}"}
       - uses: actions/download-artifact@v4
         continue-on-error: true
-        with: {pattern: "s056-r${{ inputs.round }}-*", path: shards}
-      - name: merge, exact replay (Group I + every new certificate, no LP)
+        with: {pattern: "s056-r${{ inputs.round }}-*", path: shards, run-id: "${{ inputs.shards_run || github.run_id }}", github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {pattern: "v056-r${{ inputs.round }}-*", path: rep}
+      - name: merge (indexed, disjointness checked), Group I replay, per-shard replay reports must all be OK
         id: dec
         run: |
           set +e
-          mkdir -p shards; echo "shard files: $(find shards -name 'bb056_shard_*.json' | wc -l)"
+          mkdir -p shards rep st; echo "shard files: $(find shards -name 'bb056_shard_*.json' | wc -l), reports: $(find rep -name 'verify_shard_*.json' | wc -l)"
           S=-; [ -f work/state.json ] && S=work/state.json
-          mkdir -p st
-          python3 round2/056/sharded/bb056.py merge $S shards st/state.json | tee st/merge_056_r${{ inputs.round }}.log
-          (cd round2/056 && NBINS=4 python3 rtd/i_refine.py --replay) | tee st/groupI_replay.log; g=${PIPESTATUS[0]}
-          python3 round2/056/sharded/bb056.py verify st/state.json st/replay_056.json | tee st/verify_056_r${{ inputs.round }}.log; v=${PIPESTATUS[0]}
+          timeout 600 python3 round2/056/sharded/bb056.py merge $S shards st/state.json | tee st/merge_056_r${{ inputs.round }}.log
+          (cd round2/056 && NBINS=4 timeout 300 python3 rtd/i_refine.py --replay) | tee st/groupI_replay.log; g=${PIPESTATUS[0]}
+          timeout 300 python3 round2/056/sharded/bb056.py checkreports $S st/state.json rep | tee st/verify_056_r${{ inputs.round }}.log; v=${PIPESTATUS[0]}
+          cp -r rep st/reports
           imp=$(python3 -c "import json;d=json.load(open('st/merge056.json'));print('yes' if d['improved'] and d['above_target'] else 'no')")
           if [ $g -eq 0 ] && [ $v -eq 0 ] && [ "$imp" = "yes" ] && [ ${{ inputs.round }} -lt $MAXROUND ]; then echo "next=yes" >> "$GITHUB_OUTPUT"; else echo "next=no" >> "$GITHUB_OUTPUT"; fi
           echo "rc=$(( g + v ))" >> "$GITHUB_OUTPUT"
       - name: result summary (also in the job summary page)
         if: always()
         run: |
-          mkdir -p st; { echo "### 056 round ${{ inputs.round }}"; tail -5 st/verify_056_r${{ inputs.round }}.log 2>/dev/null; cat st/merge056.json 2>/dev/null; } | tee -a "$GITHUB_STEP_SUMMARY"
+          mkdir -p st; { echo "### 056 round ${{ inputs.round }}"; tail -5 st/verify_056_r${{ inputs.round }}.log 2>/dev/null; python3 -c "import json;d=json.load(open('st/merge056.json'));d.pop('shards',0);print(d)" 2>/dev/null; } | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: state056, path: st/, retention-days: 30, if-no-files-found: error}
@@ -450,6 +486,13 @@ jobs:
             micromamba create -y -n meep -c conda-forge --override-channels python=3.11 "pymeep=1.35.1=mpi_mpich_*" mpich mpi4py numpy || true
           done
           ok
+          # MPICH 4.3 (conda-forge) on the hosted runner: the UCX netmod can fail in init_worker (I/O error);
+          # probe a 4-rank allreduce and keep the first transport setting that works
+          probe() { env "$@" timeout 120 micromamba run -n meep mpirun -np 4 python -c "from mpi4py import MPI; c=MPI.COMM_WORLD; s=c.allreduce(c.rank); assert s==6; print('mpi ok', s)" ; }
+          for cfg in "MPIR_CVAR_CH4_NETMOD=ofi FI_PROVIDER=tcp" "MPIR_CVAR_CH4_NETMOD=ofi FI_PROVIDER=sockets" "UCX_TLS=self,sm" "UCX_TLS=self,tcp" "MPIR_CVAR_NOLOCAL=0"; do
+            if probe $cfg; then echo "MPI transport: $cfg"; for kv in $cfg; do echo "$kv" >> "$GITHUB_ENV"; done; exit 0; fi
+          done
+          echo "no working MPI transport"; exit 1
       - name: run this link (NUMERICAL EVIDENCE, NOT A PROOF)
         if: steps.st.outputs.done == 'no'
         run: micromamba run -n meep mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 780 ck 2>&1 | tail -30
@@ -512,6 +555,13 @@ jobs:
             micromamba create -y -n meep -c conda-forge --override-channels python=3.11 "pymeep=1.35.1=mpi_mpich_*" mpich mpi4py numpy || true
           done
           ok
+          # MPICH 4.3 (conda-forge) on the hosted runner: the UCX netmod can fail in init_worker (I/O error);
+          # probe a 4-rank allreduce and keep the first transport setting that works
+          probe() { env "$@" timeout 120 micromamba run -n meep mpirun -np 4 python -c "from mpi4py import MPI; c=MPI.COMM_WORLD; s=c.allreduce(c.rank); assert s==6; print('mpi ok', s)" ; }
+          for cfg in "MPIR_CVAR_CH4_NETMOD=ofi FI_PROVIDER=tcp" "MPIR_CVAR_CH4_NETMOD=ofi FI_PROVIDER=sockets" "UCX_TLS=self,sm" "UCX_TLS=self,tcp" "MPIR_CVAR_NOLOCAL=0"; do
+            if probe $cfg; then echo "MPI transport: $cfg"; for kv in $cfg; do echo "$kv" >> "$GITHUB_ENV"; done; exit 0; fi
+          done
+          echo "no working MPI transport"; exit 1
       - name: run this link (NUMERICAL EVIDENCE, NOT A PROOF)
         if: steps.st.outputs.done == 'no'
         run: micromamba run -n meep mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 780 ck 2>&1 | tail -30
@@ -574,6 +624,13 @@ jobs:
             micromamba create -y -n meep -c conda-forge --override-channels python=3.11 "pymeep=1.35.1=mpi_mpich_*" mpich mpi4py numpy || true
           done
           ok
+          # MPICH 4.3 (conda-forge) on the hosted runner: the UCX netmod can fail in init_worker (I/O error);
+          # probe a 4-rank allreduce and keep the first transport setting that works
+          probe() { env "$@" timeout 120 micromamba run -n meep mpirun -np 4 python -c "from mpi4py import MPI; c=MPI.COMM_WORLD; s=c.allreduce(c.rank); assert s==6; print('mpi ok', s)" ; }
+          for cfg in "MPIR_CVAR_CH4_NETMOD=ofi FI_PROVIDER=tcp" "MPIR_CVAR_CH4_NETMOD=ofi FI_PROVIDER=sockets" "UCX_TLS=self,sm" "UCX_TLS=self,tcp" "MPIR_CVAR_NOLOCAL=0"; do
+            if probe $cfg; then echo "MPI transport: $cfg"; for kv in $cfg; do echo "$kv" >> "$GITHUB_ENV"; done; exit 0; fi
+          done
+          echo "no working MPI transport"; exit 1
       - name: run this link (NUMERICAL EVIDENCE, NOT A PROOF)
         if: steps.st.outputs.done == 'no'
         run: micromamba run -n meep mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 780 ck 2>&1 | tail -30
@@ -636,6 +693,13 @@ jobs:
             micromamba create -y -n meep -c conda-forge --override-channels python=3.11 "pymeep=1.35.1=mpi_mpich_*" mpich mpi4py numpy || true
           done
           ok
+          # MPICH 4.3 (conda-forge) on the hosted runner: the UCX netmod can fail in init_worker (I/O error);
+          # probe a 4-rank allreduce and keep the first transport setting that works
+          probe() { env "$@" timeout 120 micromamba run -n meep mpirun -np 4 python -c "from mpi4py import MPI; c=MPI.COMM_WORLD; s=c.allreduce(c.rank); assert s==6; print('mpi ok', s)" ; }
+          for cfg in "MPIR_CVAR_CH4_NETMOD=ofi FI_PROVIDER=tcp" "MPIR_CVAR_CH4_NETMOD=ofi FI_PROVIDER=sockets" "UCX_TLS=self,sm" "UCX_TLS=self,tcp" "MPIR_CVAR_NOLOCAL=0"; do
+            if probe $cfg; then echo "MPI transport: $cfg"; for kv in $cfg; do echo "$kv" >> "$GITHUB_ENV"; done; exit 0; fi
+          done
+          echo "no working MPI transport"; exit 1
       - name: run this link (NUMERICAL EVIDENCE, NOT A PROOF)
         if: steps.st.outputs.done == 'no'
         run: micromamba run -n meep mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 780 ck 2>&1 | tail -30
@@ -698,6 +762,13 @@ jobs:
             micromamba create -y -n meep -c conda-forge --override-channels python=3.11 "pymeep=1.35.1=mpi_mpich_*" mpich mpi4py numpy || true
           done
           ok
+          # MPICH 4.3 (conda-forge) on the hosted runner: the UCX netmod can fail in init_worker (I/O error);
+          # probe a 4-rank allreduce and keep the first transport setting that works
+          probe() { env "$@" timeout 120 micromamba run -n meep mpirun -np 4 python -c "from mpi4py import MPI; c=MPI.COMM_WORLD; s=c.allreduce(c.rank); assert s==6; print('mpi ok', s)" ; }
+          for cfg in "MPIR_CVAR_CH4_NETMOD=ofi FI_PROVIDER=tcp" "MPIR_CVAR_CH4_NETMOD=ofi FI_PROVIDER=sockets" "UCX_TLS=self,sm" "UCX_TLS=self,tcp" "MPIR_CVAR_NOLOCAL=0"; do
+            if probe $cfg; then echo "MPI transport: $cfg"; for kv in $cfg; do echo "$kv" >> "$GITHUB_ENV"; done; exit 0; fi
+          done
+          echo "no working MPI transport"; exit 1
       - name: run this link (NUMERICAL EVIDENCE, NOT A PROOF)
         if: steps.st.outputs.done == 'no'
         run: micromamba run -n meep mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 780 ck 2>&1 | tail -30
@@ -760,6 +831,13 @@ jobs:
             micromamba create -y -n meep -c conda-forge --override-channels python=3.11 "pymeep=1.35.1=mpi_mpich_*" mpich mpi4py numpy || true
           done
           ok
+          # MPICH 4.3 (conda-forge) on the hosted runner: the UCX netmod can fail in init_worker (I/O error);
+          # probe a 4-rank allreduce and keep the first transport setting that works
+          probe() { env "$@" timeout 120 micromamba run -n meep mpirun -np 4 python -c "from mpi4py import MPI; c=MPI.COMM_WORLD; s=c.allreduce(c.rank); assert s==6; print('mpi ok', s)" ; }
+          for cfg in "MPIR_CVAR_CH4_NETMOD=ofi FI_PROVIDER=tcp" "MPIR_CVAR_CH4_NETMOD=ofi FI_PROVIDER=sockets" "UCX_TLS=self,sm" "UCX_TLS=self,tcp" "MPIR_CVAR_NOLOCAL=0"; do
+            if probe $cfg; then echo "MPI transport: $cfg"; for kv in $cfg; do echo "$kv" >> "$GITHUB_ENV"; done; exit 0; fi
+          done
+          echo "no working MPI transport"; exit 1
       - name: run this link (NUMERICAL EVIDENCE, NOT A PROOF)
         if: steps.st.outputs.done == 'no'
         run: micromamba run -n meep mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 780 ck 2>&1 | tail -30
@@ -822,6 +900,13 @@ jobs:
             micromamba create -y -n meep -c conda-forge --override-channels python=3.11 "pymeep=1.35.1=mpi_mpich_*" mpich mpi4py numpy || true
           done
           ok
+          # MPICH 4.3 (conda-forge) on the hosted runner: the UCX netmod can fail in init_worker (I/O error);
+          # probe a 4-rank allreduce and keep the first transport setting that works
+          probe() { env "$@" timeout 120 micromamba run -n meep mpirun -np 4 python -c "from mpi4py import MPI; c=MPI.COMM_WORLD; s=c.allreduce(c.rank); assert s==6; print('mpi ok', s)" ; }
+          for cfg in "MPIR_CVAR_CH4_NETMOD=ofi FI_PROVIDER=tcp" "MPIR_CVAR_CH4_NETMOD=ofi FI_PROVIDER=sockets" "UCX_TLS=self,sm" "UCX_TLS=self,tcp" "MPIR_CVAR_NOLOCAL=0"; do
+            if probe $cfg; then echo "MPI transport: $cfg"; for kv in $cfg; do echo "$kv" >> "$GITHUB_ENV"; done; exit 0; fi
+          done
+          echo "no working MPI transport"; exit 1
       - name: run this link (NUMERICAL EVIDENCE, NOT A PROOF)
         if: steps.st.outputs.done == 'no'
         run: micromamba run -n meep mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 780 ck 2>&1 | tail -30
@@ -884,6 +969,13 @@ jobs:
             micromamba create -y -n meep -c conda-forge --override-channels python=3.11 "pymeep=1.35.1=mpi_mpich_*" mpich mpi4py numpy || true
           done
           ok
+          # MPICH 4.3 (conda-forge) on the hosted runner: the UCX netmod can fail in init_worker (I/O error);
+          # probe a 4-rank allreduce and keep the first transport setting that works
+          probe() { env "$@" timeout 120 micromamba run -n meep mpirun -np 4 python -c "from mpi4py import MPI; c=MPI.COMM_WORLD; s=c.allreduce(c.rank); assert s==6; print('mpi ok', s)" ; }
+          for cfg in "MPIR_CVAR_CH4_NETMOD=ofi FI_PROVIDER=tcp" "MPIR_CVAR_CH4_NETMOD=ofi FI_PROVIDER=sockets" "UCX_TLS=self,sm" "UCX_TLS=self,tcp" "MPIR_CVAR_NOLOCAL=0"; do
+            if probe $cfg; then echo "MPI transport: $cfg"; for kv in $cfg; do echo "$kv" >> "$GITHUB_ENV"; done; exit 0; fi
+          done
+          echo "no working MPI transport"; exit 1
       - name: run this link (NUMERICAL EVIDENCE, NOT A PROOF)
         if: steps.st.outputs.done == 'no'
         run: micromamba run -n meep mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 780 ck 2>&1 | tail -30
