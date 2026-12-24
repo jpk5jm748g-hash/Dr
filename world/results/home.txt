@@ -21,3 +21,5 @@
     0.2 5 0.05 1.25 0.11244 [26.6, 41.0, 61.4] 0.0412
 70.7(iv) bound on the crisis debt                          trials       5  violations 0
 wars: Angola per year 569.2307692307693 RUF per fighter 1026.6097240473061 5133.048620236531 Renamo 750.0 FARC income per fighter 42857.142857142855 offer 9010.0
+69.43(i) no mixed equilibrium with a paying buyer          trials  200000  violations 0
+69.42(i) attack on one neighbour, others aside             trials   50000  violations 0
