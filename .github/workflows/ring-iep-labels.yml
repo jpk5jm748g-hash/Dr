@@ -22,3 +22,17 @@ jobs:
       - name: walls
         working-directory: tools/ring-iep
         run: python3 -I walls.py | tee walls.txt
+
+  latent-action:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: exact projections
+        working-directory: tools/latent-action
+        run: |
+          python3 -I sharp.py | tee out.txt
+          grep -q "X2   sharp \[1.9763880952, 2.0239911290\]" out.txt
+          grep -q "witness at (eps_lo,dmin): True" out.txt
