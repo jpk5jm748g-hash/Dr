@@ -1,0 +1,5 @@
+road to zero: 20000 cases, 0 violations; example q=1/2, G/D=100: 6.66 months
+  simulated worth of secret building in 7 months: -0.208 deposits
+survival: 5000 cases, 0 violations
+  simulated: chance that all places are ever lost 0.0223, bound 0.05
+  constant danger of one in a thousand a year: chance to live 10000 years 4.52e-05
