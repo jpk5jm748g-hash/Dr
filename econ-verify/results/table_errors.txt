@@ -1,9 +1,28 @@
+== 33 sectors
+spectral radius 0.4515  sum of final demand 3345.1  value added 2539.0  negative entries down to -0.00118 set to 0
+mean number of rounds R = 1.7632   check of the weights 2.22e-16   largest share w = 0.0488  sqrt 0.2209
+needed demand for +12 percent: 401.4
+eps 0.01: value added 0.9825 to 1.0178 of the central value (bound by rounds 0.9824); demand 394.4 to 408.5; never below 304.7
+   independent errors: relative sd 0.00134, first order 0.00133, bound R*sqrt(w) 0.00225; demand 99 percent range 400.0 to 402.8
+eps 0.05: value added 0.9152 to 1.0918 of the central value (bound by rounds 0.9135); demand 367.6 to 438.6; never below 304.7
+   independent errors: relative sd 0.00673, first order 0.00665, bound R*sqrt(w) 0.01124; demand 99 percent range 394.5 to 408.4
+eps 0.10: value added 0.8366 to 1.1916 of the central value (bound by rounds 0.8305); demand 336.8 to 479.8; never below 304.7
+   independent errors: relative sd 0.01323, first order 0.01329, bound R*sqrt(w) 0.02249; demand 99 percent range 388.3 to 415.4
+== 380 sectors
+spectral radius 0.4734  sum of final demand 3345.1  value added 2544.1  negative entries down to -0.09791 set to 0
+mean number of rounds R = 1.7729   check of the weights 2.22e-16   largest share w = 0.0485  sqrt 0.2202
+needed demand for +12 percent: 400.6
+eps 0.01: value added 0.9824 to 1.0179 of the central value (bound by rounds 0.9823); demand 393.5 to 407.7; never below 304.7
+   independent errors: relative sd 0.00082, first order 0.00082, bound R*sqrt(w) 0.00225; demand 99 percent range 399.8 to 401.4
+eps 0.05: value added 0.9149 to 1.0925 of the central value (bound by rounds 0.9131); demand 366.7 to 437.8; never below 304.7
+   independent errors: relative sd 0.00410, first order 0.00410, bound R*sqrt(w) 0.01127; demand 99 percent range 396.3 to 404.4
+eps 0.10: value added 0.8362 to 1.1935 of the central value (bound by rounds 0.8296); demand 335.6 to 479.0; never below 304.7
+   independent errors: relative sd 0.00834, first order 0.00819, bound R*sqrt(w) 0.02254; demand 99 percent range 393.0 to 408.8
+long-run growth by (64.1): kappa .10 0.1143  .105 0.1201  .13 0.1497  .17 0.1978 ; .10 with own growth of 0.6 percent 0.1209
+votes: 10439 cases where the condition holds, 9561 where it fails, 0 violations
 Traceback (most recent call last):
-  File "/home/runner/work/Dr/Dr/econ-verify/table_errors/errors.py", line 26, in <module>
-    A33=np.loadtxt('Ad_2024.csv',delimiter=',');f33,v33=np.loadtxt('fd_va_2024.csv',delimiter=',',skiprows=1).T;z=np.load('io2024_380.npz')
-                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py", line 451, in load
-    fid = stack.enter_context(open(os.fspath(file), "rb"))
-                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'io2024_380.npz'
+  File "/home/runner/work/Dr/Dr/econ-verify/table_errors/errors.py", line 48, in <module>
+    k=rng.integers(1,6);b=rng.uniform(.2,.6);eta=rng.dirichlet(np.ones(k));B=rng.uniform(.3,3);de=rng.uniform(.03,.3);d=rng.uniform(.03,.3,k);sg=rng.uniform(.1,.4);r=rng.uniform(.002,.1,k)
+      ^^^
+NameError: name 'rng' is not defined
 runner ubuntu-latest
