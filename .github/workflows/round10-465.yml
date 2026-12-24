@@ -1,0 +1,72 @@
+# 465 stage 10: kernel replay of the R7-R12 + Certificates + Prefix Coq/Lean leaves and z3 replay of the 11 SMT leaves.
+# Install: copy this folder to round10/465/ and this file to .github/workflows/round10-465.yml.
+name: round10-465
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [round2-certs]
+    paths:
+      - "round10/465/**"
+      - ".github/workflows/round10-465.yml"
+permissions:
+  contents: read
+jobs:
+  coq:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Coq kernel check (15-min internal deadline, log saved on any exit)
+        run: |
+          set -uo pipefail
+          mkdir -p out
+          (cd round10/465/src && sha256sum -c ../SHA256SUMS) > out/coq.log 2>&1
+          timeout 300 bash -c 'sudo apt-get update -q && sudo apt-get install -y -q coq' >> out/coq.log 2>&1
+          coqc --version >> out/coq.log 2>&1
+          timeout 600 bash round10/465/run_coq.sh round10/465/src out 2>&1 | tee -a out/coq.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "r10-465-coq", path: out/, retention-days: 30}
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean/Mathlib kernel check (15-min internal deadline, log saved on any exit)
+        run: |
+          set -uo pipefail
+          mkdir -p out
+          (cd round10/465/src && sha256sum -c ../SHA256SUMS) > out/lean.log 2>&1
+          timeout 900 bash round10/465/run_lean.sh round10/465/src out 2>&1 | tee -a out/lean.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "r10-465-lean", path: out/, retention-days: 30}
+  smt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: z3 replay of SMT leaves (15-min internal deadline)
+        run: |
+          set -uo pipefail
+          mkdir -p out
+          timeout 240 pip install -q z3-solver==4.13.4.0 > out/smt.log 2>&1
+          z3 --version >> out/smt.log 2>&1
+          timeout 600 python3 round10/465/run_smt.py round10/465/src out 2>&1 | tee -a out/smt.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "r10-465-smt", path: out/, retention-days: 30}
+  verify:
+    needs: [coq, lean, smt]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "r10-465-*", path: logs}
+      - name: verify
+        run: python3 round10/465/verify.py round10/465/src logs | tee verdict_465.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "cert-465-r10", path: verdict_465.txt, retention-days: 30}
