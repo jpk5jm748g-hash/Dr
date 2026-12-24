@@ -1,0 +1,9 @@
+defence: 3000 cases, 0 better defences found
+tariffs: 20000 games, 0 violations
+ballots: 3000 votes, 0 violations
+debts: 20000 cases, 0 violations
+union: 1000000 people, largest error 0.0e+00 and 0.0e+00
+heirs: 20000 cases, 0 violations; years for tax 1/2, profit 5%, interest 3%: 12.07
+races: 2000 contests, 0 violations
+villages: 100000 villages worth keeping, share emptied by equal fees 0.719
+runner ubuntu-latest
