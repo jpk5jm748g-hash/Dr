@@ -18,9 +18,12 @@ for k,c in ind.items():
 j=json.loads(get('https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.CD?format=json&per_page=20000&date=2022:2024'))
 for r in sorted(j[1],key=lambda r:r['date']):
     if r['countryiso3code'] in W and r['value']:W[r['countryiso3code']]['gdp24']=r['value']
-j=json.loads(get('https://api.worldbank.org/v2/country/all/indicator/PA.NUS.PPPC.RF?format=json&per_page=20000&date=2021'))
-for r in j[1]:
-    if r['countryiso3code'] in W and r['value']:W[r['countryiso3code']]['plr']=r['value']
+pl={}
+for q in('NY.GDP.MKTP.CD','NY.GDP.MKTP.PP.CD'):
+    j=json.loads(get('https://api.worldbank.org/v2/country/all/indicator/%s?format=json&per_page=20000&date=2021'%q))
+    pl[q]={r['countryiso3code']:r['value'] for r in j[1] if r['value']}
+for c in W:
+    if c in pl['NY.GDP.MKTP.CD'] and c in pl['NY.GDP.MKTP.PP.CD']:W[c]['plr']=pl['NY.GDP.MKTP.CD'][c]/pl['NY.GDP.MKTP.PP.CD'][c]
 best=None
 for y in(2026,2025,2024,2023):
     try:
