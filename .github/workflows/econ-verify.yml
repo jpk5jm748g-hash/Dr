@@ -1,5 +1,6 @@
 name: econ-verify
 on:
+  workflow_dispatch:
   push:
     branches: [econ-verify-20261224]
     paths: ['econ-verify/**.py','econ-verify/**.cpp','econ-verify/**.h','econ-verify/**.sh','.github/workflows/econ-verify.yml']
@@ -7,6 +8,7 @@ permissions:
   contents: write
 jobs:
   proofs:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -15,6 +17,8 @@ jobs:
         opt: ['-O2','-O0','-O3 -march=x86-64-v3']
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
       - run: pip -q install numpy==2.2.6
       - run: |
           cd econ-verify/independent; sed -i "s/g++ -O2/g++ ${{ matrix.opt }}/" run_all.sh
@@ -33,6 +37,8 @@ jobs:
         g: ['compensation_basics competition_and_prices circulation_and_incentives entry_and_financing','contracts_and_clearing payment_order_and_reserves risk_and_trade','measurement_and_control equilibrium_and_design counts_in_the_text gains','prices_move records gaps objections line ai living','flexible institutions last4 area recheck fade push','general allmarkets whole_problem','NEW']
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
       - run: pip -q install numpy==2.2.6 scipy==1.15.3 pandas
       - run: |
           mkdir -p /tmp/o; cd econ-verify/second_look; mkdir -p results; bad=0
@@ -47,8 +53,20 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: {name: "${{ env.NAME }}", path: /tmp/o}
+  hunt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix: {seed: [1,2,3,4,5,6,7,8]}
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p /tmp/o; python3 econ-verify/hunt.py ${{ matrix.seed }} 600 > /tmp/o/hunt_${{ matrix.seed }}.txt 2>&1
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: "hunt${{ matrix.seed }}", path: /tmp/o}
   store:
-    needs: [proofs, second]
+    needs: [proofs, second, hunt]
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -56,6 +74,6 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {path: econ-verify/results, merge-multiple: true}
       - run: |
-          echo "commit $GITHUB_SHA run $GITHUB_RUN_ID proofs ${{ needs.proofs.result }} second ${{ needs.second.result }}" > econ-verify/results/RUN.txt
+          echo "commit $GITHUB_SHA run $GITHUB_RUN_ID proofs ${{ needs.proofs.result }} second ${{ needs.second.result }} hunt ${{ needs.hunt.result }}" > econ-verify/results/RUN.txt
           git config user.name "Han Jae Jun"; git config user.email tobloqibs@icloud.com
-          git add econ-verify/results; git commit -m "Economics: results of the verification run"; git push
+          git add econ-verify/results; git commit -m "Economics: results of the verification run"; git pull --rebase; git push
