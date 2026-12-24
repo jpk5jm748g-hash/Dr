@@ -1,28 +1,31 @@
-name: Free Energy degree-one yoke circuit
+name: Free Energy degree-one yoke field
 on:
   push:
     branches: [free-energy-yoke]
-    paths: ['research/free-energy-yoke/yoke.py', '.github/workflows/free-energy-yoke.yml']
+    paths: ['research/free-energy-yoke/*.py', '.github/workflows/free-energy-yoke.yml']
   workflow_dispatch:
+concurrency:
+  group: free-energy-yoke
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
-  yoke:
+  field:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
-      - run: pip install numpy
-      - run: python research/free-energy-yoke/yoke.py results.json
-      - uses: actions/upload-artifact@v4
-        with:
-          name: yoke-results
-          path: results.json
+      - run: pip install numpy scipy pyamg
+      - name: Coarse trial run
+        run: python research/free-energy-yoke/field3d.py field3d_coarse.json coarse
+      - name: Fine grid
+        run: python research/free-energy-yoke/field3d.py field3d.json
       - name: Store the results on this branch
+        if: always()
         run: |
-          cp results.json research/free-energy-yoke/results.json
+          cp field3d*.json research/free-energy-yoke/
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
-          git add research/free-energy-yoke/results.json
-          git commit -m "Add yoke circuit results"
+          git add research/free-energy-yoke/*.json
+          git commit -m "Add yoke field results"
           git push origin HEAD:free-energy-yoke
