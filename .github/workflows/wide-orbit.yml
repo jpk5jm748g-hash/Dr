@@ -19,3 +19,16 @@ jobs:
         with: {python-version: '3.12'}
       - run: pip install numpy scipy
       - run: python research/massless-levitation/wide_orbit.py scan ${{ matrix.shard }} 8
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shape: ["1.5 2 0.4","1.5 1.5 0.4","1.5 1 0.4"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy scipy
+      - run: cd research/massless-levitation && python wide_orbit_cert.py ${{ matrix.shape }}
