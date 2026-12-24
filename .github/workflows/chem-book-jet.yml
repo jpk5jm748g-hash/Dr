@@ -15,11 +15,12 @@ jobs:
     container: ${{ matrix.img }}
     steps:
       - run: |
+          set +e
           export DEBIAN_FRONTEND=noninteractive; apt-get update -qq; apt-get install -y -qq flex bison gawk make gcc g++ curl ca-certificates git gdb python3 >/dev/null 2>&1; gcc --version | head -1
           git clone -q --depth 1 https://github.com/${{ github.repository }} -b chem-book-sims rep
           mkdir A B; curl -sSL -o b.tgz https://basilisk.fr/basilisk/basilisk.tar.gz; tar xzf b.tgz -C A; git clone -q --depth 1 https://github.com/comphy-lab/basilisk-C B/basilisk || true; ls B/basilisk | head
           for D in A B; do (
-            S=$(dirname $(find $PWD/$D -name centered.h -path '*navier-stokes*' | grep -v sandbox | head -1))/..; cd $S || exit; echo "##### $D $PWD"; export BASILISK=$PWD PATH=$PATH:$PWD; ls config*; ln -sf config.gcc config; make qcc > mk.log 2>&1; echo "make rc $?"; tail -3 mk.log; ls -la qcc
+            S=$(dirname $(find $PWD/$D -name centered.h -path '*navier-stokes*' | grep -v sandbox | head -1))/..; cd $S || exit; echo "##### $D $PWD"; export BASILISK=$PWD PATH=$PATH:$PWD; ls config*; ln -sf config.gcc config; make qcc > mk.log 2>&1; echo "make rc $?"; tail -12 mk.log; ls -la ast | head -30; ls -la qcc
             cd /__w; cp rep/chem-book/spray/jet.c j.c 2>/dev/null || cp $OLDPWD/../../../rep/chem-book/spray/jet.c j.c; ls j.c
             qcc -O2 -disable-dimensions j.c -o j$D -lm > cc.log 2>&1; echo "jet rc $?"; tail -5 cc.log
             qcc -O2 -fopenmp -disable-dimensions j.c -o jo$D -lm > cc.log 2>&1; echo "jet omp rc $?"
