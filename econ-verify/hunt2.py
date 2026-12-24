@@ -97,10 +97,51 @@ def lottery():  # what a lottery identifies, all draws
         y=[sum(e[d][c] for d in S) for c in range(N)];E+=sum(y[c] for c in S)/F(X)-sum(y[c] for c in range(N) if c not in S)/F(N-X)
     E/=len(dr);beta=sum(e[d][c] for d in range(N) for c in range(N))/F(N);sp=sum(e[d][c] for d in range(N) for c in range(N) if c!=d)/F(N)
     ck('Lottery: missing part is the effect on others',beta==E+F(N,N-1)*sp)
+def limits():  # compensation with limits of any kind, three people; exact feasibility in the plane
+    n=3;G=[A for k in (1,2) for A in itertools.combinations(range(3),k)];x=[random.randint(-3,3) for _ in range(3)]
+    kind=random.random()<.5
+    if kind:  # decreasing increments: concave in size plus cuts of a network
+        a=random.randint(0,3);b=random.randint(max(0,0),2*a);b=min(b,2*a);a=max(a,(b+1)//2);b=min(b,2*a);ok=2*b>=a
+        if not ok:return
+        cap=[[random.randint(0,2) if i!=j else 0 for j in range(3)] for i in range(3)]
+        c={A:(a if len(A)==1 else b)+sum(cap[i][j] for i in range(3) for j in A if i not in A) for A in G}
+    else:c={A:random.randint(0,3) for A in G}
+    # y0,y1 free, y2=-y0-y1: half planes p*y0+q*y1<=r
+    H=[(-1,0,-x[0]),(0,-1,-x[1]),(1,1,-x[2])]
+    for A in G:
+        v=[1 if i in A else 0 for i in range(3)];H.append((v[0]-v[2],v[1]-v[2],c[A]))
+    feas=False
+    for (p,q,r),(p2,q2,r2) in itertools.combinations(H,2):
+        D=p*q2-q*p2
+        if D==0:continue
+        y=F(r*q2-q*r2,D);z=F(p*r2-r*p2,D)
+        if all(u*y+v*z<=w for u,v,w in H):feas=True;break
+    single=all(sum(x[i] for i in A)<=c[A] for A in G) and sum(x)<=0
+    def viol():
+        for L in WT:
+            cov=[sum(l for l,A in zip(L,G) if i in A) for i in range(3)];rhs=sum(l*c[A] for l,A in zip(L,G))
+            for th in range(0,min(cov)+1):
+                if sum(x[i]*(cov[i]-th) for i in range(3))>rhs:return True
+        return sum(x)>0
+    ck('Compensation: exact test for any limits',feas==(not viol()),(x,c))
+    if kind:ck('Compensation: one group at a time, decreasing increments',feas==single,(x,c))
+WT=sorted(itertools.product(range(3),repeat=6),key=sum)
+def lotteries():  # rising cost: the middle price gives up at most B(1+LB)L^2R^2/8
+    a=fr(10,30,2);b=fr(1,6,3);g=fr(-4,4,3);lam=fr(0,6,3);c0=fr(0,3,2);pm=fr(1,6,1)  # cost c0*q+lam*q^2/2, others' price in [0,pm]
+    best=lambda o:(c0+lam*(a+g*o))/(1+lam*b);R=abs(g)*pm;z=(best(F(0))+best(pm))/2
+    o=pm*F(random.randint(0,12),12);D=lambda y:a-b*y+g*o
+    if min(D(z),D(best(o)))<=0:return
+    # gain difference by the derivative (y-c'(D(y)))*(-b), a linear function of y
+    h=lambda y:(y-c0-lam*D(y));y0,y1=best(o),z;given=b*(y1-y0)*(h(y0)+h(y1))/2
+    ck('Lotteries with rising cost',0<=given<=b*(1+lam*b)*lam**2*R**2/8,(a,b,g,lam))
+    # loss at the margin against what is given up, one variable, quadratic aim on [0,D]
+    D_=fr(1,6,2);L=fr(1,6,2);al=fr(-9,9,2);cu=L*F(random.randint(0,4),4);u=lambda t:al*t-cu*t*t/2
+    x=D_*F(random.randint(0,8),8);xs=D_*F(random.randint(0,8),8);top=max(u(F(0)),u(D_),u(min(max(al/cu,F(0)),D_)) if cu else F(-10**9));r=top-u(x);m=(al-cu*x)*(xs-x)
+    ck('Repeated markets: marginal gain against regret',m<=0 or (m*m<=2*L*r*D_**2 if r<=L*D_**2/2 else m<=r+L*D_**2/2),(D_,L,al,cu,x,xs))
 t0=time.time()
 while time.time()-t0<limit:
     ring();prices()
-    for _ in range(5):records();lottery()
+    for _ in range(5):records();lottery();limits();lotteries()
 print('seed',seed)
 for k in sorted(cnt):print(f'{k}: {cnt[k]} cases, {bad.get(k,0)} violations')
 real=sum(v for k,v in bad.items() if not k.startswith('CONTROL'));print('TOTAL violations of theorems',real);sys.exit(real>0)
