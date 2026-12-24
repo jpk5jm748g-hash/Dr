@@ -9,16 +9,16 @@ permissions:
 jobs:
   cover:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 20
     strategy:
       fail-fast: false
-      matrix: {id: [159, 174], sh: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]}
+      matrix: {id: [159, 174], sh: [0,1,2,3,4,5,6,7,8,9]}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip -q install numpy scipy
-      - run: cd chem-book/metals; python3 stage.py ${{ matrix.id }} ${{ matrix.sh }} 20 4 1680
+      - run: cd chem-book/metals; python3 stage.py ${{ matrix.id }} ${{ matrix.sh }} 10 4 900
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "stage2-${{ matrix.id }}-${{ matrix.sh }}", path: chem-book/metals/res}

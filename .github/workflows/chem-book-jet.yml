@@ -8,12 +8,12 @@ permissions:
 jobs:
   jet:
     runs-on: ubuntu-latest
-    timeout-minutes: 32
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
         case: ["coat 137.0 9.81", "agri 329.3 11.34", "phar 102.8 9.20", "cool 200.2 10.48"]
-        level: [9, 10]
+        level: [8, 9]
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -25,5 +25,5 @@ jobs:
           qcc -O2 -fopenmp -disable-dimensions $J -o jet -lm > cc.log 2>&1; echo "jet rc $?"; tail -5 cc.log
           [ -x jet ] || { qcc -O2 -disable-dimensions $J -o jet -lm > cc.log 2>&1; echo "serial rc $?"; tail -5 cc.log; }
           [ -x jet ] || { gdb -batch -ex run -ex bt --args qcc -O2 -disable-dimensions $J -o jet -lm 2>&1 | tail -25; exit 1; }
-          set -- ${{ matrix.case }}; export OMP_NUM_THREADS=4; ./jet $2 $3 ${{ matrix.level }} 60 1450 > out.txt 2> err.txt; tail -5 err.txt; grep ^S out.txt | tail -2
+          set -- ${{ matrix.case }}; export OMP_NUM_THREADS=4; ./jet $2 $3 ${{ matrix.level }} 60 720 > out.txt 2> err.txt; tail -5 err.txt; grep ^S out.txt | tail -2
           python3 ../chem-book/spray/stat.py out.txt; echo DUMP; tail -c 12000 out.txt
