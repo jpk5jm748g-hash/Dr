@@ -1,0 +1,9 @@
+spectral radius 0.4515  sum of final demand 18.9  value added nan  negative entries down to -0.00118 set to 0
+mean number of rounds R = nan   check of the weights nan   largest share w = nan  sqrt nan
+needed demand for +12 percent: nan
+Traceback (most recent call last):
+  File "/home/runner/work/Dr/Dr/econ-verify/table_errors/errors.py", line 16, in <module>
+    assert J<=lo<=V<=hi
+           ^^^^^^^^^^^^
+AssertionError
+runner ubuntu-latest

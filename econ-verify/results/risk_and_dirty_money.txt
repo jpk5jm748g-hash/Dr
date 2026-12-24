@@ -1,0 +1,7 @@
+floor kept and best mean under it: 4000 trees, 0 violations
+reserve never empty: 20000 paths, 0 violations
+a program with a small mean gain grows: 300 of 300 paths
+secret among m people: 3000 cases, 0 violations
+stolen money accounted for: 3000 networks, 0 violations
+wrong odds: 3000 trees, 0 violations
+runner ubuntu-latest

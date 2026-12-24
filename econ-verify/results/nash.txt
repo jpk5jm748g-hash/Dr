@@ -1,0 +1,6 @@
+shares: 400 sets of limits, 0 violations
+threats under the rule: 3000 games, 0 violations
+accomplices: 5036 cases with the condition, 0 violations
+tolls: 20000 networks, 0 violations, largest ratio 1.2920
+places: 500 assignments, 0 violations
+runner ubuntu-latest

@@ -1,0 +1,8 @@
+network N=10 T=5 pi=0.01: survives 0.6048, formula 0.6050, bound 0.6065
+network N=30 T=5 pi=0.01: survives 0.2209, formula 0.2215, bound 0.2231
+network N=30 T=10 pi=0.01: survives 0.0489, formula 0.0490, bound 0.0498
+ceiling f/(e pi): 20000 cases, 0 violations
+f=1, pi=0.01: best expected amount 36.60 with 100 pieces, ceiling 36.79
+best stopping rule under the ceiling: 300 cases, 0 violations
+largest group of countries: 3000 cases, 0 violations
+runner ubuntu-latest
