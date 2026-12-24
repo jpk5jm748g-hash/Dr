@@ -1,14 +1,21 @@
-retry https://webfs-sti.oecd.org/files/STI-PIE/ICIO/2026/2020-2024_SML.zip HTTP Error 403: Forbidden
-retry https://webfs-sti.oecd.org/files/STI-PIE/ICIO/2026/2020-2024_SML.zip HTTP Error 403: Forbidden
-retry https://webfs-sti.oecd.org/files/STI-PIE/ICIO/2026/2020-2024_SML.zip HTTP Error 403: Forbidden
-retry https://webfs-sti.oecd.org/files/STI-PIE/ICIO/2026/2020-2024_SML.zip HTTP Error 403: Forbidden
-retry https://webfs-sti.oecd.org/files/STI-PIE/ICIO/2026/2020-2024_SML.zip HTTP Error 403: Forbidden
+gni 207
+gdp 214
+pop 217
+mil 166
+rd 156
+acc 161
+rem 198
+intr 160
+old 217
+rent 214
+gini 171
+tax 161
+birth 180
+une 187
+tds 122
+grow 214
 Traceback (most recent call last):
-  File "/home/runner/work/Dr/Dr/world/data.py", line 8, in <module>
-    z=zipfile.ZipFile(io.BytesIO(get('https://webfs-sti.oecd.org/files/STI-PIE/ICIO/2026/2020-2024_SML.zip')));print(z.namelist())
-      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/zipfile/__init__.py", line 1396, in __init__
-    self._RealGetContents()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/zipfile/__init__.py", line 1463, in _RealGetContents
-    raise BadZipFile("File is not a zip file")
-zipfile.BadZipFile: File is not a zip file
+  File "/home/runner/work/Dr/Dr/world/data.py", line 22, in <module>
+    for r in j[1]:
+             ~^^^
+IndexError: list index out of range
