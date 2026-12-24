@@ -1,0 +1,49 @@
+# 128 stage 10: independent re-execution of the R31 orbit/receiver certificates and the R32
+# 1024-cell continuum-band certificate (0-1 MHz) of the 48-channel SQUID gradiometer model.
+# Install: copy this folder to round10/128/ and this file to .github/workflows/round10-128.yml.
+name: round10-128
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [round2-certs]
+    paths:
+      - "round10/128/**"
+      - ".github/workflows/round10-128.yml"
+permissions:
+  contents: read
+jobs:
+  shard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [r31, seg0, seg1, seg2, seg3, seg4, seg5, seg6, seg7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - name: certificate shard (15-min internal deadline, partial results saved)
+        run: |
+          set -uo pipefail
+          mkdir -p out
+          (cd round10/128/src && sha256sum -c ../SHA256SUMS) > out/sha_${{ matrix.shard }}.log 2>&1
+          timeout 180 pip install -q numpy==2.3.5 scipy==1.17.0 mpmath==1.3.0 >> out/sha_${{ matrix.shard }}.log 2>&1 || timeout 180 pip install -q numpy scipy mpmath==1.3.0 >> out/sha_${{ matrix.shard }}.log 2>&1
+          timeout 870 bash round10/128/run_shard.sh round10/128 out ${{ matrix.shard }} 2>&1 | tee out/shard_${{ matrix.shard }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "r10-128-${{ matrix.shard }}", path: out/, retention-days: 30}
+  verify:
+    needs: [shard]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "r10-128-*", path: logs}
+      - name: verify
+        run: python3 round10/128/verify.py round10/128 logs | tee verdict_128.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "cert-128-r10", path: verdict_128.txt, retention-days: 30}

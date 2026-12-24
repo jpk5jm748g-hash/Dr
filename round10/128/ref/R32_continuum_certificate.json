@@ -1,0 +1,109 @@
+{
+  "scope": "archived 48-channel classical periodic circuit, fixed LO, specified symmetrized Ohmic baths; interval arithmetic contract, not actual sensor or nonlinear quantum PSD",
+  "segments": 8,
+  "cells": 1024,
+  "Taylor_degree": 8,
+  "harmonic_cutoff": 8,
+  "failed_cells": 0,
+  "exact_rational_domain_coverage": true,
+  "max_eta": 0.003911331173566198,
+  "max_tau": 0.004225431740675163,
+  "min_rank_margin": 1764.8444134618042,
+  "max_contraction": 0.7291540356170387,
+  "ASD_full_band": [
+    2.7902716001528285,
+    5.098032359949827
+  ],
+  "max_relative_ASD_enclosure": 0.006048145734584898,
+  "max_PSD_error_div_kT": [
+    0.004854137151419861,
+    0.0013826823715758659,
+    0.0027359722236754537
+  ],
+  "max_noise_transfer_norm": [
+    1.063880508665427,
+    0.7920252499388832
+  ],
+  "segments_summary": [
+    {
+      "nominal_Hz": [
+        0,
+        125000
+      ],
+      "ASD_interval": [
+        2.7902716001528285,
+        2.862114658959497
+      ]
+    },
+    {
+      "nominal_Hz": [
+        125000,
+        250000
+      ],
+      "ASD_interval": [
+        2.829658655269887,
+        2.980613863121912
+      ]
+    },
+    {
+      "nominal_Hz": [
+        250000,
+        375000
+      ],
+      "ASD_interval": [
+        2.949764625659239,
+        3.182955148007052
+      ]
+    },
+    {
+      "nominal_Hz": [
+        375000,
+        500000
+      ],
+      "ASD_interval": [
+        3.154199677981282,
+        3.463961213720586
+      ]
+    },
+    {
+      "nominal_Hz": [
+        500000,
+        625000
+      ],
+      "ASD_interval": [
+        3.4373236196015693,
+        3.8102185922162035
+      ]
+    },
+    {
+      "nominal_Hz": [
+        625000,
+        750000
+      ],
+      "ASD_interval": [
+        3.785453497536545,
+        4.206291573328481
+      ]
+    },
+    {
+      "nominal_Hz": [
+        750000,
+        875000
+      ],
+      "ASD_interval": [
+        4.1830763984391455,
+        4.6388701624555315
+      ]
+    },
+    {
+      "nominal_Hz": [
+        875000,
+        1000000
+      ],
+      "ASD_interval": [
+        4.616786580777046,
+        5.098032359949827
+      ]
+    }
+  ]
+}

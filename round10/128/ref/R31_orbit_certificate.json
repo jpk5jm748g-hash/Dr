@@ -1,0 +1,17 @@
+{
+  "scope": "R27 certified exact 48-loop classical orbit; interval a-posteriori residual of full physical-channel polynomial",
+  "center_distance_upper": 4.160375896114317e-05,
+  "center_norm_upper": 0.10149802762442826,
+  "weighted_residual_upper": 2.65865447266079e-10,
+  "weighted_orbit_error_upper": 1.3063718203570272e-09,
+  "sine_Wiener_error_upper": 1.4479285656212413e-09,
+  "cosine_Taylor_tail_upper": 2.762067598903029e-21,
+  "polynomial_arithmetic_allowance": 2.0000000000000004e-12,
+  "interval_decimal_digits": 40,
+  "J": 8,
+  "ph_Wb": 3.291059784754533e-16,
+  "w_rad_s": 31414949097.480366,
+  "M_H": 3.239144983634314e-11,
+  "D2_S": 6.429859700912571e-06,
+  "drive_A": 2.384637552362801e-10
+}

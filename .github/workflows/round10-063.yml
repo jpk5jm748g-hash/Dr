@@ -1,0 +1,48 @@
+# 063 stage 10: sharp maximal threshold-drift radius of the R04 SRAM storage-guard / 100-ns write test.
+# Install: copy this folder to round10/063/ and this file to .github/workflows/round10-063.yml.
+name: round10-063
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [round2-certs]
+    paths:
+      - "round10/063/**"
+      - ".github/workflows/round10-063.yml"
+permissions:
+  contents: read
+jobs:
+  bracket:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [lower, upper]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: interval bisection (15-min internal deadline, partial JSON saved after every step)
+        run: |
+          set -uo pipefail
+          mkdir -p out
+          (cd round10/063/src && sha256sum -c ../SHA256SUMS) > out/sha.log 2>&1
+          timeout 180 pip install -q mpmath==1.3.0 numpy scipy matplotlib >> out/sha.log 2>&1
+          timeout 880 python3 round10/063/radius.py round10/063/src out/${{ matrix.mode }}.json ${{ matrix.mode }} 840 2>&1 | tee out/${{ matrix.mode }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "r10-063-${{ matrix.mode }}", path: out/, retention-days: 30}
+  verify:
+    needs: [bracket]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "r10-063-*", path: logs}
+      - name: verify
+        run: python3 round10/063/verify.py logs | tee verdict_063.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "cert-063-r10", path: verdict_063.txt, retention-days: 30}

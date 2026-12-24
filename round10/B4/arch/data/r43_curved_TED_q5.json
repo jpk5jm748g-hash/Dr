@@ -1,0 +1,41 @@
+{
+  "scope": "Same curved m2 P2 geometry for thermal P1 mass/stiffness and divergence eigenmode source, isotropic K, alpha, and fixed silicon tensors; finite-discrete thermoelastic Q only; NOT gas, anchor or surface losses or continuum validation",
+  "quad_order": 5,
+  "curved_volume_mm3": 0.44685652131845804,
+  "min_abs_geo_jac": 3.248457002275205e-14,
+  "rows": [
+    {
+      "mode": 0,
+      "frequency_Hz": 67815.2910416667,
+      "boundary": "adiabatic",
+      "Q_TED": 13662.739038358133,
+      "Qinv_TED": 7.319176610140181e-05,
+      "heat_energy_balance_relative_error": 5.886999835091083e-16
+    },
+    {
+      "mode": 0,
+      "frequency_Hz": 67815.2910416667,
+      "boundary": "isothermal_spoke_termini",
+      "Q_TED": 14018.775808037753,
+      "Qinv_TED": 7.133290479091931e-05,
+      "heat_energy_balance_relative_error": 0.0
+    },
+    {
+      "mode": 1,
+      "frequency_Hz": 67815.29104533607,
+      "boundary": "adiabatic",
+      "Q_TED": 13662.739040129632,
+      "Qinv_TED": 7.319176609191183e-05,
+      "heat_energy_balance_relative_error": 1.471749958724695e-16
+    },
+    {
+      "mode": 1,
+      "frequency_Hz": 67815.29104533607,
+      "boundary": "isothermal_spoke_termini",
+      "Q_TED": 14018.775809273904,
+      "Qinv_TED": 7.13329047846293e-05,
+      "heat_energy_balance_relative_error": 4.530306695766444e-16
+    }
+  ],
+  "runtime_s": 7.190100220999739
+}

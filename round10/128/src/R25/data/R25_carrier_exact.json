@@ -1,0 +1,15 @@
+{
+  "carrier_frequency_Hz": 4999844435.844276,
+  "carrier_shift_Hz": -155564.15572357178,
+  "peak_phase": 0.09999999999999998,
+  "incident_W_48": 5.359396458885501e-14,
+  "absorbed_W_48": 2.7205915125856423e-14,
+  "reflected_W_48": 2.6388049462998605e-14,
+  "passivity_residual": 8.41214600794602e-15,
+  "energy_relative_residual": 2.94384231983113e-16,
+  "derivative_relative_error": 4.762265501490764e-08,
+  "rank": 35,
+  "conditional_dc_gradient_imprecision_fT": 2.5754556873033194,
+  "max_offdiag_over_diag": 8.597004419261323e-07,
+  "scope": "Exact linear carrier network and zero-pump-order static derivative; leading weak-probe imprecision only. No full nonlinear pumped PSD."
+}

@@ -1,0 +1,23 @@
+{
+  "scope": "Exact single-tone periodic fixed point of the declared 48 rf-SQUID/48 LC candidate; local uniqueness in Fourier ball, NOT Floquet/asymptotic stability; no fabrication tolerance outside stated L ball.",
+  "L_delta_infinity_H_upper": 2.956984674275733e-14,
+  "alpha_reference_unweighted": 0.10149563079502642,
+  "weight_max": 16.700846213307727,
+  "max_weighted_gain_upper": 132.91465336198894,
+  "gain_at_26_upper": 18.100494801917584,
+  "gain_tail_upper": 0.07236490840274808,
+  "derivative_center_upper": 0.7523383990813741,
+  "residual_upper": 2.9468297946625078e-05,
+  "ball_radius": 0.0003,
+  "contraction_upper": 0.7964856229113861,
+  "self_map_upper": 0.00026841398482004095,
+  "error_to_center_upper": 0.00014479713113238206,
+  "phase_peak_upper": 0.10179563079502642,
+  "finite_gain_modes": 129,
+  "column_count": 273,
+  "cosine_remainder_upper": 3.538257452178433e-17,
+  "M_H": 3.239144983634314e-11,
+  "D2_S": 6.429859700912571e-06,
+  "drive_A": 2.384637552362801e-10,
+  "frequency_Hz": 4999844435.844276
+}

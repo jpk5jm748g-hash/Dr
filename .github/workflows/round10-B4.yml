@@ -1,0 +1,48 @@
+# B4 stage 10: outward-bounded replay of hypothesis (1) of R50 Theorem 66.1 (whole-box affine reference).
+# Install: copy this folder to round10/B4/ and this file to .github/workflows/round10-B4.yml.
+name: round10-B4
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [round2-certs]
+    paths:
+      - "round10/B4/**"
+      - ".github/workflows/round10-B4.yml"
+permissions:
+  contents: read
+jobs:
+  cert:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        nphase: [65536, 262144]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: certificate (15-min internal deadline)
+        run: |
+          set -uo pipefail
+          mkdir -p out
+          (cd round10/B4/arch && sha256sum -c ../SHA256SUMS) > out/sha.log 2>&1
+          timeout 180 pip install -q numpy scipy >> out/sha.log 2>&1
+          timeout 900 python3 round10/B4/cert_b4.py round10/B4/arch/src out/b4_${{ matrix.nphase }}.json ${{ matrix.nphase }} 2>&1 | tee out/b4_${{ matrix.nphase }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "r10-B4-${{ matrix.nphase }}", path: out/, retention-days: 30}
+  verify:
+    needs: [cert]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "r10-B4-*", path: logs}
+      - name: verify
+        run: python3 round10/B4/verify.py logs | tee verdict_B4.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "cert-B4-r10", path: verdict_B4.txt, retention-days: 30}

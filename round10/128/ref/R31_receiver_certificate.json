@@ -1,0 +1,189 @@
+{
+  "scope": "infinite-sideband classical linearization, declared equilibrium Ohmic baths, fixed LO, exact archived geometry model; no nonlinear quantum or real sensor claim",
+  "results": [
+    {
+      "y": {
+        "weighted_loop_error_upper": 0.013500260070414915,
+        "noise_transfer_error_upper_normalized": 4.6844651994435e-05,
+        "loop_noise_weighted_error_upper": 0.09585458217753465,
+        "LC_noise_weighted_error_upper": 2.9637953949290963,
+        "central_loop_error_upper": 0.0005508604118287252,
+        "central_LC_error_upper": 0.000678969910811278,
+        "weighted_known_residual_upper": 0.0016668529803450976,
+        "proposal_loop_l1_upper": 7695.072127604408
+      },
+      "H35_absolute_error_upper": 7.030118754670525,
+      "force": {
+        "weighted_loop_error_upper": 1.2883127954929543e-05,
+        "noise_transfer_error_upper_normalized": 2.1481425886016282e-05,
+        "loop_noise_weighted_error_upper": 9.147077538389933e-05,
+        "LC_noise_weighted_error_upper": 0.002827708954864382,
+        "central_loop_error_upper": 5.259046013436775e-07,
+        "central_LC_error_upper": 6.482427107806787e-07,
+        "weighted_known_residual_upper": 1.4906913923572907e-06,
+        "proposal_loop_l1_upper": 7.729860686167957
+      },
+      "f_Hz": 0.0,
+      "halfwidth_Hz": 0.0,
+      "normalized_x": 0.0,
+      "contraction_upper": 0.7291261445780722,
+      "weighted_gain_upper": 178.6061515565678,
+      "noise_psd_errors_div_kT": {
+        "yy": 0.00010779812576097646,
+        "ff": 3.9233557625095305e-05,
+        "yf": 6.74947533347361e-05
+      },
+      "noise_norm_bounds": {
+        "y": 1.1505680319087983,
+        "force": 0.9131863043562015
+      },
+      "Kbar_error_upper": 5.223618975438179e-13,
+      "whitened_rank_margin_lower": 3203.444025905411,
+      "whitened_response_relative_error_upper": 0.0020421735646382654,
+      "relative_covariance_error_upper": 9.334809426780247e-05,
+      "nominal_gradient_ASD_fT": 2.8068941897585167,
+      "gradient_ASD_interval_fT": [
+        2.8010354999681266,
+        2.8127768519909684
+      ]
+    },
+    {
+      "y": {
+        "weighted_loop_error_upper": 0.013500466284022222,
+        "noise_transfer_error_upper_normalized": 4.684540879135345e-05,
+        "loop_noise_weighted_error_upper": 0.09585679781166578,
+        "LC_noise_weighted_error_upper": 2.96383567609569,
+        "central_loop_error_upper": 0.000550868752005863,
+        "central_LC_error_upper": 0.0006789801905190927,
+        "weighted_known_residual_upper": 0.0016668978868130148,
+        "proposal_loop_l1_upper": 7695.061492346614
+      },
+      "H35_absolute_error_upper": 7.030225192100758,
+      "force": {
+        "weighted_loop_error_upper": 1.2883233294815358e-05,
+        "noise_transfer_error_upper_normalized": 2.1481623290305524e-05,
+        "loop_noise_weighted_error_upper": 9.147225105683692e-05,
+        "LC_noise_weighted_error_upper": 0.0028277277040204625,
+        "central_loop_error_upper": 5.259088604830909e-07,
+        "central_LC_error_upper": 6.482479604311761e-07,
+        "weighted_known_residual_upper": 1.4907081540323805e-06,
+        "proposal_loop_l1_upper": 7.729852504516967
+      },
+      "f_Hz": 1000.0,
+      "halfwidth_Hz": 0.0,
+      "normalized_x": 2.000062227598366e-07,
+      "contraction_upper": 0.7291259613687832,
+      "weighted_gain_upper": 178.60760330102326,
+      "noise_psd_errors_div_kT": {
+        "yy": 0.00010782069747067678,
+        "ff": 3.9237146595905856e-05,
+        "yf": 6.750396771243106e-05
+      },
+      "noise_norm_bounds": {
+        "y": 1.1507903604307899,
+        "force": 0.913261448285658
+      },
+      "Kbar_error_upper": 5.223618975438179e-13,
+      "whitened_rank_margin_lower": 3203.4412601617105,
+      "whitened_response_relative_error_upper": 0.0020422069957805973,
+      "relative_covariance_error_upper": 9.336770879567436e-05,
+      "nominal_gradient_ASD_fT": 2.8068966138876315,
+      "gradient_ASD_interval_fT": [
+        2.8010377981168677,
+        2.812779403006964
+      ]
+    },
+    {
+      "y": {
+        "weighted_loop_error_upper": 0.013149028054819826,
+        "noise_transfer_error_upper_normalized": 4.499919442115988e-05,
+        "loop_noise_weighted_error_upper": 0.09214281489283545,
+        "LC_noise_weighted_error_upper": 2.8463015522217323,
+        "central_loop_error_upper": 0.0005365843110308074,
+        "central_LC_error_upper": 0.0006613738088805006,
+        "weighted_known_residual_upper": 0.001624889512358074,
+        "proposal_loop_l1_upper": 7590.798708856924
+      },
+      "H35_absolute_error_upper": 6.847926669748627,
+      "force": {
+        "weighted_loop_error_upper": 1.2569485391656576e-05,
+        "noise_transfer_error_upper_normalized": 2.06710190982717e-05,
+        "loop_noise_weighted_error_upper": 8.808061242667458e-05,
+        "LC_noise_weighted_error_upper": 0.0027203398868997195,
+        "central_loop_error_upper": 5.131635761957213e-07,
+        "central_LC_error_upper": 6.325387560445918e-07,
+        "weighted_known_residual_upper": 1.4529842857808083e-06,
+        "proposal_loop_l1_upper": 7.649232730854791
+      },
+      "f_Hz": 100000.0,
+      "halfwidth_Hz": 0.0,
+      "normalized_x": 2.000062227598366e-05,
+      "contraction_upper": 0.7291078191817693,
+      "weighted_gain_upper": 176.24337682020445,
+      "noise_psd_errors_div_kT": {
+        "yy": 0.00010526378422616685,
+        "ff": 3.7606916325184166e-05,
+        "yf": 6.511086578196849e-05
+      },
+      "noise_norm_bounds": {
+        "y": 1.1695958891379579,
+        "force": 0.9096426397952229
+      },
+      "Kbar_error_upper": 5.223618975438179e-13,
+      "whitened_rank_margin_lower": 3175.8155063936783,
+      "whitened_response_relative_error_upper": 0.0020136580724696065,
+      "relative_covariance_error_upper": 9.180001451282369e-05,
+      "nominal_gradient_ASD_fT": 2.8313205474523206,
+      "gradient_ASD_interval_fT": [
+        2.825493467171782,
+        2.8371711372747628
+      ]
+    },
+    {
+      "y": {
+        "weighted_loop_error_upper": 0.0037804812812216003,
+        "noise_transfer_error_upper_normalized": 6.74239169273894e-06,
+        "loop_noise_weighted_error_upper": 0.013898981252649002,
+        "LC_noise_weighted_error_upper": 0.42541309503143454,
+        "central_loop_error_upper": 0.000155282596981154,
+        "central_LC_error_upper": 0.00019139698592583336,
+        "weighted_known_residual_upper": 0.0004338209467997117,
+        "proposal_loop_l1_upper": 3927.755203760318
+      },
+      "H35_absolute_error_upper": 1.9817359604019802,
+      "force": {
+        "weighted_loop_error_upper": 3.963978919319091e-06,
+        "noise_transfer_error_upper_normalized": 3.396580133183164e-06,
+        "loop_noise_weighted_error_upper": 1.4570441457272958e-05,
+        "LC_noise_weighted_error_upper": 0.00044588590721695085,
+        "central_loop_error_upper": 1.6305328518919098e-07,
+        "central_LC_error_upper": 2.0100993053744088e-07,
+        "weighted_known_residual_upper": 3.946579487961056e-07,
+        "proposal_loop_l1_upper": 4.518683082706875
+      },
+      "f_Hz": 1000000.0,
+      "halfwidth_Hz": 0.0,
+      "normalized_x": 0.00020000622275983661,
+      "contraction_upper": 0.7289427407494057,
+      "weighted_gain_upper": 103.90269507220076,
+      "noise_psd_errors_div_kT": {
+        "yy": 1.542750883377836e-05,
+        "ff": 3.3629685234651173e-06,
+        "yf": 7.2237539249689976e-06
+      },
+      "noise_norm_bounds": {
+        "y": 1.1440636341043873,
+        "force": 0.49505008038889997
+      },
+      "Kbar_error_upper": 5.223618975438179e-13,
+      "whitened_rank_margin_lower": 1767.9546447813673,
+      "whitened_response_relative_error_upper": 0.0011071211372312322,
+      "relative_covariance_error_upper": 1.5050007852972995e-05,
+      "nominal_gradient_ASD_fT": 5.086189240434745,
+      "gradient_ASD_interval_fT": [
+        5.080512677451659,
+        5.0918783865143595
+      ]
+    }
+  ]
+}

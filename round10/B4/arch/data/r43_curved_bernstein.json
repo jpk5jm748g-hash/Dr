@@ -1,0 +1,12 @@
+{
+  "scope": "continuous all-mass-normalized-2-mode in-plane displacement bound on all 576 curved P2 inner-wall faces: spectral norm bound using 6 Bernstein coefficients of every subdivided triangle; applies to unit radial physical normals pointwise. Uses eigensolver binary64 vectors, not interval-certified modes.",
+  "levels": {
+    "0": 1153.939362686149,
+    "1": 1150.0637603674263,
+    "2": 1149.0949342427778,
+    "3": 1148.8551290621556,
+    "4": 1148.79654413015
+  },
+  "faces": 576,
+  "selected_L": 1148.79654413015
+}
