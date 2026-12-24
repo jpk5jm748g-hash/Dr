@@ -1,0 +1,36 @@
+name: chem-book-s22
+on:
+  push:
+    branches: [chem-book-sims]
+    paths: ['chem-book/s22/**', '.github/workflows/chem-book-s22.yml']
+permissions: {contents: read}
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        c: [WC, stack]
+        f: [AB, A, B]
+        b: [cc-pvtz, aug-cc-pvtz]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip -q install pyscf==2.10.0 ase==3.26.0 networkx
+      - run: cd chem-book/s22; python -u run.py ${{ matrix.c }} ${{ matrix.f }} ${{ matrix.b }} gas
+  small:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: {c: [WC, stack]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip -q install pyscf==2.10.0 ase==3.26.0 networkx
+      - run: |
+          cd chem-book/s22; for b in cc-pvdz aug-cc-pvdz; do for f in AB A B; do python -u run.py ${{ matrix.c }} $f $b gas; done; done
+          for f in AB a b; do python -u run.py ${{ matrix.c }} $f aug-cc-pvdz pcm; done

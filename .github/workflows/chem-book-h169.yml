@@ -1,0 +1,19 @@
+name: chem-book-h169
+on:
+  push:
+    branches: [chem-book-sims]
+    paths: ['chem-book/h169/**', '.github/workflows/chem-book-h169.yml']
+permissions: {contents: read}
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: {s: ['1', '-1']}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip -q install pyscf pyscf-dispersion
+      - run: cd chem-book/h169; python -u run.py ${{ matrix.s }} 3000

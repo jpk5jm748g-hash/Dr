@@ -1,0 +1,20 @@
+name: chem-book-na
+on:
+  push:
+    branches: [chem-book-sims]
+    paths: ['chem-book/na/**', '.github/workflows/chem-book-na.yml']
+permissions: {contents: read}
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include: [{p: hP4, g: 150},{p: hP4, g: 200},{p: bcc, g: 200},{p: bcc, g: 150},{p: bcc, g: 100},{p: bcc, g: 50},{p: bcc, g: 0},{p: fcc, g: 200},{p: fcc, g: 150},{p: fcc, g: 100},{p: fcc, g: 50},{p: fcc, g: 0},{p: cI16, g: 150},{p: cI16, g: 100}]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq quantum-espresso python3-ase >/dev/null
+          cd chem-book/na; curl -fsSL --retry 3 https://pseudopotentials.quantum-espresso.org/upf_files/Na.pbe-spn-kjpaw_psl.1.0.0.UPF -o Na.pbe-spn-kjpaw_psl.1.0.0.UPF; sha256sum *.UPF
+          export OMP_NUM_THREADS=1; python3 -u run.py ${{ matrix.p }} ${{ matrix.g }}
