@@ -21,7 +21,7 @@ jobs:
           sudo apt-get update -qq; sudo apt-get install -y -qq flex bison gawk make gcc gdb >/dev/null 2>&1; ulimit -s unlimited
           curl -sSL --retry 3 -o b.tgz https://basilisk.fr/basilisk/basilisk.tar.gz; tar xzf b.tgz; cd basilisk/src; export BASILISK=$PWD PATH=$PATH:$PWD; ln -sf config.gcc config
           (cd ast; make > ../a.log 2>&1; echo "ast rc $?"; tail -4 ../a.log; ls *.a); make qcc > mk.log 2>&1; echo "qcc rc $?"; tail -4 mk.log
-          cd ../..; mkdir o; cd o; J=../chem-book/spray/jet.c
+          cd ../..; mkdir o; cd o; cp ../chem-book/spray/jet.c .; J=jet.c   # qcc crashes on a source path with ../
           qcc -O2 -fopenmp -disable-dimensions $J -o jet -lm > cc.log 2>&1; echo "jet rc $?"; tail -5 cc.log
           [ -x jet ] || { qcc -O2 -disable-dimensions $J -o jet -lm > cc.log 2>&1; echo "serial rc $?"; tail -5 cc.log; }
           [ -x jet ] || { gdb -batch -ex run -ex bt --args qcc -O2 -disable-dimensions $J -o jet -lm 2>&1 | tail -25; exit 1; }
