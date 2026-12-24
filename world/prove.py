@@ -57,6 +57,15 @@ P('70.7(i) below the ceiling stays',[Rb>1,sb>eb,eb>=0,bb<=(sb-eb)/(Rb-1)],Rb*bb+
 P('70.7(i) above it grows by R',[Rb>1,sb>eb,bb>(sb-eb)/(Rb-1)],Rb*bb+eb-sb-(sb-eb)/(Rb-1)==Rb*(bb-(sb-eb)/(Rb-1)))
 ell,Ee,pp,ex=R('ell Ee pp ex')
 P('70.7(iv) chord in expectation, any dependence',[ex>=1,Ee<=pp*L,Ee>=0,L>0],(1-Ee/L)+(Ee/L)*ex<=(1-pp)+pp*ex)
+pi_,Pm,De,D0,D1=R('pi_ Pm De D0 D1')
+P('69.18, 69.31 no equilibrium below the joint best, any demand',[pi_>0,pi_<Pm,De>0,D0>0,(pi_+De)*D1<=pi_*D0,(Pm+De)*D1>=Pm*D0],False)
+la,La,dQ,cm=R('la La dQ cm')
+P('69.16 buyers never choose more sources than society',[0<la,la<La,dQ>=0,la*dQ>=cm],La*dQ>=cm)
+W1,W2,W3,q1,q2,q3,KK=R('W1 W2 W3 q1 q2 q3 KK')
+z1,z2=R('z1 z2')
+P('69.2 three sides, iff',[],Exists([z1,z2],And(z1+q1*KK>W1,z2+q2*KK>W2,V-KK-z1-z2+q3*KK>W3))==(W1+W2+W3<V+(q1+q2+q3-1)*KK))
+vN,dv,NN,nn=R('vN dv NN nn')
+P('69.31 the charge makes the best amount a stationary choice',[NN>0,nn>=2,vN+NN*dv==0],vN+NN/nn*dv==(1-1/nn)*vN)
 print('statements not proved by machine:',bad)
 # numerical attack on general forms
 g_=np.random.default_rng(7);viol=t=0
@@ -83,3 +92,16 @@ for nm in('runs of crises','random sizes'):
         else:sz=g_.uniform(2,L_,20000);cost=np.where(g_.random(20000)<np.minimum(1,p_*L_/sz),sz,0)
         X+=cost-(p_+e_)*L_;hit|=X>=Z
     print('70.7(iv)',nm,'share above the 5% ceiling',hit.mean(),'violation' if hit.mean()>.055 else 'ok')
+# general demand: equilibria found by best replies on a grid, random falling step demands
+g2=np.random.default_rng(11);v_=t=0
+for _ in range(3000):
+    n_=300;Dm=np.sort(g2.random(n_)**g2.uniform(.3,4))[::-1]*(np.arange(n_)<n_-1);k_=g2.integers(2,5);p_=np.zeros(k_,int)+g2.integers(1,60,k_)
+    ok=False
+    for _i in range(200):
+        old=p_.copy()
+        for i in range(k_):
+            o_=p_.sum()-p_[i];x=np.arange(0,max(1,n_-o_));y=x*Dm[np.minimum(x+o_,n_-1)];p_[i]=x[y.argmax()] if y.max()>0 else p_[i]
+        if (old==p_).all():ok=True;break
+    if not ok or p_.sum()>=n_ or Dm[p_.sum()]<=0 or (p_<=0).any():continue
+    x=np.arange(n_);t+=1;v_+=p_.sum()<x[(x*Dm).argmax()]
+print('69.18 random step demands: equilibria',t,'violations',v_)
