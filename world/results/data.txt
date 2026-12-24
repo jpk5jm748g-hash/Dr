@@ -14,8 +14,22 @@ birth 180
 une 187
 tds 122
 grow 214
+PIP year 2026 220 ['region_name', 'region_code', 'country_name', 'country_code', 'reporting_year', 'reporting_level', 'survey_acronym', 'survey_coverage', 'survey_year', 'welfare_type', 'survey_comparability', 'comparable_spell', 'poverty_line', 'headcount', 'poverty_gap', 'poverty_severity', 'watts', 'mean', 'median', 'mld', 'gini', 'polarization', 'decile1', 'decile2', 'decile3', 'decile4', 'decile5', 'decile6', 'decile7', 'decile8', 'decile9', 'decile10', 'cpi', 'ppp', 'reporting_pop', 'reporting_gdp', 'reporting_pce', 'is_interpolated', 'distribution_type', 'estimation_type', 'spl', 'spr', 'pg', 'estimate_type']
+poor 811 million of 8257; gap 311.3 billion PPP dollars of 2021, 115.7 billion at market prices of 2021
+countries with more than 3 percent poor: 81, population 2654 million, hold 94.3 percent of the poor; three dollars for everybody there 1013 billion at market prices; their gap 107.7
+countries with more than 10 percent poor: 54, population 1796 million, hold 89.0 percent of the poor; three dollars for everybody there 677 billion at market prices; their gap 104.0
+countries with more than 25 percent poor: 37, population 1294 million, hold 76.9 percent of the poor; three dollars for everybody there 503 billion at market prices; their gap 95.8
+retry https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS22_V202601.zip HTTP Error 403: Forbidden
+retry https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS22_V202601.zip HTTP Error 403: Forbidden
+retry https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS22_V202601.zip HTTP Error 403: Forbidden
+retry https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS22_V202601.zip HTTP Error 403: Forbidden
+retry https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS22_V202601.zip HTTP Error 403: Forbidden
 Traceback (most recent call last):
-  File "/home/runner/work/Dr/Dr/world/data.py", line 22, in <module>
-    for r in j[1]:
-             ~^^^
-IndexError: list index out of range
+  File "/home/runner/work/Dr/Dr/world/data.py", line 52, in <module>
+    z=zipfile.ZipFile(io.BytesIO(get('https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS22_V202601.zip')));print(z.namelist())
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/zipfile/__init__.py", line 1396, in __init__
+    self._RealGetContents()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/zipfile/__init__.py", line 1463, in _RealGetContents
+    raise BadZipFile("File is not a zip file")
+zipfile.BadZipFile: File is not a zip file
