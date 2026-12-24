@@ -1,0 +1,5 @@
+peace for all, common force: 3000 worlds, all alliances, 0 violations
+lowest damage for a stable division: 0 violations
+split of the common force: largest excess over 2^-k 0.0035; bound with 2^12 divisions at chance 1/1000: 0.0195
+example: 0.0932 below 0.1
+mistaken orders, sum of bounds over 200 years 0.00890 below 0.01; commanders in year 0 and 199: 44, 810
