@@ -1,0 +1,27 @@
+name: round12-041 MicroLED Table 14 Arb enclosure
+on:
+  push:
+    branches: [round2-certs]
+    paths: ['round12/041/**', '.github/workflows/round12-041.yml']
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  slab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install python-flint==0.6.0 scipy==1.14.1 numpy==2.1.3
+      - working-directory: round12/041
+        run: |
+          python3 -I slabcert.py --float | tee float.log
+          timeout 900 python3 -I slabcert.py slab.json | tee slab.log
+          python3 -I verify.py slab.json | tee verify.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'r12-041-slab', path: 'round12/041/*.log'}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'r12-041-json', path: 'round12/041/slab.json'}
