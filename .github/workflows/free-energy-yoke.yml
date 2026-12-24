@@ -5,7 +5,7 @@ on:
     paths: ['research/free-energy-yoke/yoke.py', '.github/workflows/free-energy-yoke.yml']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   yoke:
     runs-on: ubuntu-24.04
@@ -18,3 +18,11 @@ jobs:
         with:
           name: yoke-results
           path: results.json
+      - name: Store the results on this branch
+        run: |
+          cp results.json research/free-energy-yoke/results.json
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add research/free-energy-yoke/results.json
+          git commit -m "Add yoke circuit results"
+          git push origin HEAD:free-energy-yoke
