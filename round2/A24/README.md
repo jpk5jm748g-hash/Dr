@@ -16,3 +16,13 @@ peak²/2 ≤ 0.4513, hence THR = 0.455 and fine cells there.
 **Sharding:** 1024 window pieces (exact decimals), 4 per job in parallel, 8-min deadline each.
 **Local smoke:** pieces 0–1 (O), piece 727 (right dip, IN, 15 s), [−12.6, −12] (T+ then IN, 49 s); core check OK.
 Constants: `extract24.py` (author's modules, binary64) → `core24.json` → `mkheader24.py` → `core24.h`.
+
+## Round 2e: split re-run and relaxed merge rule
+Run 51463408406 (round2d) resolved 1008 of 1024 pieces; pieces 611-619, 622-627, 629 (offsets 5.21-6.17 MHz, all
+deep in the passband, g ∈ [0.70, 0.91]) hit the 8-min deadline (43-97 % covered). `split24.json` + `run24s.py`
+re-run each as 4 sub-pieces with a 14.5-min deadline (16 jobs). `merge24.py` now tiles the window by resolved
+records from several directories (the archived base run on branch round2-results + the split run) and uses the
+relaxed rule: between the first and the last IN cell every non-IN run must be T+* T-* (g monotone up then down,
+so its minimum is at an end point shared with an IN cell, where g ≥ THR_IN). With that rule the label sequence of the
+base run (O766 +297 I299532 -67 I64 -156 I29 -147 I2242 +150 I39 +146 I507 -104 O772) passes; the only missing
+part were the 16 pieces. The round2d full re-run is launched only when the cell code or the core changes.

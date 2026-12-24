@@ -1,0 +1,4 @@
+{"note": "the 16 pieces (of 1024) that timed out in run 51463408406 (unresolved cells left at the 8-min deadline); each is re-run as 4 sub-pieces with a 15-min deadline",
+ "npieces": 1024, "split": 4,
+ "pieces": [611, 612, 613, 614, 615, 616, 617, 618, 619, 622, 623, 624, 625, 626, 627, 629],
+ "base_run": "51463408406"}

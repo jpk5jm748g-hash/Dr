@@ -18,3 +18,9 @@ replay bound is the certified result; exit 0 iff it is ≤ the Group-I bound.
 
 **Local smoke test.** plan (4 shards) → one shard, 70 s: the worst leaf reweighted 0.2217224 → 0.2084961 (10 s);
 merge → verify replay OK, global bound 22.172241158 % → 22.172212559 %; re-plan: 262 leaves above 20 % on 256 shards.
+
+**Round 2e: results collection.** No 056 result came back from round 2c (no run id in collect_run_ids.txt and no
+artifact). The shard step now creates `out/` before running, has a verify step, and uploads with
+`if-no-files-found: error`; the merge tolerates a missing shard (continue-on-error download), always uploads
+`state056` (30 days) and `result056-r<k>` (90 days), and writes the replay verdict to the job summary. Runs are
+named `round2c <item> r<round>`, so they can be found and passed to `round2-collect` (new dispatch input `runs`).

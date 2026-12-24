@@ -16,3 +16,8 @@ state) and goes on. Checkpoints travel between the jobs through `actions/cache` 
 **Local smoke test.** Against a mock `meep` module (Meep cannot be installed here): a run split into 3 chunks gives
 bit-identical fluxes to the same run in one chunk (logic of dump/load/flux restore and of the collective stop).
 The real Meep checkpoint path is NOT tested locally.
+
+**Round 2e: pinned install.** Every link now installs Meep with micromamba 2.0.5 and explicit versions
+(python 3.11, pymeep 1.35.1 mpi_mpich build, mpich, mpi4py, numpy; conda-forge only), checks `import meep, mpi4py`
+and retries the environment up to 3 times; the run uses `micromamba run -n meep mpirun -np 4`. Link budget 780 s
+(20-min jobs). Results of run 51433711102: resolutions 24-64 finished; 80 remains.

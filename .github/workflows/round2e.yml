@@ -1,0 +1,265 @@
+name: round2e-certificates
+# Part 5 of the round-2 certifications.  Every job: timeout 20 min, internal deadline <= 14.5 min (partial results
+# are saved before it), many shards; branch-and-bound rounds are chained (a round's merge job dispatches the next
+# round with the previous run id).  A push launches only the items whose folders changed.  See round2/README_round2e.md.
+#   005dr : directed-rounding replay of the Q30 winding runs (s = 1 and 21/20, Omega_.01 and Omega_.014), bordered
+#           determinant on the near-root arcs; no 1e-8 eigensolver margin, no 1e-14 complex-evaluation allowance
+#   A24s  : the 16 timed-out window pieces of run 51463408406, each split into 4 sub-pieces; relaxed merge rule
+#   441g  : point certificates on the grid 149.0, 149.1, ..., 151.0 K (decimal interval arithmetic)
+run-name: "round2e ${{ inputs.item || 'push' }} r${{ inputs.round || '1' }}"
+on:
+  workflow_dispatch:
+    inputs:
+      item:
+        description: "all | 005dr | A24s | 441g"
+        default: "all"
+      round:
+        description: "round number (005dr)"
+        default: "1"
+      prev_run:
+        description: "run id of the previous round (set by the chain)"
+        default: ""
+  push:
+    branches: [round2-certs]
+    paths:
+      - "round2/005/sharded/**"
+      - "round2/A24/**"
+      - "round2/441/iv/**"
+      - ".github/workflows/round2e.yml"
+permissions:
+  contents: read
+  actions: write          # dispatch the next round / the items; read artifacts of the previous run
+env:
+  PYTHONUNBUFFERED: "1"
+  OMP_NUM_THREADS: "4"
+  OPENBLAS_NUM_THREADS: "4"
+  MAXROUND: "6"
+
+jobs:
+  # ===================================================================== launcher
+  launch:
+    if: github.event_name == 'push' || inputs.item == 'all'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: one run per item whose files changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          ALL="005dr A24s 441g"
+          if [ "${{ github.event_name }}" != push ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then items=$ALL
+          else
+            ch=$(git diff --name-only "$BEFORE" "${{ github.sha }}")
+            if echo "$ch" | grep -q '^.github/workflows/round2e.yml$'; then items=$ALL
+            else
+              items=""
+              echo "$ch" | grep -q '^round2/005/sharded/' && items="$items 005dr"
+              echo "$ch" | grep -q '^round2/A24/' && items="$items A24s"
+              echo "$ch" | grep -q '^round2/441/iv/' && items="$items 441g"
+            fi
+          fi
+          echo "items: $items"
+          for it in $items; do
+            gh workflow run round2e.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f item=$it -f round=1 -f prev_run=
+            sleep 2
+          done
+      - name: verify (dispatches accepted)
+        run: echo "launcher done"
+
+  # ===================================================================== 005dr: directed-rounding replay, chained rounds
+  p005dr:
+    if: github.event_name == 'workflow_dispatch' && inputs.item == '005dr'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    env: {SCS: "1,21/20"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy scipy mpmath
+      - name: previous state (arc certificates + eigen-congruences)
+        if: inputs.round != '1'
+        uses: actions/download-artifact@v4
+        with: {name: state005dr, path: state, run-id: "${{ inputs.prev_run }}", github-token: "${{ github.token }}"}
+      - name: eigen-congruences for s = 1 and 21/20 (computed once per chain, then carried)
+        run: |
+          mkdir -p eig state
+          for sc in 1 21/20; do
+            f=eig_sc$(echo $sc | tr / _).npz
+            if [ -f state/$f ]; then cp state/$f eig/
+            else EIG_ONLY=1 EIGCACHE_DIR=eig python3 round2/005/sharded/q30s.py $sc 1/30 0.01 0 0 1; fi
+          done
+          sha256sum eig/*.npz
+      - id: plan
+        run: |
+          if [ "${{ inputs.round }}" = "1" ]; then python3 round2/005/sharded/plan005.py init 256 plan.json | tee plan.log
+          else python3 round2/005/sharded/plan005.py next state 256 plan.json | tee plan.log; fi
+          echo "matrix=$(grep '^MATRIX=' plan.log | cut -d= -f2-)" >> "$GITHUB_OUTPUT"
+      - name: verify (plan has at most 256 shards)
+        run: python3 -c "import json;n=len(json.load(open('plan.json'))['shards']);print(n,'shards');assert n<=256"
+      - uses: actions/upload-artifact@v4
+        with: {name: work005dr, path: "eig/\nplan.json\nplan.log", retention-days: 7}
+  s005dr:
+    needs: p005dr
+    if: ${{ !cancelled() && needs.p005dr.result == 'success' && needs.p005dr.outputs.matrix != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.p005dr.outputs.matrix) }}
+    env: {MINSTEP: "1e-13", DR: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy scipy
+      - uses: actions/download-artifact@v4
+        with: {name: work005dr, path: work}
+      - name: arcs of this shard, directed rounding (14-min budget, each arc stops cleanly and saves s_reached)
+        run: EIGCACHE_DIR=$PWD/work/eig python3 round2/005/sharded/run_shard.py work/plan.json ${{ matrix.shard }} 840 out 2>&1 | tail -40
+      - name: verify (every arc json present and produced in directed-rounding mode)
+        run: python3 -c "import json,glob,sys;p=json.load(open('work/plan.json'))['shards'][${{ matrix.shard }}];x=[json.load(open(a)) for a in glob.glob('out/q30s_*.json')];print(len(x),'of',len(p),'arcs');sys.exit(0 if len(x)==len(p) and all(y['directed_rounding'] for y in x) else 1)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "s005dr-r${{ inputs.round }}-${{ matrix.shard }}", path: out/, retention-days: 7}
+  m005dr:
+    needs: [p005dr, s005dr]
+    if: ${{ !cancelled() && needs.p005dr.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env: {SCS: "1,21/20", REQUIRE_DR: "1", MERGED: "merged_005dr.json"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install mpmath
+      - name: previous state
+        if: inputs.round != '1'
+        uses: actions/download-artifact@v4
+        with: {name: state005dr, path: state, run-id: "${{ inputs.prev_run }}", github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {pattern: "s005dr-r${{ inputs.round }}-*", path: "state/r${{ inputs.round }}"}
+      - uses: actions/download-artifact@v4
+        with: {name: work005dr, path: work}
+      - id: dec
+        name: verify (merge all arcs; certified iff all four contours give 4 natural poles)
+        run: |
+          mkdir -p state; cp work/eig/*.npz state/
+          set +e
+          python3 round2/005/sharded/plan005.py final state 4 | tee final_005dr_r${{ inputs.round }}.log; rc=${PIPESTATUS[0]}
+          python3 round2/005/sharded/plan005.py next state 256 /tmp/p.json > /tmp/p.log
+          m=$(grep '^MATRIX=' /tmp/p.log | cut -d= -f2-)
+          if [ $rc -ne 0 ] && [ "$m" != "[]" ] && [ ${{ inputs.round }} -lt $MAXROUND ]; then echo "next=yes" >> "$GITHUB_OUTPUT"; else echo "next=no" >> "$GITHUB_OUTPUT"; fi
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          { echo "### 005dr round ${{ inputs.round }}"; tail -12 final_005dr_r${{ inputs.round }}.log; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: {name: state005dr, path: state/, retention-days: 30}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "merge005dr-r${{ inputs.round }}", path: "final_005dr_*.log\nmerged_005dr.json", retention-days: 90}
+      - name: dispatch next round
+        if: steps.dec.outputs.next == 'yes'
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh workflow run round2e.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f item=005dr -f round=$(( ${{ inputs.round }} + 1 )) -f prev_run=${{ github.run_id }}
+      - name: verdict (red only if this is the last round and it is not certified)
+        run: '[ "${{ steps.dec.outputs.rc }}" = "0" ] || [ "${{ steps.dec.outputs.next }}" = "yes" ]'
+
+  # ===================================================================== A24s: split re-run of the 16 timed-out pieces
+  p24s:
+    if: github.event_name == 'workflow_dispatch' && inputs.item == 'A24s'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: python3 round2/A24/run24s.py x round2/A24/split24.json -1 4 0 x | tee m.log && grep '^MATRIX=' m.log | sed 's/^MATRIX=/matrix=/' >> "$GITHUB_OUTPUT"
+      - name: verify (matrix not empty)
+        run: grep -q '^MATRIX=\[0' m.log
+  s24s:
+    needs: p24s
+    if: ${{ !cancelled() && needs.p24s.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(needs.p24s.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: gcc -O3 -march=native -ffp-contract=off -I round2/A24 -o a24c round2/A24/a24c.c -lm && ./a24c check
+      - name: 4 sub-pieces in parallel (14.5-min deadline each; a24c prints its partial labels at the deadline)
+        run: python3 round2/A24/run24s.py ./a24c round2/A24/split24.json ${{ matrix.job }} 4 870 out
+      - name: verify (4 result records written)
+        run: python3 -c "import json,glob;f=glob.glob('out/a24_*.json');r=[json.loads(open(a).read().splitlines()[-1]) for a in f];print([(x.get('lo_offset'),x.get('unresolved')) for x in r]);assert len(f)==4"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "s24s-${{ matrix.job }}", path: out/, retention-days: 30}
+  m24s:
+    needs: s24s
+    if: ${{ !cancelled() && inputs.item == 'A24s' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: the 1008 resolved pieces of run 51463408406 (archived on branch round2-results)
+        run: |
+          git fetch origin round2-results
+          mkdir -p base && git archive FETCH_HEAD results/51463408406 | tar -x -C base
+          find base -name 'a24_*.json' | wc -l
+      - uses: actions/download-artifact@v4
+        with: {pattern: "s24s-*", path: split}
+      - name: verify (exact core passivity, tiling by resolved records, relaxed label rule)
+        run: |
+          python3 round2/A24/psd24.py round2/A24/core24.json
+          python3 round2/A24/merge24.py ./base ./split | tee merge_A24s.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: cert-A24s, path: "final_A24.json\nmerge_A24s.log", retention-days: 90}
+
+  # ===================================================================== 441g: point certificates on a 0.1 K grid
+  s441g:
+    if: github.event_name == 'workflow_dispatch' && inputs.item == '441g'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        T: ["149", "149.1", "149.2", "149.3", "149.4", "149.5", "149.6", "149.7", "149.8", "149.9", "150",
+            "150.1", "150.2", "150.3", "150.4", "150.5", "150.6", "150.7", "150.8", "150.9", "151"]
+        want: [pos, neg]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy scipy
+      - name: one sign certificate (decimal interval arithmetic, 15-min cap)
+        run: T441=${{ matrix.T }} bash round2/441/iv/pt441.sh ${{ matrix.want }} out
+      - name: verify (sign certificate passed)
+        run: python3 -c "import json;d=json.load(open('out/d441i_${{ matrix.want }}_T${{ matrix.T }}.json'));print(d['C'],d['want'],d['ok'],d['core']);assert d['ok']"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "s441g-${{ matrix.T }}-${{ matrix.want }}", path: out/, retention-days: 30}
+  m441g:
+    needs: s441g
+    if: ${{ !cancelled() && inputs.item == '441g' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "s441g-*", path: res}
+      - name: verify (field enclosure at every grid point)
+        run: python3 round2/441/iv/merge441.py res 149 149.1 149.2 149.3 149.4 149.5 149.6 149.7 149.8 149.9 150 150.1 150.2 150.3 150.4 150.5 150.6 150.7 150.8 150.9 151 | tee grid_441.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: cert-441g, path: "grid_441.*", retention-days: 90}

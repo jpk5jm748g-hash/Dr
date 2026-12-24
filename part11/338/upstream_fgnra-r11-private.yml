@@ -1,0 +1,102 @@
+name: Private FGNRA R11 protected serial pilot verification
+on:
+  workflow_dispatch:
+    inputs:
+      included_minutes_confirmed:
+        description: Confirm sufficient included private Actions minutes and no charge
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: ${{ inputs.included_minutes_confirmed == true }}
+    runs-on: ubuntu-24.04
+    container: debian:trixie
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install standard EDA tools
+        run: |
+          set -euxo pipefail
+          apt-get update -qq
+          apt-get install -y ca-certificates curl python3 iverilog yosys opensta
+      - name: Hash-gated source restore and actual HDL regression
+        working-directory: research/fgnra-r7
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence
+          dpkg-query -W iverilog yosys opensta > evidence/versions.txt
+          python3 - <<'PY'
+          import base64,zlib,json,hashlib
+          from pathlib import Path
+          def restore(name,b64,digest):
+              assert Path(name).name==name
+              b=zlib.decompress(base64.b64decode(b64))
+              assert hashlib.sha256(b).hexdigest()==digest,name
+              Path(name).write_bytes(b)
+          for name,digest in {
+              'fgnra_r7.sv':'3930d3aa787fdc9880108271b27fe228580214d2d63809501b5cd98388256fcc',
+              'fgnra_r7_tb.sv':'45c4799b80e66bc9731291e58627ee50915885052efab24a59b15462dde98310'}.items():
+              restore(name,Path(name+'.zlib.b64').read_text(),digest)
+          for manifest in ('r9_sources.json','r10_sources.json','r11_sources.json'):
+              for name,d in json.loads(Path(manifest).read_text()).items():
+                  restore(name,d['b64'],d['sha256'])
+          PY
+          python3 make_r8.py
+          echo 'cb2999777d383983ac652fc632bc8f8f9755d6dee0a31946e469457d798d9753  fgnra_r8.sv' | sha256sum -c -
+          python3 make_r10.py
+          echo '8860a6f9958eb0b1249ae3d880406c378e54ffcbd9d8aa8bc1211fcda7a02a7c  fgnra_r10.sv' | sha256sum -c -
+          python3 make_r11.py
+          echo '562e02946907f53a9fcca87ceeac30b18f631d224679ae6150e28241ac9a7f67  fgnra_r11.sv' | sha256sum -c -
+          sha256sum fgnra_r11.sv fgnra_r11_tb.sv codec.v make_r11.py audit_r11.py > evidence/source.sha256
+          iverilog -g2012 -s fgnra_r11_tb -o /tmp/r11sim codec.v fgnra_r10.sv fgnra_r11.sv fgnra_r11_tb.sv 2>&1 | tee evidence/compile.log
+          timeout 240 vvp /tmp/r11sim | tee evidence/rtl.log
+          grep -F 'R11 SERIAL CORE PASS' evidence/rtl.log
+      - name: Map entire hierarchical core and audit storage and tree edges
+        working-directory: research/fgnra-r7
+        run: |
+          set -euxo pipefail
+          curl -fL --retry 2 --max-time 60 https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD-flow-scripts/8ba54e723175036fbe1a3541c7a1141cfc4f83b9/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib -o /tmp/tt.lib
+          echo 'ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9  /tmp/tt.lib' | sha256sum -c -
+          yosys -Q -p 'read_verilog -sv codec.v fgnra_r11.sv; hierarchy -check -top fgnra_r11; synth -top fgnra_r11 -noabc; check -assert; stat; write_json evidence/r11_generic.json' > evidence/generic.log 2>&1
+          python3 audit_r11.py evidence/r11_generic.json | tee evidence/generic-audit.log
+          yosys -Q -p 'read_json evidence/r11_generic.json; read_liberty -lib /tmp/tt.lib; dfflibmap -liberty /tmp/tt.lib; abc -liberty /tmp/tt.lib; clean; check -assert; stat -liberty /tmp/tt.lib; write_json evidence/r11_mapped.json; splitnets -ports; insbuf -buf sky130_fd_sc_hd__buf_1 A X; write_verilog -noattr -noexpr -nohex -nodec evidence/r11_mapped.v' > evidence/mapped.log 2>&1
+          python3 audit_r11.py evidence/r11_mapped.json | tee evidence/mapped-audit.log
+          tail -40 evidence/mapped.log
+      - name: Nominal prelayout STA diagnostic
+        working-directory: research/fgnra-r7
+        run: |
+          set -euxo pipefail
+          cat > evidence/sta.tcl <<'TCL'
+          read_liberty /tmp/tt.lib
+          read_verilog evidence/r11_mapped.v
+          link_design fgnra_r11
+          create_clock -name CLK -period 100 [get_ports clk]
+          set_input_delay -clock CLK 1 [get_ports {rst start prog_we prog_addr* prog_data* rd_req rd_addr*}]
+          set_output_delay -clock CLK 1 [get_ports {busy done error pc* data_bad rd_valid rd_data*}]
+          report_checks -path_delay max -group_count 3
+          report_checks -path_delay min -group_count 3
+          exit
+          TCL
+          sta -exit evidence/sta.tcl 2>&1 | tee evidence/sta.log
+          if grep -Ei '^Error:' evidence/sta.log; then exit 1; fi
+          grep -i slack evidence/sta.log
+      - name: Preserve exact output checksums
+        if: always()
+        working-directory: research/fgnra-r7
+        run: |
+          if [ -d evidence ]; then
+            find evidence -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > evidence/SHA256SUMS
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: private-r11-serial-evidence
+          path: research/fgnra-r7/evidence/
+          retention-days: 400
+          if-no-files-found: warn

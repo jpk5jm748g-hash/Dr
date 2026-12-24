@@ -1,0 +1,37 @@
+name: round7-059 chain inequality S(6)
+on:
+  push:
+    branches: [round2-certs]
+    paths: ['round7/059/**', '.github/workflows/round7-059.yml']
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  shard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        s: [0,1,2,3]
+    steps:
+      - uses: actions/checkout@v4
+      - working-directory: round7/059
+        run: |
+          set -euo pipefail
+          for k in 3 4 5; do gcc -O2 -DK=$k -o s$k s059.c; ./s$k; done
+          gcc -O3 -DK=6 -DMINZERO -o m6 s059.c
+          timeout 900 ./m6 ${{ matrix.s }} 4 24 880 | tee out6_${{ matrix.s }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: r059-${{ matrix.s }}, path: round7/059/out6_*.txt}
+  verify:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: round7/059/results, pattern: r059-*}
+      - working-directory: round7/059
+        run: python3 verify.py | tee verify.log

@@ -14,6 +14,10 @@ from fractions import Fraction as F
 from p005_build import matrices
 from net import build,bdist
 import hashlib
+DR=os.environ.get('DR','0')=='1'      # directed-rounding replay: no 1e-8 eigensolver margin, no 1e-14 EPS (dr005.py)
+if DR:
+    sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+    import dr005
 u=2.0**-53
 DEADLINE=float(os.environ.get('DEADLINE','1e30'))   # seconds after start; stop cleanly and record the s reached
 def gam(n): return n*u/(1-n*u)
@@ -52,6 +56,8 @@ KrR=restrict(Kr); CrR=restrict(Cr)
 nKr=np.linalg.norm(KrR,'fro')*(1+4*u)*(1+u); nCr=np.linalg.norm(CrR,'fro')*(1+4*u)*(1+u)
 # spectral norms (symmetric eigensolver, backward stable): margin 1e-8*Frobenius
 nKr2=np.abs(np.linalg.eigvalsh(KrR)).max()+1e-8*nKr; nCr2=np.abs(np.linalg.eigvalsh(CrR)).max()+1e-8*nCr
+if DR:   # verified spectral norms of the float matrices KrR, CrR; the restriction rounding is inside nKr, nCr's (1+4u)
+    nKr2=dr005.vnorm2_sym(KrR,4*u*nKr); nCr2=dr005.vnorm2_sym(CrR,4*u*nCr)
 cache=os.environ.get('EIGCACHE_DIR','.')+'/eig_sc%s.npz'%str(SC).replace('/','_')
 m=max(np.diff(Ks.indptr).max(),np.diff(Cs.indptr).max())
 if os.path.exists(cache):
@@ -72,17 +78,37 @@ def resid(Ms,target):
 E1=resid(Ks,np.diag(lam)); E2=resid(Cs,np.eye(N)); assert E2<0.5
 print('||E1||<=%.3e ||E2||<=%.3e nR=%d (%.1fs)'%(E1,E2,nR,time.time()-t0),flush=True)
 as_=1/500; asF=F(1,500); ar=float(AR); g=4/25
-P=Y[Ridx,:]; Pn2=(P**2).sum(axis=0)*(1+(nR+2)*u)          # ||p_j||^2 upper
+# Bordered determinant (from the G3 deflated code q30d.py): env LAMSTAR = comma list of eigenvalues lambda_j (j in J)
+# kept explicitly.  T = [[I + W P' D'^{-1} P'^T, W P_J], [-P_J^T, D_J]],  det T = prod_{j in J}(lambda_j+h) det S.
+# Each LAMSTAR value must match exactly one lambda of the shared eigen-cache within 1e-9 (the matched floats are
+# recorded in the json; the merger subtracts the exact arg change of the explicit factors).
+lamall=lam
+LS=[float(x) for x in os.environ.get('LAMSTAR','').split(',') if x.strip()]
+Jm=np.zeros(len(lam),bool)
+for l0 in LS:
+    hit=np.abs(lam-l0)<1e-9; assert hit.sum()==1,('LAMSTAR value does not match exactly one eigenvalue',l0,hit.sum()); Jm|=hit
+assert Jm.sum()==len(LS); nJ=int(Jm.sum())
+lamJ=lam[Jm]; Pfull=Y[Ridx,:]; PJ=Pfull[:,Jm]; P=Pfull[:,~Jm]; lam=lam[~Jm]
+Pn2=(P**2).sum(axis=0)*(1+(nR+2)*u)          # ||p_j||^2 upper
+if nJ:
+    nPJF=np.linalg.norm(PJ,'fro')*(1+u*nR); nPJ2=np.linalg.norm(PJ,2)+1e-8*nPJF
+    if DR: nPJ2=dr005.vnorm2(PJ,nPJF)
+nT=nR+nJ
+print('bordered (deflated) modes',nJ,[repr(float(x)) for x in lamJ],'T size',nT,flush=True)
 portmask=np.zeros(nR); portmask[-4:]=1
 def h(z): return z*(z+as_)/(1+as_*z)
 def alpha(z): return (as_-ar)/(z+ar)
 def beta(z): return (as_-ar)*z*z*(z+as_)/((1+ar*z)*(1+as_*z))
 EPS=1e-14                 # float evaluation error of h, alpha, beta, z+a_s (|z|<=1.02; few ops)
+def evalerr(z,hz,a0,b0,zg):
+    # DR: exact rational errors at this z (exact a_s=1/500, a_r=AR, g=4/25); else the a priori allowance EPS
+    if DR: return dr005.eval_exact(z,hz,a0,b0,zg,asF,AR,F(4,25))
+    return EPS,EPS,EPS,EPS*g
 LH=2.1; LA=0.035; LB=0.106  # sup |h'|,|alpha'|,|beta'| on both squares (derived in report)
 assert ar<=1/30+1e-15
 def count_lambda(r):
     rF=F(str(r)); n=0; mg=1.0
-    for l in lam:
+    for l in lamall:               # all modes (the J modes are counted here too; det T / prod d_J = det S)
         L=F(l); disc=L-asF*asF*(1+L)**2/4
         if disc<=0: continue
         lo2=(1-rF)**2; hi2=(1+rF)**2
@@ -90,33 +116,49 @@ def count_lambda(r):
         if lo2<disc<hi2: n+=1
         mg=min(mg,float(min(abs(disc-lo2),abs(disc-hi2))))
     return n,mg
-gN=gam(N+4); gR=gam(2*nR+4)
+gN=gam(N+4); gR=gam(2*nR+2*nJ+4)
 def Sfun(z):
     hz=h(z); dj=np.abs(lam+hz)
-    dlo=dj*(1-4*u)-EPS-4*u*(1+np.abs(lam)); assert dlo.min()>0
+    a0=alpha(z); b0=beta(z); zg=(z+as_)*g
+    eh,ea,eb,ezg=evalerr(z,hz,a0,b0,zg)
+    dlo=dj*(1-4*u)-eh-4*u*(1+np.abs(lam)); assert dlo.min()>0
     w=1/(lam+hz)
     Gf=(P*w.real)@P.T+1j*((P*w.imag)@P.T)
-    ew=(EPS+4*u*(1+np.abs(lam)))*1.01/dlo**2+8*u/dlo+2*gN/dlo
+    ew=(eh+4*u*(1+np.abs(lam)))*1.01/dlo**2+8*u/dlo+2*gN/dlo
     errG=np.sum(Pn2*ew)
-    a0=alpha(z); b0=beta(z); zg=(z+as_)*g
     Wf=a0*KrR+b0*CrR; Wf[-4,-4]+=zg; Wf[-3,-3]+=zg; Wf[-2,-2]+=zg; Wf[-1,-1]+=zg
-    errW=(EPS+3*u*abs(a0))*nKr+(EPS+3*u*abs(b0))*nCr+(EPS*g+2*u*abs(zg))*2+4*u*np.linalg.norm(Wf,'fro')
+    errW=(ea+3*u*abs(a0))*nKr+(eb+3*u*abs(b0))*nCr+(ezg+2*u*abs(zg))*2+4*u*np.linalg.norm(Wf,'fro')
     nW=np.linalg.norm(Wf,'fro')*(1+u*nR); nG=np.linalg.norm(Gf,'fro')*(1+u*nR)
     Sf=np.eye(nR)+Wf@Gf
     errS=(nW*errG+errW*nG+errW*errG+gR*nW*nG+u*np.linalg.norm(Sf,'fro'))*1.0001
     Wb=abs(a0)*nKr2+abs(b0)*nCr2+abs(zg)+errW     # >= ||W(z)||_2 exact
-    return dict(S=Sf,errS=errS,dlo=dlo,h=hz,Wb=Wb)
+    if not nJ: return dict(S=Sf,errS=errS,dlo=dlo,h=hz,Wb=Wb,eh=eh)
+    WPJ=Wf@PJ
+    e12=(errW*nPJF+gR*nW*nPJF)*1.0001
+    dJ=lamJ+hz; e22=np.sum(eh+4*u*(1+np.abs(lamJ)))
+    T=np.zeros((nT,nT),complex); T[:nR,:nR]=Sf; T[:nR,nR:]=WPJ; T[nR:,:nR]=-PJ.T; T[nR:,nR:]=np.diag(dJ)
+    return dict(S=T,Sc=Sf,errSc=errS,errS=errS+e12+e22,dlo=dlo,h=hz,Wb=Wb,eh=eh)
 def inv_info(Q):
-    Sf=Q['S']; R=np.linalg.inv(Sf); nRF=np.linalg.norm(R,'fro')*(1+u*nR); nSF=np.linalg.norm(Sf,'fro')*(1+u*nR)
-    res=np.linalg.norm(R@Sf-np.eye(nR),'fro')
+    Sf=Q['S']; R=np.linalg.inv(Sf); nRF=np.linalg.norm(R,'fro')*(1+u*nT); nSF=np.linalg.norm(Sf,'fro')*(1+u*nT)
+    res=np.linalg.norm(R@Sf-np.eye(nT),'fro')
     eR=res+gR*nRF*nSF+nRF*Q['errS']
     assert eR<0.5
-    nR2=np.linalg.norm(R,2)+1e-8*nRF
+    nR2=dr005.vnorm2(R,nRF) if DR else np.linalg.norm(R,2)+1e-8*nRF
     Q['R']=R; Q['nSinv']=nR2/(1-eR); Q['nRF']=nRF; Q['nSinvF']=nRF/(1-eR)
-    Q['ImSR']=(res+gR*nRF*nSF+Q['errS']*nRF)*np.sqrt(nR)   # >= ||I - S0 R||_* (exact S0)
+    Q['ImSR']=(res+gR*nRF*nSF+Q['errS']*nRF)*np.sqrt(nT)   # >= ||I - R S0||_* (exact S0; res is the residual of R S0f - I)
+    if nJ:   # S_c inverse bound (for the Rouche step, block inverse)
+        Sc=Q['Sc']; Rc=np.linalg.inv(Sc); nRcF=np.linalg.norm(Rc,'fro')*(1+u*nR)
+        eRc=np.linalg.norm(Rc@Sc-np.eye(nR),'fro')+gR*nRcF*np.linalg.norm(Sc,'fro')*(1+u*nR)+nRcF*Q['errSc']
+        assert eRc<0.5
+        Q['nScinv']=((dr005.vnorm2(Rc,nRcF) if DR else np.linalg.norm(Rc,2)+1e-8*nRcF))/(1-eRc)
     return Q
 def lmax(c):
     # upper bound for lambda_max(P diag(c) P^T), c>0: symmetric eigensolver + rounding margins
+    if DR:
+        c=c*(1+2*u)                       # weights rounded up (lambda_max is monotone in positive weights)
+        A=(P*c)@P.T
+        # |fl(A) - P diag(c) P^T| <= gamma_{N+1} |P| diag(c) |P|^T, whose 2-norm is <= its trace = sum_j c_j ||p_j||^2
+        return dr005.vlmax(A,gam(N+2)*float(np.sum(c*Pn2))*(1+gam(N+2)))
     A=(P*c)@P.T
     return (np.linalg.eigvalsh(A).max()+1e-8*np.trace(A))*(1+gam(N))
 def segment(Q0,z0,z1,Q1=None):
@@ -126,27 +168,41 @@ def segment(Q0,z0,z1,Q1=None):
     if 'PD0' not in Q0: Q0['PD0']=np.sqrt(lmax(1/Q0['dlo']**2))
     Gn=lmax(1/dmin); DP=np.sqrt(lmax(1/dmin**2))
     dW=(LA*nKr2+LB*nCr2+g)*t
-    q=Q0['nSinv']*(dW*Gn+Q0['Wb']*LH*t*Q0['PD0']*DP)
-    if q>0.5: return None
-    # Rouche margin on the segment (Woodbury)
-    nSz=Q0['nSinv']/(1-q)
-    Minv=1/dmin.min()+DP**2*nSz*(Q0['Wb']+dW)
-    hmax=abs(Q0['h'])+LH*t+EPS
+    if not nJ:
+        q=Q0['nSinv']*(dW*Gn+Q0['Wb']*LH*t*Q0['PD0']*DP)
+        if q>0.5: return None
+        # Rouche margin on the segment (Woodbury)
+        nSz=Q0['nSinv']/(1-q)
+        Minv=1/dmin.min()+DP**2*nSz*(Q0['Wb']+dW)
+    else:
+        dSc=dW*Gn+Q0['Wb']*LH*t*Q0['PD0']*DP
+        q=Q0['nSinv']*(dSc+dW*nPJ2+LH*t)
+        if q>0.5: return None
+        qc=Q0['nScinv']*dSc
+        if qc>0.5: return None
+        # Rouche margin on the segment: block bound for ||M^{-1}|| (J-block Schur complement = block of T^{-1})
+        nTz=Q0['nSinv']/(1-q); nScz=Q0['nScinv']/(1-qc); Wz=Q0['Wb']+dW
+        Mcc=1/dmin.min()+DP**2*nScz*Wz
+        Aab=DP*nScz*Wz*nPJ2
+        Minv=Mcc+(1+Aab)**2*nTz
+    hmax=abs(Q0['h'])+LH*t+Q0['eh']
     rho=Minv*(E1+hmax*E2)
     if rho>=0.5: return None
     if Q1 is None: Q1=Sfun(z1)
-    dS=np.linalg.norm(Q1['S']-Q0['S'],'fro')*(1+2*u*nR)+Q0['errS']+Q1['errS']
-    Xf=Q0['R']@Q1['S']-np.eye(nR)
+    dS=np.linalg.norm(Q1['S']-Q0['S'],'fro')*(1+2*u*nT)+Q0['errS']+Q1['errS']
+    Xf=Q0['R']@Q1['S']-np.eye(nT)
     nXf=np.linalg.norm(Xf,'fro')
-    nS1=np.linalg.norm(Q1['S'],'fro')*(1+u*nR)
+    nS1=np.linalg.norm(Q1['S'],'fro')*(1+u*nT)
     # ||X - Xf||_F, X = S0^{-1} S1 - I exact
-    dX=Q0['nSinv']*Q0['ImSR']/np.sqrt(nR)*nS1*(1+1e-12)+Q0['nRF']*Q1['errS']+gR*Q0['nRF']*nS1+u*nXf
+    # (S0^-1 - R) S1 = (I - R S0)(I + X) with ||X||_2 <= q (G3 tightened form), or <= ||S0^-1|| ||I-RS0|| ||S1||: take the min
+    cX=min(Q0['nSinv']*nS1*(1+1e-12), 1+q)
+    dX=cX*Q0['ImSR']/np.sqrt(nT)+Q0['nRF']*Q1['errS']+gR*Q0['nRF']*nS1+u*nXf
     x1=min(nXf+dX, Q0['nSinvF']*dS)
     q2=min(q,x1)
     t1=np.trace(Xf); t2=np.sum(Xf*Xf.T)
     # |tr X - tr Xf| <= ||S0^{-1}|| ||I-S0R||_* ||S1|| + ||R||_F errS1 + rounding ;  |tr X^2 - tr Xf^2| <= dX(2 nXf + dX)
-    e1=Q0['nSinv']*Q0['ImSR']*nS1+Q0['nRF']*Q1['errS']+gR*Q0['nRF']*nS1+nR*u
-    e2=dX*(2*nXf+dX)+gam(nR)*nXf*nXf
+    e1=cX*Q0['ImSR']+Q0['nRF']*Q1['errS']+gR*Q0['nRF']*nS1+nT*u
+    e2=dX*(2*nXf+dX)+gam(nT)*nXf*nXf
     T=t1-t2/2
     rem=q2*x1*x1/(3*(1-q2))
     terr=e1+e2/2
@@ -191,4 +247,6 @@ out=dict(eig_sha256=EIGHASH,stop=STOP.get('reason','complete'),s_reached=sr,sa_r
          segments=ns,evals=nev,qmax=qm,rhomax=rm,total_theta=tot,total_err=err,seconds=time.time()-t0)
 print(out)
 out['sb']=sr   # certified arc is [sa, s_reached]
+# bordered arcs: total_theta is the arg change of det T; the merger subtracts the explicit factors' arg change
+out['directed_rounding']=DR; out['deflated']=nJ; out['lamJ']=[repr(float(x)) for x in lamJ]
 json.dump(out,open(os.environ.get('OUTJSON','q30s_e%d_%r_%r.json'%(EDGE,SA,SB)),'w'),indent=1)
