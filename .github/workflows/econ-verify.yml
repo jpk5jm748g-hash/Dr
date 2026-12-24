@@ -16,9 +16,9 @@ jobs:
         with: {python-version: '3.12'}
       - run: pip -q install numpy==2.2.6
       - run: |
-          cd econ-verify/table_errors; python3 errors.py > ../results/table_errors.txt 2>&1; echo "exit $?" >> ../results/table_errors.txt; cat ../results/table_errors.txt
+          cd econ-verify/table_errors; python3 errors.py > ../results/table_errors.txt 2>&1; echo "exit $?" >> ../results/table_errors.txt; python3 risk_and_dirty_money.py > ../results/risk_and_dirty_money.txt 2>&1; echo "exit $?" >> ../results/risk_and_dirty_money.txt; cat ../results/risk_and_dirty_money.txt; cat ../results/table_errors.txt
           git config user.name econ-verify; git config user.email econ-verify@users.noreply.github.com
-          git add ../results/table_errors.txt; git commit -qm "econ: errors in the input-output table" || true
+          git add ../results/table_errors.txt ../results/risk_and_dirty_money.txt; git commit -qm "econ: errors in the input-output table" || true
           for i in 1 2 3 4 5 6; do git pull --rebase && git push && exit 0; sleep $((i*7)); done; exit 1
   proofs:
     if: github.event_name == 'workflow_dispatch'
