@@ -1,0 +1,64 @@
+name: chem-book-metals2
+on:
+  push:
+    branches: [chem-book-sims]
+    paths: ['.github/workflows/chem-book-metals2.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  r1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix: {k: [0,1,2,3]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@v4
+        with: {path: prev, pattern: 'stage2-174-*', run-id: 51516955183, github-token: '${{ github.token }}'}
+      - run: pip -q install numpy scipy
+      - run: cd chem-book/metals; python3 stage.py 174 $((1+8*${{ matrix.k }})) 32 4 1380 $GITHUB_WORKSPACE/prev; cd res; for f in *_*.pkl; do mv $f ${f%_*}_9${f##*_}; done; ls
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "r1-174-${{ matrix.k }}", path: chem-book/metals/res}
+  r2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    needs: r1
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix: {k: [0,1,2,3]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@v4
+        with: {path: prev, pattern: 'r1-174-*'}
+      - run: pip -q install numpy scipy
+      - run: cd chem-book/metals; python3 stage.py 174 ${{ matrix.k }} 4 4 1380 $GITHUB_WORKSPACE/prev; cd res; for f in *_*.pkl; do mv $f ${f%_*}_9${f##*_}; done; ls
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "r2-174-${{ matrix.k }}", path: chem-book/metals/res}
+  r3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    needs: r2
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix: {k: [0,1,2,3]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@v4
+        with: {path: prev, pattern: 'r2-174-*'}
+      - run: pip -q install numpy scipy
+      - run: cd chem-book/metals; python3 stage.py 174 ${{ matrix.k }} 4 4 1380 $GITHUB_WORKSPACE/prev; cd res; for f in *_*.pkl; do mv $f ${f%_*}_9${f##*_}; done; ls
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "r3-174-${{ matrix.k }}", path: chem-book/metals/res}

@@ -11,7 +11,9 @@ def cut(d,c,j):
     L=d['L'][j];m=.5*sum(c[j]);m=L if c[j][0]+1e-3<L<c[j][1]-1e-3 else m
     a=[list(b) for b in c];b=[list(q) for q in c];a[j][1]=m;b[j][0]=m;return a,b
 def ev(d,P,c):
-    r=cell(d,c,P);t=r[0]
+    try:r=cell(d,c,P)
+    except np.linalg.LinAlgError:return 1e-5,None   # no bound: the cell stays open and is split
+    t=r[0]
     if t!=t:return 1e-5,None
     return t,((c,t)+tuple(r[1:5]) if t<0 else None)
 def step(d,P,n):

@@ -1,8 +1,5 @@
 name: chem-book-metals
-on:
-  push:
-    branches: [chem-book-sims]
-    paths: ['.github/workflows/chem-book-metals.yml', 'chem-book/metals/**']
+on: workflow_dispatch
 permissions:
   contents: read
   actions: read

@@ -1,0 +1,146 @@
+name: chem-book-jet2
+on:
+  push:
+    branches: [chem-book-sims]
+    paths: ['.github/workflows/chem-book-jet2.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  k1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: prev, name: 'j1-cool10', run-id: 51558903681, github-token: '${{ github.token }}'}
+      - uses: actions/cache@v4
+        with: {path: b.tgz, key: basilisk-src-1}
+      - run: |
+          set +e
+          sudo apt-get update -qq; sudo apt-get install -y -qq flex bison gawk make gcc >/dev/null 2>&1; ulimit -s unlimited
+          W=$PWD; for i in 1 2 3 4 5 6 7 8; do [ -s b.tgz ] && break; curl -sSL --connect-timeout 40 -o b.tgz https://basilisk.fr/basilisk/basilisk.tar.gz; done
+          tar xzf b.tgz || exit 1
+          cd basilisk/src; export BASILISK=$PWD PATH=$PATH:$PWD; ln -sf config.gcc config; (cd ast; make > ../a.log 2>&1); make qcc > mk.log 2>&1
+          mkdir -p $W/o; cd $W/o; cp ../chem-book/spray/jet.c .; cp ../prev/* . 2>/dev/null; cat out.txt > old.txt 2>/dev/null; touch old.txt
+          if grep -q '^S 59.9' old.txt || grep -q '^S 60 ' old.txt; then cp old.txt out.txt; else
+          qcc -O2 -fopenmp -disable-dimensions jet.c -o jet -lm > cc.log 2>&1; tail -3 cc.log
+          export OMP_NUM_THREADS=4; ./jet 200.2 10.48 10 60 1500 > new.txt 2> err.txt; echo rc $?; tail -5 err.txt; cat old.txt new.txt > out.txt; fi
+          ls -la; grep ^S out.txt | tail -2; python3 ../chem-book/spray/stat.py out.txt; rm -f jet *.c
+      - uses: actions/upload-artifact@v4
+        with: {name: 'k1-cool10', path: o}
+  k2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: k1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: prev, name: 'k1-cool10'}
+      - uses: actions/cache@v4
+        with: {path: b.tgz, key: basilisk-src-1}
+      - run: |
+          set +e
+          sudo apt-get update -qq; sudo apt-get install -y -qq flex bison gawk make gcc >/dev/null 2>&1; ulimit -s unlimited
+          W=$PWD; for i in 1 2 3 4 5 6 7 8; do [ -s b.tgz ] && break; curl -sSL --connect-timeout 40 -o b.tgz https://basilisk.fr/basilisk/basilisk.tar.gz; done
+          tar xzf b.tgz || exit 1
+          cd basilisk/src; export BASILISK=$PWD PATH=$PATH:$PWD; ln -sf config.gcc config; (cd ast; make > ../a.log 2>&1); make qcc > mk.log 2>&1
+          mkdir -p $W/o; cd $W/o; cp ../chem-book/spray/jet.c .; cp ../prev/* . 2>/dev/null; cat out.txt > old.txt 2>/dev/null; touch old.txt
+          if grep -q '^S 59.9' old.txt || grep -q '^S 60 ' old.txt; then cp old.txt out.txt; else
+          qcc -O2 -fopenmp -disable-dimensions jet.c -o jet -lm > cc.log 2>&1; tail -3 cc.log
+          export OMP_NUM_THREADS=4; ./jet 200.2 10.48 10 60 1500 > new.txt 2> err.txt; echo rc $?; tail -5 err.txt; cat old.txt new.txt > out.txt; fi
+          ls -la; grep ^S out.txt | tail -2; python3 ../chem-book/spray/stat.py out.txt; rm -f jet *.c
+      - uses: actions/upload-artifact@v4
+        with: {name: 'k2-cool10', path: o}
+  k3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: k2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: prev, name: 'k2-cool10'}
+      - uses: actions/cache@v4
+        with: {path: b.tgz, key: basilisk-src-1}
+      - run: |
+          set +e
+          sudo apt-get update -qq; sudo apt-get install -y -qq flex bison gawk make gcc >/dev/null 2>&1; ulimit -s unlimited
+          W=$PWD; for i in 1 2 3 4 5 6 7 8; do [ -s b.tgz ] && break; curl -sSL --connect-timeout 40 -o b.tgz https://basilisk.fr/basilisk/basilisk.tar.gz; done
+          tar xzf b.tgz || exit 1
+          cd basilisk/src; export BASILISK=$PWD PATH=$PATH:$PWD; ln -sf config.gcc config; (cd ast; make > ../a.log 2>&1); make qcc > mk.log 2>&1
+          mkdir -p $W/o; cd $W/o; cp ../chem-book/spray/jet.c .; cp ../prev/* . 2>/dev/null; cat out.txt > old.txt 2>/dev/null; touch old.txt
+          if grep -q '^S 59.9' old.txt || grep -q '^S 60 ' old.txt; then cp old.txt out.txt; else
+          qcc -O2 -fopenmp -disable-dimensions jet.c -o jet -lm > cc.log 2>&1; tail -3 cc.log
+          export OMP_NUM_THREADS=4; ./jet 200.2 10.48 10 60 1500 > new.txt 2> err.txt; echo rc $?; tail -5 err.txt; cat old.txt new.txt > out.txt; fi
+          ls -la; grep ^S out.txt | tail -2; python3 ../chem-book/spray/stat.py out.txt; rm -f jet *.c
+      - uses: actions/upload-artifact@v4
+        with: {name: 'k3-cool10', path: o}
+  k4:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: k3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: prev, name: 'k3-cool10'}
+      - uses: actions/cache@v4
+        with: {path: b.tgz, key: basilisk-src-1}
+      - run: |
+          set +e
+          sudo apt-get update -qq; sudo apt-get install -y -qq flex bison gawk make gcc >/dev/null 2>&1; ulimit -s unlimited
+          W=$PWD; for i in 1 2 3 4 5 6 7 8; do [ -s b.tgz ] && break; curl -sSL --connect-timeout 40 -o b.tgz https://basilisk.fr/basilisk/basilisk.tar.gz; done
+          tar xzf b.tgz || exit 1
+          cd basilisk/src; export BASILISK=$PWD PATH=$PATH:$PWD; ln -sf config.gcc config; (cd ast; make > ../a.log 2>&1); make qcc > mk.log 2>&1
+          mkdir -p $W/o; cd $W/o; cp ../chem-book/spray/jet.c .; cp ../prev/* . 2>/dev/null; cat out.txt > old.txt 2>/dev/null; touch old.txt
+          if grep -q '^S 59.9' old.txt || grep -q '^S 60 ' old.txt; then cp old.txt out.txt; else
+          qcc -O2 -fopenmp -disable-dimensions jet.c -o jet -lm > cc.log 2>&1; tail -3 cc.log
+          export OMP_NUM_THREADS=4; ./jet 200.2 10.48 10 60 1500 > new.txt 2> err.txt; echo rc $?; tail -5 err.txt; cat old.txt new.txt > out.txt; fi
+          ls -la; grep ^S out.txt | tail -2; python3 ../chem-book/spray/stat.py out.txt; rm -f jet *.c
+      - uses: actions/upload-artifact@v4
+        with: {name: 'k4-cool10', path: o}
+  k5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: k4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: prev, name: 'k4-cool10'}
+      - uses: actions/cache@v4
+        with: {path: b.tgz, key: basilisk-src-1}
+      - run: |
+          set +e
+          sudo apt-get update -qq; sudo apt-get install -y -qq flex bison gawk make gcc >/dev/null 2>&1; ulimit -s unlimited
+          W=$PWD; for i in 1 2 3 4 5 6 7 8; do [ -s b.tgz ] && break; curl -sSL --connect-timeout 40 -o b.tgz https://basilisk.fr/basilisk/basilisk.tar.gz; done
+          tar xzf b.tgz || exit 1
+          cd basilisk/src; export BASILISK=$PWD PATH=$PATH:$PWD; ln -sf config.gcc config; (cd ast; make > ../a.log 2>&1); make qcc > mk.log 2>&1
+          mkdir -p $W/o; cd $W/o; cp ../chem-book/spray/jet.c .; cp ../prev/* . 2>/dev/null; cat out.txt > old.txt 2>/dev/null; touch old.txt
+          if grep -q '^S 59.9' old.txt || grep -q '^S 60 ' old.txt; then cp old.txt out.txt; else
+          qcc -O2 -fopenmp -disable-dimensions jet.c -o jet -lm > cc.log 2>&1; tail -3 cc.log
+          export OMP_NUM_THREADS=4; ./jet 200.2 10.48 10 60 1500 > new.txt 2> err.txt; echo rc $?; tail -5 err.txt; cat old.txt new.txt > out.txt; fi
+          ls -la; grep ^S out.txt | tail -2; python3 ../chem-book/spray/stat.py out.txt; rm -f jet *.c
+      - uses: actions/upload-artifact@v4
+        with: {name: 'k5-cool10', path: o}
+  k6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: k5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: prev, name: 'k5-cool10'}
+      - uses: actions/cache@v4
+        with: {path: b.tgz, key: basilisk-src-1}
+      - run: |
+          set +e
+          sudo apt-get update -qq; sudo apt-get install -y -qq flex bison gawk make gcc >/dev/null 2>&1; ulimit -s unlimited
+          W=$PWD; for i in 1 2 3 4 5 6 7 8; do [ -s b.tgz ] && break; curl -sSL --connect-timeout 40 -o b.tgz https://basilisk.fr/basilisk/basilisk.tar.gz; done
+          tar xzf b.tgz || exit 1
+          cd basilisk/src; export BASILISK=$PWD PATH=$PATH:$PWD; ln -sf config.gcc config; (cd ast; make > ../a.log 2>&1); make qcc > mk.log 2>&1
+          mkdir -p $W/o; cd $W/o; cp ../chem-book/spray/jet.c .; cp ../prev/* . 2>/dev/null; cat out.txt > old.txt 2>/dev/null; touch old.txt
+          if grep -q '^S 59.9' old.txt || grep -q '^S 60 ' old.txt; then cp old.txt out.txt; else
+          qcc -O2 -fopenmp -disable-dimensions jet.c -o jet -lm > cc.log 2>&1; tail -3 cc.log
+          export OMP_NUM_THREADS=4; ./jet 200.2 10.48 10 60 1500 > new.txt 2> err.txt; echo rc $?; tail -5 err.txt; cat old.txt new.txt > out.txt; fi
+          ls -la; grep ^S out.txt | tail -2; python3 ../chem-book/spray/stat.py out.txt; rm -f jet *.c
+      - uses: actions/upload-artifact@v4
+        with: {name: 'k6-cool10', path: o}
