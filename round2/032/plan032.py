@@ -91,6 +91,10 @@ def merge(st, rd, inp, nsh, root):
     op = set()
     exact_ran = bool(glob.glob(os.path.join(rd, '**', 'x*.open'), recursive=True))
     if not exact_ran: op |= set(tuple(l) for l in read_lines(os.path.join(st, 'open.txt')))
+    else:      # a shard that failed or was lost has no x<shard>.open: its open multisets stay pending
+        old = int(open(os.path.join(st, 'nsh.txt')).read())
+        ran = set(os.path.basename(fn)[1:-5] for fn in glob.glob(os.path.join(rd, '**', 'x*.open'), recursive=True))
+        op |= set(tuple(l) for i, l in enumerate(read_lines(os.path.join(st, 'open.txt'))) if str(i % old) not in ran)
     for fn in glob.glob(os.path.join(rd, '**', '*.open'), recursive=True):
         for l in open(fn):
             if l.strip(): op.add(tuple(l.split()))

@@ -207,7 +207,8 @@ jobs:
           import json,os
           n=lambda f:sum(1 for _ in open(f)) if os.path.exists(f) else 0
           k=max(n('state/prefixes.txt'),n('state/open.txt')); print('MATRIX='+json.dumps(list(range(min(256,k)))))" | tee plan.log; fi
-          echo "matrix=$(grep '^MATRIX=' plan.log | cut -d= -f2-)" >> "$GITHUB_OUTPUT"
+          # 4 single-threaded shards per 4-core job (the account runs at most 20 jobs at once)
+          echo "matrix=$(python3 -c "import json;m=json.loads([l for l in open('plan.log') if l.startswith('MATRIX=')][-1][7:]);print(json.dumps([' '.join(map(str,m[i:i+4])) for i in range(0,len(m),4)]))")" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with: {name: work032, path: state/, retention-days: 3}
   s032:
@@ -217,18 +218,28 @@ jobs:
     timeout-minutes: 20
     strategy:
       fail-fast: false
+      max-parallel: 6         # leave the other 14 of the 20 account-wide slots to the other workflows
       matrix:
-        shard: ${{ fromJSON(needs.p032.outputs.matrix) }}
+        shards: ${{ fromJSON(needs.p032.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: {name: work032, path: state}
       - run: gcc -O2 -march=native -o enum032 round2/032/enum032.c
-      - name: enumerate this shard's prefixes (5 min), then exact makespans of its open multisets (4 min)
-        run: bash round2/032/shard032.sh ./enum032 state/in032.txt state ${{ matrix.shard }} X 300 240 2000000 out/s${{ matrix.shard }}
+      - name: 4 shards in parallel - prefixes (8 min), then exact makespans of the open multisets (6.4 min)
+        run: |
+          mkdir -p out tmp; bad=0; declare -A pid
+          for k in ${{ matrix.shards }}; do
+            bash round2/032/shard032.sh ./enum032 state/in032.txt state $k X 480 384 2000000 tmp/s$k > tmp/$k.log 2>&1 & pid[$k]=$!
+          done
+          for k in ${{ matrix.shards }}; do          # only a completed shard is handed to the merge
+            if wait ${pid[$k]}; then mv tmp/s$k out/s$k; else echo "shard $k FAILED"; bad=1; fi
+            tail -5 tmp/$k.log
+          done
+          echo "first=$(echo ${{ matrix.shards }} | cut -d' ' -f1)" >> "$GITHUB_ENV"; exit $bad
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: "s032-r${{ inputs.round }}-${{ matrix.shard }}", path: "out/**/*.pool\nout/**/*.open\nout/**/*.stat", retention-days: 3}
+        with: {name: "s032-r${{ inputs.round }}-${{ env.first }}", path: "out/**/*.pool\nout/**/*.open\nout/**/*.stat", retention-days: 3}
   m032:
     needs: [p032, s032]
     if: ${{ !cancelled() && needs.p032.result == 'success' }}
