@@ -279,8 +279,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: {name: work032, path: state, run-id: "${{ inputs.prev_run }}", github-token: "${{ github.token }}"}
-      - uses: actions/download-artifact@v4
-        with: {pattern: "s032-r${{ inputs.round }}-*", path: results, run-id: "${{ inputs.prev_run }}", github-token: "${{ github.token }}"}
+      - name: all shard artifacts of prev_run (download-artifact lists at most 100 across runs)
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/${{ inputs.prev_run }}/artifacts?per_page=100" --jq '.artifacts[]|select(.name|startswith("s032-r${{ inputs.round }}-"))|"\(.id) \(.name)"' > art.txt; wc -l art.txt
+          while read id n; do mkdir -p "results/$n"; gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > a.zip < /dev/null; unzip -q a.zip -d "results/$n"; done < art.txt
       - name: keep only shards whose job succeeded, merge, final state
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
