@@ -1,0 +1,14 @@
+peace and wager: 20000 cases, 0 violations
+price of peace: 3000 paths, 0 violations, 0 cheaper payments that would also do
+  example: strength 45 growing by 2 a year to 65, peace worth 50, delta .95: price 8.98, paid from year 10
+offers: 20000 schedules, 0 violations
+false alarms: mean length of a peace that ends at the first alarm 49.8 rounds, formula 50.0
+one object: 20000 cases, 0 violations
+who pays: 1500 games in turn, 0 violations
+joining: 3000 worlds, 0 violations
+opening of trade: 1000 worlds, value of new output below that of the old one: 0
+money handed on: 20000 cases, 0 violations
+migration, last mile, tax floor, chains: 20000 cases each, 0 violations
+power and location contests: 1500 cases, 0 violations
+sources: 20000 cases, 0 violations
+interest rates: 5000 worlds, 0 in which acting alone misses the goals
