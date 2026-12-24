@@ -4,7 +4,7 @@ D=collections.defaultdict(list)
 for l in open(sys.argv[1]):
     if l[0]=='D':
         t,j,v,x,u,a,b=l.split()[1:];D[float(t)].append((float(a),float(b),float(v),float(x),float(u)))
-T=[t for t in sorted(D) if t>max(D)-20];d=lambda v:(6*v/math.pi)**(1/3)
+T=[t for t in sorted(D) if t>max(D)-(float(sys.argv[4]) if len(sys.argv)>4 else 20)];d=lambda v:(6*v/math.pi)**(1/3)
 print('SAT times',len(T),'from',T[0],'to',T[-1])
 X0,X1=(float(sys.argv[2]),float(sys.argv[3])) if len(sys.argv)>3 else (17.,22.)
 m=[(d(v),u,v) for t in T for a,b,v,x,u in D[t] if a>.2 and X0<x<X1 and d(v)>1.2];f=0.697019/math.pi
