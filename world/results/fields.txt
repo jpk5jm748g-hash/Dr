@@ -1,0 +1,8 @@
+nuclear                violations 0
+deposits on claims     violations 0
+race to AI             violations 0
+leaving dictatorship   violations 0
+refugee places         violations 0
+river                  violations 0
+orbit and seabed       violations 0
+ageing, losses, school violations 0
