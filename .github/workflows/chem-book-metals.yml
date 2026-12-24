@@ -1,0 +1,23 @@
+name: chem-book-metals
+on:
+  push:
+    branches: [chem-book-sims]
+    paths: ['.github/workflows/chem-book-metals.yml', 'chem-book/metals/**']
+permissions:
+  contents: read
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    strategy:
+      fail-fast: false
+      matrix: {id: [159, 174], sh: [0, 1, 2, 3, 4, 5, 6, 7]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip -q install numpy scipy
+      - run: cd chem-book/metals; NP=4 timeout 1700 python3 bbp.py ${{ matrix.id }} R${{ matrix.id }}.npz 8 ${{ matrix.sh }}/8 | tee log.txt || true; ls part* | wc -l
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "metals-${{ matrix.id }}-${{ matrix.sh }}", path: "chem-book/metals/[pl][ao]*[lt]"}
