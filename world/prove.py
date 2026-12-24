@@ -1,0 +1,85 @@
+"""Machine proofs with Z3 over all reals: each statement is negated; 'unsat' means proved for every value.
+Part two attacks the general forms (any preference, dependent crises, any weights) numerically."""
+from z3 import *
+import numpy as np,math
+bad=0
+def P(name,hyp,concl):
+    global bad
+    s=Solver();s.set('timeout',60000);s.add(*hyp);s.add(Not(concl));r=s.check();bad+=r!=unsat
+    print(f"{'PROVED' if r==unsat else 'NOT PROVED: '+str(r):<12} {name}",flush=True)
+R=lambda n:Reals(n)
+a,A,hS,hO,r,q=R('a A hS hO r q')
+P('69.42(i) own strength never rises, opponents never fall',[0<=hS,hS<=a,0<=hO,hO<=A-a,0<a,a<A],And(a-hS<=a,(A-a-hO)+(hS+hO)>=A-a))
+P('69.42(i) war gain never above today; payments suffice',[Real('w1')<=Real('w0'),Real('y')>=Real('w0')-Real('d')],Real('d')+Real('y')>=Real('w1'))
+aT=Real('aT');hT=Real('hT');hR=Real('hR')
+P('69.42(i) attack on one victim, others aside',[0<=hS,0<=hT,hT<=aT,0<=hR],aT-hT+(hS+hT+hR)>=aT+hS)
+P('69.42(ii) arms matched, stronger side',[0<=hS,hS<=a,0<=r,q>=r,0<a,a<A,Not(a>A-a)],Not(a-hS+r>A-a+hS+q))
+o,m_=R('o rr')
+P('69.42(ii) arms matched R times, ratio',[a>0,o>0,m_>=o/a,r>=0,q>=m_*r],(o+q)*a>=o*(a+r))
+f,s_,x,y=R('f s x y')
+P('69.42(iii) equal parts, common force absent',[0<f,f<1,0<=s_,s_<1],((1-s_)*f>(1-s_)*(1-f))==(f>1-f))
+for k in(1,2,3,4,5):
+    P(f'69.42(iii) worst split, {k} keys',[0<f,f<1,0<=s_,s_<=1,Or(s_<1,True)],Implies(And(s_>=0,Not(And(s_==1,f==1-f))),((1-s_)*f+s_*f**k>(1-s_)*(1-f)+s_*(1-f)**k)==(f>1-f)))
+P('69.42(iv) half handed over gives c>=national forces',[A>0,s_>=Q(1,2),s_<=1],s_*A>=(1-s_)*A)
+p,V,D=R('p V D')
+P('69.39(iv) no attack worth it',[0<=p,p<=1,V>0,D>0,p<D/(V+D)],p*V-(1-p)*D<0)
+v,z,G,b,Pp,m=R('v z G b P m')
+P('69.43(i) silence needs b>=vr-z',[Pp>0,Pp*b>=Pp*(v*r-z)],b>=v*r-z)
+P('69.43(i) total above the prize',[m>=2,v*r>z+G/m],m*(v*r-z)>G)
+B=Real('B')
+P('69.43(ii) bound for a sum laid out',[m>=2,z>=0,B>=m*(B-z)],B*(m-1)<=m*z)
+g,sg,n=R('g sg n')
+P('69.44(ii) verified with v',[v>0,D>g/v],g-v*D<0)
+P('69.44(iii) spite',[n>=2,sg>=0,(1-sg*(n-1))*D>g],g+sg*(n-1)*D-D<0)
+l,hh=R('l h')
+P('70.1(ii) iff',[hh>=0],((g-D)-hh*(D-l)<0)==(D>(g+hh*l)/(1+hh)))
+P('70.1(ii) max is enough',[hh>=0,D>g,D>l],D>(g+hh*l)/(1+hh))
+lk=Real('lk')
+P('70.1(iii) every group after a breach',[lk>=0,l>0,D>g,D>l],And(g-D<0,D*lk/l-lk>=0))
+y1,y2,h1,h2=R('y1 y2 h1 h2')
+P('70.1(iv) only if',[y1>=0,y2>=0,h1>=0,h2>=0,y1>h1*y2,y2>h2*y1],h1*h2<1)
+P('70.1(iv) if',[h1>=0,h2>=0,h1*h2<1],Exists([y1,y2],And(y1>=0,y2>=0,y1>h1*y2,y2>h2*y1)))
+pl,ph,qq,u,c=R('pl ph qq u c')
+P('70.2 guarantee gives the ratio of the high belief',[0<pl,pl<ph,ph<1,qq>0,u>0,c==u*(1-pl*(1-ph)/((1-pl)*ph))],And(c>0,c<u,pl*qq*(1-ph)*u==ph*qq*(1-pl)*(u-c)))
+v1,v2,e,L=R('v1 v2 e L')
+P('70.3(ii) partner payment exists iff',[],Exists([x],And(x<=v2,v1+e+x>=L))==(v1+v2+e>=L))
+Ux,Us,Hx,Hs,be=R('Ux Us Hx Hs be')
+P('70.4(ii) best below the limit is the limit, any shape',[be>0,be<=1,Us-Hs>=Ux-Hx,Hs>=Hx],Us-be*Hs>=Ux-be*Hx)
+rr,r2,J,k,W=R('rho rho2 J k W')
+P('70.5(i) iff',[0<rr,rr<1,0<=r2,r2<rr,J>0],((k+r2*J)/(1-r2)<rr*J/(1-rr))==(k<(rr-r2)*J/(1-rr)))
+P('70.5(ii) iff',[],(k+r2*(J+W)<rr*(J+W))==(k<(rr-r2)*(J+W)))
+d,Sg,T,lam,ka=R('d Sg T lam kap')
+P('70.5(iii) all offenders from T>lambda/kappa',[d>0,T>=1,Sg>=T*d,lam>0,ka>0,T>lam/ka],lam*d<ka*Sg)
+F,ya,yb,za,zb=R('F ya yb za zb')
+P('70.6(i) exchange of neighbours',[ya>=yb,yb>=0,za>ya,zb>yb,F>=ya,F+za-ya>=yb],And(F>=yb,F+zb-yb>=ya))
+Rb,sb,eb,bb=R('Rb sb eb bb')
+P('70.7(i) below the ceiling stays',[Rb>1,sb>eb,eb>=0,bb<=(sb-eb)/(Rb-1)],Rb*bb+eb-sb<=(sb-eb)/(Rb-1))
+P('70.7(i) above it grows by R',[Rb>1,sb>eb,bb>(sb-eb)/(Rb-1)],Rb*bb+eb-sb-(sb-eb)/(Rb-1)==Rb*(bb-(sb-eb)/(Rb-1)))
+ell,Ee,pp,ex=R('ell Ee pp ex')
+P('70.7(iv) chord in expectation, any dependence',[ex>=1,Ee<=pp*L,Ee>=0,L>0],(1-Ee/L)+(Ee/L)*ex<=(1-pp)+pp*ex)
+print('statements not proved by machine:',bad)
+# numerical attack on general forms
+g_=np.random.default_rng(7);viol=t=0
+for _ in range(20000):
+    n_=g_.integers(1,6);ls=g_.exponential(1,n_);l_=ls.sum();g0=g_.uniform(0,5);D_=max(g0,l_)*(1+g_.uniform(1e-6,1))
+    hw=g_.exponential(2,n_);al=g_.uniform(.2,3)
+    U=lambda own,oth:np.arctan(own/3)-(hw*np.sign(oth)*np.abs(oth)**al).sum()
+    ba=g_.uniform(-2,2);bo=g_.uniform(-2,2,n_);t+=1;viol+=U(ba+g0-D_,bo-ls+D_*ls/l_)>=U(ba,bo)
+print('70.1(iii) random curved preferences',t,'violations',viol)
+def th(p,e,L):
+    f=lambda x:p*math.exp(x*L*(1-p-e))+(1-p)*math.exp(-x*L*(p+e))-1
+    a_,b_=1e-9,1.
+    while f(b_)<0:b_*=2
+    for _ in range(200):
+        c_=(a_+b_)/2
+        if f(c_)<0:a_=c_
+        else:b_=c_
+    return a_
+for nm in('runs of crises','random sizes'):
+    p_,L_,e_=.1,10.,.05;q_=th(p_,e_,L_);Z=math.log(20)/q_;X=np.zeros(20000);hit=np.zeros(20000,bool);cnt=np.zeros(20000)
+    for _ in range(2000):
+        if nm=='runs of crises': # adversary: conditional mean exactly pL, larger bets when debt is high
+            sz=np.where(X>Z/2,L_,L_/2);pr=p_*L_/sz;cost=np.where(g_.random(20000)<pr,sz,0)
+        else:sz=g_.uniform(2,L_,20000);cost=np.where(g_.random(20000)<np.minimum(1,p_*L_/sz),sz,0)
+        X+=cost-(p_+e_)*L_;hit|=X>=Z
+    print('70.7(iv)',nm,'share above the 5% ceiling',hit.mean(),'violation' if hit.mean()>.055 else 'ok')

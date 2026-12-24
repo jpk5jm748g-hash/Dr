@@ -6,14 +6,14 @@ on:
 permissions: {contents: write}
 jobs:
   run:
-    strategy: {fail-fast: false, matrix: {p: [home]}}
+    strategy: {fail-fast: false, matrix: {p: [prove]}}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - run: pip -q install numpy==2.2.6 pandas openpyxl
+      - run: pip -q install numpy==2.2.6 pandas openpyxl z3-solver
       - shell: bash
         run: |
           cd world; mkdir -p results; python3 ${{ matrix.p }}.py > results/${{ matrix.p }}.txt 2>&1 || true; tail -60 results/${{ matrix.p }}.txt
