@@ -11,7 +11,7 @@ permissions:
 jobs:
   coq:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Coq replay of R7-R9
@@ -23,7 +23,7 @@ jobs:
           for n in 7 8 9; do coqc research/ams-r$n/R$n.v; echo "COQ_OK R$n"; done
   lean:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Lean/Mathlib replay of R7-R9

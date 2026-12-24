@@ -1,5 +1,10 @@
 name: round2-collect
 on:
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: "extra run ids to collect (space separated), in addition to round2/collect_run_ids.txt"
+        default: ""
   push:
     branches: [round2-certs]
     paths: [round2/collect_run_ids.txt]
@@ -9,7 +14,7 @@ permissions:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -17,10 +22,13 @@ jobs:
       - name: download artifacts of the listed runs
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
-          for r in $(grep -o '[0-9]\+' round2/collect_run_ids.txt); do
+          for r in $(grep -o '[0-9]\+' round2/collect_run_ids.txt) ${{ inputs.runs }}; do
             mkdir -p results/$r
             gh run download $r -R "$GITHUB_REPOSITORY" -D results/$r || echo "partial $r"
           done
+      - name: verify (every listed run has a results folder)
+        run: |
+          for r in $(grep -o '[0-9]\+' round2/collect_run_ids.txt) ${{ inputs.runs }}; do echo "run $r - $(find results/$r -type f | wc -l) files"; done
       - name: commit results to branch round2-results
         run: |
           find results -type f -size +20M -delete

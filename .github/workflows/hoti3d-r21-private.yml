@@ -13,7 +13,7 @@ jobs:
   circuit:
     if: ${{ inputs.free_allowance_confirmed }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -42,7 +42,7 @@ jobs:
   coupon-drc:
     if: ${{ inputs.free_allowance_confirmed }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - run: |

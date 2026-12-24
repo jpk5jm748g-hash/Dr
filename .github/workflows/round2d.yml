@@ -1,5 +1,5 @@
 name: round2d-certificates
-# Part 4 of the round-2 certifications: 117, A24, A26, 032.  Every job does ~10 min of work (timeout-minutes: 12);
+# Part 4 of the round-2 certifications: 117, A24, A26, 032.  Every job does ~10 min of work (timeout-minutes: 20);
 # each run handles ONE item and ONE round (<= 256 matrix jobs); a round's merge job dispatches the next round with the
 # previous run id (117 and 032).  A push (or item = all) launches round 1 of every item.  See round2/<ID>/README.md.
 on:
@@ -35,12 +35,27 @@ jobs:
   launch:
     if: github.event_name == 'push' || inputs.item == 'all'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
-      - name: one run per item (round 1)
-        env: {GH_TOKEN: "${{ github.token }}"}
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: one run per item whose files changed (round 1); all items on a manual 'all' or a workflow change
+        env: {GH_TOKEN: "${{ github.token }}", BEFORE: "${{ github.event.before }}"}
         run: |
-          for it in 117 A24 A26 032; do
+          ALL="117 A24 A26 032"
+          if [ "${{ github.event_name }}" != push ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then items=$ALL
+          else
+            ch=$(git diff --name-only "$BEFORE" "${{ github.sha }}")
+            if echo "$ch" | grep -q '^.github/workflows/round2d.yml$'; then items=$ALL
+            else
+              items=""
+              for it in 117 A26 032; do echo "$ch" | grep -q "^round2/$it/" && items="$items $it"; done
+              # A24 full re-run only if the cell code or the frozen core changed (merge/split files are round2e's)
+              echo "$ch" | grep -Eq '^round2/A24/(a24c\.c|run24\.py|core24\.|mkheader24|extract24|psd24)' && items="$items A24"
+            fi
+          fi
+          echo "items: $items"
+          for it in $items; do
             gh workflow run round2d.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f item=$it -f round=1 -f prev_run=
             sleep 2
           done
@@ -49,7 +64,7 @@ jobs:
   p117:
     if: github.event_name == 'workflow_dispatch' && inputs.item == '117'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
     steps:
@@ -69,7 +84,7 @@ jobs:
     needs: p117
     if: ${{ !cancelled() && needs.p117.result == 'success' && needs.p117.outputs.matrix != '[]' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -80,7 +95,7 @@ jobs:
         with: {name: work117, path: work}
       - run: gcc $CFLAGS_CERT -o q117t round2/117/q117t.c -lm
       - name: pieces of this shard (9-min budget, all cores)
-        run: mkdir -p out && PIECE_MAX_S=420 python3 round2/117/run117.py run work/pending.json ${{ matrix.shard }} ./q117t 1 540 out/r${{ inputs.round }}_${{ matrix.shard }}.jsonl
+        run: mkdir -p out && PIECE_MAX_S=600 python3 round2/117/run117.py run work/pending.json ${{ matrix.shard }} ./q117t 1 870 out/r${{ inputs.round }}_${{ matrix.shard }}.jsonl
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "s117-r${{ inputs.round }}-${{ matrix.shard }}", path: out/, retention-days: 3}
@@ -88,7 +103,7 @@ jobs:
     needs: [p117, s117]
     if: ${{ !cancelled() && needs.p117.result == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -118,7 +133,7 @@ jobs:
   s26:
     if: github.event_name == 'workflow_dispatch' && inputs.item == 'A26'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -139,7 +154,7 @@ jobs:
     needs: s26
     if: ${{ !cancelled() && inputs.item == 'A26' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -153,7 +168,7 @@ jobs:
   s24:
     if: github.event_name == 'workflow_dispatch' && inputs.item == 'A24'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -161,8 +176,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: gcc $CFLAGS_CERT -I round2/A24 -o a24c round2/A24/a24c.c -lm && ./a24c check
-      - name: 4 window pieces of this shard (parallel, 8-min deadline each)
-        run: python3 round2/A24/run24.py ./a24c ${{ matrix.shard }} 4 1024 480 out
+      - name: 4 window pieces of this shard (parallel, 14.5-min deadline each)
+        run: python3 round2/A24/run24.py ./a24c ${{ matrix.shard }} 4 1024 870 out
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "s24-${{ matrix.shard }}", path: out/, retention-days: 3}
@@ -170,7 +185,7 @@ jobs:
     needs: s24
     if: ${{ !cancelled() && inputs.item == 'A24' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -187,7 +202,7 @@ jobs:
   p032:
     if: github.event_name == 'workflow_dispatch' && inputs.item == '032'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
     steps:
@@ -215,7 +230,7 @@ jobs:
     needs: p032
     if: ${{ !cancelled() && needs.p032.result == 'success' && needs.p032.outputs.matrix != '[]' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       max-parallel: 16        # 64 jobs of about 5 min: one round takes about 20 min
@@ -244,7 +259,7 @@ jobs:
     needs: [p032, s032]
     if: ${{ !cancelled() && needs.p032.result == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -274,7 +289,7 @@ jobs:
   f032:
     if: github.event_name == 'workflow_dispatch' && inputs.item == '032-merge'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

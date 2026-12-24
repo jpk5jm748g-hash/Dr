@@ -9,7 +9,7 @@ permissions:
 jobs:
   openmm:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/setup-python@v5
         with:

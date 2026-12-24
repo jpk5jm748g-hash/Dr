@@ -31,7 +31,7 @@ permissions:
 jobs:
   select:
     runs-on: ubuntu-24.04
-    timeout-minutes: 2
+    timeout-minutes: 20
     outputs:
       matrix: ${{ steps.select.outputs.matrix }}
     steps:
@@ -51,7 +51,7 @@ jobs:
     needs: select
     runs-on: ubuntu-24.04
     container: debian:bookworm
-    timeout-minutes: 25
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       max-parallel: 3

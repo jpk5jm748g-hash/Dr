@@ -14,7 +14,7 @@ defaults:
 jobs:
   est:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       max-parallel: 4
@@ -27,13 +27,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: git clone --depth 1 https://github.com/malb/lattice-estimator.git && git -C lattice-estimator rev-parse HEAD > commit.txt
-      - run: timeout 540 sage est.sage ${{ matrix.inst }} ${{ matrix.attack }} || echo "timeout or failure" > out_${{ matrix.inst }}_${{ matrix.attack }}.fail
+      - run: timeout 870 sage est.sage ${{ matrix.inst }} ${{ matrix.attack }} || echo "timeout or failure" > out_${{ matrix.inst }}_${{ matrix.attack }}.fail
       - uses: actions/upload-artifact@v4
         with: {name: "r-${{ matrix.inst }}-${{ matrix.attack }}", path: "part11/021/out_*\npart11/021/commit.txt"}
   collect:
     needs: est
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

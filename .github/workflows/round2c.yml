@@ -1,4 +1,5 @@
 name: round2c-certificates
+run-name: "round2c ${{ inputs.item || 'push' }} r${{ inputs.round || '1' }}"
 # Part 3 of the round-2 certifications (Part 11). Short jobs (<= 20 min each, ~8-10 min of work), many shards, and
 # branch-and-bound rounds chained across workflow runs: every run handles ONE item and ONE round (so a run never has
 # more than 256 matrix jobs), and a round's merge job dispatches the next round with the previous run id.
@@ -44,13 +45,24 @@ jobs:
   launch:
     if: github.event_name == 'push' || inputs.item == 'all'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
-      - name: one run per item (round 1)
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: one run per item whose files changed (round 1); all items on a manual 'all' or a workflow change
         env:
           GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
         run: |
-          for it in 005 056 156 051 103 334 408 451 470; do
+          ALL="005 056 156 051 103 334 408 451 470"
+          if [ "${{ github.event_name }}" != push ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then items=$ALL
+          else
+            ch=$(git diff --name-only "$BEFORE" "${{ github.sha }}")
+            if echo "$ch" | grep -q '^.github/workflows/round2c.yml$'; then items=$ALL
+            else items=$(for it in $ALL; do echo "$ch" | grep -q "^round2/$it/" && echo $it; done | tr '\n' ' '); fi
+          fi
+          echo "items: $items"
+          for it in $items; do
             gh workflow run round2c.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f item=$it -f round=1 -f prev_run=
             sleep 2
           done
@@ -59,7 +71,7 @@ jobs:
   p005:
     if: github.event_name == 'workflow_dispatch' && inputs.item == '005'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
     steps:
@@ -89,7 +101,7 @@ jobs:
     needs: p005
     if: ${{ !cancelled() && needs.p005.result == 'success' && needs.p005.outputs.matrix != '[]' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -102,8 +114,12 @@ jobs:
       - run: pip install numpy scipy
       - uses: actions/download-artifact@v4
         with: {name: work005, path: work}
-      - name: arcs of this shard (8-min deadline)
-        run: EIGCACHE_DIR=$PWD/work/eig python3 round2/005/sharded/run_shard.py work/plan.json ${{ matrix.shard }} 480 out 2>&1 | tail -40
+      - name: arcs of this shard (14.5-min deadline)
+        run: EIGCACHE_DIR=$PWD/work/eig python3 round2/005/sharded/run_shard.py work/plan.json ${{ matrix.shard }} 840 out 2>&1 | tail -40
+      - name: verify (every arc json present, same eigen-congruence as the plan job)
+        run: |
+          H=$(EIG_ONLY=1 EIGCACHE_DIR=$PWD/work/eig python3 round2/005/sharded/q30s.py 21/20 1/30 0.01 0 0 1 | awk '{print $NF}')
+          python3 -c "import json,glob,sys;p=json.load(open('work/plan.json'))['shards'][${{ matrix.shard }}];f=glob.glob('out/q30s_*.json');x=[json.load(open(a)) for a in f];print(len(f),'of',len(p),'arcs');sys.exit(0 if len(f)==len(p) and all(y['eig_sha256']=='$H' for y in x) else 1)"
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "s005-r${{ inputs.round }}-${{ matrix.shard }}", path: out/, retention-days: 3}
@@ -111,7 +127,7 @@ jobs:
     needs: [p005, s005]
     if: ${{ !cancelled() && needs.p005.result == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -120,6 +136,7 @@ jobs:
         if: inputs.round != '1'
         uses: actions/download-artifact@v4
         with: {name: state005, path: state, run-id: "${{ inputs.prev_run }}", github-token: "${{ github.token }}"}
+      - run: pip install mpmath
       - uses: actions/download-artifact@v4
         with: {pattern: "s005-r${{ inputs.round }}-*", path: "state/r${{ inputs.round }}"}
       - uses: actions/download-artifact@v4
@@ -148,7 +165,7 @@ jobs:
   p056:
     if: github.event_name == 'workflow_dispatch' && inputs.item == '056'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
     env: {NBINS: "4", R7STEPS: "40", TARGET: "0.20", PER_SHARD: "2"}
@@ -172,7 +189,7 @@ jobs:
     needs: p056
     if: ${{ !cancelled() && needs.p056.result == 'success' && needs.p056.outputs.matrix != '[]' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -185,18 +202,21 @@ jobs:
       - run: pip install numpy scipy
       - uses: actions/download-artifact@v4
         with: {name: work056, path: work}
-      - name: local B&B on this shard's leaves (8-min deadline)
+      - name: local B&B on this shard's leaves (14-min deadline)
         run: |
+          mkdir -p out
           S=-; [ -f work/state.json ] && S=work/state.json
-          python3 round2/056/sharded/bb056.py shard $S work/plan.json ${{ matrix.shard }} 480 out/bb056_shard_${{ matrix.shard }}.json
+          python3 round2/056/sharded/bb056.py shard $S work/plan.json ${{ matrix.shard }} 840 out/bb056_shard_${{ matrix.shard }}.json
+      - name: verify (shard json written)
+        run: python3 -c "import json;d=json.load(open('out/bb056_shard_${{ matrix.shard }}.json'));print({k:d[k] for k in d if k!='steps'})"
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: "s056-r${{ inputs.round }}-${{ matrix.shard }}", path: out/, retention-days: 3}
+        with: {name: "s056-r${{ inputs.round }}-${{ matrix.shard }}", path: out/, retention-days: 7, if-no-files-found: error}
   m056:
     needs: [p056, s056]
     if: ${{ !cancelled() && needs.p056.result == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     env: {NBINS: "4", R7STEPS: "40", TARGET: "0.20"}
     steps:
       - uses: actions/checkout@v4
@@ -206,11 +226,13 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: work056, path: work}
       - uses: actions/download-artifact@v4
+        continue-on-error: true
         with: {pattern: "s056-r${{ inputs.round }}-*", path: shards}
       - name: merge, exact replay (Group I + every new certificate, no LP)
         id: dec
         run: |
           set +e
+          mkdir -p shards; echo "shard files: $(find shards -name 'bb056_shard_*.json' | wc -l)"
           S=-; [ -f work/state.json ] && S=work/state.json
           mkdir -p st
           python3 round2/056/sharded/bb056.py merge $S shards st/state.json | tee st/merge_056_r${{ inputs.round }}.log
@@ -219,8 +241,16 @@ jobs:
           imp=$(python3 -c "import json;d=json.load(open('st/merge056.json'));print('yes' if d['improved'] and d['above_target'] else 'no')")
           if [ $g -eq 0 ] && [ $v -eq 0 ] && [ "$imp" = "yes" ] && [ ${{ inputs.round }} -lt $MAXROUND ]; then echo "next=yes" >> "$GITHUB_OUTPUT"; else echo "next=no" >> "$GITHUB_OUTPUT"; fi
           echo "rc=$(( g + v ))" >> "$GITHUB_OUTPUT"
+      - name: result summary (also in the job summary page)
+        if: always()
+        run: |
+          mkdir -p st; { echo "### 056 round ${{ inputs.round }}"; tail -5 st/verify_056_r${{ inputs.round }}.log 2>/dev/null; cat st/merge056.json 2>/dev/null; } | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
-        with: {name: state056, path: st/, retention-days: 7}
+        if: always()
+        with: {name: state056, path: st/, retention-days: 30, if-no-files-found: error}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "result056-r${{ inputs.round }}", path: "st/*.log\nst/merge056.json\nst/replay_056.json", retention-days: 90}
       - name: dispatch next round
         if: steps.dec.outputs.next == 'yes'
         env: {GH_TOKEN: "${{ github.token }}"}
@@ -232,7 +262,7 @@ jobs:
   p408:
     if: github.event_name == 'workflow_dispatch' && inputs.item == '408'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
     env: {GOAL: "6.5", INIT_LEVEL: "2"}
@@ -256,7 +286,7 @@ jobs:
     needs: p408
     if: ${{ !cancelled() && needs.p408.result == 'success' && needs.p408.outputs.matrix != '[]' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -269,7 +299,7 @@ jobs:
       - run: pip install numpy scipy matplotlib mpmath numba
       - uses: actions/download-artifact@v4
         with: {name: work408, path: work}
-      - run: python3 round2/408/b408.py shard work/plan.json ${{ matrix.shard }} 480 out/b408_shard_${{ matrix.shard }}.json
+      - run: python3 round2/408/b408.py shard work/plan.json ${{ matrix.shard }} 870 out/b408_shard_${{ matrix.shard }}.json
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "s408-r${{ inputs.round }}-${{ matrix.shard }}", path: out/, retention-days: 3}
@@ -277,7 +307,7 @@ jobs:
     needs: [p408, s408]
     if: ${{ !cancelled() && needs.p408.result == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     env: {GOAL: "6.5"}
     steps:
       - uses: actions/checkout@v4
@@ -311,7 +341,7 @@ jobs:
   p156:
     if: github.event_name == 'workflow_dispatch' && inputs.item == '156'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     outputs:
       inc: ${{ steps.m.outputs.inc }}
     steps:
@@ -322,7 +352,7 @@ jobs:
     needs: p156
     if: ${{ !cancelled() && needs.p156.result == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -342,7 +372,7 @@ jobs:
     needs: s156
     if: ${{ !cancelled() && needs.s156.result != 'skipped' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -363,7 +393,7 @@ jobs:
     needs: m156
     if: ${{ !cancelled() && needs.m156.result != 'skipped' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -377,7 +407,7 @@ jobs:
   c051:
     if: github.event_name == 'workflow_dispatch' && inputs.item == '051'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       max-parallel: 6
@@ -396,14 +426,33 @@ jobs:
         run: |
           mkdir -p ck
           if [ -f ck/status.json ] && python3 -c "import json,sys;sys.exit(0 if json.load(open('ck/status.json'))['finished'] else 1)"; then echo "done=yes" >> "$GITHUB_OUTPUT"; else echo "done=no" >> "$GITHUB_OUTPUT"; fi
-      - uses: conda-incubator/setup-miniconda@v3
+      - uses: mamba-org/setup-micromamba@v2
         if: steps.st.outputs.done == 'no'
-        with: {miniforge-version: latest, channels: conda-forge, activate-environment: meep, python-version: "3.11"}
-      - if: steps.st.outputs.done == 'no'
-        run: conda install -y -c conda-forge "pymeep=*=mpi_mpich_*" mpi4py && python -c "import meep; print(meep.__version__)"
+        continue-on-error: true
+        with:
+          micromamba-version: "2.0.5-0"
+          environment-name: meep
+          create-args: python=3.11 pymeep=1.35.1=mpi_mpich_* mpich mpi4py numpy
+          init-shell: bash
+          cache-downloads: true
+      - name: pinned Meep environment (import check, up to 3 retries)
+        if: steps.st.outputs.done == 'no'
+        run: |
+          if ! command -v micromamba >/dev/null; then
+            mkdir -p "$HOME/mm" && curl -fsSL --retry 3 https://micro.mamba.pm/api/micromamba/linux-64/2.0.5 | tar -xj -C "$HOME/mm" bin/micromamba
+            echo "$HOME/mm/bin" >> "$GITHUB_PATH"; export PATH="$HOME/mm/bin:$PATH"; export MAMBA_ROOT_PREFIX="$HOME/micromamba"
+            echo "MAMBA_ROOT_PREFIX=$HOME/micromamba" >> "$GITHUB_ENV"
+          fi
+          ok() { micromamba run -n meep python -c "import meep, mpi4py; print('meep', meep.__version__)"; }
+          for i in 1 2 3; do
+            ok && exit 0
+            sleep $((30 * i))
+            micromamba create -y -n meep -c conda-forge --override-channels python=3.11 "pymeep=1.35.1=mpi_mpich_*" mpich mpi4py numpy || true
+          done
+          ok
       - name: run this link (NUMERICAL EVIDENCE, NOT A PROOF)
         if: steps.st.outputs.done == 'no'
-        run: mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 720 ck 2>&1 | tail -30
+        run: micromamba run -n meep mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 780 ck 2>&1 | tail -30
       - name: result (once finished)
         id: fin
         run: |
@@ -425,7 +474,7 @@ jobs:
     needs: c051
     if: ${{ !cancelled() && inputs.item == '051' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     strategy: {fail-fast: false, max-parallel: 6, matrix: {res: [24, 32, 44, 56, 64, 80], link: [2]}}
     defaults: {run: {shell: "bash -el {0}"}}
     steps:
@@ -439,14 +488,33 @@ jobs:
         run: |
           mkdir -p ck
           if [ -f ck/status.json ] && python3 -c "import json,sys;sys.exit(0 if json.load(open('ck/status.json'))['finished'] else 1)"; then echo "done=yes" >> "$GITHUB_OUTPUT"; else echo "done=no" >> "$GITHUB_OUTPUT"; fi
-      - uses: conda-incubator/setup-miniconda@v3
+      - uses: mamba-org/setup-micromamba@v2
         if: steps.st.outputs.done == 'no'
-        with: {miniforge-version: latest, channels: conda-forge, activate-environment: meep, python-version: "3.11"}
-      - if: steps.st.outputs.done == 'no'
-        run: conda install -y -c conda-forge "pymeep=*=mpi_mpich_*" mpi4py && python -c "import meep; print(meep.__version__)"
+        continue-on-error: true
+        with:
+          micromamba-version: "2.0.5-0"
+          environment-name: meep
+          create-args: python=3.11 pymeep=1.35.1=mpi_mpich_* mpich mpi4py numpy
+          init-shell: bash
+          cache-downloads: true
+      - name: pinned Meep environment (import check, up to 3 retries)
+        if: steps.st.outputs.done == 'no'
+        run: |
+          if ! command -v micromamba >/dev/null; then
+            mkdir -p "$HOME/mm" && curl -fsSL --retry 3 https://micro.mamba.pm/api/micromamba/linux-64/2.0.5 | tar -xj -C "$HOME/mm" bin/micromamba
+            echo "$HOME/mm/bin" >> "$GITHUB_PATH"; export PATH="$HOME/mm/bin:$PATH"; export MAMBA_ROOT_PREFIX="$HOME/micromamba"
+            echo "MAMBA_ROOT_PREFIX=$HOME/micromamba" >> "$GITHUB_ENV"
+          fi
+          ok() { micromamba run -n meep python -c "import meep, mpi4py; print('meep', meep.__version__)"; }
+          for i in 1 2 3; do
+            ok && exit 0
+            sleep $((30 * i))
+            micromamba create -y -n meep -c conda-forge --override-channels python=3.11 "pymeep=1.35.1=mpi_mpich_*" mpich mpi4py numpy || true
+          done
+          ok
       - name: run this link (NUMERICAL EVIDENCE, NOT A PROOF)
         if: steps.st.outputs.done == 'no'
-        run: mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 720 ck 2>&1 | tail -30
+        run: micromamba run -n meep mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 780 ck 2>&1 | tail -30
       - name: result (once finished)
         id: fin
         run: |
@@ -468,7 +536,7 @@ jobs:
     needs: c051_2
     if: ${{ !cancelled() && inputs.item == '051' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     strategy: {fail-fast: false, max-parallel: 6, matrix: {res: [24, 32, 44, 56, 64, 80], link: [3]}}
     defaults: {run: {shell: "bash -el {0}"}}
     steps:
@@ -482,14 +550,33 @@ jobs:
         run: |
           mkdir -p ck
           if [ -f ck/status.json ] && python3 -c "import json,sys;sys.exit(0 if json.load(open('ck/status.json'))['finished'] else 1)"; then echo "done=yes" >> "$GITHUB_OUTPUT"; else echo "done=no" >> "$GITHUB_OUTPUT"; fi
-      - uses: conda-incubator/setup-miniconda@v3
+      - uses: mamba-org/setup-micromamba@v2
         if: steps.st.outputs.done == 'no'
-        with: {miniforge-version: latest, channels: conda-forge, activate-environment: meep, python-version: "3.11"}
-      - if: steps.st.outputs.done == 'no'
-        run: conda install -y -c conda-forge "pymeep=*=mpi_mpich_*" mpi4py && python -c "import meep; print(meep.__version__)"
+        continue-on-error: true
+        with:
+          micromamba-version: "2.0.5-0"
+          environment-name: meep
+          create-args: python=3.11 pymeep=1.35.1=mpi_mpich_* mpich mpi4py numpy
+          init-shell: bash
+          cache-downloads: true
+      - name: pinned Meep environment (import check, up to 3 retries)
+        if: steps.st.outputs.done == 'no'
+        run: |
+          if ! command -v micromamba >/dev/null; then
+            mkdir -p "$HOME/mm" && curl -fsSL --retry 3 https://micro.mamba.pm/api/micromamba/linux-64/2.0.5 | tar -xj -C "$HOME/mm" bin/micromamba
+            echo "$HOME/mm/bin" >> "$GITHUB_PATH"; export PATH="$HOME/mm/bin:$PATH"; export MAMBA_ROOT_PREFIX="$HOME/micromamba"
+            echo "MAMBA_ROOT_PREFIX=$HOME/micromamba" >> "$GITHUB_ENV"
+          fi
+          ok() { micromamba run -n meep python -c "import meep, mpi4py; print('meep', meep.__version__)"; }
+          for i in 1 2 3; do
+            ok && exit 0
+            sleep $((30 * i))
+            micromamba create -y -n meep -c conda-forge --override-channels python=3.11 "pymeep=1.35.1=mpi_mpich_*" mpich mpi4py numpy || true
+          done
+          ok
       - name: run this link (NUMERICAL EVIDENCE, NOT A PROOF)
         if: steps.st.outputs.done == 'no'
-        run: mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 720 ck 2>&1 | tail -30
+        run: micromamba run -n meep mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 780 ck 2>&1 | tail -30
       - name: result (once finished)
         id: fin
         run: |
@@ -511,7 +598,7 @@ jobs:
     needs: c051_3
     if: ${{ !cancelled() && inputs.item == '051' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     strategy: {fail-fast: false, max-parallel: 6, matrix: {res: [24, 32, 44, 56, 64, 80], link: [4]}}
     defaults: {run: {shell: "bash -el {0}"}}
     steps:
@@ -525,14 +612,33 @@ jobs:
         run: |
           mkdir -p ck
           if [ -f ck/status.json ] && python3 -c "import json,sys;sys.exit(0 if json.load(open('ck/status.json'))['finished'] else 1)"; then echo "done=yes" >> "$GITHUB_OUTPUT"; else echo "done=no" >> "$GITHUB_OUTPUT"; fi
-      - uses: conda-incubator/setup-miniconda@v3
+      - uses: mamba-org/setup-micromamba@v2
         if: steps.st.outputs.done == 'no'
-        with: {miniforge-version: latest, channels: conda-forge, activate-environment: meep, python-version: "3.11"}
-      - if: steps.st.outputs.done == 'no'
-        run: conda install -y -c conda-forge "pymeep=*=mpi_mpich_*" mpi4py && python -c "import meep; print(meep.__version__)"
+        continue-on-error: true
+        with:
+          micromamba-version: "2.0.5-0"
+          environment-name: meep
+          create-args: python=3.11 pymeep=1.35.1=mpi_mpich_* mpich mpi4py numpy
+          init-shell: bash
+          cache-downloads: true
+      - name: pinned Meep environment (import check, up to 3 retries)
+        if: steps.st.outputs.done == 'no'
+        run: |
+          if ! command -v micromamba >/dev/null; then
+            mkdir -p "$HOME/mm" && curl -fsSL --retry 3 https://micro.mamba.pm/api/micromamba/linux-64/2.0.5 | tar -xj -C "$HOME/mm" bin/micromamba
+            echo "$HOME/mm/bin" >> "$GITHUB_PATH"; export PATH="$HOME/mm/bin:$PATH"; export MAMBA_ROOT_PREFIX="$HOME/micromamba"
+            echo "MAMBA_ROOT_PREFIX=$HOME/micromamba" >> "$GITHUB_ENV"
+          fi
+          ok() { micromamba run -n meep python -c "import meep, mpi4py; print('meep', meep.__version__)"; }
+          for i in 1 2 3; do
+            ok && exit 0
+            sleep $((30 * i))
+            micromamba create -y -n meep -c conda-forge --override-channels python=3.11 "pymeep=1.35.1=mpi_mpich_*" mpich mpi4py numpy || true
+          done
+          ok
       - name: run this link (NUMERICAL EVIDENCE, NOT A PROOF)
         if: steps.st.outputs.done == 'no'
-        run: mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 720 ck 2>&1 | tail -30
+        run: micromamba run -n meep mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 780 ck 2>&1 | tail -30
       - name: result (once finished)
         id: fin
         run: |
@@ -554,7 +660,7 @@ jobs:
     needs: c051_4
     if: ${{ !cancelled() && inputs.item == '051' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     strategy: {fail-fast: false, max-parallel: 6, matrix: {res: [24, 32, 44, 56, 64, 80], link: [5]}}
     defaults: {run: {shell: "bash -el {0}"}}
     steps:
@@ -568,14 +674,33 @@ jobs:
         run: |
           mkdir -p ck
           if [ -f ck/status.json ] && python3 -c "import json,sys;sys.exit(0 if json.load(open('ck/status.json'))['finished'] else 1)"; then echo "done=yes" >> "$GITHUB_OUTPUT"; else echo "done=no" >> "$GITHUB_OUTPUT"; fi
-      - uses: conda-incubator/setup-miniconda@v3
+      - uses: mamba-org/setup-micromamba@v2
         if: steps.st.outputs.done == 'no'
-        with: {miniforge-version: latest, channels: conda-forge, activate-environment: meep, python-version: "3.11"}
-      - if: steps.st.outputs.done == 'no'
-        run: conda install -y -c conda-forge "pymeep=*=mpi_mpich_*" mpi4py && python -c "import meep; print(meep.__version__)"
+        continue-on-error: true
+        with:
+          micromamba-version: "2.0.5-0"
+          environment-name: meep
+          create-args: python=3.11 pymeep=1.35.1=mpi_mpich_* mpich mpi4py numpy
+          init-shell: bash
+          cache-downloads: true
+      - name: pinned Meep environment (import check, up to 3 retries)
+        if: steps.st.outputs.done == 'no'
+        run: |
+          if ! command -v micromamba >/dev/null; then
+            mkdir -p "$HOME/mm" && curl -fsSL --retry 3 https://micro.mamba.pm/api/micromamba/linux-64/2.0.5 | tar -xj -C "$HOME/mm" bin/micromamba
+            echo "$HOME/mm/bin" >> "$GITHUB_PATH"; export PATH="$HOME/mm/bin:$PATH"; export MAMBA_ROOT_PREFIX="$HOME/micromamba"
+            echo "MAMBA_ROOT_PREFIX=$HOME/micromamba" >> "$GITHUB_ENV"
+          fi
+          ok() { micromamba run -n meep python -c "import meep, mpi4py; print('meep', meep.__version__)"; }
+          for i in 1 2 3; do
+            ok && exit 0
+            sleep $((30 * i))
+            micromamba create -y -n meep -c conda-forge --override-channels python=3.11 "pymeep=1.35.1=mpi_mpich_*" mpich mpi4py numpy || true
+          done
+          ok
       - name: run this link (NUMERICAL EVIDENCE, NOT A PROOF)
         if: steps.st.outputs.done == 'no'
-        run: mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 720 ck 2>&1 | tail -30
+        run: micromamba run -n meep mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 780 ck 2>&1 | tail -30
       - name: result (once finished)
         id: fin
         run: |
@@ -597,7 +722,7 @@ jobs:
     needs: c051_5
     if: ${{ !cancelled() && inputs.item == '051' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     strategy: {fail-fast: false, max-parallel: 6, matrix: {res: [24, 32, 44, 56, 64, 80], link: [6]}}
     defaults: {run: {shell: "bash -el {0}"}}
     steps:
@@ -611,14 +736,33 @@ jobs:
         run: |
           mkdir -p ck
           if [ -f ck/status.json ] && python3 -c "import json,sys;sys.exit(0 if json.load(open('ck/status.json'))['finished'] else 1)"; then echo "done=yes" >> "$GITHUB_OUTPUT"; else echo "done=no" >> "$GITHUB_OUTPUT"; fi
-      - uses: conda-incubator/setup-miniconda@v3
+      - uses: mamba-org/setup-micromamba@v2
         if: steps.st.outputs.done == 'no'
-        with: {miniforge-version: latest, channels: conda-forge, activate-environment: meep, python-version: "3.11"}
-      - if: steps.st.outputs.done == 'no'
-        run: conda install -y -c conda-forge "pymeep=*=mpi_mpich_*" mpi4py && python -c "import meep; print(meep.__version__)"
+        continue-on-error: true
+        with:
+          micromamba-version: "2.0.5-0"
+          environment-name: meep
+          create-args: python=3.11 pymeep=1.35.1=mpi_mpich_* mpich mpi4py numpy
+          init-shell: bash
+          cache-downloads: true
+      - name: pinned Meep environment (import check, up to 3 retries)
+        if: steps.st.outputs.done == 'no'
+        run: |
+          if ! command -v micromamba >/dev/null; then
+            mkdir -p "$HOME/mm" && curl -fsSL --retry 3 https://micro.mamba.pm/api/micromamba/linux-64/2.0.5 | tar -xj -C "$HOME/mm" bin/micromamba
+            echo "$HOME/mm/bin" >> "$GITHUB_PATH"; export PATH="$HOME/mm/bin:$PATH"; export MAMBA_ROOT_PREFIX="$HOME/micromamba"
+            echo "MAMBA_ROOT_PREFIX=$HOME/micromamba" >> "$GITHUB_ENV"
+          fi
+          ok() { micromamba run -n meep python -c "import meep, mpi4py; print('meep', meep.__version__)"; }
+          for i in 1 2 3; do
+            ok && exit 0
+            sleep $((30 * i))
+            micromamba create -y -n meep -c conda-forge --override-channels python=3.11 "pymeep=1.35.1=mpi_mpich_*" mpich mpi4py numpy || true
+          done
+          ok
       - name: run this link (NUMERICAL EVIDENCE, NOT A PROOF)
         if: steps.st.outputs.done == 'no'
-        run: mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 720 ck 2>&1 | tail -30
+        run: micromamba run -n meep mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 780 ck 2>&1 | tail -30
       - name: result (once finished)
         id: fin
         run: |
@@ -640,7 +784,7 @@ jobs:
     needs: c051_6
     if: ${{ !cancelled() && inputs.item == '051' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     strategy: {fail-fast: false, max-parallel: 6, matrix: {res: [24, 32, 44, 56, 64, 80], link: [7]}}
     defaults: {run: {shell: "bash -el {0}"}}
     steps:
@@ -654,14 +798,33 @@ jobs:
         run: |
           mkdir -p ck
           if [ -f ck/status.json ] && python3 -c "import json,sys;sys.exit(0 if json.load(open('ck/status.json'))['finished'] else 1)"; then echo "done=yes" >> "$GITHUB_OUTPUT"; else echo "done=no" >> "$GITHUB_OUTPUT"; fi
-      - uses: conda-incubator/setup-miniconda@v3
+      - uses: mamba-org/setup-micromamba@v2
         if: steps.st.outputs.done == 'no'
-        with: {miniforge-version: latest, channels: conda-forge, activate-environment: meep, python-version: "3.11"}
-      - if: steps.st.outputs.done == 'no'
-        run: conda install -y -c conda-forge "pymeep=*=mpi_mpich_*" mpi4py && python -c "import meep; print(meep.__version__)"
+        continue-on-error: true
+        with:
+          micromamba-version: "2.0.5-0"
+          environment-name: meep
+          create-args: python=3.11 pymeep=1.35.1=mpi_mpich_* mpich mpi4py numpy
+          init-shell: bash
+          cache-downloads: true
+      - name: pinned Meep environment (import check, up to 3 retries)
+        if: steps.st.outputs.done == 'no'
+        run: |
+          if ! command -v micromamba >/dev/null; then
+            mkdir -p "$HOME/mm" && curl -fsSL --retry 3 https://micro.mamba.pm/api/micromamba/linux-64/2.0.5 | tar -xj -C "$HOME/mm" bin/micromamba
+            echo "$HOME/mm/bin" >> "$GITHUB_PATH"; export PATH="$HOME/mm/bin:$PATH"; export MAMBA_ROOT_PREFIX="$HOME/micromamba"
+            echo "MAMBA_ROOT_PREFIX=$HOME/micromamba" >> "$GITHUB_ENV"
+          fi
+          ok() { micromamba run -n meep python -c "import meep, mpi4py; print('meep', meep.__version__)"; }
+          for i in 1 2 3; do
+            ok && exit 0
+            sleep $((30 * i))
+            micromamba create -y -n meep -c conda-forge --override-channels python=3.11 "pymeep=1.35.1=mpi_mpich_*" mpich mpi4py numpy || true
+          done
+          ok
       - name: run this link (NUMERICAL EVIDENCE, NOT A PROOF)
         if: steps.st.outputs.done == 'no'
-        run: mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 720 ck 2>&1 | tail -30
+        run: micromamba run -n meep mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 780 ck 2>&1 | tail -30
       - name: result (once finished)
         id: fin
         run: |
@@ -683,7 +846,7 @@ jobs:
     needs: c051_7
     if: ${{ !cancelled() && inputs.item == '051' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     strategy: {fail-fast: false, max-parallel: 6, matrix: {res: [24, 32, 44, 56, 64, 80], link: [8]}}
     defaults: {run: {shell: "bash -el {0}"}}
     steps:
@@ -697,14 +860,33 @@ jobs:
         run: |
           mkdir -p ck
           if [ -f ck/status.json ] && python3 -c "import json,sys;sys.exit(0 if json.load(open('ck/status.json'))['finished'] else 1)"; then echo "done=yes" >> "$GITHUB_OUTPUT"; else echo "done=no" >> "$GITHUB_OUTPUT"; fi
-      - uses: conda-incubator/setup-miniconda@v3
+      - uses: mamba-org/setup-micromamba@v2
         if: steps.st.outputs.done == 'no'
-        with: {miniforge-version: latest, channels: conda-forge, activate-environment: meep, python-version: "3.11"}
-      - if: steps.st.outputs.done == 'no'
-        run: conda install -y -c conda-forge "pymeep=*=mpi_mpich_*" mpi4py && python -c "import meep; print(meep.__version__)"
+        continue-on-error: true
+        with:
+          micromamba-version: "2.0.5-0"
+          environment-name: meep
+          create-args: python=3.11 pymeep=1.35.1=mpi_mpich_* mpich mpi4py numpy
+          init-shell: bash
+          cache-downloads: true
+      - name: pinned Meep environment (import check, up to 3 retries)
+        if: steps.st.outputs.done == 'no'
+        run: |
+          if ! command -v micromamba >/dev/null; then
+            mkdir -p "$HOME/mm" && curl -fsSL --retry 3 https://micro.mamba.pm/api/micromamba/linux-64/2.0.5 | tar -xj -C "$HOME/mm" bin/micromamba
+            echo "$HOME/mm/bin" >> "$GITHUB_PATH"; export PATH="$HOME/mm/bin:$PATH"; export MAMBA_ROOT_PREFIX="$HOME/micromamba"
+            echo "MAMBA_ROOT_PREFIX=$HOME/micromamba" >> "$GITHUB_ENV"
+          fi
+          ok() { micromamba run -n meep python -c "import meep, mpi4py; print('meep', meep.__version__)"; }
+          for i in 1 2 3; do
+            ok && exit 0
+            sleep $((30 * i))
+            micromamba create -y -n meep -c conda-forge --override-channels python=3.11 "pymeep=1.35.1=mpi_mpich_*" mpich mpi4py numpy || true
+          done
+          ok
       - name: run this link (NUMERICAL EVIDENCE, NOT A PROOF)
         if: steps.st.outputs.done == 'no'
-        run: mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 720 ck 2>&1 | tail -30
+        run: micromamba run -n meep mpirun -np 4 python round2/051/sharded/fdtd051c.py ${{ matrix.res }} 780 ck 2>&1 | tail -30
       - name: result (once finished)
         id: fin
         run: |
@@ -726,7 +908,7 @@ jobs:
     needs: c051_8
     if: ${{ !cancelled() && inputs.item == '051' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -740,7 +922,7 @@ jobs:
   c103:
     if: github.event_name == 'workflow_dispatch' && inputs.item == '103'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -757,14 +939,14 @@ jobs:
           L=0; case "${{ matrix.dx }}" in 0.25|0.2|0.1) L=1;; esac
           gcc -O3 -march=native -fopenmp $P -o fdtd103 round2/103/fdtd103.c -lm
           mkdir -p out
-          SRC_SD=$SD SIG_MAX=$SG ./fdtd103 ${{ matrix.dx }} ${{ matrix.ring }} ${{ matrix.pol }} 1000 ck.bin out/o103_${{ matrix.dx }}_${{ matrix.ring }}_${{ matrix.pol }}_${SD}_${SG}.json $L
+          SRC_SD=$SD SIG_MAX=$SG ./fdtd103 ${{ matrix.dx }} ${{ matrix.ring }} ${{ matrix.pol }} 840 ck.bin out/o103_${{ matrix.dx }}_${{ matrix.ring }}_${{ matrix.pol }}_${SD}_${SG}.json $L
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "r103-${{ strategy.job-index }}", path: out/}
   c103f:
     if: github.event_name == 'workflow_dispatch' && inputs.item == '103'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     strategy: {fail-fast: false, matrix: {ring: [0, 1], pol: [y, z], link: [1]}}
     steps:
       - uses: actions/checkout@v4
@@ -779,7 +961,7 @@ jobs:
           if [ -f ck103/done ]; then echo "already finished"; echo "new=no" >> "$GITHUB_OUTPUT"; exit 0; fi
           gcc -O3 -march=native -fopenmp -DSINGLE -o fdtd103 round2/103/fdtd103.c -lm
           set +e
-          SRC_SD=0.24 SIG_MAX=24 ./fdtd103 0.025 ${{ matrix.ring }} ${{ matrix.pol }} 540 ck103/state.bin out/o103_0.025_${{ matrix.ring }}_${{ matrix.pol }}_0.24_24.json 0; rc=$?
+          SRC_SD=0.24 SIG_MAX=24 ./fdtd103 0.025 ${{ matrix.ring }} ${{ matrix.pol }} 840 ck103/state.bin out/o103_0.025_${{ matrix.ring }}_${{ matrix.pol }}_0.24_24.json 0; rc=$?
           if [ $rc -eq 0 ]; then touch ck103/done; cp out/*.json ck103/; echo "new=yes" >> "$GITHUB_OUTPUT"; else echo "new=no" >> "$GITHUB_OUTPUT"; fi
           [ $rc -eq 0 ] || [ $rc -eq 3 ]
       - uses: actions/cache/save@v4
@@ -795,7 +977,7 @@ jobs:
     needs: c103f
     if: ${{ !cancelled() && inputs.item == '103' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     strategy: {fail-fast: false, matrix: {ring: [0, 1], pol: [y, z], link: [2]}}
     steps:
       - uses: actions/checkout@v4
@@ -810,7 +992,7 @@ jobs:
           if [ -f ck103/done ]; then echo "already finished"; echo "new=no" >> "$GITHUB_OUTPUT"; exit 0; fi
           gcc -O3 -march=native -fopenmp -DSINGLE -o fdtd103 round2/103/fdtd103.c -lm
           set +e
-          SRC_SD=0.24 SIG_MAX=24 ./fdtd103 0.025 ${{ matrix.ring }} ${{ matrix.pol }} 540 ck103/state.bin out/o103_0.025_${{ matrix.ring }}_${{ matrix.pol }}_0.24_24.json 0; rc=$?
+          SRC_SD=0.24 SIG_MAX=24 ./fdtd103 0.025 ${{ matrix.ring }} ${{ matrix.pol }} 840 ck103/state.bin out/o103_0.025_${{ matrix.ring }}_${{ matrix.pol }}_0.24_24.json 0; rc=$?
           if [ $rc -eq 0 ]; then touch ck103/done; cp out/*.json ck103/; echo "new=yes" >> "$GITHUB_OUTPUT"; else echo "new=no" >> "$GITHUB_OUTPUT"; fi
           [ $rc -eq 0 ] || [ $rc -eq 3 ]
       - uses: actions/cache/save@v4
@@ -826,7 +1008,7 @@ jobs:
     needs: c103f_2
     if: ${{ !cancelled() && inputs.item == '103' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     strategy: {fail-fast: false, matrix: {ring: [0, 1], pol: [y, z], link: [3]}}
     steps:
       - uses: actions/checkout@v4
@@ -841,7 +1023,7 @@ jobs:
           if [ -f ck103/done ]; then echo "already finished"; echo "new=no" >> "$GITHUB_OUTPUT"; exit 0; fi
           gcc -O3 -march=native -fopenmp -DSINGLE -o fdtd103 round2/103/fdtd103.c -lm
           set +e
-          SRC_SD=0.24 SIG_MAX=24 ./fdtd103 0.025 ${{ matrix.ring }} ${{ matrix.pol }} 540 ck103/state.bin out/o103_0.025_${{ matrix.ring }}_${{ matrix.pol }}_0.24_24.json 0; rc=$?
+          SRC_SD=0.24 SIG_MAX=24 ./fdtd103 0.025 ${{ matrix.ring }} ${{ matrix.pol }} 840 ck103/state.bin out/o103_0.025_${{ matrix.ring }}_${{ matrix.pol }}_0.24_24.json 0; rc=$?
           if [ $rc -eq 0 ]; then touch ck103/done; cp out/*.json ck103/; echo "new=yes" >> "$GITHUB_OUTPUT"; else echo "new=no" >> "$GITHUB_OUTPUT"; fi
           [ $rc -eq 0 ] || [ $rc -eq 3 ]
       - uses: actions/cache/save@v4
@@ -857,7 +1039,7 @@ jobs:
     needs: c103f_3
     if: ${{ !cancelled() && inputs.item == '103' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     strategy: {fail-fast: false, matrix: {ring: [0, 1], pol: [y, z], link: [4]}}
     steps:
       - uses: actions/checkout@v4
@@ -872,7 +1054,7 @@ jobs:
           if [ -f ck103/done ]; then echo "already finished"; echo "new=no" >> "$GITHUB_OUTPUT"; exit 0; fi
           gcc -O3 -march=native -fopenmp -DSINGLE -o fdtd103 round2/103/fdtd103.c -lm
           set +e
-          SRC_SD=0.24 SIG_MAX=24 ./fdtd103 0.025 ${{ matrix.ring }} ${{ matrix.pol }} 540 ck103/state.bin out/o103_0.025_${{ matrix.ring }}_${{ matrix.pol }}_0.24_24.json 0; rc=$?
+          SRC_SD=0.24 SIG_MAX=24 ./fdtd103 0.025 ${{ matrix.ring }} ${{ matrix.pol }} 840 ck103/state.bin out/o103_0.025_${{ matrix.ring }}_${{ matrix.pol }}_0.24_24.json 0; rc=$?
           if [ $rc -eq 0 ]; then touch ck103/done; cp out/*.json ck103/; echo "new=yes" >> "$GITHUB_OUTPUT"; else echo "new=no" >> "$GITHUB_OUTPUT"; fi
           [ $rc -eq 0 ] || [ $rc -eq 3 ]
       - uses: actions/cache/save@v4
@@ -888,7 +1070,7 @@ jobs:
     needs: [c103, c103f_4]
     if: ${{ !cancelled() && inputs.item == '103' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -902,7 +1084,7 @@ jobs:
   s334:
     if: github.event_name == 'workflow_dispatch' && inputs.item == '334'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     strategy: {fail-fast: false, matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}}
     steps:
       - uses: actions/checkout@v4
@@ -917,7 +1099,7 @@ jobs:
     needs: s334
     if: ${{ !cancelled() && inputs.item == '334' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -934,7 +1116,7 @@ jobs:
   c451:
     if: github.event_name == 'workflow_dispatch' && inputs.item == '451'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -955,7 +1137,7 @@ jobs:
     needs: c451
     if: ${{ !cancelled() && inputs.item == '451' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - uses: actions/download-artifact@v4
         with: {pattern: "r451-*", path: runs}
@@ -979,7 +1161,7 @@ jobs:
   s470:
     if: github.event_name == 'workflow_dispatch' && inputs.item == '470'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -995,7 +1177,7 @@ jobs:
     needs: s470
     if: ${{ !cancelled() && inputs.item == '470' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     strategy: {fail-fast: false, matrix: {RL: ["7.456758", "7.516677"]}}
     steps:
       - uses: actions/checkout@v4
