@@ -2,6 +2,7 @@ name: Flexible floor certificate (chapter 4)
 on:
   push:
     branches: [solver/flexible-floor-20261224]
+    paths: ["flexible-floor/*.py", ".github/workflows/flexible-floor-once.yml"]
 permissions:
   contents: read
 jobs:

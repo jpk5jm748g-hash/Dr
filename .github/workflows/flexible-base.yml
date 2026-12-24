@@ -1,0 +1,37 @@
+name: Flexible floors, joints and foundations (chapter 4)
+on:
+  push:
+    branches: [solver/flexible-floor-20261224]
+    paths: ["flexible-base/**", ".github/workflows/flexible-base.yml"]
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {va: "3/20", vb: "3/20", phi: "1/5", th: "9/10"}
+          - {va: "3/20", vb: "3/20", phi: "1/10", th: "4/5"}
+          - {va: "3/20", vb: "3/20", phi: "1/20", th: "4/5"}
+          - {va: "3/20", vb: "3/20", phi: "1/10", th: "3/5"}
+          - {va: "1/5", vb: "3/10", phi: "1/5", th: "9/10"}
+          - {va: "1/5", vb: "3/10", phi: "1/10", th: "4/5"}
+          - {va: "1/5", vb: "3/10", phi: "1/20", th: "4/5"}
+          - {va: "1/5", vb: "3/10", phi: "1/10", th: "3/5"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy==2.1.3
+      - run: |
+          cd flexible-base && sha256sum *.py
+          python certify.py ${{ matrix.va }} ${{ matrix.vb }} ${{ matrix.phi }} ${{ matrix.th }} | tee out.txt
+          python - <<'P' > args.txt
+          import json
+          from fractions import Fraction as F
+          r=json.loads([l for l in open('out.txt') if l.startswith('RESULT ')][0][7:]);print(float(F(r['va'])),float(F(r['vb'])),float(F(r['phi'])),float(F(r['th'])),r['R'],r['C'])
+          P
+          python check.py $(cat args.txt)
