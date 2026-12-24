@@ -1,0 +1,19 @@
+name: chem-book-s22b
+on:
+  push:
+    branches: [chem-book-sims]
+    paths: ['chem-book/s22b/**', '.github/workflows/chem-book-s22b.yml']
+permissions: {contents: read}
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: {c: [WC, stack]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip -q install pyscf==2.10.0 ase==3.26.0 networkx
+      - run: cd chem-book/s22b; python -u run.py ${{ matrix.c }} AB aug-cc-pvtz gas
