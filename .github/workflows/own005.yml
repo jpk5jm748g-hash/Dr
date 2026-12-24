@@ -1,0 +1,25 @@
+name: own-005 R25 full-network ngspice vs MNA
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [round2-certs]
+    paths:
+      - "own/O4_gha/005/**"
+      - ".github/workflows/own005.yml"
+permissions: {contents: read}
+jobs:
+  r25:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ngspice python3-numpy python3-scipy
+          cd own/O4_gha/005
+          python3 rebuild.py --spice | tail -5
+          python3 mna.py
+          python3 verify.py | tee verify.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: own-005, path: own/O4_gha/005/}

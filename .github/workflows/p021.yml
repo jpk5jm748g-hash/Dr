@@ -1,0 +1,41 @@
+name: tfhe-lattice-estimates
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [round2-certs]
+    paths:
+      - "part11/021/**"
+      - ".github/workflows/p021.yml"
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: part11/021
+jobs:
+  est:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        inst: [lwe_init, lwe_switch, rlwe_flat, lwe_r9_q16]
+        attack: [rough, usvp, bdd, dual, dual_hybrid, hybrid, bkw]
+    container: sagemath/sagemath:10.6
+    steps:
+      - uses: actions/checkout@v4
+      - run: git clone --depth 1 https://github.com/malb/lattice-estimator.git && git -C lattice-estimator rev-parse HEAD > commit.txt
+      - run: timeout 540 sage est.sage ${{ matrix.inst }} ${{ matrix.attack }} || echo "timeout or failure" > out_${{ matrix.inst }}_${{ matrix.attack }}.fail
+      - uses: actions/upload-artifact@v4
+        with: {name: "r-${{ matrix.inst }}-${{ matrix.attack }}", path: "part11/021/out_*\npart11/021/commit.txt"}
+  collect:
+    needs: est
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: part11/021/results}
+      - run: python3 verify.py | tee summary.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: summary, path: part11/021/summary.txt}

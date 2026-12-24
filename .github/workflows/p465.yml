@@ -1,0 +1,39 @@
+name: AMS R7-R9 kernel replay (P3/465)
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [round2-certs]
+    paths:
+      - "P3_gha_465/**"
+      - ".github/workflows/p465.yml"
+permissions:
+  contents: read
+jobs:
+  coq:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Coq replay of R7-R9
+        run: |
+          set -euo pipefail
+          grep '\.v$' P3_gha_465/SHA256SUMS | sha256sum -c -
+          sudo apt-get update -q && sudo apt-get install -y -q coq
+          coqc --version
+          for n in 7 8 9; do coqc research/ams-r$n/R$n.v; echo "COQ_OK R$n"; done
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean/Mathlib replay of R7-R9
+        run: |
+          set -euo pipefail
+          grep '\.lean$' P3_gha_465/SHA256SUMS | sha256sum -c -
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          git clone -q --depth 1 --branch v4.19.0 https://github.com/leanprover-community/mathlib4.git /tmp/m
+          for n in 7 8 9; do cp research/ams-r$n/R$n.lean /tmp/m/; done
+          cd /tmp/m
+          lake exe cache get Mathlib/Data/Real/Basic.lean Mathlib/Tactic.lean
+          for n in 7 8 9; do lake env lean R$n.lean; echo "LEAN_OK R$n"; done

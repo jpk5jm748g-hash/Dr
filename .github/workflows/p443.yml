@@ -1,0 +1,42 @@
+name: part11-443-sommerfeld-arb
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [round2-certs]
+    paths:
+      - "part11/443/**"
+      - ".github/workflows/p443.yml"
+permissions:
+  contents: read
+jobs:
+  shard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        D: [5, 10, 20, 40]
+        mu0: [exact, codata]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install "python-flint>=0.6,<0.9"
+      - name: enclose
+        working-directory: part11/443
+        run: python3 sommerfeld_arb.py ${{ matrix.D }} ${{ matrix.mu0 }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part11-443-D${{ matrix.D }}-${{ matrix.mu0 }}
+          path: part11/443/result_D${{ matrix.D }}_${{ matrix.mu0 }}.json
+  verify:
+    needs: shard
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: results, merge-multiple: true}
+      - run: python3 part11/443/verify.py results | tee verify.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: part11-443-verify, path: verify.txt}
