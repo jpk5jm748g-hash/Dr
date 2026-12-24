@@ -16,7 +16,7 @@ import json, sys, time
 import numpy as np, scipy.sparse as sp
 from scipy.sparse.linalg import cg
 import pyamg
-mu0=4e-7*np.pi; MUR=1000.; BR=1.2; MUM=1.05; G0=4.; GS=1.; coarse=len(sys.argv)>2
+mu0=4e-7*np.pi; MUR=1000.; BR=1.2; MUM=1.05; G0=4.; GS=1.; coarse='coarse' in sys.argv
 hx=2. if coarse else 1.; hz=1. if coarse else .5
 def axis(a,b,h,far):
     e=list(np.arange(a,b+h/2,h)); d=h
@@ -80,7 +80,7 @@ def solve(s,yoke=True,which=('magnet','exciter','coil'),z0=0.):
         x=x.reshape(sh); chi=2*np.pi*np.arange(180)/180
         from scipy.interpolate import RegularGridInterpolator as RI
         g3=RI((cx,cx,cz),x); p=lambda r,z:g3(np.c_[r*np.cos(chi),r*np.sin(chi),0*chi+z0+z])
-        o=dict(Br={f'{rr},{zz}':(mu0*(p(rr-1.,zz)-p(rr+1.,zz))/2e-3).tolist() for rr in(5.,9.,13.) for zz in(-1.,0.,1.)},residual=res,info=int(info))
+        o=dict(Br={f'{rr},{zz}':(mu0*(p(rr-1.,zz)-p(rr+1.,zz))/2e-3).tolist() for rr in(2.,3.,5.,7.,9.,11.,13.) for zz in(-1.,0.,1.)},residual=res,info=int(info))
         if w=='magnet':                                          # soft-iron energy up to a constant
             Hz=np.zeros(sh); Hz[:,:,1:-1]=-(x[:,:,2:]-x[:,:,:-2])/((cz[2:]-cz[:-2])*1e-3)
             vol=dx[:,None,None]*dx[None,:,None]*dz[None,None,:]*1e-9
@@ -88,14 +88,9 @@ def solve(s,yoke=True,which=('magnet','exciter','coil'),z0=0.):
         out[w]=o; print(z0,s,yoke,w,info,res,round(time.time()-t0),flush=True)
     return out
 t0=time.time(); print(sh,X.size)
-if coarse:
-    r=dict(cells=int(X.size),scan=[dict(z0=z,m=[solve(q,True,('magnet',),z) for q in(-1.,1.)],e=solve(0.,True,('exciter',),z)) for z in(-1.,1.)])
-else:
-    scan=[]
-    for z in(-1.5,-.5,.5,1.5): scan.append(dict(z0=z,m=[solve(q,True,('magnet',),z) for q in(-.5,.5)],e=solve(0.,True,('exciter',),z)))
-    u=[np.mean(k['m'][1]['magnet']['Br']['13.0,0.0'])-np.mean(k['m'][0]['magnet']['Br']['13.0,0.0']) for k in scan]; zz=[k['z0'] for k in scan]
-    c=[zz[i]-u[i]*(zz[i+1]-zz[i])/(u[i+1]-u[i]) for i in range(3) if u[i]*u[i+1]<0]
-    b=c[0] if c else zz[int(np.argmin(np.abs(u)))]; b=round(2*b)/2; print('uniform part',u,'plane',c,b,flush=True)
-    S=[-1.5,-1.,-.5,0.,.5,1.,1.5]
-    r=dict(cells=int(X.size),scan=scan,plane=b,crossings=c,s=S,yoke=[solve(q,z0=b) for q in S],bare=[solve(q,False,('magnet',)) for q in(-1.5,0.,1.5)])
-json.dump(r,open(sys.argv[1],'w'))
+ZS=[float(a) for a in sys.argv[2:] if a!='coarse']
+r=dict(cells=int(X.size),hx=hx,hz=hz,scan=[])
+for z in ZS:
+    q=1. if coarse else .5
+    r['scan'].append(dict(z0=z,step=q,m=[solve(a,True,('magnet',),z) for a in(-q,q)],e=solve(0.,True,('exciter',),z)))
+    json.dump(r,open(sys.argv[1],'w'))
