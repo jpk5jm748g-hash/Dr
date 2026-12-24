@@ -1,0 +1,74 @@
+name: round9 SPRAY split-compression ledger (sharded)
+on:
+  push:
+    branches: ['round2-certs']
+    paths: ['round9/SPRAY/**', '.github/workflows/round9-spray.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  case:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: L8-tol8, lev: 8, tol: '1e-8', L: '.5'}
+          - {id: L8-tol10, lev: 8, tol: '1e-10', L: '.5'}
+          - {id: L8-tol12, lev: 8, tol: '1e-12', L: '.5'}
+          - {id: L9-two-waves, lev: 9, tol: '1e-10', L: '1.'}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned CPU Basilisk
+        timeout-minutes: 6
+        run: |
+          set -euxo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends gcc make gawk git
+          for k in 1 2 3; do
+            rm -rf basilisk-mirror; git init -q basilisk-mirror
+            (cd basilisk-mirror && git remote add origin https://github.com/comphy-lab/basilisk-C.git && git fetch -q --depth=1 origin 7a7dba1c4e82f3c982f87b958d3855b0659a4bf6) && break || sleep 10
+          done
+          cd basilisk-mirror && git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = 7a7dba1c4e82f3c982f87b958d3855b0659a4bf6
+          cd basilisk-source/src
+          ln -sf config.gcc config
+          make -k >/tmp/build.log 2>&1 || tail -10 /tmp/build.log
+          make qcc
+          echo "BASILISK=$PWD" >> "$GITHUB_ENV"
+          echo "$PWD" >> "$GITHUB_PATH"
+      - name: Instrument and compile
+        run: |
+          set -euxo pipefail
+          python3 round9/SPRAY/patch_vof.py
+          sha256sum "$BASILISK/vof.h"
+          cp round9/SPRAY/audit.c .
+          qcc -disable-dimensions -O2 audit.c -o audit -lm
+      - name: Run one case (internal deadline 15 min, output streamed)
+        run: |
+          mkdir -p results
+          set +e
+          timeout 720 ./audit ${{ matrix.lev }} 1 1 ${{ matrix.tol }} ${{ matrix.L }} > results/${{ matrix.id }}.txt 2>&1
+          echo "exit=$?" > results/${{ matrix.id }}.status
+          set -e
+          tail -3 results/${{ matrix.id }}.txt || true
+          cat results/${{ matrix.id }}.status
+          sha256sum results/* > results/SHA256SUMS-${{ matrix.id }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "spray-${{ matrix.id }}", path: results/, retention-days: 90, if-no-files-found: warn}
+  verify:
+    needs: case
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: art, pattern: "spray-*", merge-multiple: true}
+      - name: Verify ledgers
+        run: timeout 900 python3 round9/SPRAY/verify.py art | tee art/verify.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "spray-verify", path: art/, retention-days: 90}
