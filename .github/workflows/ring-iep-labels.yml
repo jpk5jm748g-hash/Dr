@@ -1,0 +1,24 @@
+name: ring IEP feasibility labels
+on:
+  push:
+    branches: [qp-bound]
+    paths: ['tools/ring-iep/**', '.github/workflows/ring-iep-labels.yml']
+  workflow_dispatch:
+jobs:
+  labels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install --quiet numpy
+      - name: label table
+        working-directory: tools/ring-iep
+        run: |
+          python3 -I iep2.py | tee out.txt
+          grep -q "N(lambda(K(b)))=2" out.txt
+          grep -q "N(section41 target)=0" out.txt
+      - name: walls
+        working-directory: tools/ring-iep
+        run: python3 -I walls.py | tee walls.txt
