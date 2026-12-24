@@ -6,7 +6,7 @@ on:
 permissions: {contents: write}
 jobs:
   run:
-    strategy: {fail-fast: false, matrix: {p: [last]}}
+    strategy: {fail-fast: false, matrix: {p: [ww]}}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
