@@ -21,7 +21,9 @@ jobs:
       matrix:
         inst: [lwe_init, lwe_switch, rlwe_flat, lwe_r9_q16]
         attack: [rough, usvp, bdd, dual, dual_hybrid, hybrid, bkw]
-    container: sagemath/sagemath:10.6
+    container:
+      image: sagemath/sagemath:10.6
+      options: --user root
     steps:
       - uses: actions/checkout@v4
       - run: git clone --depth 1 https://github.com/malb/lattice-estimator.git && git -C lattice-estimator rev-parse HEAD > commit.txt
