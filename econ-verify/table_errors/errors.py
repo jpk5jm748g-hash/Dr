@@ -38,3 +38,27 @@ for _ in range(20000):
     win=any((1-t)*sum(b[i] for i in S)+t*Vp>sum(k[i] for i in S) for S in combinations(range(n_),g))
     c[ok]+=1;bad+=win==ok
 print('votes: %d cases where the condition holds, %d where it fails, %d violations'%(c[1],c[0],bad))
+# growth by policy alone (several stocks, elasticities summing to one): the rate solving the equation against simulated rates; bounded output if the sum is below one
+bad=0;worst=0
+for _ in range(2000):
+    k=rng.integers(1,6);b=rng.uniform(.2,.6);eta=rng.dirichlet(np.ones(k));B=rng.uniform(.3,3);de=rng.uniform(.03,.3);d=rng.uniform(.03,.3,k);sg=rng.uniform(.1,.4);r=rng.uniform(.002,.1,k)
+    lhs=lambda g:b*np.log(sg/(g+de))+(1-b)*(np.log(B)+(eta*np.log(r/(g+d))).sum())
+    lo=-min(de,d.min())+1e-13;hi=1e4
+    for _ in range(200):
+        m=(lo+hi)/2
+        if lhs(m)>0:lo=m
+        else:hi=m
+    g=lo;s=np.r_[rng.uniform(.1,10),rng.uniform(.1,10,k)]
+    lam=0
+    for t in range(4000):
+        y=s[0]**b*(B*np.prod(s[1:]**eta))**(1-b);n_=np.r_[(1-de)*s[0]+sg*y,(1-d)*s[1:]+r*y];z=n_.sum();q=z/s.sum();s=n_/z
+    worst=max(worst,abs(q-1-g));bad+=(q-1>=.12)!=(lhs(.12)>=0)
+print('policy alone: 2000 random economies, largest distance between predicted and simulated growth %.2e, wrong answers to "at least 12 percent" %d'%(worst,bad))
+top=0
+for _ in range(500):
+    k=rng.integers(1,6);b=rng.uniform(.2,.6);eta=rng.dirichlet(np.ones(k))*rng.uniform(.1,.9);B=rng.uniform(.3,3);de=rng.uniform(.03,.3);d=rng.uniform(.03,.3,k);sg=rng.uniform(.1,.4);r=rng.uniform(.002,.1,k)
+    s=np.r_[1.,np.ones(k)]
+    for t in range(6000):
+        y=s[0]**b*(B*np.prod(s[1:]**eta))**(1-b);n_=np.r_[(1-de)*s[0]+sg*y,(1-d)*s[1:]+r*y];q=n_.sum()/s.sum();s=n_
+    top=max(top,q-1)
+print('sum below one: largest growth left after 6000 years in 500 economies %.2e'%top)
