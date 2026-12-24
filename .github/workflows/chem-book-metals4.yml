@@ -1,0 +1,121 @@
+name: chem-book-metals4
+on:
+  push:
+    branches: [chem-book-sims]
+    paths: ['.github/workflows/chem-book-metals4.yml']
+permissions: {contents: read, actions: read}
+jobs:
+  u1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: {sh: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@v4
+        with: {path: prev/a, pattern: 'm5-174-*', run-id: 51558903697, github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        with: {path: prev/b, pattern: 'r3-174-*', run-id: 51569861379, github-token: '${{ github.token }}'}
+      - run: pip -q install numpy scipy
+      - run: cd chem-book/metals; python3 stage.py 174 ${{ matrix.sh }} 16 4 2100 $GITHUB_WORKSPACE/prev
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "u1-174-${{ matrix.sh }}", path: chem-book/metals/res}
+  u2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: u1
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix: {sh: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@v4
+        with: {path: prev, pattern: 'u1-174-*'}
+      - run: pip -q install numpy scipy
+      - run: cd chem-book/metals; python3 stage.py 174 ${{ matrix.sh }} 16 4 2100 $GITHUB_WORKSPACE/prev
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "u2-174-${{ matrix.sh }}", path: chem-book/metals/res}
+  u3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: u2
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix: {sh: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@v4
+        with: {path: prev, pattern: 'u2-174-*'}
+      - run: pip -q install numpy scipy
+      - run: cd chem-book/metals; python3 stage.py 174 ${{ matrix.sh }} 16 4 2100 $GITHUB_WORKSPACE/prev
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "u3-174-${{ matrix.sh }}", path: chem-book/metals/res}
+  u4:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: u3
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix: {sh: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@v4
+        with: {path: prev, pattern: 'u3-174-*'}
+      - run: pip -q install numpy scipy
+      - run: cd chem-book/metals; python3 stage.py 174 ${{ matrix.sh }} 16 4 2100 $GITHUB_WORKSPACE/prev
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "u4-174-${{ matrix.sh }}", path: chem-book/metals/res}
+  u5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: u4
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix: {sh: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@v4
+        with: {path: prev, pattern: 'u4-174-*'}
+      - run: pip -q install numpy scipy
+      - run: cd chem-book/metals; python3 stage.py 174 ${{ matrix.sh }} 16 4 2100 $GITHUB_WORKSPACE/prev
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "u5-174-${{ matrix.sh }}", path: chem-book/metals/res}
+  u6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    needs: u5
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix: {sh: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@v4
+        with: {path: prev, pattern: 'u5-174-*'}
+      - run: pip -q install numpy scipy
+      - run: cd chem-book/metals; python3 stage.py 174 ${{ matrix.sh }} 16 4 2100 $GITHUB_WORKSPACE/prev
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "u6-174-${{ matrix.sh }}", path: chem-book/metals/res}
