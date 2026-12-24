@@ -1,0 +1,37 @@
+PROVED       69.42(i) own strength never rises, opponents never fall
+PROVED       69.42(i) war gain never above today; payments suffice
+PROVED       69.42(i) attack on one victim, others aside
+PROVED       69.42(ii) arms matched, stronger side
+PROVED       69.42(ii) arms matched R times, ratio
+PROVED       69.42(iii) equal parts, common force absent
+PROVED       69.42(iii) worst split, 1 keys
+PROVED       69.42(iii) worst split, 2 keys
+PROVED       69.42(iii) worst split, 3 keys
+PROVED       69.42(iii) worst split, 4 keys
+PROVED       69.42(iii) worst split, 5 keys
+PROVED       69.42(iv) half handed over gives c>=national forces
+PROVED       69.39(iv) no attack worth it
+PROVED       69.43(i) silence needs b>=vr-z
+PROVED       69.43(i) total above the prize
+PROVED       69.43(ii) bound for a sum laid out
+PROVED       69.44(ii) verified with v
+PROVED       69.44(iii) spite
+PROVED       70.1(ii) iff
+PROVED       70.1(ii) max is enough
+PROVED       70.1(iii) every group after a breach
+PROVED       70.1(iv) only if
+PROVED       70.1(iv) if
+PROVED       70.2 guarantee gives the ratio of the high belief
+PROVED       70.3(ii) partner payment exists iff
+PROVED       70.4(ii) best below the limit is the limit, any shape
+PROVED       70.5(i) iff
+PROVED       70.5(ii) iff
+PROVED       70.5(iii) all offenders from T>lambda/kappa
+PROVED       70.6(i) exchange of neighbours
+PROVED       70.7(i) below the ceiling stays
+PROVED       70.7(i) above it grows by R
+PROVED       70.7(iv) chord in expectation, any dependence
+statements not proved by machine: 0
+70.1(iii) random curved preferences 20000 violations 0
+70.7(iv) runs of crises share above the 5% ceiling 0.00235 ok
+70.7(iv) random sizes share above the 5% ceiling 0.0033 ok
