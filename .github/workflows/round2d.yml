@@ -137,7 +137,7 @@ jobs:
         with: {name: "s26-${{ matrix.shard }}", path: out/, retention-days: 3}
   m26:
     needs: s26
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && inputs.item == 'A26' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -168,7 +168,7 @@ jobs:
         with: {name: "s24-${{ matrix.shard }}", path: out/, retention-days: 3}
   m24:
     needs: s24
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && inputs.item == 'A24' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
