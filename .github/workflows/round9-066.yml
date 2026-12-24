@@ -1,0 +1,38 @@
+# 066 round 9: public IEEE P802.3dj channel S4P files as measured-channel input (sampled diagnostics).
+# Install as .github/workflows/round9-066.yml with this folder copied to round9/066/.
+name: round9-066
+on:
+  workflow_dispatch:
+  push:
+    branches: [round2-certs]
+    paths:
+      - "round9/066/**"
+      - ".github/workflows/round9-066.yml"
+permissions:
+  contents: read
+jobs:
+  s4p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install --quiet "numpy==1.26.4"
+      - name: fetch archive (pinned SHA-256), parse all S4P files, 14-min internal deadline with partial save
+        run: |
+          mkdir -p dl out
+          curl -fsSL --max-time 300 -o dl/heck.zip https://www.ieee802.org/3/dj/public/tools/c2c/heck_3dj_02_2403.zip
+          timeout 900 python3 -I round9/066/s4p066.py --archive dl/heck.zip --out out/r9_066_s4p.json --deadline 840
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "r9-066-s4p", path: "out/", retention-days: 30}
+  verify:
+    needs: s4p
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install --quiet "numpy==1.26.4"
+      - uses: actions/download-artifact@v4
+        with: {name: "r9-066-s4p", path: "out"}
+      - run: mkdir -p dl && curl -fsSL --max-time 300 -o dl/heck.zip https://www.ieee802.org/3/dj/public/tools/c2c/heck_3dj_02_2403.zip
+      - run: timeout 900 python3 -I round9/066/verify.py out/r9_066_s4p.json dl/heck.zip
