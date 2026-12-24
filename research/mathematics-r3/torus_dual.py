@@ -20,10 +20,11 @@ from scipy.optimize import linprog
 
 path = sys.argv[1]
 SCALE = int(sys.argv[2]) if len(sys.argv) > 2 else 10**7
+HSOLVE = int(sys.argv[3]) if len(sys.argv) > 3 else 6   # solve on these heights, verify on all
 
 with open(path, 'rb') as f:
     NP, NS = struct.unpack('<ii', f.read(8))
-    np.frombuffer(f.read(4 * NS), dtype='<i4')          # heights, unused here
+    hts = np.frombuffer(f.read(4 * NS), dtype='<i4').copy()
     np.frombuffer(f.read(4 * NS), dtype='<i4')          # capacities, unused here
     W = (NP + 63) // 64
     bits = np.frombuffer(f.read(8 * NS * W), dtype='<u8').reshape(NS, W)
@@ -39,7 +40,10 @@ rows = np.concatenate(rows); cols = np.concatenate(cols)
 A = coo_matrix((np.ones(len(rows), np.int8), (rows, cols)), shape=(NS, NP)).tocsr()
 print('nnz', A.nnz, flush=True)
 
-res = linprog(-np.ones(NP), A_ub=A, b_ub=np.ones(NS), bounds=(0, None), method='highs')
+sub = np.nonzero(hts <= HSOLVE)[0]
+print('solving on', len(sub), 'of', NS, 'hyperplanes (height <=', HSOLVE, ')', flush=True)
+As = A[sub]
+res = linprog(-np.ones(NP), A_ub=As, b_ub=np.ones(len(sub)), bounds=(0, None), method='highs')
 print('status', res.status, 'lp value', -res.fun, flush=True)
 
 # ---- exact certificate -------------------------------------------------

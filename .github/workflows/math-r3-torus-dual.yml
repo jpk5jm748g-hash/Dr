@@ -13,7 +13,7 @@ jobs:
   dual:
     if: ${{ inputs.free_allowance_confirmed }}
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,7 +22,7 @@ jobs:
       - name: build the instance
         run: cd research/mathematics-r3 && python3 torus_sets.py 5 ${{ inputs.hmax }}
       - name: solve the packing LP and certify
-        run: cd research/mathematics-r3 && python3 torus_dual.py sets.bin | tee dual.log
+        run: cd research/mathematics-r3 && python3 torus_dual.py sets.bin 10000000 6 | tee dual.log
       - run: cd research/mathematics-r3 && sha256sum dual* > SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
