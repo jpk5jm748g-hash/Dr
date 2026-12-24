@@ -1,0 +1,22 @@
+name: world-ledger
+on:
+  push:
+    branches: [econ-verify-20261224]
+    paths: ['world/**.py','.github/workflows/world.yml']
+permissions: {contents: write}
+jobs:
+  run:
+    strategy: {fail-fast: false, matrix: {p: [theory, data]}}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip -q install numpy==2.2.6
+      - shell: bash
+        run: |
+          cd world; python3 ${{ matrix.p }}.py > results/${{ matrix.p }}.txt 2>&1 || true; tail -60 results/${{ matrix.p }}.txt
+          git config user.name world; git config user.email world@users.noreply.github.com
+          git add results; git commit -qm "world: ${{ matrix.p }}" || true
+          for i in 1 2 3 4 5 6; do git pull --rebase -X theirs && git push && exit 0; sleep $((i*5)); done; exit 1
