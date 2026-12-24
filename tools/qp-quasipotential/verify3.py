@@ -10,7 +10,7 @@ channel the largest value of exp(p.nu)-1 over the momentum box is combined with 
 exact maximum of H over the sub-cell.
 """
 import sys, numpy as np
-sys.path.insert(0,'/home/claude/w/cert'); import sub
+sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__))); import sub
 NUX,NUY=sub.NUX,sub.NUY
 def der_bounds(g,c):
     C=c.reshape(g.mx,g.my)

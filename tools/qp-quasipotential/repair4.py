@@ -1,5 +1,5 @@
 import sys, time, numpy as np, scipy.sparse as sp
-sys.path.insert(0,'/home/claude/w/cert'); import sub
+sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__))); import sub
 nx,ny=int(sys.argv[1]),int(sys.argv[2]); SUB=int(sys.argv[3]); M0=float(sys.argv[4])
 EPS=float(sys.argv[5]); TAG=sys.argv[6]; SWEEPS=int(sys.argv[7]); WARM=sys.argv[8]
 g=sub.Grid(nx,ny,2.5,1.3,3.5); T=sub.cell_tables(g); Aval=sub.val_op(); N=g.N

@@ -1,5 +1,5 @@
 import sys, time, numpy as np, scipy.sparse as sp
-sys.path.insert(0,'/home/claude/w/cert'); import sub
+sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__))); import sub
 from scipy.sparse.linalg import lsqr
 from scipy.ndimage import gaussian_filter
 nx,ny=int(sys.argv[1]),int(sys.argv[2]); A=float(sys.argv[3]); SIG=float(sys.argv[4])

@@ -1,5 +1,5 @@
 import sys, numpy as np
-sys.path.insert(0,'/home/claude/w/cert'); import sub
+sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__))); import sub
 from verify3 import der_bounds, quad_max
 NUX,NUY=sub.NUX,sub.NUY
 def enclose(g,c,B,xi0,xi1,et0,et1,eps,c1):
