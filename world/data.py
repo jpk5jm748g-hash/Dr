@@ -1,58 +1,9 @@
-"""World calculations: OECD inter-country table 2024, World Bank poverty and development data."""
+"""World calculations: CEPII BACI goods trade 2024, World Bank poverty and development data."""
 import numpy as np,json,urllib.request,zipfile,io,csv,re,sys,time
 def get(u,t=5):
     for k in range(t):
-        try:return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=240).read()
+        try:return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'one-ledger-research (academic use)'}),timeout=240).read()
         except Exception as e:print('retry',u[:110],e,flush=True);time.sleep(5*(k+1))
-out={}
-z=zipfile.ZipFile(io.BytesIO(get('https://webfs-sti.oecd.org/files/STI-PIE/ICIO/2026/2020-2024_SML.zip')));print(z.namelist())
-f=[n for n in z.namelist() if '2024' in n and n.lower().endswith('.csv')][0]
-rd=csv.reader(io.TextIOWrapper(z.open(f)));H=next(rd)[1:];R=[];D=[]
-for r in rd:R.append(r[0]);D.append(np.array([float(x or 0) for x in r[1:]]))
-D=np.array(D);print(D.shape,R[-5:],H[-8:])
-sec=[k for k,r in enumerate(R) if re.match(r'^[A-Z0-9]{3}_',r) and r in set(H)];N=len(sec);names=[R[k] for k in sec];cty=[n[:3] for n in names];C=list(dict.fromkeys(cty));n=len(C);ci=np.array([C.index(c) for c in cty])
-hc={h:k for k,h in enumerate(H)};Z=D[np.ix_(sec,[hc[x] for x in names])]
-fd=[(k,h) for h,k in hc.items() if h not in set(names) and h[:3] in C and not h.upper().startswith('OUT')];F=np.zeros((N,n))
-for k,h in fd:F[:,C.index(h[:3])]+=D[sec,k]
-X=Z.sum(1)+F.sum(1);oc=[k for h,k in hc.items() if h.upper() in('OUT','OUTPUT','TOTAL')]
-if oc:print('largest gap rows',np.abs(X-D[sec,oc[0]]).max())
-VA=X-Z.sum(0);print('countries',n,'industries',N/n,'final demand columns',len(fd),'world value added incl taxes, billion',VA.sum()/1e3)
-pos=X>1e-9;A=np.where(pos,Z/np.where(pos,X,1),0);v=np.where(pos,VA/np.where(pos,X,1),0)
-I=np.eye(N);LF=np.linalg.solve(I-A,F);tot=v@LF;LLF=np.linalg.solve(I-A,LF);Rr=(v@LLF)/tot
-E=np.zeros((n,n))
-for j in range(n):np.add.at(E[:,j],ci,v*LF[:,j]) # value added of i in final demand of j
-S=np.zeros((N,n))
-for j in range(n):S[:,j]=Z[:,ci==j].sum(1)+F[:,j]
-Mx=np.zeros((n,n));np.add.at(Mx,ci,S);Y=Mx.sum(1);Xd=Mx.sum(0);va=np.bincount(ci,VA,n);beta=va/Y;pi=Mx/Xd;eps=5.
-aut=1-np.diag(pi)**(1/(eps*beta));Inc=Xd-(1-beta)*Y;Def=Inc-va
-def solve(t): # t[i,j] tariff of j on goods of i; exact changes, one good per country, trade elasticity eps, input-output links
-    w=np.ones(n);Xn=Xd.copy();P=np.ones(n);lab=va.copy()
-    for it in range(20000):
-        for _ in range(3):c=w**beta*P**(1-beta);P=((pi*((c[:,None]*(1+t))**-eps)).sum(0))**(-1/eps)
-        pn=pi*((c[:,None]*(1+t)/P)**-eps);rev=(t/(1+t)*pn).sum(0)
-        Yn=lab*w/beta;inc=w*lab+Def*(w@lab)/lab.sum();Xn=((1-beta)*Yn+inc)/(1-rev)
-        sales=(pn/(1+t)*Xn).sum(1);g=sales/Yn;w=w*g**.3;w/=(w@lab)/lab.sum()
-        if np.abs(g-1).max()<1e-10:break
-    return (inc+rev*Xn)/P/Inc-1,it
-z0,_=solve(np.zeros((n,n)));print('no change check',np.abs(z0).max())
-tau=.10;rows=[];d=.95
-for i in range(n):
-    t=np.zeros((n,n));t[:,i]=tau;t[i,i]=0;a,_=solve(t);t[i,:]=tau;t[i,i]=0;b,_=solve(t)
-    G,Los=a[i],(np.delete(a*Inc,i)).sum();Wr=-b[i];T=0
-    if G>0:
-        if Wr<=0 or G>Wr*d/(1-d):T=-1
-        else:T=int(np.ceil(np.log(1-G*(1-d)/(d*Wr))/np.log(d)))
-    rows.append((G,Los,b[i],T))
-t=np.full((n,n),tau);np.fill_diagonal(t,0);al,_=solve(t)
-for i,c in enumerate(C):
-    o=np.argsort(-np.where(np.arange(n)==i,-1,E[i]))[:3];lo=E[:,i].copy();lo[i]=0;q=np.argsort(-lo)[:3]
-    out[c]=dict(gdp=va[i]/1e3,own=pi[i,i],autarky=aut[i],rounds=Rr[i],foreign=1-E[i,i]/va[i],cust=[(C[k],E[i,k]/va[i]) for k in o],G=rows[i][0]*Inc[i]/1e3,Gp=rows[i][0],others=rows[i][1]/1e3,war=rows[i][2],T=rows[i][3],allwar=al[i],hurt=.3*lo.sum()/1e3,hurtby=[(C[k],lo[k]/lo.sum()) for k in q])
-g=np.array([r[0]*Inc[i] for i,r in enumerate(rows)]);l=np.array([r[1] for r in rows])
-print('tariff of 10 percent by one country: own gain positive in %d of %d; world loses in %d of %d; median ratio of others loss to own gain %.2f'%((g>0).sum(),n,(g+l<0).sum(),n,np.median((-l/g)[g>0])))
-print('all tariffs of 10 percent: world loses %.3f percent, %.0f billion; countries that gain %d'%(-100*(al*Inc).sum()/Inc.sum(),-(al*Inc).sum()/1e3,(al>0).sum()))
-print('truce lengths',np.bincount([r[3] for r in rows if r[3]>=0]),'never enough',[C[i] for i,r in enumerate(rows) if r[3]<0])
-print('R world %.3f min %.3f max %.3f; autarky cost median %.3f'%((Rr*tot).sum()/tot.sum(),Rr.min(),Rr.max(),np.median(aut)))
-json.dump(out,open('results/icio.json','w'),indent=0)
 # World Bank
 W={};meta=json.loads(get('https://api.worldbank.org/v2/country?format=json&per_page=400'))[1]
 for m in meta:
@@ -64,6 +15,9 @@ for k,c in ind.items():
     for r in (j[1] if len(j)>1 and j[1] else []):
         if r['countryiso3code'] in W and r['value'] is not None:W[r['countryiso3code']][k]=(r['value'],r['date']);m+=1
     print(k,m,flush=True)
+j=json.loads(get('https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.CD?format=json&per_page=20000&date=2022:2024'))
+for r in sorted(j[1],key=lambda r:r['date']):
+    if r['countryiso3code'] in W and r['value']:W[r['countryiso3code']]['gdp24']=r['value']
 j=json.loads(get('https://api.worldbank.org/v2/country/all/indicator/PA.NUS.PPPC.RF?format=json&per_page=20000&date=2021'))
 for r in j[1]:
     if r['countryiso3code'] in W and r['value']:W[r['countryiso3code']]['plr']=r['value']
@@ -91,3 +45,80 @@ if best:
     for q in(.03,.1,.25):
         s=a[:,0]>q;print('countries with more than %.0f percent poor: %d, population %.0f million, hold %.1f percent of the poor; three dollars for everybody there %.0f billion at market prices; their gap %.1f'%(100*q,s.sum(),a[s,2].sum()/1e6,100*(a[s,0]*a[s,2]).sum()/(a[:,0]*a[:,2]).sum(),(a[s,2]*a[s,3]).sum()*3*365/1e9,(a[s,1]*a[s,2]*a[s,3]).sum()*3*365/1e9))
 json.dump(W,open('results/wb.json','w'),indent=0)
+# Trade: CEPII BACI, HS22, 2024, thousand dollars
+z=zipfile.ZipFile(io.BytesIO(get('https://www.cepii.fr/DATA_DOWNLOAD/baci/data/BACI_HS22_V202601.zip')));print(z.namelist())
+cc={r['country_code']:r for r in csv.DictReader(io.TextIOWrapper(z.open([n for n in z.namelist() if 'country' in n][0]),encoding='utf-8'))}
+import collections
+tot=collections.defaultdict(float);prod=collections.defaultdict(lambda:collections.defaultdict(float));imp=collections.defaultdict(lambda:collections.defaultdict(float))
+crit={'chips':('8541','8542'),'magnets':('850511',),'rare earths':('2846','280530'),'lithium':('283691','282520'),'cobalt':('8105','2822','2605'),'graphite':('2504','380110'),'batteries':('850760',),'solar cells':('854142','854143'),'crude oil':('2709',),'gas':('2711',),'wheat':('1001',),'rice':('1006',),'potash':('3104',),'antibiotics':('2941',),'vaccines':('300241',)}
+cr={c:collections.defaultdict(float) for c in crit};pre=sorted({len(p) for v in crit.values() for p in v})
+look={p:c for c,v in crit.items() for p in v}
+rd=csv.reader(io.TextIOWrapper(z.open([n for n in z.namelist() if 'Y2024' in n][0])));next(rd)
+for t,i,j,k,v,q in rd:
+    v=float(v);k=k.strip().zfill(6);tot[i,j]+=v;imp[j,k][i]+=v
+    for L in pre:
+        c=look.get(k[:L])
+        if c:cr[c][i]+=v
+iso=lambda c:'TWN' if c=='490' else cc[c]['country_iso3']
+nm={iso(c):cc[c]['country_name'] for c in cc}
+for c in cr:
+    x=sorted(cr[c].items(),key=lambda r:-r[1]);T=sum(cr[c].values());print('product',c,'%.0f bn; exporters'%(T/1e6),', '.join('%s %.0f'%(iso(a),100*b/T) for a,b in x[:3]),'HHI %.2f'%sum((b/T)**2 for a,b in x),flush=True)
+dep=collections.defaultdict(lambda:[0.,0.,0.,collections.defaultdict(float)])
+for (j,k),d in imp.items():
+    T=sum(d.values());a,m=max(d.items(),key=lambda r:r[1]);r=dep[j];r[0]+=T
+    if m>.7*T:r[1]+=T;r[3][iso(a)]+=T
+gd={c:W[c]['gdp24'] for c in W if 'gdp24' in W[c]};gd['TWN']=780e9;W['TWN']=dict(name='Taiwan',region='East Asia & Pacific',inc='HIC',gdp24=780e9)
+C=[c for c in gd if any(iso(a)==c for a in cc) and gd[c]>2e8];n=len(C);ix={c:k for k,c in enumerate(C)};M=np.zeros((n,n))
+for (i,j),v in tot.items():
+    if iso(i) in ix and iso(j) in ix:M[ix[iso(i)],ix[iso(j)]]+=v*1e3
+va=np.array([gd[c] for c in C]);bt=.5;Y=va/bt;ex=M.sum(1);im=M.sum(0);own=np.maximum(Y-ex,.05*Y);print('countries',n,'GDP %.1f trillion, goods trade %.1f trillion; own purchases set to the floor of 5 percent in'%(va.sum()/1e12,M.sum()/1e12),[C[k] for k in range(n) if Y[k]-ex[k]<.05*Y[k]])
+np.fill_diagonal(M,own);Y=M.sum(1);va=bt*Y;Xd=M.sum(0);pi=M/Xd;beta=np.full(n,bt);eps=5.;Inc=Xd-(1-beta)*Y;Def=Inc-va
+def solve(t):
+    w=np.ones(n);P=np.ones(n);lab=va
+    for it in range(4000):
+        for _ in range(4):c=w**beta*P**(1-beta);P=((pi*((c[:,None]*(1+t))**-eps)).sum(0))**(-1/eps)
+        c=w**beta*P**(1-beta);pn=pi*((c[:,None]*(1+t)/P)**-eps);rev=(t/(1+t)*pn).sum(0);Yn=lab*w/beta;inc=w*lab+Def*(w@lab)/lab.sum();Xn=((1-beta)*Yn+inc)/(1-rev)
+        g=((pn/(1+t)*Xn).sum(1))/Yn;w=w*g**.35;w/=(w@lab)/lab.sum()
+        if np.abs(g-1).max()<1e-9:break
+    return (inc+rev*Xn)/P/Inc-1,it
+z0,_=solve(np.zeros((n,n)));print('no change check',np.abs(z0).max(),flush=True)
+aut=1-np.diag(pi)**(1/(eps*beta));tau=.10;d=.95;rows=[];mx=0
+for i in range(n):
+    t=np.zeros((n,n));t[:,i]=tau;t[i,i]=0;a,k1=solve(t);t[i,:]=tau;t[i,i]=0;b,k2=solve(t);mx=max(mx,k1,k2)
+    G,Los=a[i],np.delete(a*Inc,i).sum();Wr=-b[i];T=0
+    if G>0:T=-1 if (Wr<=0 or G>Wr*d/(1-d)) else int(np.ceil(np.log(1-G*(1-d)/(d*Wr))/np.log(d)))
+    rows.append((G,Los,b[i],T))
+print('largest number of steps',mx)
+t=np.full((n,n),tau);np.fill_diagonal(t,0);al,_=solve(t);res={}
+for i,c in enumerate(C):
+    e=M[i].copy();e[i]=0;m=M[:,i].copy();m[i]=0
+    # others' loss if this country is cut off from trade (war or blockade): trade costs without bound
+    r=dep[[k for k in cc if iso(k)==c][0]]
+    f=lambda v:[(C[k],v[k]/v.sum()) for k in np.argsort(-v)[:3]] if v.sum()>0 else []
+    res[c]=dict(name=nm.get(c,c),gdp=gd[c]/1e9,own=pi[i,i],autarky=aut[i],exp=e.sum()/1e9,impo=m.sum()/1e9,cust=f(e),supp=f(m),G=rows[i][0]*Inc[i]/1e9,Gp=rows[i][0],others=rows[i][1]/1e9,war=rows[i][2],T=rows[i][3],allwar=al[i],one=r[1]/max(r[0],1e-9),onefrom=sorted(((a,b/max(r[1],1e-9)) for a,b in r[3].items()),key=lambda x:-x[1])[:3])
+def cutoff(i): # exact: remove all trade of country i
+    global pi,Xd
+    p0=pi.copy();q=pi.copy();q[i,:]=0;q[:,i]=0;q[i,i]=p0[i,i]
+    w=np.ones(n);P=np.ones(n);lab=va
+    D=Def.copy();D[i]=0;D-=np.where(np.arange(n)==i,0,1)*D.sum()*np.where(np.arange(n)==i,0,va)/(va.sum()-va[i])
+    for it in range(4000):
+        for _ in range(4):c=w**beta*P**(1-beta);P=((q*(c[:,None]**-eps)).sum(0))**(-1/eps)
+        c=w**beta*P**(1-beta);pn=q*((c[:,None]/P)**-eps);Yn=lab*w/beta;inc=w*lab+D;Xn=(1-beta)*Yn+inc;g=(pn*Xn).sum(1)/Yn;g[i]=1;w=w*g**.35;o=np.arange(n)!=i;w[o]/=(w[o]@lab[o])/lab[o].sum()
+        if np.abs(g-1).max()<1e-8:break
+    ch=(inc/P)/Inc-1-(D-Def)/Inc;ch[i]=0;return ch*Inc
+for i,c in enumerate(C):
+    if va[i]>2e9:
+        l=-cutoff(i);l[i]=0;k=np.argsort(-l)[:3];res[c]['cut']=l.sum()/1e9;res[c]['cutby']=[(C[x],l[x]/1e9) for x in k]
+g=np.array([r[0]*Inc[i] for i,r in enumerate(rows)]);l=np.array([r[1] for r in rows])
+print('tariff of 10 percent on all goods by one country: own gain positive in %d of %d; world loses in %d; median of others loss over own gain %.2f'%((g>0).sum(),n,(g+l<0).sum(),np.median((-l/g)[g>0])))
+print('all countries at 10 percent: world loses %.3f percent, %.0f billion; %d countries gain'%(-100*(al*Inc).sum()/Inc.sum(),-(al*Inc).sum()/1e9,(al>0).sum()))
+print('truce lengths 0,1,2..',np.bincount([r[3] for r in rows if r[3]>=0]),'never enough',[C[i] for i,r in enumerate(rows) if r[3]<0])
+print('cost of no trade: median %.1f percent, largest'%(100*np.median(aut)),[(C[k],round(100*aut[k],1)) for k in np.argsort(-aut)[:6]])
+x=np.array([[res[c]['one'],res[c]['impo']] for c in C]);print('share of goods imports from products with one supplier above 70 percent: world %.1f percent, median country %.1f'%(100*(x[:,0]*x[:,1]).sum()/x[:,1].sum(),100*np.median(x[:,0])))
+s=collections.defaultdict(float)
+for c in C:
+    for a,b in res[c]['onefrom']:s[a]+=b*res[c]['one']*res[c]['impo']
+print('suppliers of such products',sorted(((a,round(b)) for a,b in s.items()),key=lambda r:-r[1])[:6])
+for c in('UKR','RUS','ISR','SDN','YEM','MMR','IRN','TWN','KOR','CHN','USA'):
+    if c in res:print('cut off',c,'others lose %.1f billion a year:'%res[c].get('cut',0),[(a,round(b,1)) for a,b in res[c].get('cutby',[])])
+json.dump(res,open('results/trade.json','w'),indent=0)
