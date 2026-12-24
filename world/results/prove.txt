@@ -31,7 +31,12 @@ PROVED       70.6(i) exchange of neighbours
 PROVED       70.7(i) below the ceiling stays
 PROVED       70.7(i) above it grows by R
 PROVED       70.7(iv) chord in expectation, any dependence
+PROVED       69.18, 69.31 no equilibrium below the joint best, any demand
+PROVED       69.16 buyers never choose more sources than society
+PROVED       69.2 three sides, iff
+PROVED       69.31 the charge makes the best amount a stationary choice
 statements not proved by machine: 0
 70.1(iii) random curved preferences 20000 violations 0
 70.7(iv) runs of crises share above the 5% ceiling 0.00235 ok
 70.7(iv) random sizes share above the 5% ceiling 0.0033 ok
+69.18 random step demands: equilibria 3000 violations 0
