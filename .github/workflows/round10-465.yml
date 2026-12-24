@@ -56,8 +56,22 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "r10-465-smt", path: out/, retention-days: 30}
+  leanfix:
+    # the archived R11 leaf path_two fails to elaborate under Mathlib v4.19.0; check the tactic-only repair separately
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean/Mathlib kernel check of the repaired R11 (15-min internal deadline)
+        run: |
+          set -uo pipefail
+          mkdir -p out
+          timeout 900 bash round10/465/run_lean.sh round10/465/fix/src out 2>&1 | tee -a out/lean.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "fix465-lean", path: out/, retention-days: 30}
   verify:
-    needs: [coq, lean, smt]
+    needs: [coq, lean, smt, leanfix]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -65,8 +79,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: {pattern: "r10-465-*", path: logs}
+      - uses: actions/download-artifact@v4
+        with: {name: "fix465-lean", path: fixlogs}
       - name: verify
-        run: python3 round10/465/verify.py round10/465/src logs | tee verdict_465.txt
+        run: |
+          set -o pipefail
+          python3 round10/465/verify.py round10/465/src logs | tee verdict_465.txt || true
+          python3 round10/465/verify_fix.py round10/465/src round10/465/fix/src logs fixlogs | tee -a verdict_465.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "cert-465-r10", path: verdict_465.txt, retention-days: 30}
