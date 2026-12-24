@@ -1,0 +1,23 @@
+69.42(i) chance of victory never rises                     trials  194232  violations 0
+69.42(iii) equal parts, common force absent or split       trials   40000  violations 0
+69.42(ii) outside arming matched                           trials   20000  violations 0
+69.43(i),(ii) no affordable offer keeps all silent         trials    6000  violations 0
+   secrecy of 5000 at h=.01: 10^ -21.8  reward 120e12/5000 = 24000000000.0
+69.44(iii) attack is worse with spite                      trials   20000  violations 0
+69.44(iv) total harm of machines                           trials    2000  violations 0
+69.45(ii),(iii) pool and core                              trials   74280  violations 0
+70.1 deposit and hatred                                    trials   81991  violations 0
+70.2 one generation: next share equals high point          trials     150  violations 0
+   example low 0.021 high 0.499 c/u 0.978 next 0.499 cost 0.2192
+70.4 tax and limit reach the best use                      trials    3000  violations 0
+70.5 program and certainty                                 trials   80000  violations 0
+70.6 small bills first, package                            trials    3000  violations 0
+70.7(i) ceiling                                            trials    8000  violations 0
+   crisis account: p, L, eps, payment, theta, ceiling for 5%, 1%, 0.1% (percent of output); simulated chance at the 5% ceiling
+    0.1 10 0.05 1.5 0.08803 [34.0, 52.3, 78.5] 0.0407
+    0.1 10 0.02 1.2 0.03995 [75.0, 115.3, 172.9] 0.0428
+    0.05 20 0.025 1.5 0.04086 [73.3, 112.7, 169.1] 0.039
+    0.05 20 0.05 2.0 0.06854 [43.7, 67.2, 100.8] 0.033
+    0.2 5 0.05 1.25 0.11244 [26.6, 41.0, 61.4] 0.0412
+70.7(iv) bound on the crisis debt                          trials       5  violations 0
+wars: Angola per year 569.2307692307693 RUF per fighter 1026.6097240473061 5133.048620236531 Renamo 750.0 FARC income per fighter 42857.142857142855 offer 9010.0
