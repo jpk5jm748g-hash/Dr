@@ -6,23 +6,24 @@ on:
 permissions:
   contents: read
 jobs:
-  probe:
+  jet:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 32
     strategy:
       fail-fast: false
-      matrix: {img: ["ubuntu:20.04", "debian:12", "ubuntu:24.04"]}
-    container: ${{ matrix.img }}
+      matrix:
+        case: ["coat 137.0 9.81", "agri 329.3 11.34", "phar 102.8 9.20", "cool 200.2 10.48"]
+        level: [9, 10]
     steps:
+      - uses: actions/checkout@v4
       - run: |
           set +e
-          export DEBIAN_FRONTEND=noninteractive; apt-get update -qq; apt-get install -y -qq flex bison gawk make gcc g++ curl ca-certificates git gdb python3 >/dev/null 2>&1; gcc --version | head -1
-          git clone -q --depth 1 https://github.com/${{ github.repository }} -b chem-book-sims rep
-          mkdir A B; curl -sSL -o b.tgz https://basilisk.fr/basilisk/basilisk.tar.gz; tar xzf b.tgz -C A; git clone -q --depth 1 https://github.com/comphy-lab/basilisk-C B/basilisk || true; ls B/basilisk | head
-          for D in A B; do (
-            S=$(dirname $(find $PWD/$D -name centered.h -path '*navier-stokes*' | grep -v sandbox | head -1))/..; cd $S || exit; echo "##### $D $PWD"; export BASILISK=$PWD PATH=$PATH:$PWD; ls config*; ln -sf config.gcc config; make qcc > mk.log 2>&1; echo "make rc $?"; tail -12 mk.log; ls -la ast | head -30; ls -la qcc
-            cd /__w; cp rep/chem-book/spray/jet.c j.c 2>/dev/null || cp $OLDPWD/../../../rep/chem-book/spray/jet.c j.c; ls j.c
-            qcc -O2 -disable-dimensions j.c -o j$D -lm > cc.log 2>&1; echo "jet rc $?"; tail -5 cc.log
-            qcc -O2 -fopenmp -disable-dimensions j.c -o jo$D -lm > cc.log 2>&1; echo "jet omp rc $?"
-            [ -x j$D ] && timeout 60 ./j$D 200 10 7 1 | tail -2
-            [ -x j$D ] || gdb -batch -ex run -ex bt --args qcc -O2 -disable-dimensions j.c -o jj -lm 2>&1 | tail -15 ); done
+          sudo apt-get update -qq; sudo apt-get install -y -qq flex bison gawk make gcc gdb >/dev/null 2>&1; ulimit -s unlimited
+          curl -sSL --retry 3 -o b.tgz https://basilisk.fr/basilisk/basilisk.tar.gz; tar xzf b.tgz; cd basilisk/src; export BASILISK=$PWD PATH=$PATH:$PWD; ln -sf config.gcc config
+          (cd ast; make > ../a.log 2>&1; echo "ast rc $?"; tail -4 ../a.log; ls *.a); make qcc > mk.log 2>&1; echo "qcc rc $?"; tail -4 mk.log
+          cd ../..; mkdir o; cd o; J=../chem-book/spray/jet.c
+          qcc -O2 -fopenmp -disable-dimensions $J -o jet -lm > cc.log 2>&1; echo "jet rc $?"; tail -5 cc.log
+          [ -x jet ] || { qcc -O2 -disable-dimensions $J -o jet -lm > cc.log 2>&1; echo "serial rc $?"; tail -5 cc.log; }
+          [ -x jet ] || { gdb -batch -ex run -ex bt --args qcc -O2 -disable-dimensions $J -o jet -lm 2>&1 | tail -25; exit 1; }
+          set -- ${{ matrix.case }}; export OMP_NUM_THREADS=4; ./jet $2 $3 ${{ matrix.level }} 60 1450 > out.txt 2> err.txt; tail -5 err.txt; grep ^S out.txt | tail -2
+          python3 ../chem-book/spray/stat.py out.txt; echo DUMP; tail -c 12000 out.txt
