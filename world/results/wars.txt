@@ -1,15 +1,10 @@
-/home/runner/work/Dr/Dr/world/wars.py:28: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
-  s=a[P].sum(1);print('number of the four present -> agreements, failed percent',[(int(k),int((s==k).sum()),round(100*y[s==k].mean(),1)) for k in sorted(s.unique())])
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3045: RuntimeWarning: invalid value encountered in divide
-  c /= stddev[:, None]
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:3046: RuntimeWarning: invalid value encountered in divide
-  c /= stddev[None, :]
 (374, 65) ['paid', 'region', 'gwno', 'conflict_id', 'conflict_name', 'dyad_id', 'dyad_name', 'actor_id', 'actor_name', 'incompatibility', 'pa_name', 'year', 'pa_date', 'pa_comment', 'pa_sign', 'c_sign', 'pa_3rd', 'c_3rd', 'ended', 'duration', 'c_duration', 'cease', 'intarmy', 'ddr', 'withd', 'mil_prov', 'pp', 'intgov', 'intciv', 'elections', 'interim', 'natalks', 'shagov', 'pol_prov', 'aut', 'fed', 'ind', 'ref ', 'shaloc', 'regdev', 'cul', 'demarcation', 'locgov', 'terr_prov', 'amn', 'pris', 'recon', 'return ', 'justice_prov', 'reaffirm', 'outlin', 'pko', 'gender', 'co_impl', 'termdur', 'noconf17', 'txt', 'linktofulltextagreement', 'inclusive', 'no_dyad', 'pa_type', 'out_iss', 'procID', 'frame', 'version']
 ended {1.0: 134, 0.0: 2} end date known 129
-agreements 129 conflicts 37 failed within five years 115 (89.1 percent)
-all_in      with  66 fail 87.9% | without  63 fail 90.5% | difference -2.6 points, 95% range -19.7 to 15.3 | odds ratio with controls 1.15, range 0.00 to 1139.15, share of samples with the predicted sign 0.437
-pk          with  19 fail 94.7% | without 110 fail 88.2% | difference 6.6 points, 95% range -9.5 to 19.6 | odds ratio with controls 3.87, range 0.14 to 12439.77, share of samples with the predicted sign 0.117
-worth       with  34 fail 88.2% | without  95 fail 89.5% | difference -1.2 points, 95% range -20.5 to 13.9 | odds ratio with controls 1.15, range 0.21 to 1813.16, share of samples with the predicted sign 0.387
-commission  with  42 fail 85.7% | without  87 fail 90.8% | difference -5.1 points, 95% range -18.2 to 6.7 | odds ratio with controls 0.50, range 0.02 to 5.97, share of samples with the predicted sign 0.813
-number of the four present -> agreements, failed percent [(0, 32, np.float64(93.8)), (1, 46, np.float64(87.0)), (2, 41, np.float64(87.8)), (3, 7, np.float64(85.7)), (4, 3, np.float64(100.0))]
-correlation of the number present with failure -0.039, 95% range -0.227 to 0.111
+after reading blanks as not ended {0.0: 193, 1.0: 134, nan: 47} blank but with a comment on duration 47
+agreements 345 conflicts 73 failed within five years 115 (33.3 percent)
+all_in      with 194 fail 29.9% | without 151 fail 37.7% | difference -7.9 points, 95% range -24.9 to 8.2 | odds ratio with controls 0.59, range 0.26 to 1.28, share of samples with the predicted sign 0.912
+pk          with  46 fail 39.1% | without 299 fail 32.4% | difference 6.7 points, 95% range -6.7 to 21.2 | odds ratio with controls 2.04, range 1.03 to 5.39, share of samples with the predicted sign 0.021
+worth       with  93 fail 32.3% | without 252 fail 33.7% | difference -1.5 points, 95% range -16.3 to 15.1 | odds ratio with controls 1.03, range 0.44 to 2.47, share of samples with the predicted sign 0.467
+commission  with 134 fail 26.9% | without 211 fail 37.4% | difference -10.6 points, 95% range -22.0 to 1.4 | odds ratio with controls 0.68, range 0.36 to 1.25, share of samples with the predicted sign 0.897
+number of the four present -> agreements, failed percent [(0, 65, np.float64(46.2)), (1, 133, np.float64(30.1)), (2, 115, np.float64(31.3)), (3, 24, np.float64(25.0)), (4, 8, np.float64(37.5))]
+correlation of the number present with failure -0.089, 95% range -0.230 to 0.058
