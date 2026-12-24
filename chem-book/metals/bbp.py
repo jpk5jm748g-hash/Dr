@@ -4,7 +4,7 @@ from bb2 import *
 from fast import cell
 from multiprocessing import Pool
 i=int(sys.argv[1]);PF=sys.argv[2];LV=int(sys.argv[3]);d=DS[i];P=np.load(PF)['P'];PB=P@np.kron(net(d)[1]-net(d)[0],I3)
-W=lambda c:[np.linalg.norm(PB[:,2*j:2*j+2]@(H(d,j,c[j][1])-H(d,j,c[j][0])),2) for j in range(d['N'])]
+W=lambda c:[np.linalg.norm(PB[:,3*j:3*j+3]@(H(d,j,c[j][1])-H(d,j,c[j][0])),2) for j in range(d['N'])]
 def split(c):
     w=W(c);j=int(np.argmax(w));L=d['L'][j];m=.5*sum(c[j])
     if c[j][0]+1e-3<L<c[j][1]-1e-3:m=L
