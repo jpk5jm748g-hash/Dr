@@ -89,3 +89,29 @@ for _ in range(20000): # migration
     phi,t,mm=rng.uniform(0,1),rng.uniform(0,.15),.15;b+=(mm*phi>=t)!=(phi>=t/mm)
     k=int(rng.integers(1,9));p=1/(k+1);g=np.linspace(0,1,1001);b+=(g*np.maximum(1-(k-1)*p-g,0)).max()>p*(1-k*p)+1e-9 or k*p*(1-k*p)>.25+1e-12
 say('migration, last mile, tax floor, chains: 20000 cases each, %d violations'%b)
+b=0
+for _ in range(20000): # power over supplies: demand up to what the target loses; standby sources; shared or own
+    v,alt=rng.uniform(0,2,2);b+=abs(max(0,v-alt)-(v-min(v,alt)))>1e-12
+    n=int(rng.integers(2,12));F,vv=rng.uniform(0,1,2);b+=(F/n<vv) and not (F<n*vv)
+    W=np.sort(rng.uniform(0,1,n))[::-1] # location contest: ascending offers
+    p=np.zeros(n);step=.002;cur=0;lead=0;ch=True
+    while ch:
+        ch=False
+        for i in range(n):
+            if i!=lead and W[i]>cur+step:cur+=step;lead=i;ch=True
+    b+=abs(cur-W[1])>2.1*step*1.5 or (lead!=0 and W[0]-W[lead]>3*step)
+    if _>1500:break
+say('power and location contests: 1500 cases, %d violations'%b)
+b=0
+for _ in range(20000): # number of sources
+    q=rng.uniform(.01,.6);L=rng.uniform(1,50);c=rng.uniform(.01,1);l=L*rng.uniform(0,1);m=np.arange(1,60);opt=lambda z,s=0:m[np.argmin(c*m+z*q**m-s)]
+    a,pr=opt(L),opt(l);b+=pr>a;k=1
+    while q**k*(1-q)*L>c:k+=1
+    b+=k!=a
+say('sources: 20000 cases, %d violations'%b)
+b=0
+for _ in range(5000): # interest rates: one goal per country
+    n=int(rng.integers(2,8));a=rng.uniform(.5,2);bb=rng.uniform(0,.99*a/(n-1));s=rng.normal(0,1,n);r=np.zeros(n)
+    for _k in range(6000):r=(s-bb*(r.sum()-r))/a
+    b+=np.abs(s-a*r-bb*(r.sum()-r)).max()>1e-6
+say('interest rates: 5000 worlds, %d in which acting alone misses the goals'%b)
