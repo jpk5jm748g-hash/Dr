@@ -1,0 +1,54 @@
+name: round9-B8
+on:
+  push:
+    branches: [round2-certs]
+    paths:
+      - "round9/B8/**"
+      - ".github/workflows/round9-B8.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      m: ${{ steps.m.outputs.m }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        working-directory: round9/B8
+        run: echo "m=$(python3 shards.py matrix)" >> "$GITHUB_OUTPUT"
+  shard:
+    needs: matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.matrix.outputs.m) }}
+    steps:
+      - uses: actions/checkout@v4
+      - working-directory: round9/B8
+        run: |
+          gcc -O2 -o b8delay b8delay.c -lm
+          timeout 900 ./run_shard.sh ${{ matrix.i }} out || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "b8-shard-${{ matrix.i }}", path: "round9/B8/out/" }
+  verify:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: "round9/B8/results", pattern: "b8-shard-*" }
+      - working-directory: round9/B8
+        run: |
+          gcc -O2 -o b8delay b8delay.c -lm
+          ./b8delay 5e-6 1 1e9 60 2 840
+          python3 verify.py results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "b8-verify", path: "round9/B8/results/verify.txt" }
