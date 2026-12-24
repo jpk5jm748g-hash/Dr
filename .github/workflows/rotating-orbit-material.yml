@@ -1,0 +1,31 @@
+name: rotating-orbit-material
+on:
+  push:
+    branches: [massless-levitation-static-20261224]
+    paths: ['research/massless-levitation/material_force.py','research/massless-levitation/orbit_*.py','.github/workflows/rotating-orbit-material.yml']
+permissions:
+  contents: read
+jobs:
+  force:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        grid: ['8 24 10','12 36 16','16 48 20']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy scipy
+      - run: python research/massless-levitation/material_force.py ${{ matrix.grid }}
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy scipy
+      - run: python orbit_feedback_certificate.py
+        working-directory: research/massless-levitation
