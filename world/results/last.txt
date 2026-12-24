@@ -3,3 +3,6 @@ road to zero: 20000 cases, 0 violations; example q=1/2, G/D=100: 6.66 months
 survival: 5000 cases, 0 violations
   simulated: chance that all places are ever lost 0.0223, bound 0.05
   constant danger of one in a thousand a year: chance to live 10000 years 4.52e-05
+giving up, trying again, keys: 0 violations
+few places: 0 violations
+danger 1/(t+2): chance to live a million years 1.0e-06; danger 1/(t+2)^2: 0.5000
