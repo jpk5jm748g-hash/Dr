@@ -55,13 +55,13 @@ jobs:
         with: {name: "${{ env.NAME }}", path: /tmp/o}
   hunt:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix: {seed: [1,2,3,4,5,6,7,8]}
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p /tmp/o; python3 econ-verify/hunt.py ${{ matrix.seed }} 600 > /tmp/o/hunt_${{ matrix.seed }}.txt 2>&1
+      - run: mkdir -p /tmp/o; (python3 econ-verify/hunt.py ${{ matrix.seed }} 600 > /tmp/o/hunt_${{ matrix.seed }}.txt 2>&1; a=$?; python3 econ-verify/hunt2.py ${{ matrix.seed }} 400 > /tmp/o/hunt2_${{ matrix.seed }}.txt 2>&1; b=$?; [ $a = 0 ] && [ $b = 0 ])
       - if: always()
         uses: actions/upload-artifact@v4
         with: {name: "hunt${{ matrix.seed }}", path: /tmp/o}
