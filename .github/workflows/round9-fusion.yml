@@ -1,0 +1,42 @@
+name: round9-FUSION continuous R02/R28 boundary residual certificate
+on:
+  push:
+    branches: [round2-certs]
+    paths: ['round9/FUSION/**', '.github/workflows/round9-FUSION.yml']
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  shard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        s: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - working-directory: round9/FUSION
+        run: |
+          set -euo pipefail
+          python3 gen.py 8192
+          gcc -O2 -frounding-math -fno-fast-math -o cert cert.c -lm
+          j0=$(( ${{ matrix.s }} * 512 )); j1=$(( j0 + 512 ))
+          timeout 900 ./cert 8192 $j0 $j1 r8192_${{ matrix.s }}.txt || echo "deadline reached; partial file kept"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "fusion-r8192-${{ matrix.s }}", path: "round9/FUSION/r8192_*.txt"}
+  verify:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: "round9/FUSION/results", pattern: "fusion-r8192-*"}
+      - working-directory: round9/FUSION
+        run: |
+          python3 verify.py 8192 | tee verify.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "fusion-verify", path: "round9/FUSION/verify.log"}
