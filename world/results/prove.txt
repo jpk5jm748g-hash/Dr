@@ -37,6 +37,8 @@ PROVED       69.2 three sides, iff
 PROVED       69.31 the charge makes the best amount a stationary choice
 PROVED       70.8(ii) deposit collected in part
 PROVED       70.8(iii) errors of judgment
+PROVED       70.8(ii),(iii) any deposit rule
+PROVED       70.8(v) strengths known in part
 statements not proved by machine: 0
 70.1(iii) random curved preferences 20000 violations 0
 70.7(iv) runs of crises share above the 5% ceiling 0.00235 ok
