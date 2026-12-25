@@ -69,6 +69,9 @@ P('69.31 the charge makes the best amount a stationary choice',[NN>0,nn>=2,vN+NN
 ch,ee,MM=R('chi ee MM')
 P('70.8(ii) deposit collected in part',[hh>=0,ch>0,D>g/ch,D>l/ch],g+hh*l-(1+hh)*ch*D<0)
 P('70.8(iii) errors of judgment',[hh>=0,ee>=0,ch*D>g+2*ee,ch*D>l+2*ee],(1+hh)*ch*D-g-hh*l>2*ee)
+Gm_,eta,cm_,Am,ct,At=R('Gm eta cm Am ct At')
+P('70.8(ii),(iii) any deposit rule',[ch>0,ee>=0,ch*D>Gm_+2*ee],Gm_-ch*D<-2*ee)
+P('70.8(v) strengths known in part',[0<=eta,eta<1,Am>0,ct*(1+eta)>=cm_,At*(1-eta)<=Am,cm_*(1-eta)>=(1+eta)*Am],ct>=At)
 print('statements not proved by machine:',bad)
 # numerical attack on general forms
 g_=np.random.default_rng(7);viol=t=0
