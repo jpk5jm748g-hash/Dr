@@ -66,6 +66,9 @@ z1,z2=R('z1 z2')
 P('69.2 three sides, iff',[],Exists([z1,z2],And(z1+q1*KK>W1,z2+q2*KK>W2,V-KK-z1-z2+q3*KK>W3))==(W1+W2+W3<V+(q1+q2+q3-1)*KK))
 vN,dv,NN,nn=R('vN dv NN nn')
 P('69.31 the charge makes the best amount a stationary choice',[NN>0,nn>=2,vN+NN*dv==0],vN+NN/nn*dv==(1-1/nn)*vN)
+ch,ee,MM=R('chi ee MM')
+P('70.8(ii) deposit collected in part',[hh>=0,ch>0,D>g/ch,D>l/ch],g+hh*l-(1+hh)*ch*D<0)
+P('70.8(iii) errors of judgment',[hh>=0,ee>=0,ch*D>g+2*ee,ch*D>l+2*ee],(1+hh)*ch*D-g-hh*l>2*ee)
 print('statements not proved by machine:',bad)
 # numerical attack on general forms
 g_=np.random.default_rng(7);viol=t=0
