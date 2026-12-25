@@ -35,6 +35,8 @@ PROVED       69.18, 69.31 no equilibrium below the joint best, any demand
 PROVED       69.16 buyers never choose more sources than society
 PROVED       69.2 three sides, iff
 PROVED       69.31 the charge makes the best amount a stationary choice
+PROVED       70.8(ii) deposit collected in part
+PROVED       70.8(iii) errors of judgment
 statements not proved by machine: 0
 70.1(iii) random curved preferences 20000 violations 0
 70.7(iv) runs of crises share above the 5% ceiling 0.00235 ok
