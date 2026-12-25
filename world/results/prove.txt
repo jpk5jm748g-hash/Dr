@@ -26,7 +26,8 @@ PROVED       70.3(ii) partner payment exists iff
 PROVED       70.4(ii) best below the limit is the limit, any shape
 PROVED       70.5(i) iff
 PROVED       70.5(ii) iff
-PROVED       70.5(iii) all offenders from T>lambda/kappa
+PROVED       70.5(iii) iff
+PROVED       70.5(iii) long sentences
 PROVED       70.6(i) exchange of neighbours
 PROVED       70.7(i) below the ceiling stays
 PROVED       70.7(i) above it grows by R
