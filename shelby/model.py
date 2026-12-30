@@ -24,6 +24,11 @@ A=sp.lil_matrix((len(node),len(C)))
 for j,c in enumerate(C):
     for i,a in c[0].items(): A[i,j]=a
 A=A.tocsr();lo=np.array([c[1] for c in C]);hi=np.array([c[2] for c in C],float);WP=np.array([c[3] for c in C]);WW=np.array([c[4] for c in C]);comp=np.array([-1 if c[5] is None else c[5] for c in C])
+def dff(s,m,I):
+    """work limits for jobs that m crews can all finish within s: sum f(t_i/s)<=m for dual feasible functions f"""
+    out=[(I,(m+1e-9,lambda x:x/s))]
+    for k in range(1,9): out.append((I,(m+1e-9,lambda x,k=k:(x/s if abs((k+1)*x/s-round((k+1)*x/s))<1e-6 else np.floor((k+1)*x/s)/k))))
+    return out
 def weights(a): return a*WP+(1-a)*WW
 def value(failed,a=.5):
     f=np.isin(comp,list(failed)) if len(failed) else np.zeros(len(C),bool)
@@ -39,9 +44,9 @@ def best_repair(D,t,budgets,a=.5,avail=None,tl=60):
     for q,j in enumerate(J): U[2*q,j]=1;U[2*q,n+pos[comp[j]]]=-hi[j];U[2*q+1,j]=-1;U[2*q+1,n+pos[comp[j]]]=lo[j]
     B=sp.lil_matrix((len(budgets),n+k))
     for q,(I,cap) in enumerate(budgets):
-        for i in I: B[q,n+pos[i]]=t[i]
+        for i in I: B[q,n+pos[i]]=t[i] if not isinstance(cap,tuple) else cap[1](t[i])
     zu=np.ones(k) if avail is None else np.array([1. if avail[d] else 0. for d in D])
-    r=milp(-np.r_[weights(a),np.full(k,-1e-7)],constraints=[LinearConstraint(sp.hstack([A,sp.csr_matrix((A.shape[0],k))]).tocsr(),0,0),LinearConstraint(U.tocsr(),-np.inf,0),LinearConstraint(B.tocsr(),-np.inf,[c for _,c in budgets])],
+    r=milp(-np.r_[weights(a),np.full(k,-1e-7)],constraints=[LinearConstraint(sp.hstack([A,sp.csr_matrix((A.shape[0],k))]).tocsr(),0,0),LinearConstraint(U.tocsr(),-np.inf,0),LinearConstraint(B.tocsr(),-np.inf,[c[0] if isinstance(c,tuple) else c for _,c in budgets])],
         integrality=np.r_[np.zeros(n),np.ones(k)],bounds=Bounds(np.r_[lo,np.zeros(k)],np.r_[hi,zu]),options=dict(time_limit=tl,mip_rel_gap=1e-4))
     ub=-r.mip_dual_bound+1e-7*k if r.mip_dual_bound is not None else 1.
     z=[] if r.x is None else [D[i] for i in range(k) if r.x[n+i]>.5]

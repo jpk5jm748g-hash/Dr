@@ -59,15 +59,15 @@ if mode=='repair':
             return loss
         wp=sum(t[i] for i in IP);ww=sum(t[i] for i in IW);H=max(wp/mP,ww/mW,max(t.values()))
         # lower bound on every schedule: at time s the finished jobs fit in m*s crew days and none lasts longer than s
-        grid=np.unique(np.r_[0,np.array([.3,.6,1,2,3,4,5,6,7,8,10,12,14,17,20,25,30,36,44,54,66,80,100,130,170]),H]);grid=grid[grid<=H+1e-9]
+        T_=sorted(set(t.values()));grid=np.array(sorted({0.,H}|{round(sum(c),4) for r in range(1,5) for c in itertools.combinations_with_replacement(T_,r)}|{1.1**j for j in range(-8,50)}));grid=grid[(grid<=H+1e-9)];keep=[0.];[keep.append(x) for x in grid[1:] if x-keep[-1]>max(.03*x,.05) or x in T_];grid=np.array(keep+[H*1.5,H*2,H*3])
         lb=0;first={i:1e9 for i in D};ub_prev=v0
         for q in range(len(grid)-1):
-            s=grid[q+1]
-            ub,z=best_repair(D,t,[(IP,mP*s),(IW,mW*s)],avail={d:t[d]<s+1e-9 for d in D})
+            s=grid[q+1]-1e-5
+            ub,z=best_repair(D,t,dff(s,mP,IP)+dff(s,mW,IW),avail={d:t[d]<=s for d in D},tl=30)
             # on [grid[q],s) jobs finished strictly before s: use ub at s
-            lb+=(1-min(ub,1))*(s-grid[q])
+            lb+=(1-min(ub,1))*(grid[q+1]-grid[q])
             for i in z: first[i]=min(first[i],s)
-            if ub>1-1e-6 and s>=1: break
+            if ub>1-1e-5 and len(z)>0: break
         cost={}
         sep={}
         # orders
@@ -90,7 +90,7 @@ if mode=='repair':
         spt=sorted(D,key=lambda i:t[i]);rnd=list(g.permutation(D))
         cost=dict(path=sched(o1),greedy=sched(oj),separate=sched(os_),shortest=sched(spt),random=float(np.mean([sched(list(g.permutation(D))) for _ in range(5)])))
         best=min((cost['path'],o1),(cost['greedy'],oj),key=lambda x:x[0]);c,o=best[0],list(best[1]);t1=time.time()
-        while time.time()-t1<25:
+        while time.time()-t1<60:
             i,j=sorted(g.choice(len(o),2,replace=False)) if len(o)>1 else (0,0);p=list(o)
             if g.random()<.5: p[i],p[j]=p[j],p[i]
             else: p.insert(i,p.pop(j))
@@ -134,12 +134,34 @@ if mode=='start':
             on=new
     P('intact: from full',len(run([],[],True)),'from dark without own start',len(run([],[],False)))
     for k in(0,1,2):
-        need=[];bad=0;tot=0
+        bad=0;tot=0;al=set(range(256)) if k==0 else al
         for F in itertools.combinations(range(NC),k):
             tot+=1;full=run(F,[],True)
             if len(full)<sum(s not in {COMP[i] for i in F} for s in src): bad+=1
-            ok=frozenset(r for r in range(1<<8) if len(run(F,[src[i] for i in range(8) if r>>i&1],False))>=len(run(F,[src[i] for i in range(8) if r>>i&1],True))) if k<2 else frozenset(r for r in range(1<<8) if bin(r).count('1')<=4 and len(run(F,[src[i] for i in range(8) if r>>i&1],False))>=len(run(F,[src[i] for i in range(8) if r>>i&1],True)))
-            need.append(ok)
-        al=set.intersection(*map(set,need));m=min((bin(r).count('1') for r in al),default=None)
+            for r in list(al):
+                st=[src[i] for i in range(8) if r>>i&1]
+                if len(run(F,st,False))<len(run(F,st,True)): al.discard(r)
+        m=min((bin(r).count('1') for r in al),default=None)
         P('failures',k,'cases',tot,'supply points lost by the loop in',bad,'least number of self-starting supply points',m,[[src[i] for i in range(8) if r>>i&1] for r in al if bin(r).count('1')==m][:12]);out[k]=(tot,bad,m)
+if mode=='protect':
+    from multiprocessing import Pool
+    def f(p): return p,1-value(p)
+    prs=[[i] for i in range(NC)]+[list(p) for p in itertools.combinations(range(NC),2)]
+    with Pool(4) as pool: L=pool.map(f,prs,chunksize=50)
+    v=np.array([x for _,x in L[NC:]]);P('pairs',len(v),'no loss',int((v<1e-9).sum()),'above 5 percent',int((v>.05).sum()),'mean',v.mean(),'max',v.max());s1=np.array([x for _,x in L[:NC]]);P('single without loss',int((s1<1e-9).sum()))
+    for th in (.07,.06,.05,.04,.03,.02):
+        B=[p for p,x in L if x>th+1e-9]
+        M=sp.lil_matrix((len(B),NC))
+        for q,p in enumerate(B): M[q,p]=1
+        r=milp(np.ones(NC),constraints=LinearConstraint(M.tocsr(),1,np.inf),integrality=np.ones(NC),bounds=Bounds(0,1));S=[i for i in range(NC) if r.x[i]>.5];P('loss at most',th,'protect',len(S),'bound',r.mip_dual_bound,nm(S));out[th]=nm(S)
+    for th,k in ((.2,3),(.1,3),(.1,4),(.2,4),(.2,5)):
+        cuts=[]
+        while time.time()-T0<1700:
+            M=sp.lil_matrix((max(len(cuts),1),NC))
+            for q,p in enumerate(cuts): M[q,p]=1
+            r=milp(np.ones(NC),constraints=LinearConstraint(M.tocsr(),1 if cuts else 0,np.inf),integrality=np.ones(NC),bounds=Bounds(0,1));S=[i for i in range(NC) if r.x[i]>.5]
+            f_,b_,F=worst(k,.5,S)
+            if 1-b_<=th+1e-6: P('k',k,'loss at most',th,'protect exactly',len(S),nm(S),'then worst',1-f_);break
+            cuts.append(F)
+        else: P('k',k,'loss',th,'unfinished: at least',len(S),'cuts',len(cuts))
 json.dump(out,open('_'.join(['out']+sys.argv[1:])+'.json','w'))
