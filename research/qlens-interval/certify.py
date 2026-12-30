@@ -225,8 +225,16 @@ class Eval:
         if c.metal: o['bound_with_metal_3e-3']=o['bound']+ak/aW*3.4143*3e-3*sf*(1+1e-9)
         if eta is not None: o.update(r1_2=r1,r1_rem=r1r)
         return o,base
+def volume_start(kw,t):
+    """converged start field from the program with electric dipoles in the materials (research/qlens-m9-certificate)"""
+    import importlib.util as iu; sp_=iu.spec_from_file_location('cert',os.path.join(H,'..','qlens-m9-certificate','cert.py')); ct=iu.module_from_spec(sp_); sp_.loader.exec_module(ct)
+    a={q:v for q,v in kw.items() if q!='metal'}; a['nphi']=140; c=ct.Cert(**a); C,e=ct.galerkin(c); f=ct.interp(C,e,c); del C
+    for it in range(1): x=c.ext(f); c.solve(x); f=c.at; r=c.evaluate(x); print('VOLUME',json.dumps(dict(T=r['T'],bound=r['bound'])),'%.0fs'%(time.time()-t),flush=True)
+    return lambda r,z:cm.Cert.at(c,r,z)+c.inc(r,z)
 def prepare(kw,iters=2):
-    t=time.time(); c=cm.Cert(**kw); C,e=cm.galerkin(c); f=cm.interp(C,e,c); del C
+    t=time.time(); c=cm.Cert(**kw)
+    if os.environ.get('START')=='volume': f=volume_start(kw,t)
+    else: C,e=cm.galerkin(c); f=cm.interp(C,e,c); del C
     for it in range(iters):
         x=c.ext(f); c.solve(x); r=c.evaluate(x); print('FLOAT',json.dumps({q:r[q] for q in ('T','T_uncorrected','q2','g2','bound','metalH2','W')}),'%.0fs'%(time.time()-t),flush=True)
         if it<iters-1: f=c.at

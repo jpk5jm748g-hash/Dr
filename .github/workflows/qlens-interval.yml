@@ -10,8 +10,8 @@ env:
   K3: '{"p":8,"h":5,"hm":2.6,"lev":3,"nphi":160,"metal":true,"plasma":false}'
   K4: '{"p":8,"h":5,"hm":2.6,"lev":2,"nphi":160,"w":8.5,"s":0.02,"plasma":true}'
   K5: '{"p":8,"h":5,"hm":2.6,"lev":2,"nphi":160,"w":8.5,"s":0.02,"plasma":false}'
-  K6: '{"p":8,"h":5,"hm":2.6,"lev":3,"nphi":400,"metal":false,"plasma":true}'
-  K7: '{"p":8,"h":5,"hm":2.6,"lev":3,"nphi":400,"metal":false,"plasma":false}'
+  K6: '{"p":8,"h":5,"hm":2.6,"lev":3,"nphi":240,"metal":false,"plasma":true}'
+  K7: '{"p":8,"h":5,"hm":2.6,"lev":3,"nphi":240,"metal":false,"plasma":false}'
 jobs:
   solve:
     runs-on: ubuntu-latest
@@ -24,7 +24,7 @@ jobs:
       - run: pip install -q numpy scipy numba
       - run: |
           cd research/qlens-interval; K=K${{ matrix.k }}; P=certify.py; [ ${{ matrix.k }} -eq 4 -o ${{ matrix.k }} -eq 5 ] && P=certify_any.py
-          export IT=4; python -u $P solve "${!K}" /tmp/f${{ matrix.k }}.npz; ls -la /tmp/*.npz; sha256sum /tmp/f${{ matrix.k }}.npz
+          export IT=1 START=volume; python -u $P solve "${!K}" /tmp/f${{ matrix.k }}.npz; ls -la /tmp/*.npz; sha256sum /tmp/f${{ matrix.k }}.npz
       - uses: actions/upload-artifact@v4
         with: {name: 'field-${{ matrix.k }}', path: '/tmp/f${{ matrix.k }}.npz'}
   eval:
