@@ -1,0 +1,18 @@
+79.28(i) nothing cheaper than the formula                      cases    700  violations 0 
+79.28(ii) formula reached if each circle has an own member     cases    504  violations 0 largest gap without own members 0.000
+79.28(ii) the payments of the proof                            cases   1500  violations 0 
+79.28(iii) bounds, equal circles, halves for h=2               cases   1260  violations 0 
+79.29 slack and proof within the bound                         cases    120  violations 0 greatest use of the bound 0.27
+   50 parties, 2^50 groups: slack reached 0.649, proved to be at most 0.679, bound on the gap 0.707
+   50 parties, 2^50 groups: slack reached -4.278, proved to be at most -4.275, bound on the gap 0.707
+   50 parties, 2^50 groups: slack reached 0.563, proved to be at most 0.597, bound on the gap 0.707
+   50 parties, 2^50 groups: slack reached 0.216, proved to be at most 0.251, bound on the gap 0.707
+79.29 fifty parties                                            cases     10  violations 0 
+79.30 fear                                                     cases 100000  violations 0 
+   delta 0.50 R 32 margin  -11.0  faith needed none enough  share 9.8
+   delta 0.75 R 32 margin    3.0  faith needed 0.8125  share 25.6
+   delta 0.50 R 40 margin    5.0  faith needed 0.7222  share 18.7
+   delta 0.50 R 48 margin   21.0  faith needed 0.3824  share 39.0
+   delta 0.75 R 40 margin   35.0  faith needed 0.2708  share 61.1
+   delta 0.75 R 48 margin   67.0  faith needed 0.1625  share 85.1
+79.31 number of groups                                         cases    129  violations 0 134 groups, d=0.3: true chance of a miss at most 0.0063
