@@ -1,0 +1,18 @@
+name: ORST figures from manuscript formulas
+on:
+  push:
+    branches: [orst-figures-20261231]
+    paths: ['research/orst/fig/make_figs.py','.github/workflows/orst-figures.yml']
+permissions:
+  contents: write
+jobs:
+  figs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install matplotlib scipy numpy
+      - run: cd research/orst/fig && python3 make_figs.py
+      - run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git add research/orst/fig/out; git commit -m "ORST figures (run $GITHUB_RUN_ID)"; git push
