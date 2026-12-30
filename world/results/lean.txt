@@ -1,7 +1,7 @@
 Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)
-exit 0
+exit 1
 Decompressing 5826 file(s)
-Unpacked in 146 ms
+Unpacked in 166 ms
 Completed successfully!
 == NWO
 NWO.lean:240:6: warning: `div_le_div_iff` has been deprecated: use `div_le_div_iff₀` instead
@@ -87,3 +87,20 @@ note: this linter can be disabled with `set_option linter.unusedVariables false`
 == NWO10
 'NWO.sharing_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NWO.three_partners' depends on axioms: [propext, Classical.choice, Quot.sound]
+== NWO11
+NWO11.lean:7:75: warning: unused variable `hm`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+NWO11.lean:36:83: error: unsolved goals
+a d : ℕ → ℝ
+η n : ℝ
+hη : 0 < η
+ha : ∀ (k : ℕ), 0 ≤ a k
+h : ∀ (k : ℕ), a (k + 1) ≤ a k - 2 * η * d k + η ^ 2 * n
+K : ℕ
+key : ∀ (K : ℕ), 2 * η * ∑ k ∈ range K, d k ≤ a 0 - a K + ↑K * (η ^ 2 * n)
+h1 : 2 * η * ∑ k ∈ range K, d k ≤ a 0 - a K + ↑K * (η ^ 2 * n)
+h2 : 0 ≤ a K
+⊢ (a 0 * 2 + ↑K * (η * n) * (2 * η)) * (2 * η) = (a 0 + ↑K * (η ^ 2 * n)) * (2 * η * 2)
+'NWO.cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.loudest' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'NWO.fear' depends on axioms: [propext, Classical.choice, Quot.sound]
