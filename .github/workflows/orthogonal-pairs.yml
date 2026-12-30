@@ -1,0 +1,22 @@
+name: orthogonal-pairs
+on:
+  push:
+    branches: [massless-levitation-static-20261224]
+    paths: ['research/massless-levitation/orthogonal_pairs.py','.github/workflows/orthogonal-pairs.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        m: [1, 2, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy
+      - run: python orthogonal_pairs.py ${{ matrix.m }}
+        working-directory: research/massless-levitation
