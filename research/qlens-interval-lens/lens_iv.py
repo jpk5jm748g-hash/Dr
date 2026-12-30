@@ -6,7 +6,7 @@ of the bound.  In t all integrands are polynomials of degree <= 63: 32-point Gau
 import sys,os,json,math,time,numpy as np; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,os.path.join(H,'..','qlens-lens-density')]
 import lens as L, scipy.linalg as sl; from ball import *; from numpy.polynomial import legendre as Lg
 from math import factorial
-k,a,W,chi0,xc,om,sig=L.k,L.a,L.W,L.chi0,L.xc,L.om,L.sig; DEG=9; T1,WS=.955,.008; DMIN=.016; LEB=9.;  # LEB: bound of the Lebesgue constant of up to 20 Gauss nodes
+k,a,W,chi0,xc,om,sig=L.k,L.a,L.W,L.chi0,L.xc,L.om,L.sig; DEG=9; T1,WS=.955,.008; DMIN=.016; LEB=9.;  # LEB: bound of the Lebesgue constant of up to 24 Gauss nodes (8.77 for 24)
 TC=xc*xc; TE=6.76
 def breaks():
     b=list(np.arange(0,.88,.055)); d=TC-b[-1]; 
@@ -173,5 +173,5 @@ if __name__=='__main__':
     if q=='2': run('discharge, ends 1 mm',L.nprof,1e-3)
     if q=='3': run('discharge, absorption',L.nprof,1e-3,nu=2.5e-8/1.6e-4)
     # x = t/sigma; laws f(x), and a bound of |f(z)-f(x)| for complex |z-x| <= r
-    if q=='4': run('density rises',L.nprof,1e-3,(1-6*b_,1+6*b_,15,lambda x:1+b_*x,lambda x,r:b_*r))
-    if q=='5': c_=.1*(sig/.5e-6)**2; run('density maximum',L.nprof,1e-3,(1/(1+36*c_),1.,15,lambda x:1/(1+c_*x*x),lambda x,r:(c_*(2*abs(x)*r+r*r))/max(1e-9,(1+c_*x*x))/max(1e-9,1+c_*x*x-c_*(2*abs(x)*r+r*r))))
+    if q=='4': run('density rises',L.nprof,1e-3,(1-6*b_,1+6*b_,15,lambda x:1+b_*x,lambda x,r:b_*r),NZ=24)
+    if q=='5': c_=.1*(sig/.5e-6)**2; run('density maximum',L.nprof,1e-3,(1/(1+36*c_),1.,15,lambda x:1/(1+c_*x*x),lambda x,r:(c_*(2*abs(x)*r+r*r))/max(1e-9,(1+c_*x*x))/max(1e-9,1+c_*x*x-c_*(2*abs(x)*r+r*r))),NZ=24)
