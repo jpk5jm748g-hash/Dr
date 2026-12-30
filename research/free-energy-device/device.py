@@ -62,7 +62,8 @@ g_=lambda z:(Bz(z+1e-6)-Bz(z-1e-6))/2e-6
 R['Bz_mT']={str(int(z*1e3)):Bz(z)*1e3 for z in (.001,.005,.01,.015,.02)};R['grad_15']=g_(.015);Ncoil=300;rc=.01
 R['K_NperA_15mm_face']=Ncoil*np.pi*rc**2*abs(g_(.015));R['dipole_K_20mm']=Ncoil*np.pi*rc**2*3*mu0*(Br/mu0*4e-6)/(2*np.pi*.02**4)
 z=np.linspace(.0005,.05,400);f,a=ax_();a[0].semilogy(z*1e3,Bz(z)*1e3,label='block, exact');a[0].semilogy(z*1e3,dip(z)*1e3,'--',color=C,lw=1.1,label='dipole');a[0].set(xlabel='distance from the face (mm)',ylabel='$B_z$ (mT)',ylim=(3,2e3));a[0].legend()
-a[1].plot(z*1e3,Ncoil*np.pi*rc**2*np.abs(g_(z)));a[1].set(xlabel='distance of the coil from the face (mm)',ylabel=r'$K=N\pi r^2|\partial_zB_z|$  (N/A)',xlim=(0,40),ylim=(0,None));save(f,'fj05')
+from coupling import K as Kx
+zz_=np.linspace(.001,.03,70);a[1].plot(zz_*1e3,[Kx(.01,q) for q in zz_]);a[1].axhline(1.35,color=K,lw=.7,ls=':');a[1].plot([8.73,15],[1.35,.546],'o',color=C,ms=4);a[1].text(9.6,1.5,'1.35 N/A at 8.7 mm',color=C,fontsize=7.8);a[1].text(15.5,.68,'0.546 N/A at 15 mm',color=C,fontsize=7.8);a[1].set(xlabel='distance of the coil from the face (mm)',ylabel='coupling $K$ (N/A)',xlim=(0,30),ylim=(0,6.5));save(f,'fj05')
 # ---- 6 two rings
 def Mn(R1,R2,d,zz):
     s=np.linspace(1e-9,60/zz,24000);return mu0*np.pi*R1*R2*trap(j1(s*R1)*j1(s*R2)*j0(s*d)*np.exp(-s*zz),s)
@@ -85,7 +86,7 @@ X,Z_=np.meshgrid(np.linspace(-.12,.12,161),np.linspace(-.07,.07,95));f,a=ax_(2,2
 for ax,sg,tt in ((a[0],1,'same sense'),(a[1],-1,'opposite sense')):
     b1=loop(X,Z_,-.03,-.0025,Rr);b2=loop(X,Z_,.03,.0025,Rr);bx=b1[0]+sg*b2[0];bz=b1[1]+sg*b2[1];ax.streamplot(X*100,Z_*100,bx,bz,density=1.1,color=T,linewidth=.6,arrowsize=.6)
     for x0,z0,cl,s in ((-.03,-.0025,C,1),(.03,.0025,B_,sg)):
-        for q in (-1,1): ax.plot((x0+q*Rr)*100,z0*100,'o',ms=6,mfc='white',mec=cl,zorder=5);ax.plot((x0+q*Rr)*100,z0*100,'.' if q*s>0 else 'x',ms=3.4,color=cl,zorder=6)
+        for q in (-1,1): ax.plot((x0+q*Rr)*100,z0*100,'o',ms=7,mfc='white',mec=cl,zorder=5);ax.plot((x0+q*Rr)*100,z0*100,'.' if q*s>0 else 'x',ms=4 if q*s>0 else 3.6,mew=1,color=cl,zorder=6)
     ax.set(xlabel='x (cm)',ylabel='z (cm)',aspect='equal',xlim=(-12,12),ylim=(-7,7));ax.annotate(tt,(0,1.035),xycoords='axes fraction',xytext=(17,0),textcoords='offset points',va='bottom')
 save(f,'fj07')
 # ---- 8 transfer efficiency
@@ -95,7 +96,7 @@ dz=np.linspace(.02,.5,80)
 for Q in (100,300,1000): a[1].plot(dz*100,[eta(Mco(Rr,Rr,x)/L0*Q) for x in dz],label='$Q=%d$'%Q)
 a[1].set(xlabel='distance of two rings of 5 cm radius (cm)',ylabel='greatest efficiency',ylim=(0,1.02));a[1].legend();save(f,'fj08');R['eta_10cm_Q300']=eta(Mco(Rr,Rr,.1)/L0*300);R['eta_50cm_Q300']=eta(Mco(Rr,Rr,.5)/L0*300)
 # ---- 9 winding and load
-rho=1.68e-8;Rw=1.6128;f,a=ax_();x=np.logspace(-1.5,1.5,200);a[0].semilogx(x,4*x/(1+x)**2,label='power / greatest power');a[0].semilogx(x,x/(1+x),label='efficiency');a[0].set(xlabel='$R_L/R$',ylim=(0,1.02));a[0].legend()
+rho=1.68e-8;Rw=1.6128;f,a=ax_();x=np.logspace(-1.5,1.5,200);a[0].semilogx(x,4*x/(1+x)**2,label='power / greatest power');a[0].semilogx(x,x/(1+x),label='efficiency');a[0].set(xlabel='$R_L/R$',ylim=(0,1.25));a[0].legend(loc='upper left',ncols=2,columnspacing=1)
 Pw=np.linspace(0,2,100);
 for Bv,cl in ((.05,S),(.1,T),(.3,B_),(.6,C)): a[1].plot(Pw,Bv*np.sqrt(3.7e-6*Pw/rho),color=cl,label='%g T'%Bv)
 a[1].axhline(1.35,color=K,lw=.7,ls=':');a[1].set(xlabel='heat in the winding (W)',ylabel='greatest force (N)');a[1].legend(title='field at the wire',title_fontsize=7.6);save(f,'fj09')
@@ -106,7 +107,7 @@ mat=dict(copper=(1.68e-8,1,T),iron=(1e-7,2000,C),gadolinium=(1.3e-6,1,B_));f,a=a
 for k_,(r_,m_,cl) in mat.items(): a[0].loglog(fr,np.sqrt(r_/(np.pi*fr*mu0*m_))*1e3,color=cl,label=k_)
 a[0].set(xlabel='frequency (Hz)',ylabel='skin depth (mm)');a[0].legend();dv=np.logspace(-2,.5,100);ed=lambda d,r_:np.pi**2*1.2**2*10**2*d**2/6/r_
 for k_ in ('copper','iron','gadolinium'): a[1].loglog(dv,ed(dv*1e-3,mat[k_][0]),color=mat[k_][2])
-a[1].set(xlabel='plate thickness (mm)',ylabel='loss at 1.2 T, 10 Hz (W m$^{-3}$)');save(f,'fj10')
+a[1].set(xlabel='plate thickness (mm)',ylabel='loss (W m$^{-3}$)');save(f,'fj10')
 R['skin_cu_10Hz_mm']=np.sqrt(1.68e-8/(np.pi*10*mu0))*1e3;R['eddy_gd_0.1mm_Wm3']=ed(1e-4,1.3e-6);R['eddy_gd_turn_uJ']=ed(1e-4,1.3e-6)*40e-9*.1*1e6
 # ---- 11 Halbach
 hal=lambda h,lam,m:Br*(1-np.exp(-2*np.pi*h/lam))*np.sin(np.pi/m)/(np.pi/m);h=np.linspace(0,.03,100);f,a=ax_()
@@ -115,7 +116,7 @@ a[0].set(xlabel=r'height / period',ylabel='field at the face (T)');a[0].legend()
 # ---- 12 crank
 th=np.linspace(0,2*np.pi,721);lam=.2;ra=1.5e-3;w=20*np.pi;y=ra*np.cos(th)+np.sqrt((ra/lam)**2-ra**2*np.sin(th)**2)-ra/lam
 acc=np.gradient(np.gradient(y,th),th)*w*w;f,a=ax_();a[0].plot(np.degrees(th[3:-3]),acc[3:-3],label='exact');a[0].plot(np.degrees(th),-ra*w*w*(np.cos(th)+lam*np.cos(2*th)),'--',color=C,lw=1.1,label='two harmonics');a[0].set(xlabel='crank angle (deg)',ylabel='acceleration (m s$^{-2}$)',xticks=(0,90,180,270,360));a[0].legend()
-ff=1.495;a[1].plot(np.degrees(th),ff*ra*np.abs(np.sin(th))*1e3,label='one piston');a[1].plot(np.degrees(th),ff*ra/2*(np.abs(np.sin(th))+np.abs(np.cos(th)))*1e3,label='two half pistons at 90 deg');a[1].axhline(2*ff*ra/np.pi*1e3,color=K,lw=.7,ls=':');a[1].set(xlabel='crank angle (deg)',ylabel='torque (mN m)',xticks=(0,90,180,270,360),ylim=(0,None));a[1].legend(loc='lower center');save(f,'fj12')
+ff=1.495;a[1].plot(np.degrees(th),ff*ra*np.abs(np.sin(th))*1e3,label='one piston');a[1].plot(np.degrees(th),ff*ra/2*(np.abs(np.sin(th))+np.abs(np.cos(th)))*1e3,label='two half pistons at 90 deg');a[1].axhline(2*ff*ra/np.pi*1e3,color=K,lw=.7,ls=':');a[1].set(xlabel='crank angle (deg)',ylabel='torque (mN m)',xticks=(0,90,180,270,360),ylim=(0,2.9));a[1].legend(loc='upper center',ncols=2,columnspacing=1);save(f,'fj12')
 cy=2*np.sqrt(1-4/np.pi**2)-2+4/np.pi*np.arcsin(2/np.pi);R['ripple_coeff']=cy;tr=np.abs(np.sin(th[:361]))-2/np.pi;R['ripple_check']=trap(np.maximum(tr,0),th[:361]);J0=1.57e-5;R['ripple']=cy*ff*ra/(J0*w*w);R['amax']=ra*w*w*(1+lam);R['m_res']=800/w**2;R['F_inertia']=R['m_res']*ra*w*w
 g2=.5*(np.abs(np.sin(th))+np.abs(np.cos(th)))-2/np.pi;E=np.concatenate([[0],np.cumsum((g2[1:]+g2[:-1])/2*np.diff(th))]);R['ripple2_coeff']=E.max()-E.min()
 # ---- 13 plates
@@ -135,8 +136,8 @@ e=np.linspace(0,1,100);a[1].plot(e,Wt/(Qc+(1-e)*sens)*100);a[1].axhline((1-288/2
 # ---- 15 loss budget and count
 f,a=ax_();n=np.logspace(0,5,200)
 for s_,cl in ((.1,S),(1,T),(5,C)): a[0].loglog(n,5*s_/np.sqrt(n),color=cl,label='spread %g mJ per turn'%s_)
-a[0].axhline(.1,color=K,lw=.7,ls=':');a[0].set(xlabel='turns counted',ylabel='gain seen with 5 sigma (mJ per turn)');a[0].legend()
-Vg=np.linspace(0,1.5,100);a[1].plot(Vg,Vg**2*4e-4/2/mu0);a[1].axhline(1.495,color=C,lw=.9,ls='--');a[1].set(xlabel='field at a pole face of 4 cm$^2$ (T)',ylabel='force (N)',yscale='log',ylim=(.1,1e3));a[1].text(.05,2,'needed, 1.495 N',color=C,fontsize=7.8);save(f,'fj15')
+a[0].axhline(.1,color=K,lw=.7,ls=':');a[0].set(xlabel='turns counted',ylabel='gain at 5 sigma (mJ)',ylim=(None,3e2));a[0].legend()
+Vg=np.linspace(0,1.5,100);a[1].plot(Vg,Vg**2*4e-4/2/mu0);a[1].axhline(1.495,color=C,lw=.9,ls='--');a[1].set(xlabel='field at a pole face of 4 cm$^2$ (T)',ylabel='force (N)',yscale='log',ylim=(.1,1e3));a[1].text(.75,.75,'needed, 1.495 N',color=C,fontsize=7.8);save(f,'fj15')
 R['n_5sigma_1mJ_for_0.1']=(5*1/.1)**2;R['pole_force_1.2T_N']=1.2**2*4e-4/2/mu0;R['B_for_1.495N']=np.sqrt(1.495*2*mu0/4e-4)
 # ---- 16 scales
 f,a=ax_(1,2.5,6.0);nm=['mass $W/c^2$ (kg)','cell of line (m)','opened magnet (m$^3$)','plates, one stack (m$^3$)','line (m)','work (J)','force (N)','cells','raw vacuum at $\\rho_\\Lambda$ (m$^3$)'];vv=[9.98e-20,1.229e-13,4.8e-9,15.5e-9,6.73e-3,8.97e-3,1.495,5.48e10,1.4e7];yy=np.arange(len(nm));a[0].hlines(yy,1e-21,vv,color=S,lw=1);a[0].plot(vv,yy,'o',color=T,ms=5);a[0].set_xscale('log');a[0].set_yticks(yy,nm);a[0].set(xlabel='value for one turn of 8.97 mJ, in SI units',xlim=(1e-21,1e13));save(f,'fj16')
