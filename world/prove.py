@@ -141,6 +141,20 @@ P('70.8(iii) errors of judgment',[hh>=0,ee>=0,ch*D>g+2*ee,ch*D>l+2*ee],(1+hh)*ch
 Gm_,eta,cm_,Am,ct,At=R('Gm eta cm Am ct At')
 P('70.8(ii),(iii) any deposit rule',[ch>0,ee>=0,ch*D>Gm_+2*ee],Gm_-ch*D<-2*ee)
 P('70.8(v) strengths known in part',[0<=eta,eta<1,Am>0,ct*(1+eta)>=cm_,At*(1-eta)<=Am,cm_*(1-eta)>=(1+eta)*Am],ct>=At)
+
+# ---- December 30, second part
+_x,_c,_o=Real('_x'),Real('_c'),Real('_o');_A,_aS=Real('_A'),Real('_aS')
+P('69.40(iv) attackers with less than A of their own lose',[_A>0,_c>0,0<=_x,_x<=1,_aS<_A,(1-2*_x)*_c>=_A],_aS+_x*_c<(1-_x)*_c)
+_g=Real('_g');_s1,_s2,_s3,_x1,_x2,_x3=[Real('_%s%d'%(q,i)) for q in 'sx' for i in(1,2,3)];_X=_x1+_x2+_x3
+P('69.44(iii) three members, sigma=1 impossible',[_g>0,_s1>=0,_s2>=0,_s3>=0,_s1*(1+_s2)*(1+_s3)+_s2*(1+_s1)*(1+_s3)+_s3*(1+_s1)*(1+_s2)==(1+_s1)*(1+_s2)*(1+_s3),(1+_s1)*_x1-_s1*_X>_g,(1+_s2)*_x2-_s2*_X>_g],Not((1+_s3)*_x3-_s3*_X>_g))
+_r1,_r2,_g1,_g2,_M=[Real('_'+q) for q in('r1','r2','g1','g2','M')]
+P('69.68(iv) two rules ask for no more than the dearer one',[0<=_r1,_r1<1,0<=_r2,_r2<1,_g1>0,_g2>0,_M*(1-_r1)>=_g1*_r1,_M*(1-_r2)>=_g2*_r2],_M*(1-_r1*_r2)>=(_g1+_g2)*_r1*_r2)
+_P,_G,_D,_S=[Real('_'+q) for q in('P','G','D','S')]
+P('69.68(iv) value of a plan',[0<_P,_P<=1],((1-_P)*_S+_P*(_G-_D)<=0)==(_D*_P>=_G*_P+(1-_P)*_S))
+_e0,_e1,_c0,_c1,_ga=[Real('_'+q) for q in('e0','e1','c0','c1','ga')]
+P('70.64(ii) one ledger at two levels',[0<=_c0,_c0<=1,0<=_c1,_c1<=1,_ga>=_c0*_e0+_c1*_e1],_e0+_e1-_ga<=(1-_c0)*_e0+(1-_c1)*_e1)
+_p1,_B,_n0,_n1,_p0=[Real('_'+q) for q in('p1','B','n0','n1','p0')]
+P('70 right to try, balance',[],(_n1*_B+0)-(_n1*(1-_p1)*_B+_n0*(1-_p0)*_B)==_p1*_n1*_B-(1-_p0)*_n0*_B)
 print('statements not proved by machine:',bad)
 # numerical attack on general forms
 g_=np.random.default_rng(7);viol=t=0
@@ -180,3 +194,23 @@ for _ in range(3000):
     if not ok or p_.sum()>=n_ or Dm[p_.sum()]<=0 or (p_<=0).any():continue
     x=np.arange(n_);t+=1;v_+=p_.sum()<x[(x*Dm).argmax()]
 print('69.18 random step demands: equilibria',t,'violations',v_)
+
+# ---- attack on 70.63: random economies, exact formula, bounds
+q=np.random.default_rng(3);w1=w2=w3=0.;N_=0
+for _ in range(20000):
+    n_=q.integers(1,9);A_=q.random((n_,n_))*(q.random((n_,n_))<q.uniform(.2,1));A_*=q.uniform(.05,.97)/max(1e-12,abs(np.linalg.eigvals(A_)).max());l_=q.uniform(.01,1,n_);f_=q.exponential(1,n_)*(q.random(n_)<.8)+1e-6
+    s_=q.uniform(0,.95,n_)*(q.random(n_)<.6);I_=np.eye(n_);x_=np.linalg.solve(I_-A_,f_);p_=np.linalg.solve(I_-A_.T,l_);T_=1-s_;pn=np.linalg.solve(I_-(A_*T_).T,l_*T_);cn=l_+A_.T@pn
+    L0=p_@f_;L1=pn@f_;w1=max(w1,abs(L1-(L0-(s_*cn*x_).sum()))/L0);w2=max(w2,(cn-p_).max()/p_.max(),(l_-cn).max());N_+=1
+    u=q.uniform(0,.9);Lu=np.linalg.solve(I_-(A_*(1-u)).T,l_*(1-u))@f_;R_=np.linalg.solve(I_-A_.T,p_)@f_/L0;w3=max(w3,(1-u)**R_-Lu/L0)
+print('70.63 economies',N_,'largest error of the formula',w1,'bounds broken by',max(w2,0),'Jensen bound broken by',max(w3,0))
+# ---- attack on 69.68(iv): best adaptive plan by full search
+w=0.;N_=0
+for _ in range(20000):
+    n_=q.integers(1,7);g_v=q.exponential(1,n_);qq_=q.uniform(.02,1,n_);D_=g_v.sum()+((1-qq_)/qq_*g_v).max();best=-9.;tight=-9.
+    for S in range(1,2**n_):
+        m=[(S>>i)&1==1 for i in range(n_)];pr=1-np.prod(1-qq_[m]);v=(1-pr)*g_v[m].sum()+pr*(g_v.sum()-D_);best=max(best,v)
+    w=max(w,best);N_+=1
+    assert best>-1e-9 and D_<=(g_v/qq_).sum()+1e-9
+print('69.68(iv) deposits',N_,'largest gain of any plan',w,'(zero means exact)')
+# ---- 69.40(iv): the lot, five keys, officers true to their oath with o=1/7, everybody else follows the attackers
+M_=400000;units=(q.random((M_,5))<1/7).any(1).mean();print('69.40(iv) units left to the attacked side',units,'needed',.5*(1+.064/.936))
