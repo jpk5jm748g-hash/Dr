@@ -1,0 +1,18 @@
+name: wave-free-positions
+on: {push: {branches: [solver/wave-free-positions-20261230]}}
+permissions: {contents: read}
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        r: [20.2072594, 28.8675135, 46.1880215]
+        k: [0,1,2,3,4,5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q capytaine==2.3.1 scipy numba
+      - run: cd wave-layout && python lockfree.py ${{ matrix.r }} ${{ matrix.k }} 6 28 8
