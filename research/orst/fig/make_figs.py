@@ -59,9 +59,9 @@ plt.xlabel(r'$\delta$ ($N=d^{2-\delta}$)');plt.ylabel(r'exponent of $d$');plt.le
 D_,G_=np.meshgrid(np.linspace(0,2/3,300),np.linspace(0,1,300));Z=-1+1.5*D_+G_;Z[Z>=0]=np.nan
 cs=plt.contourf(D_,G_,Z,levels=12,cmap='viridis');plt.colorbar(cs,label='error exponent');plt.xlabel(r'$\delta$');plt.ylabel(r'$\gamma$');save('f11_tangent_region')
 # F12 Chapter 20.14 LVI.1
-dd=np.linspace(0,4e-4,300);C=(4499903/2500+17999613/10000)/2
-for sgn in [1,-1]:plt.plot(dd*1e4,1+sgn*C*np.sqrt(dd),'k',lw=1)
-plt.axhline(1,lw=.6);plt.xlabel(r'$10^4\,\delta$');plt.ylabel(r'slow multiplier $\lambda_\pm$');save('f12_saddle_node')
+dd=np.linspace(0,1e-7,300);C=(4499903/2500+17999613/10000)/2
+for sgn in [1,-1]:plt.plot(dd*1e7,1+sgn*C*np.sqrt(dd),'k',lw=1)
+plt.axhline(1,lw=.6);plt.xlabel(r'$10^7\,\delta$');plt.ylabel(r'slow multiplier $\lambda_\pm$');save('f12_saddle_node')
 # F13 Chapter 16.2 V144.2
 t=np.arange(1,21);plt.step(t,t-1,where='post',color='k');plt.xlabel(r'$\lceil 1/\varepsilon\rceil$');plt.ylabel(r'max $a_\varepsilon$, VC dim 1');save('f13_vc1')
 print('ok')
