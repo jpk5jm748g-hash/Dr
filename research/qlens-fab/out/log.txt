@@ -1,10 +1,12 @@
-S-bend length 185.24265167611912 heater phase length 39.51469664776232 heaters 312
+S-bend length 139.15042220561173 heater phase length 256.39831117755307 heaters 312
 waveguide polygons after union 28
 after growing by almost half the gap 28
 after growing by slightly more than half the gap 1
-couplers found 312 length min/max 32.711999999999534 32.715000000000146
-READBACK |T| row norms of the 4 input columns [1.0, 1.0, 1.0, 1.0, 1.0, 0.91698, 0.755053, 0.678176, 1.081224, 0.957324, 0.72628, 0.632046, 1.313229, 1.072976, 0.824975, 2.041736, 1.0, 0.876101, 0.645056, 0.550822, 1.232005, 0.991752, 0.743752, 1.960512, 1.0, 0.759747, 0.511746, 1.728507]
+couplers found 312 length min/max 32.22299999999814 32.225000000000364
+READBACK largest deviation of a detected mode from Section 13 3.7723594762218047e-13 order True isometry 1.383659382747242e-14
+READBACK smallest singular value 0.14285714285706022 1/7 = 0.14285714285714285
 NETLIST equal True 156
+heater lengths inner 200.0 phase 256.39831117755307 needed index change for 2 pi at 780 nm 0.003042141722454086
 chip exit 0
 VOL ring with grooves 78702.6765 78702.6765 ok
 VOL window 37132.1172 37132.1172 ok
