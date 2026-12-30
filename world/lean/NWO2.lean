@@ -369,7 +369,10 @@ theorem bowl_formula (l : List Bool) : ∀ r b : ℕ,
       rw [f1, f2] at h
       have hp : ((r:ℚ) + b + 2) ≠ 0 := by positivity
       simp only [bowl]
-      field_simp
+      generalize ((r + 1 + b + 1 + (l.count true + l.count false)).factorial : ℚ) = F at h ⊢
+      have e : ((r:ℚ) + 1) / (r + b + 2) * bowl (r+1) b l * ((r.factorial : ℚ) * b.factorial * F)
+          = (bowl (r+1) b l * ((r + 1) * r.factorial * b.factorial * F)) / (r + b + 2) := by ring
+      rw [e, div_eq_iff hp]
       linear_combination h
     | false =>
       have h := ih r (b+1)
@@ -387,7 +390,10 @@ theorem bowl_formula (l : List Bool) : ∀ r b : ℕ,
       rw [f1, f2] at h
       have hp : ((r:ℚ) + b + 2) ≠ 0 := by positivity
       simp only [bowl]
-      field_simp
+      generalize ((r + (b + 1) + 1 + (l.count true + l.count false)).factorial : ℚ) = F at h ⊢
+      have e : ((b:ℚ) + 1) / (r + b + 2) * bowl r (b+1) l * ((r.factorial : ℚ) * b.factorial * F)
+          = (bowl r (b+1) l * (r.factorial * ((b + 1) * b.factorial) * F)) / (r + b + 2) := by ring
+      rw [e, div_eq_iff hp]
       linear_combination h
 
 /-- 70.76 No repetition is worth more than (P-a)GL/(G+L). -/
