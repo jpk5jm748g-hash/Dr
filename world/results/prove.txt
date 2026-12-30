@@ -64,6 +64,11 @@ PROVED       more: retirement age, balance
 PROVED       more: order of treatment
 PROVED       more: deposit replaces trust
 PROVED       more: floor with a share kept
+PROVED       ring: one deposit, any dependence, 3 rules
+PROVED       ring: one deposit at most the separate ones
+PROVED       ring: capture price
+ring: outside watchers, all sets up to 12 offices: cases 40896 violations 0
+ring: k/(1-(1-q)^k) rises: violations 0
 PROVED       69.31 allowance for every falling v
 PROVED       70.6(i) exchange of neighbours
 PROVED       70.7(i) below the ceiling stays
