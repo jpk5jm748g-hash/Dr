@@ -1,5 +1,5 @@
 """30-GHz cell in arbitrary surroundings.  The trial field of the cell without metal is multiplied by eta(r,z), which vanishes in
-A = {r>=30, |z|<=5} u {r>=42, |z|<=22} u {r>=79, |z|<=22 r/79} (mm).  Everything in A may be any passive body (ring, seals, coil, flanges, screws,
+A = {r>=30, |z|<=5} u {r>=42, |z|<=22} u {79<=r<=158, |z|<=22 r/79} (mm).  Everything in A may be any passive body (ring, seals, coil, flanges, screws,
 holes, gas, leads, holder).  Additional defect: q1 = grad eta x E, g1 = grad eta x H (units 1/k0, divided by |k|).  eta minimizes |q1|^2+|g1|^2 on the
 finite elements; every admissible eta gives a valid bound.  Exact outgoing dipole field and beam outside r=79."""
 import json,sys,math,time,numpy as np,scipy.sparse as sp,scipy.sparse.linalg as sla, certm as m
@@ -22,7 +22,7 @@ def forms(F,W):                 # quadratic form in (eta_r,eta_z): weights rr, z
     for a in (0,3): rr=rr+abs(F[a+1])**2+abs(F[a+2])**2; zz=zz+abs(F[a+1])**2+abs(F[a])**2; rz=rz-(F[a]*np.conj(F[a+2])).real
     return 4*W*rr,4*W*zz,4*W*rz
 def main(kw):
-    t0=time.time(); c=m.Cert(metal=False,**kw); hm,h,lev=c_h; c.Z1,c.Z2,c.Zs=22.,34.,20.
+    t0=time.time(); c=m.Cert(metal=False,**kw); hm,h,lev=c_h; c.Z1,c.Z2=22.,34.
     x,g=Lg.leggauss(140); q=QC*(x+1)/2; a=spec(q,c.w)*q*g; c.bq=q; c.ba=a/a.sum(); c.bk=np.sqrt(c.k**2-q*q)
     c.re=m.grade([0,24,30,42,48,62,c.R1,c.R2],(30,42,48,62),[h,hm,hm,hm,hm,h,h],lev); c.ze=m.grade([0,5,10.13,c.Z1,c.Z2],(5,10.13,c.Z1),[hm,hm,h,h],lev)
     C,e=m.galerkin(c); f=m.interp(C,e,c); del C; res=[]
@@ -52,13 +52,16 @@ def main(kw):
     G=sp.csc_matrix((np.concatenate(K[2]),(np.concatenate(K[0]),np.concatenate(K[1])))); fr=~fix; d=1/np.sqrt(np.maximum(G.diagonal()[fr],1e-300)); S=sp.diags(d)
     y=val.copy(); y[fr]=d*sla.spsolve((S@G[fr][:,fr]@S).tocsc()+1e-13*sp.eye(fr.sum()),-d*(G[fr][:,fix]@val[fix])); inn=float(y@(G@y)); mx=max(np.max(abs(loc[i,j,'v']@y[loc[i,j]])) for i in range(nr) for j in range(nz))
     print('inner',inn,'etamax',mx,'sec',time.time()-t0,flush=True)
-    # outside r=79 : eta = ramp in z/r
-    gx,gw=Lg.leggauss(10); z0,z1=c.Z1/c.R2,c.Z2/c.R2; out=[]; ed=c.R2*np.array([1,1.2,1.5]) if quick else c.R2*np.concatenate([np.arange(1,3,.125),np.arange(3,16.01,.25)])
+    # outside r=79 : eta = 1-(1-ramp(z/r))*chi(r), chi = 1 up to 158 mm, falls linearly to 0 at 316 mm
+    gx,gw=Lg.leggauss(10); z0,z1=c.Z1/c.R2,c.Z2/c.R2; out=[]; ed=c.R2*(np.array([1,2,3,4.]) if quick else np.arange(1,4.01,.125))
     for a,b in zip(ed[:-1],ed[1:]):
-        rr=(a+(b-a)*(gx+1)/2)*K0; s=z0+(z1-z0)*(gx+1)/2; r1=np.repeat(rr,10); s1=np.tile(s,10); W=np.repeat(gw*(b-a)/2*K0*rr*rr,10)*np.tile(gw*(z1-z0)/2,10)*np.pi; er=-s1/(r1*(z1-z0)); ez=1/(r1*(z1-z0)); tot=0
-        for sg in (1,-1): w=forms(outer(c,r1,sg*s1*r1),W); tot+=np.sum(w[0]*er**2+w[1]*ez**2+2*sg*w[2]*er*ez)
+        rm=a+(b-a)*(gx+1)/2; ch=np.clip(2-rm/(2*c.R2),0,1); dc=np.where(rm>2*c.R2,-1/(2*c.R2*K0),0); rr=rm*K0; tot=0
+        for u,v in ((0,z0/2),(z0/2,z0),(z0,z1)):
+            sl=u+(v-u)*(gx+1)/2; ram=np.clip((sl-z0)/(z1-z0),0,1); dr=float(u>=z0)/(z1-z0); r1=np.repeat(rr,10); s1=np.tile(sl,10); X=np.repeat(ch,10); Y=np.repeat(dc,10); Rm=np.tile(ram,10)
+            W=np.repeat(gw*(b-a)/2*K0*rr*rr,10)*np.tile(gw*(v-u)/2,10)*np.pi; er=-s1/r1*dr*X-(1-Rm)*Y; ez=dr/r1*X
+            for sg in (1,-1): w=forms(outer(c,r1,sg*s1*r1),W); tot+=np.sum(w[0]*er**2+w[1]*ez**2+2*sg*w[2]*er*ez)
         out.append(tot)
-    o=np.array(out); nl=min(8,len(o)); tail=2*o[-nl:].sum()*ed[-1]/(ed[-1]-ed[-nl-1])       # the terms fall like 1/r^2
+    o=np.array(out); tail=0.
     r1=math.sqrt(inn+o.sum()+tail)/abs(c.k); r0=mx*(math.sqrt(r['q2']+r['g2'])+math.sqrt(r['round2'])); B=abs(c.k)**2/(c.s*r['W'])
     print('RESULT',json.dumps(dict(kw=kw,T=r['T'],W=r['W'],bound0=r['bound_with_rounding'],inner=inn,outer=float(o.sum()),tail=float(tail),etamax=float(mx),change=2*B*(r0+r1)**2,total=r['bound_with_rounding']+2*B*(r0+r1)**2,sec=time.time()-t0)),flush=True)
     prof=[]
