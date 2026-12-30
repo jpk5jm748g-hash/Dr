@@ -19,12 +19,12 @@ def u(m,n,x): N2=.5*W/2*(W/2)**0; y=2*x*x/W; from math import lgamma,exp; return
 def du(m,n,x): return (u(m,n,x+1e-4)-u(m,n,x-1e-4))/2e-4
 def beam(m,z,x):
     q=1+1j*z/zR; N2=.5*factorial(m)*(W/2)**(m+1); return x**m*np.exp(-x*x/(W*q))/q**(m+1)/np.sqrt(N2)
-def cutfun(m):
+def cutfun(m,shape):
     """phi_1 (value 1, slope 0) and phi_2 (value 0, slope 1) at xc with the smallest norm of the transverse operator, orthogonal to the beam"""
     n=22; s=2*(rc/xc)**2-1; q=4*rc/xc**2; A=[];b1=[];b2=[];V=[];Lp=[]
     for j in range(n):
         c=np.zeros(j+1);c[j]=1;p=Lg.legval(s,c);d1=Lg.legval(s,Lg.legder(c)) if j else 0*s;d2=Lg.legval(s,Lg.legder(c,2)) if j>1 else 0*s
-        lap=rc**m*(4/xc**2*d1+q*q*d2+(2*m+1)*4/xc**2*d1); Lp.append(lap); V.append(rc**m*p); A.append(lap-(4*rc*rc/W**2-4*(m+1)/W)*rc**m*p); b1.append(xc**m); b2.append((m*xc**(m-1) if m else 0)+xc**m*4/xc*(Lg.legval(1.,Lg.legder(c)) if j else 0.))
+        lap=rc**m*(4/xc**2*d1+q*q*d2+(2*m+1)*4/xc**2*d1); Lp.append(lap); V.append(rc**m*p); A.append(lap-(4/W**2*(shape(rc)-shape(np.array([1e-6])))/lam14-4*(m+1)/W)*rc**m*p); b1.append(xc**m); b2.append((m*xc**(m-1) if m else 0)+xc**m*4/xc*(Lg.legval(1.,Lg.legder(c)) if j else 0.))
     A=np.array(A).T*np.sqrt(wrc)[:,None]; V=np.array(V); Lp=np.array(Lp); Cn=np.array([b1,b2,list(V@(wrc*rc**m*np.exp(-rc*rc/W)))]); Z=np.linalg.svd(Cn)[2][3:].T; o=[]
     for rhs in ([1.,0,0],[0,1.,0]):
         c0_=np.linalg.lstsq(Cn,np.array(rhs),rcond=None)[0]; y=np.linalg.lstsq(A@Z,-A@c0_,rcond=None)[0]; cc=c0_+Z@y; o.append((cc@V,cc@Lp))
@@ -34,7 +34,7 @@ def case(name,scale,shape,taper,nu=0.,nt=1):
     ax=lambda z:.5*(np.tanh((z+L/2)/(taper/4))-np.tanh((z-L/2)/(taper/4)))
     e=1e-4; sc=float(shape(np.array([xc]))[0]); s1=float((shape(np.array([xc]))-shape(np.array([xc-e])))[0]/e); full=np.where(r<xc,shape(np.minimum(r,xc)),sc+s1*(r*r-xc*xc)/(2*xc)); res=[]
     for m in (0,1,2):
-        P=np.array([u(m,n,r) for n in range(NB)]); ev=(4/W)*(2*np.arange(NB)+m+1); R2=(P*wr*r*r)@P.T; K=np.diag(ev)-4/W**2*R2; X=(P*wr*full)@P.T; F=cutfun(m); val=np.array([u(m,n,np.array([xc]))[0] for n in range(NB)]); slo=np.array([du(m,n,np.array([xc]))[0] for n in range(NB)])
+        P=np.array([u(m,n,r) for n in range(NB)]); ev=(4/W)*(2*np.arange(NB)+m+1); R2=(P*wr*r*r)@P.T; K=np.diag(ev)-4/W**2*R2; X=(P*wr*full)@P.T; F=cutfun(m,shape); val=np.array([u(m,n,np.array([xc]))[0] for n in range(NB)]); slo=np.array([du(m,n,np.array([xc]))[0] for n in range(NB)])
         kv,KV=np.linalg.eigh(K*Q); st=(KV*np.exp(-1j*dz/2*kv))@KV.T; xv,XV=np.linalg.eigh(X); T=0j; g2=0.; per=[]
         for t_,w in zip(ts,gw):
             f=scale(t_); psi=(P*wr)@beam(m,-18e-3,r); V=[psi]
@@ -52,7 +52,7 @@ def case(name,scale,shape,taper,nu=0.,nt=1):
     o=dict(name=name,T_abs=[float(abs(x)) for x in T],phase=[float(np.angle(x)) for x in T],rel_phase=[float(np.angle(x/T[0])) for x in T],coherence_loss_with_mode_1=[float(x) for x in rm],bound=[float(x) for x in B],frobenius=float(B[0]+2*B[1]+B[2])); print(json.dumps(o),flush=True); return o
 par=lambda x:-(x*x)*lam14*0+x*x*lam14   # parabola without the uniform part
 if __name__=='__main__':
-    print('check profile: n/n0 at 0.5, mean',float(nprof(np.array([.5]))[0]),float(2*np.sum(wr*nprof(r))))
+    print('check profile: n/n0 at 0.5, mean',float(nprof(np.array([.5]))[0]),float(2*np.sum(wrc*nprof(rc))))
     R=[case('design parabola',lambda t:1.,par,.2e-3),
        case('discharge profile',lambda t:1.,nprof,.5e-3),
        case('discharge profile, ends 1 mm',lambda t:1.,nprof,1e-3),
