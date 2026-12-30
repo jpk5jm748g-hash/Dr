@@ -1,0 +1,13 @@
+pool: cases 4000 different from enumeration 0
+errors in gains: violations 0
+limits that remember: piles 100334 greedy worse 0
+tenders with memory: joint plans 291200 better than truth 0 | without the fixed fine, one plan in five tried: 0
+audits m 9 normal loses 0.1013 bound 0.1
+audits m 9 exponential loses 0.1017 bound 0.1
+audits m 9 two values loses 0.001 bound 0.1
+audits m 99 normal loses 0.0096 bound 0.01
+audits m 99 exponential loses 0.0099 bound 0.01
+audits m 99 two values loses 0.0 bound 0.01
+repetitions: cases 19039 different 0 peak wrong 0
+numbers: 75000 dollars = 100.155 million won; thousand = 0.100155 trillion; share 0.002542005076142132
+transplant 3137 ten thousand won; care [0.153, 0.107, 0.082] clinics 0.07892 0.1875
