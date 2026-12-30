@@ -1,0 +1,23 @@
+name: independent-proofs
+on:
+  push:
+    branches: [econ-verify-20261224]
+    paths: ['.github/workflows/nwo-proofs.yml']
+permissions: {contents: write}
+jobs:
+  proofs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip -q install numpy==2.2.6
+      - shell: bash
+        run: |
+          mkdir -p world/results; cd econ-verify/independent
+          (date -u; g++ --version | head -1; time bash run_all.sh; echo "exit $?") > /tmp/p.txt 2>&1 || echo "FAILED RUN" >> /tmp/p.txt
+          cd $GITHUB_WORKSPACE; git checkout -q -- . ; git clean -fdq; cp /tmp/p.txt world/results/independent_proofs.txt; tail -5 /tmp/p.txt
+          git config user.name world; git config user.email world@users.noreply.github.com
+          git add world/results; git commit -qm "world: independent proofs of ch. 44-50, new run" || true
+          for i in 1 2 3 4 5 6; do git pull --rebase -X theirs && git push && exit 0; sleep $((i*5)); done; exit 1
