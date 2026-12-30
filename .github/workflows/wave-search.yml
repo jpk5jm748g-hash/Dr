@@ -1,15 +1,14 @@
-name: wave-layout-search
+name: wave-layout-refine
 on: {push: {branches: [solver/wave-layout-search-20261231]}}
 permissions: {contents: read}
 jobs:
-  s:
+  r:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    strategy: {fail-fast: false, matrix: {site: [20.2073, 28.8675, 46.188], j: [0,1]}}
+    strategy: {fail-fast: false, matrix: {x: ["28.8675135 0","28.8675135 1","28.8675135 2","46.1880215 0"]}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: |
-          pip install -q numpy scipy numba; cd wave-layout; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
-          for q in 0 1 2 3; do python -W ignore search.py ${{ matrix.site }} $((4*${{ matrix.j }}+q)) 14 > o$q.txt 2>&1 & done; wait; tail -qn 2 o?.txt
+      - run: pip install -q capytaine==2.3.1 scipy numba
+      - run: cd wave-layout && python refine.py ${{ matrix.x }} 12
