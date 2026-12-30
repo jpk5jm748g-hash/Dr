@@ -1,8 +1,9 @@
 Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)
-exit 0
+exit 1
 Decompressing 5826 file(s)
-Unpacked in 91 ms
+Unpacked in 125 ms
 Completed successfully!
+== NWO
 NWO.lean:240:6: warning: `div_le_div_iff` has been deprecated: use `div_le_div_iff₀` instead
 'NWO.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NWO.tender' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -22,3 +23,77 @@ NWO.lean:240:6: warning: `div_le_div_iff` has been deprecated: use `div_le_div_i
 'NWO.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NWO.simpson' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NWO.alike' depends on axioms: [propext, Classical.choice, Quot.sound]
+== NWO2
+NWO2.lean:105:0: warning: automatically included section variable(s) unused in theorem 'NWO.Str.dec':
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+NWO2.lean:250:0: warning: automatically included section variable(s) unused in theorem 'NWO.Own.symm':
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+NWO2.lean:373:6: error: ring failed, ring expressions not equal
+l : List Bool
+ih :
+  ∀ (r b : ℕ),
+    bowl r b l * (↑r.factorial * ↑b.factorial * ↑(r + b + 1 + (List.count true l + List.count false l)).factorial) =
+      ↑(r + List.count true l).factorial * ↑(b + List.count false l).factorial * ↑(r + b + 1).factorial
+r b : ℕ
+h :
+  bowl (r + 1) b l *
+      ((↑r + 1) * ↑r.factorial * ↑b.factorial * ↑(r + 1 + b + 1 + (List.count true l + List.count false l)).factorial) =
+    ↑(r + 1 + List.count true l).factorial * ↑(b + List.count false l).factorial *
+      ((↑r + ↑b + 2) * ↑(r + b + 1).factorial)
+e1 : List.count true (true :: l) = List.count true l + 1
+e2 : List.count false (true :: l) = List.count false l
+e3 : r + b + 1 + (List.count true l + 1 + List.count false l) = r + 1 + b + 1 + (List.count true l + List.count false l)
+e4 : r + (List.count true l + 1) = r + 1 + List.count true l
+e5 : r + 1 + b + 1 = r + b + 1 + 1
+f1 : ↑(r + 1).factorial = (↑r + 1) * ↑r.factorial
+f2 : ↑(r + 1 + b + 1).factorial = (↑r + ↑b + 2) * ↑(r + b + 1).factorial
+hp : ↑r + ↑b + 2 ≠ 0
+⊢ ↑r * bowl (r + 1) b l * ↑r.factorial * ↑b.factorial * ↑(r + 1 + b + 1 + l.length).factorial -
+        ↑r * bowl (r + 1) b l * ↑r.factorial * ↑b.factorial *
+          ↑(r + 1 + b + 1 + List.count true l + List.count false l).factorial +
+      (bowl (r + 1) b l * ↑r.factorial * ↑b.factorial * ↑(r + 1 + b + 1 + l.length).factorial -
+        bowl (r + 1) b l * ↑r.factorial * ↑b.factorial *
+          ↑(r + 1 + b + 1 + List.count true l + List.count false l).factorial) =
+    0
+NWO2.lean:391:6: error: ring failed, ring expressions not equal
+l : List Bool
+ih :
+  ∀ (r b : ℕ),
+    bowl r b l * (↑r.factorial * ↑b.factorial * ↑(r + b + 1 + (List.count true l + List.count false l)).factorial) =
+      ↑(r + List.count true l).factorial * ↑(b + List.count false l).factorial * ↑(r + b + 1).factorial
+r b : ℕ
+h :
+  bowl r (b + 1) l *
+      (↑r.factorial * ((↑b + 1) * ↑b.factorial) *
+        ↑(r + (b + 1) + 1 + (List.count true l + List.count false l)).factorial) =
+    ↑(r + List.count true l).factorial * ↑(b + 1 + List.count false l).factorial *
+      ((↑r + ↑b + 2) * ↑(r + b + 1).factorial)
+e1 : List.count true (false :: l) = List.count true l
+e2 : List.count false (false :: l) = List.count false l + 1
+e3 :
+  r + b + 1 + (List.count true l + (List.count false l + 1)) =
+    r + (b + 1) + 1 + (List.count true l + List.count false l)
+e4 : b + (List.count false l + 1) = b + 1 + List.count false l
+e5 : r + (b + 1) + 1 = r + b + 1 + 1
+f1 : ↑(b + 1).factorial = (↑b + 1) * ↑b.factorial
+f2 : ↑(r + (b + 1) + 1).factorial = (↑r + ↑b + 2) * ↑(r + b + 1).factorial
+hp : ↑r + ↑b + 2 ≠ 0
+⊢ ↑b * bowl r (b + 1) l * ↑r.factorial * ↑b.factorial * ↑(r + b + 1 + 1 + l.length).factorial -
+        ↑b * bowl r (b + 1) l * ↑r.factorial * ↑b.factorial *
+          ↑(r + b + 1 + 1 + List.count true l + List.count false l).factorial +
+      (bowl r (b + 1) l * ↑r.factorial * ↑b.factorial * ↑(r + b + 1 + 1 + l.length).factorial -
+        bowl r (b + 1) l * ↑r.factorial * ↑b.factorial *
+          ↑(r + b + 1 + 1 + List.count true l + List.count false l).factorial) =
+    0
+'NWO.arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.sen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.bowl_formula' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'NWO.repetition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.worst_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.pairs_not_enough' does not depend on any axioms
