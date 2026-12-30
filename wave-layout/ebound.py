@@ -35,7 +35,9 @@ def pos(B):
         s3=lambda Z:Z[:,ix][:,:,ix]
         mj=[s3(Mh@P0),s3(M1@P0+Mh@P1),s3(M2@P0+2*M1@P1+Mh@P2),Mh.sum(2)[:,ix],M1.sum(2)[:,ix],M2.sum(2)[:,ix]]
         out.append((Hc,dH,ec,np.stack(de,1),*mj,ok))
-    return [np.stack([o[q] for o in out],1) for q in range(11)],r
+    Q=[np.stack([o[q] for o in out],1) for q in range(11)];e0,de0=Q[2],Q[3];E0=np.einsum('npib,npjb->npij',e0,e0.conj())/NH;E1=np.einsum('npcib,npjb->npcij',de0,e0.conj())/NH
+    z=2.8e5-1j*W*2.45e5;t=KZ[:,2]+KZ[:,3]*z*KZ[:,0]/(1+z*KZ[:,1]);a=abs(np.linalg.solve(np.eye(3)-Q[0]*t[None,:,None,None],e0)).reshape(n,NP,-1);ix_=np.argsort(-a,2)[:,:,:6]
+    return Q+[E0,E1,ix_%NH,ix_//NH],r
 @nb.njit(cache=True)
 def inv3(A):
     a,b,c,d,e,f,g,h,i=A[0,0],A[0,1],A[0,2],A[1,0],A[1,1],A[1,2],A[2,0],A[2,1],A[2,2]
@@ -43,9 +45,9 @@ def inv3(A):
     B[0,0]=x/q;B[0,1]=(c*h-b*i)/q;B[0,2]=(b*f-c*e)/q;B[1,0]=y/q;B[1,1]=(a*i-c*g)/q;B[1,2]=(c*d-a*f)/q;B[2,0]=z/q;B[2,1]=(b*g-a*h)/q;B[2,2]=(a*e-b*d)/q
     return B
 @nb.njit(cache=True,fastmath=False)
-def bound(H,dH,e0,de0,H0h,H1h,H2h,e0h,e1h,e2h,ok,r,Dc,Ic,hD,hI,KZ,AL,BE,W,WT,A2,CAP,PARK,REST):
+def bound(H,dH,e0,de0,H0h,H1h,H2h,e0h,e1h,e2h,ok,E0,E1,HB,HJ,r,Dc,Ic,hD,hI,KZ,AL,BE,W,WT,A2,CAP,PARK,REST):
     """returns value at the centre and an upper bound over the box"""
-    NP=H.shape[0];NH=e0.shape[2];lin=0.;val=0.;rem=0.;gr=np.zeros(5);Dm=Dc-hD;Dp=Dc+hD
+    NP=H.shape[0];lin=0.;val=0.;rem=0.;gr=np.zeros(5);Dm=Dc-hD;Dp=Dc+hD
     for p in range(NP):
         if not ok[p] or Dm<=0: return 0.,np.inf
         w=W[p];z=Dc-1j*w*Ic;dz=np.sqrt(hD*hD+w*w*hI*hI);g,y,ta,tb=KZ[p]
@@ -56,23 +58,25 @@ def bound(H,dH,e0,de0,H0h,H1h,H2h,e0h,e1h,e2h,ok,r,Dc,Ic,hD,hI,KZ,AL,BE,W,WT,A2,
         if Gh.min()<0: return 0.,np.inf
         f0=Gh@e0h[p];f1=Gh@(H1h[p]@f0*th+e1h[p]);f2=Gh@(H2h[p]@f0*th+2*(H1h[p]@f1)*th+e2h[p]);qh=Gh@(H0h[p]@f0);q1=Gh@(H1h[p]@qh*th+H1h[p]@f0+H0h[p]@f1)
         vzh=kzh*f0+kh*tzh*qh;nz=np.sqrt((vzh*vzh).sum());R=kh*.5*f2+dz*(kzh*f1+kh*tzh*q1)+dz*dz/Dm*nz;a1=kh*f1+dz*vzh
-        GH=G@H[p];S=0.;dg=np.zeros(4);Sav=0.;mx=0.;GdH=np.empty((3,3,3),np.complex128)
+        GH=G@H[p];S=0.;dg=np.zeros(4);Sav=0.;mx=0.;GdH=np.empty((3,3,3),np.complex128);k2=abs(kap)**2
         for c in range(3): GdH[c]=G@dH[p,c]*tau
-        sumab=np.zeros(3)
-        for b in range(NH):
-            e1=G[0,0]*e0[p,0,b]+G[0,1]*e0[p,1,b]+G[0,2]*e0[p,2,b];e2=G[1,0]*e0[p,0,b]+G[1,1]*e0[p,1,b]+G[1,2]*e0[p,2,b];e3=G[2,0]*e0[p,0,b]+G[2,1]*e0[p,1,b]+G[2,2]*e0[p,2,b]
-            for j in range(3):
-                ej=e1 if j==0 else(e2 if j==1 else e3);v=kap*ej;av=abs(v);a=av*av;S+=a;sumab[j]+=av;tot=0.
-                for c in range(3):
-                    dv=kap*(GdH[c,j,0]*e1+GdH[c,j,1]*e2+GdH[c,j,2]*e3+G[j,0]*de0[p,c,0,b]+G[j,1]*de0[p,c,1,b]+G[j,2]*de0[p,c,2,b])
-                    x=2*(v.real*dv.real+v.imag*dv.imag);dg[c]+=x;tot+=abs(x)*r[c]
-                vz=kz*ej+kap*tz*(GH[j,0]*e1+GH[j,1]*e2+GH[j,2]*e3)
-                xr=2*(v.real*vz.real+v.imag*vz.imag);xi=2*(v.real*vz.imag-v.imag*vz.real)
-                # dv/dI = -i w vz -> 2 Re(v* (-i w) vz) = 2 w Im(v* vz)
-                dg[3]+=xr;Sav+=w*xi;tot+=abs(xr)*hD+abs(w*xi)*hI
-                lo=a-tot-2*av*R[j]
-                if lo>mx: mx=lo
-        S/=NH;dg/=NH;dI=Sav/NH;sumab/=NH
+        sumab=np.zeros(3);GE=G@E0[p];GEG=GE@np.conj(G.T) # mean over the headings of e e*
+        mz=np.zeros(3);c1=np.conj(kap)*kz
+        for j in range(3): sumab[j]=np.sqrt(k2*max(GEG[j,j].real,0.));S+=k2*GEG[j,j].real
+        for c in range(3):
+            DE=GdH[c]@GEG+G@E1[p,c]@np.conj(G.T) # mean of de e*
+            for j in range(3): dg[c]+=2*k2*DE[j,j].real
+        ZE=GH@GEG
+        for j in range(3): q0=c1*GEG[j,j]+k2*tz*ZE[j,j];dg[3]+=2*q0.real;Sav+=2*w*q0.imag
+        for n in range(HB.shape[1]): # the peak: any set of headings gives a valid lower bound
+            b=HB[p,n];j=HJ[p,n];e1=G[0,0]*e0[p,0,b]+G[0,1]*e0[p,1,b]+G[0,2]*e0[p,2,b];e2=G[1,0]*e0[p,0,b]+G[1,1]*e0[p,1,b]+G[1,2]*e0[p,2,b];e3=G[2,0]*e0[p,0,b]+G[2,1]*e0[p,1,b]+G[2,2]*e0[p,2,b]
+            ej=e1 if j==0 else(e2 if j==1 else e3);v=kap*ej;av=abs(v);tot=0.
+            for c in range(3):
+                dv=kap*(GdH[c,j,0]*e1+GdH[c,j,1]*e2+GdH[c,j,2]*e3+G[j,0]*de0[p,c,0,b]+G[j,1]*de0[p,c,1,b]+G[j,2]*de0[p,c,2,b]);tot+=abs(2*(v.real*dv.real+v.imag*dv.imag))*r[c]
+            vz=kz*ej+kap*tz*(GH[j,0]*e1+GH[j,1]*e2+GH[j,2]*e3);xr=2*(v.real*vz.real+v.imag*vz.imag);xi=2*(v.real*vz.imag-v.imag*vz.real)
+            tot+=abs(xr)*hD+abs(w*xi)*hI;lo=av*av-tot-2*av*R[j]
+            if lo>mx: mx=lo
+        dI=Sav
         az=abs(z);qv=max(.88*Dm/250000,1/min(2.25,1.44*w*w),max(0.,az-dz)**2/1.44e12)
         t=max(0.,abs(AL[p,0]+BE[p,0]*z)-abs(BE[p,0])*dz)**2/w**2/1.44;qv=max(qv,t);t=max(0.,abs(AL[p,1]+BE[p,1]*z)-abs(BE[p,1])*dz)**2/w**2/.030625;qv=max(qv,t)
         rat=mx*qv
@@ -91,11 +95,11 @@ def bound(H,dH,e0,de0,H0h,H1h,H2h,e0h,e1h,e2h,ok,r,Dc,Ic,hD,hI,KZ,AL,BE,W,WT,A2,
     ub=lin+REST+abs(gr[0])*r[0]+abs(gr[1])*r[1]+abs(gr[2])*r[2]+abs(gr[3])*hD+abs(gr[4])*hI+rem
     return (lin+REST)*.00876,ub*.00876+1e-7
 @nb.njit(cache=True)
-def controls(st,n0,A0,A1,A2_,A3,A4,A5,A6,A7,A8,A9,A10,r,target,hmin,KZ,AL,BE,W,WT,A2,CAP,PARK,REST):
+def controls(st,n0,A0,A1,A2_,A3,A4,A5,A6,A7,A8,A9,A10,A11,A12,A13,A14,r,target,hmin,KZ,AL,BE,W,WT,A2,CAP,PARK,REST):
     """clear controller boxes st (m,4)=(D,I,hD,hI); returns the boxes that stay open and counts"""
     S=np.empty((200000,4));n=n0;S[:n0]=st[:n0];O=np.empty((60000,4));no=0;ev=0;worst=0.
     while n>0:
-        n-=1;D,I,hD,hI=S[n];v,u=bound(A0,A1,A2_,A3,A4,A5,A6,A7,A8,A9,A10,r,D,I,hD,hI,KZ,AL,BE,W,WT,A2,CAP,PARK,REST);ev+=1
+        n-=1;D,I,hD,hI=S[n];v,u=bound(A0,A1,A2_,A3,A4,A5,A6,A7,A8,A9,A10,A11,A12,A13,A14,r,D,I,hD,hI,KZ,AL,BE,W,WT,A2,CAP,PARK,REST);ev+=1
         if u<=target:
             if u>worst: worst=u
             continue
@@ -145,7 +149,7 @@ if __name__=='__main__' and sys.argv[1]=='run':
     while st and time.time()-t0<TM:
         b=st[-16:];del st[-16:];BB=np.array([x[0] for x in b]);Q,r=pos(BB)
         for n,(bx,cs) in enumerate(b):
-            np_+=1;sz=max(r[n,0],r[n,1],r[n,2]*bx[1].mean());h=max(150.,7000*sz)
+            np_+=1;sz=max(r[n,0],r[n,1],r[n,2]*bx[1].mean());h=max(150.,20000*sz)
             if not np.isfinite(Q[4][n]).all(): O,ok=cs,True
             else:
                 O,ev,wo,ok=controls(cs.copy(),len(cs),*[np.ascontiguousarray(q[n]) for q in Q],r[n],TG,h,*CON);nc+=ev;worst=max(worst,wo)
