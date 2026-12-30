@@ -9,7 +9,7 @@ import certm as cm, cell
 from ball import *
 try: from numba import njit,prange
 except ImportError: njit=None; prange=range
-K0=cell.K0; NG=22; G4=1/(4*math.pi)
+K0=cell.K0; NG=16; PIECE=1.5; G4=1/(4*math.pi)
 gx,gw=gauss(NG); GX,GW=np.array(gx.m),np.array(gw.m)
 def _ring(r,z,rs,zs,P,M,k,s,out,rad):
     """field amplitudes (E_r,E_phi,E_z,H_r,H_phi,H_z) at phi=0 of the rings; radius = rounding + trapezoidal error"""
@@ -39,14 +39,15 @@ if njit: _ring=njit(parallel=True)(_ring)
 elif os.environ.get('FAKE'): _ring=lambda r,z,rs,zs,P,M,k,s,out,rad:None
 class Rings:
     def __init__(s,c):
-        """same moments as Cert.sources, written as ring amplitudes"""
-        f=1j/c.k; x,g=np.polynomial.legendre.leggauss(6); ed=np.linspace(0,c.Rs,27); r=((ed[:-1,None]+(ed[1:]-ed[:-1])[:,None]*(x+1)/2)).ravel()*K0; wr=np.repeat((ed[1:]-ed[:-1])/2,6)*np.tile(g,26)*K0
-        ez=np.linspace(0,c.Zs,8); z=((ez[:-1,None]+(ez[1:]-ez[:-1])[:,None]*(x+1)/2)).ravel()*K0; wz=np.repeat((ez[1:]-ez[:-1])/2,6)*np.tile(g,7)*K0; R0=c.Rs*K0; A=[]
-        def put(rr,zz,F,nr,nz,w):
-            nx=lambda a:(-nz*a[1],nz*a[0]-nr*a[2],nr*a[1]); P=np.array(nx(F[3:]))*f*w; M=-np.array(nx(F[:3]))*f*w; A.append((rr,zz,P.T,M.T))
-        for sg in (1,-1):
-            zc=np.array([sg*c.Zs*K0]); put(r,zc[0]+0*r,(c.field0(r,zc)-c.inc(r,zc))[:,:,0],0,sg,wr*r); put(R0+0*z,sg*z,(c.field0(np.array([R0]),sg*z)-c.inc(np.array([R0]),sg*z))[:,0,:],1,0,wz*R0)
-        s.r,s.z=np.concatenate([a[0] for a in A]),np.concatenate([a[1] for a in A]); s.P,s.M=np.concatenate([a[2] for a in A]).astype(complex),np.concatenate([a[3] for a in A]).astype(complex); s.k=c.k; s.s=c.s; s.n=np.abs(s.P).sum(1)+np.abs(s.M).sum(1)
+        """ring amplitudes read off from the point dipoles of Cert.sources (fixed binary numbers from here on)"""
+        n=c.nphi; m=len(c.S)//n; q=n//8; ph=2*np.pi*(q+.5)/n; co,si=math.cos(ph),math.sin(ph); w=2*np.pi/n; cuts=[]; idx=[]; o=0
+        # blocks: cap, side for z>0, then z<0; inside a block the azimuth runs first
+        N=[6*26,6*7]*2
+        for k in N: idx+=list(range(o+q*k,o+(q+1)*k)); o+=k*n
+        assert o==len(c.S); S,Q,M=c.S[idx],c.Q[idx],c.M[idx]; s.r,s.z=np.hypot(S[:,0],S[:,1]),S[:,2].copy(); assert np.allclose(np.arctan2(S[:,1],S[:,0]),ph)
+        cy=lambda V:(V[:,0]*co+V[:,1]*si,-V[:,0]*si+V[:,1]*co,V[:,2]); P,Mm=cy(Q),cy(M)
+        s.P=np.stack([P[0]/(2j*si),P[1]/(2*co),P[2]/(2j*si)],1)/w; s.M=np.stack([Mm[0]/(2*co),Mm[1]/(2j*si),Mm[2]/(2*co)],1)/w
+        s.P=np.ascontiguousarray(s.P); s.M=np.ascontiguousarray(s.M); s.k=c.k; s.s=c.s; s.n=np.abs(s.P).sum(1)+np.abs(s.M).sum(1)
     def at(s,r,z):
         r,z=ball(r),ball(z); o=np.zeros((len(r.m),6),complex); e=np.zeros(len(r.m)); _ring(r.m,z.m,s.r,s.z,s.P,s.M,s.k,s.s,o,e)
         # a shift of the point by its radius: derivative bounded by the kernel with one more power
@@ -60,7 +61,10 @@ class Rings:
 ARC=np.linspace(0,math.pi,97); AM=(ARC[1:]+ARC[:-1])/2; DA=(ARC[1]-ARC[0])/2
 def ellipse(xc,h,rho):
     a,b=(rho+1/rho)/2,(rho-1/rho)/2; m=a*h*DA+1e-12; X=xc+h*a*np.cos(AM); return X-m,X+m,h*b*np.minimum(1,np.sin(AM)+DA)
-RHO=(1.15,1.25,1.4,1.6,1.8,2.1,2.5,3.,4.,6.,9.)
+def par(x0,h,E,bb):   # smallest E' with the sub-ellipse inside the parent ellipse of parameter E'
+    if x0==0 and h==1: return E
+    z=x0+h*(E*np.cos(ARC)+1j*bb*np.sin(ARC)); return max(1.,float(np.max(np.abs(z-1)+np.abs(z+1)))/2+h*E*DA*2)
+RHO=(1.15,1.25,1.4,1.6,1.8,2.1,2.5,3.,3.6,4.3,5.2,6.5,9.,14.,25.)
 def rem(M,rho,N=NG): return 64/15*M*rho**(2-2*N)/(1-rho**-2)*1.000001
 class Eval:
     def __init__(e,c):
@@ -110,24 +114,35 @@ class Eval:
         if zm>5 and zm<10.13 and rm<48: const=cell.EPS_W-1
         if zm<5 and 30<rm<62: const=(6.+.3j if (c.metal and 32.69<rm<35.31 and zm>3.27) else cell.EPS_R)-1
         return const,pl
-    def cells(e,i,eta=False):
-        a,b=e.c.re[i],e.c.re[i+1]; cut=[a]+[x for x in e.kx if a+1e-7<x<b-1e-7]+[b] if (e.c.plasma and b<=30.0001) else [a,b]; return [(u,v,a,b) for u,v in zip(cut[:-1],cut[1:])]
+    def cells(e,i):
+        """sub-intervals in r: spline knots of the density; pieces of at most 2.6 mm (they matter where the outer field enters)"""
+        a,b=e.c.re[i],e.c.re[i+1]; cut=[a]+[x for x in e.kx if a+1e-7<x<b-1e-7]+[b] if (e.c.plasma and b<=30.0001) else [a,b]; return [(u,v,a,b,False) for u,v in zip(cut[:-1],cut[1:])]
+    def pieces(e,a,b): n=max(1,int(math.ceil((b-a)/PIECE-1e-6))); return [(a+(b-a)*t/n,a+(b-a)*(t+1)/n) for t in range(n)]
     def theta(e,r,z,i,j):
         c=e.c; one=lambda x:B(np.ones(len(x.m)))
         def st(x,lo,hi,on): 
             if not on: return one(x),B(np.zeros(len(x.m)))
             t=(x-inp(lo)*K0)/(inp(hi-lo)*K0); return 1-t*t*(3-2*t),-6*t*(1-t)/(inp(hi-lo)*K0)
         A,dA=st(r,c.R1,c.R2,c.re[i+1]>c.R1+1e-9); Bz,dB=st(z,c.Z1,c.Z2,c.ze[j+1]>c.Z1+1e-9); A,dA=A.resh(-1,1),dA.resh(-1,1); Bz,dB=Bz.resh(1,-1),dB.resh(1,-1); return A*Bz,dA*Bz,A*dB
-    def run(e,etaf=None):
-        c=e.c; k,ik=e.k,e.ik; g6=[1,1,-1,-1,-1,1]; Q2=0.; R2=0.; mn=1e9; cor=B(np.array(0j)); co_r=0.; sf=0.; r1=0.; r1r=0.; t0=time.time(); npt=0; ak=abs(c.k)*(1+1e-12); worst=[]
+    def run(e,eta=None):
+        c=e.c; k,ik=e.k,e.ik; g6=[1,1,-1,-1,-1,1]; Q2=0.; R2=0.; mn=1e9; cor=B(np.array(0j)); co_r=0.; sf=0.; r1=0.; r1r=0.; etam=0.; t0=time.time(); npt=0; ak=abs(c.k)*(1+1e-12); worst=[]
         for i in range(c.nr):
-            for (u,v,a,b) in e.cells(i):
-                r=(inp((v-u)/2)*(gx+1)+u)*inp(K0) if True else None; hr=B(np.array((b-a)/2))*K0; xr=(r/inp(K0)-a)/B(np.array((b-a)/2))-1 if (u,v)!=(a,b) else gx; Sr=e.tabs(xr); hs=(v-u)/(b-a)
-                for j in range(c.nz):
-                    if c.pec(i,j): continue
-                    z0,z1=c.ze[j],c.ze[j+1]; z=(inp((z1-z0)/2)*(gx+1)+z0)*inp(K0); hz=B(np.array((z1-z0)/2))*K0; Sz=e.tabs(gx) if j not in e.__dict__.setdefault('sz',{}) else e.sz[j]; e.sz[j]=Sz
+            a,b=c.re[i],c.re[i+1]; kn=[x for x in e.kx if a+1e-7<x<b-1e-7] if (c.plasma and b<=30.0001) else []; kn=[a]+kn+[b]
+            jobs=[]
+            for j in range(c.nz):
+                if c.pec(i,j): continue
+                shell=c.re[i+1]>c.R1+1e-9 or c.ze[j+1]>c.Z1+1e-9
+                if shell: jobs+=[(j,u,v,s0,s1) for u,v in e.pieces(a,b) for s0,s1 in e.pieces(c.ze[j],c.ze[j+1])]
+                else: jobs+=[(j,u,v,c.ze[j],c.ze[j+1]) for u,v in zip(kn[:-1] if c.ze[j]<5 else [a],kn[1:] if c.ze[j]<5 else [b])]
+            memo={}
+            for j,u,v,z0,z1 in jobs:
+                    Z0,Z1=c.ze[j],c.ze[j+1]; hr=inp((b-a)/2)*K0; hz=inp((Z1-Z0)/2)*K0; hs=(v-u)/(b-a); ht=(z1-z0)/(Z1-Z0)
+                    if (u,v) not in memo: r=(inp((v-u)/2)*(gx+1)+inp(u))*K0; memo[u,v]=(r,e.tabs(gx if (u,v)==(a,b) else (r/inp(K0)-inp(a))/inp((b-a)/2)-1))
+                    r,Sr=memo[u,v]; sz=e.__dict__.setdefault('sz',{})
+                    if (z0,z1,j) not in sz: z=(inp((z1-z0)/2)*(gx+1)+inp(z0))*K0; sz[z0,z1,j]=(z,e.tabs(gx if (z0,z1)==(Z0,Z1) else (z/inp(K0)-inp(Z0))/inp((Z1-Z0)/2)-1))
+                    z,Sz=sz[z0,z1,j]
                     f=e.fields(i,j,Sr,Sz,r,hr,hz); const,pl=e.chi(i,j,u,v,r,z); shell=c.re[i+1]>c.R1+1e-9 or c.ze[j+1]>c.Z1+1e-9
-                    W=(gw.resh(-1,1)*r.resh(-1,1))*gw.resh(1,-1)*(B(np.array((v-u)/2))*K0*hz)*inp(math.pi); eps=1+const
+                    W=(gw.resh(-1,1)*r.resh(-1,1))*gw.resh(1,-1)*(inp((v-u)/2)*K0*(inp((z1-z0)/2)*K0))*inp(math.pi); eps=1+const
                     X=eps if pl is None else pl[0].resh(-1,1)*pl[1].resh(1,-1)+eps
                     mn=min(mn,float(np.min(((k*X).m.imag if isinstance(X,B) else (c.k*X).imag)))/c.s)
                     if shell:
@@ -152,27 +167,28 @@ class Eval:
                             E=(rho+1/rho)/2; bb=(rho-1/rho)/2
                             if ax==0:
                                 rmx=rc+hu*E; rmn=rc-hu*E
-                                if a==0 and u==a: rmn=hu*(E-1)     # w/r is a polynomial here: maximum principle on the ellipse
+                                if a==0 and u==a: rmn=max(hu*(E-1),1e-9)     # w/r is a polynomial here: maximum principle on the ellipse
                                 if rmn<=1e-3: continue
-                                x0=((u+v)-(a+b))/(b-a); Ee=1+hs*(E-1)+0. if x0==0 else max(np.max((np.abs(x0+hs*(E*np.cos(ARC)+1j*bb*np.sin(ARC))-1)+np.abs(x0+hs*(E*np.cos(ARC)+1j*bb*np.sin(ARC))+1))/2)+hs*E*DA*2,1.) 
-                                if (u,v)==(a,b): Ee=E
+                                Ee=par(((u+v)-(a+b))/(b-a),hs,E,bb)
                                 s12=e.sups(i,j,Ee,1.,rmx,rmn,float(hr.m),float(hz.m),a==0); Y=(hu*bb,0.)
-                            else: rmx=v*K0; rmn=max(u*K0,1e-9) if a>0 else None; s12=None; Y=(0.,hzf*bb)
+                            else: Ez_=par(((z0+z1)-(Z0+Z1))/(Z1-Z0),ht,E,bb); rmx=v*K0; rmn=max(u*K0,1e-9) if a>0 else None; s12=None; Y=(0.,hzf*bb)
                             if ax==1:
                                 if a==0:   # |w/r| on the first element: |w/r| <= sup |d(w)/dr| type bound through an ellipse in r
-                                    s12=e.sups(i,j,1.25 if (u,v)==(a,b) else 1.25,E,rmx+.25*(b-a)/2*K0,.25*(b-a)/2*K0,float(hr.m),float(hz.m),True)
-                                else: s12=e.sups(i,j,1.,E,rmx,rmn,float(hr.m),float(hz.m),False)
+                                    s12=e.sups(i,j,2.,Ez_,(b+.5*(b-a))*K0,.5*(b-a)*K0,float(hr.m),float(hz.m),True)
+                                else: s12=e.sups(i,j,1.,Ez_,rmx,rmn,float(hr.m),float(hz.m),False)
                             Xs=abs(eps)
                             if pl is not None:
-                                c3,c2,c1,c0=np.abs(e.kc[:,pl[2]]); t=((v-u)*(1+E))/1.; Xs+=(((c3*t+c2)*t+c1)*t+c0)*(math.pi/2)*(math.cosh(math.pi/10*hzf/K0*bb) if ax else 1.)*1.0001
+                                c3,c2,c1,c0=np.abs(e.kc[:,pl[2]]); t=(v-e.kx[pl[2]])+(v-u)*E; Xs+=(((c3*t+c2)*t+c1)*t+c0)*(math.pi/2)*(math.cosh(math.pi/10*hzf/K0*bb) if ax else 1.)*1.0001
                             sq=[s12[6+a_]/1.+s12[3+a_] for a_ in range(3)]; sg_=[s12[9+a_]+Xs*s12[a_] for a_ in range(3)]; sV=sum(s12[:6])
                             if shell:
                                 A,b0=(ellipse(rc,hu,rho),(zc-hzf,zc+hzf)) if ax==0 else (ellipse(zc,hzf,rho),(rc-hu,rc+hu)); n=np.ones(len(AM))
                                 so=max(e.rg.sup(A[0],A[1],sgz*b0[0]*n if sgz>0 else -b0[1]*n,sgz*b0[1]*n if sgz>0 else -b0[0]*n,A[2]) if ax==0 else e.rg.sup(b0[0]*n,b0[1]*n,A[0] if sgz>0 else -A[1],A[1] if sgz>0 else -A[0],A[2]) for sgz in (1,-1))+e.beam_sup(*Y)
                                 tt=(1+max(0,(E-1)))*1.; wd=(c.R2-c.R1)*K0 if c.re[i+1]>c.R1 else 1e9; wz=(c.Z2-c.Z1)*K0 if c.ze[j+1]>c.Z1 else 1e9; ex=max(hu*E*2/wd,hzf*E*2/wz)+1.; ths=(1+ex*ex*(3+2*ex)); dth=6*ex*(1+ex)*ths*(1/wd+1/wz); D=sV+so
                                 sq=[ths*x+2*dth*D for x in sq]; sg_=[ths*x+2*dth*D for x in sg_]; sV=ths*sV+(1+ths)*so
-                            if etaf is not None: pass
                             J=2*math.pi*hu*hzf*rmx*4*2; M=J*(sum(x*x for x in sq)+sum(x*x for x in sg_)); Mc=J*(sum(sq)+sum(sg_))*sV
+                            if eta is not None:
+                                ye=np.abs(eta[0][eta[1][i,j]]).reshape(c.p+1,c.p+1); fr_,dr_,_=shapes_sup(c.p,Ee if ax==0 else 1.); fz_,dz_,_=shapes_sup(c.p,1. if ax==0 else Ez_); hS=fr_@ye@fz_; gS=dr_@ye@fz_/float(hr.m)+fr_@ye@dz_/float(hz.m)
+                                be[ax]=min(be[ax],2*rem(J*(sum((hS*x+2*gS*sV)**2 for x in sq)+sum((hS*x+2*gS*sV)**2 for x in sg_)),rho))
                             best[ax]=min(best[ax],2*rem(M,rho)); bc[ax]=min(bc[ax],2*rem(Mc,rho))
                     R2+=sum(best); co_r+=sum(bc); worst.append((sum(best),float(u),float(z0)))
                     # metal faces: |H_t|^2
@@ -185,8 +201,12 @@ class Eval:
                                 else: ff=e.fields(i,j,Sr,e.tabs(pt),r,hr,hz); w=gw.resh(-1,1)*(hr*hs)*r.resh(-1,1); t1,t2=4,3
                                 for s_ in (1,-1): F=[ff[1][t]+s_*ff[-1][t] for t in (t1,t2)]; sf+=usum(4*math.pi*w.up()*upsq(F))   # polynomials of degree < 2 NG up to 1/r; remainder negligible, see below
                                 sf+=1e-12*sf
-                    if etaf is not None:
-                        x1,x2=etaf(e,i,j,u,v,z0,z1,Sr,Sz,hr,hz,r,z,Vs,Rs,W,shell); r1+=x1; r1r+=x2
+                    if eta is not None and np.any(eta[0][eta[1][i,j]]!=0):
+                        ye=B(eta[0][eta[1][i,j]].reshape(c.p+1,c.p+1)); m1,m2=matmul(Sr[0].T(),ye),matmul(Sr[1].T(),ye); h_=matmul(m1,Sz[0]); h_r=matmul(m2,Sz[0])/hr; h_z=matmul(m1,Sz[1])/hz
+                        for sd in (0,1):
+                            hz_=h_z if sd==0 else -h_z; V=Vs[sd]; q,g=Rs[sd]; cr=lambda D:[-hz_*D[1],hz_*D[0]-h_r*D[2],h_r*D[1]]; x,y=cr(V[:3]),cr(V[3:])
+                            r1+=usum(4*W.up()*upsq([h_*q[t]+x[t]/ik for t in range(3)]+[h_*g[t]-y[t]/ik for t in range(3)]))
+                        r1r+=sum(be)
         worst.sort(reverse=True); print('   points',npt,'remainders',worst[:3],'%.0fs'%(time.time()-t0),flush=True)
         # normalization w: overlap of the beam with its mirror image in the disk r<100 mm of the plane z=0
         g2,w2=gauss(160); L=100*K0/2; r=(g2+1)*L; I=[x[:,0] for x in e.beam(r,B(np.zeros(1)))]; Et=[I[0],I[1],-I[2]]; Ht=[-I[3],-I[4],I[5]]; cz=lambda p,h:(-4*(p[0]*h[1]))-(4*(p[1]*h[0])); w=(w2*L*r*(cz(I[:3],Ht)-cz(Et,I[3:]))).sum()*inp(math.pi)
@@ -199,16 +219,13 @@ class Eval:
         T0=1-ik*inp(math.pi)*fl/w; cor=B(cor.m,cor.r+co_r); T=T0-ik*cor/w; aW=float(w.lo()); D2=Q2+R2; base=ak*ak/(c.s*aW)*(1+1e-12)
         o=dict(T=[float(T.m.real),float(T.m.imag)],T_radius=float(T.r),T_uncorrected=[float(T0.m.real),float(T0.m.imag)],defect2=Q2,remainder2=R2,W=[float(abs(w.m)),float(w.r)],bound=base*D2+float(T.r),metalH2=sf,passivity_min=mn,points=npt,sec=time.time()-t0)
         if c.metal: o['bound_with_metal_3e-3']=o['bound']+ak/aW*3.4143*3e-3*sf*(1+1e-9)
-        if etaf is not None: o.update(r1_2=r1,r1_rem=r1r)
+        if eta is not None: o.update(r1_2=r1,r1_rem=r1r)
         return o,base
 def prepare(kw,iters=2):
     t=time.time(); c=cm.Cert(**kw); C,e=cm.galerkin(c); f=cm.interp(C,e,c); del C
     for it in range(iters):
-        c.field0=f; x=c.ext(f); c.solve(x); r=c.evaluate(x); print('FLOAT',json.dumps({q:r[q] for q in ('T','T_uncorrected','q2','g2','bound','metalH2','W')}),'%.0fs'%(time.time()-t),flush=True)
-        if it<iters-1: f=c.at_copy() if hasattr(c,'at_copy') else c.at
+        x=c.ext(f); c.solve(x); r=c.evaluate(x); print('FLOAT',json.dumps({q:r[q] for q in ('T','T_uncorrected','q2','g2','bound','metalH2','W')}),'%.0fs'%(time.time()-t),flush=True)
+        if it<iters-1: f=c.at
     return c
-def frozen_at(c):      # field used for the last set of ring moments has to be kept, because solve() overwrites the coefficients
-    import copy; d=copy.copy(c); d.sol={s:c.sol[s].copy() for s in c.sol}; return d.at
-cm.Cert.at_copy=frozen_at
 if __name__=='__main__':
     kw=json.loads(sys.argv[1]); it=kw.pop('it',2); c=prepare(kw,it); e=Eval(c); o,_=e.run(); o['kw']=kw; print('INTERVAL',json.dumps(o),flush=True)
