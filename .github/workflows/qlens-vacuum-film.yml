@@ -1,0 +1,15 @@
+name: qlens-vacuum-film
+on:
+  push:
+    branches: [qlens-m9-certificate]
+    paths: ['research/qlens-vacuum-film/**','.github/workflows/qlens-vacuum-film.yml']
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy scipy
+      - run: cd research/qlens-vacuum-film && python -u film.py
