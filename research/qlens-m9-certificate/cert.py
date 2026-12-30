@@ -45,7 +45,7 @@ dip=njit(parallel=True,fastmath=True)(_dip) if njit else _np
 class Cert:
     def __init__(c,s=1e-3,w=15.,p=8,h=5.,lev=3,plasma=True,cellon=True,nphi=200):
         c.s=s;c.k=1+1j*s;c.w=w*K0;c.p=p;c.plasma=plasma;c.cellon=cellon;c.nphi=nphi
-        c.R1,c.R2,c.Z1,c.Z2=66.,79.,14.,27.
+        c.R1,c.R2,c.Z1,c.Z2=68.,80.,16.,28.
         c.re=grade([0,30,48,62,c.R1,c.R2],(30,48,62),h,lev); c.ze=grade([0,5,10.13,c.Z1,c.Z2],(5,10.13),h,lev)
         c.x,c.g=Lg.leggauss(p+4); c.F,c.D,c.P=shp(p,c.x)
         x,g=Lg.leggauss(140); q=.9999*(x+1)/2; g=g*.9999/2; a=np.exp(-q*q*c.w**2/4)*q*g; c.bq=q; c.ba=a/a.sum(); c.bk=np.sqrt(c.k**2-q*q)
@@ -125,20 +125,28 @@ class Cert:
         for s in (1,-1): x=c.sol[s][q]; o[s]=[A@x[:h] for A in E]+[A@x[h:] for A in E]+[A@x[:h] for A in C]+[A@x[h:] for A in C]
         # parity of (Er,Ep,Ez,Hr,Hp,Hz,curl..) under z->-z for even E : + + - - - +
         g=np.array([1,1,-1,-1,-1,1, -1,-1,1, 1,1,-1]); return [[o[1][a]+o[-1][a] for a in range(12)],[g[a]*(o[1][a]-o[-1][a]) for a in range(12)]]
-    def sources(c,field):
-        S=[];Q=[]; ph=2*np.pi*(np.arange(c.nphi)+.25)/c.nphi
-        for i in range(len(c.re)-1):
-            for j in range(len(c.ze)-1):
-                rm,zm,r,z,hr,hz,W=c.geo(i,j); X=c.eps(rm[:,None],zm[None])
-                if not np.abs(X).any(): continue
-                Es=field(i,j)
-                for sd,sgn in ((0,1),(1,-1)):
-                    I=c.inc(r,sgn*z); T=[(X*(I[a]+Es[sd][a].reshape(len(r),len(z)))*W).ravel()*2*np.pi/c.nphi for a in range(3)]
-                    Rr=np.repeat(r,len(z)); Zz=sgn*np.tile(z,len(r)); w=sum(abs(t) for t in T); keep=w>0
-                    for f in ph:
-                        er=2j*T[0]*math.sin(f); ep=2*T[1]*math.cos(f); ez=2j*T[2]*math.sin(f)
-                        S.append(np.stack([Rr*math.cos(f),Rr*math.sin(f),Zz],1)[keep]); Q.append(np.stack([er*math.cos(f)-ep*math.sin(f),er*math.sin(f)+ep*math.cos(f),ez],1)[keep])
+    def sources(c,at):
+        """dipoles on their own mesh: any positions and moments give an exact outgoing solution"""
+        re=grade([0,30,48,62],(30,48,62),2.6,1,.3); ze=grade([0,5,10.13],(5,10.13),2.6,1,.3); x,g=Lg.leggauss(5); S=[];Q=[]; ph=2*np.pi*(np.arange(c.nphi)+.25)/c.nphi
+        rm=(re[:-1,None]+(re[1:]-re[:-1])[:,None]*(x+1)/2).ravel(); wr=((re[1:]-re[:-1])[:,None]/2*g).ravel()*K0; zm=(ze[:-1,None]+(ze[1:]-ze[:-1])[:,None]*(x+1)/2).ravel(); wz=((ze[1:]-ze[:-1])[:,None]/2*g).ravel()*K0
+        X=c.eps(rm[:,None],zm[None]); W=np.outer(wr*rm*K0,wz)*X*2*np.pi/c.nphi; r=rm*K0; z=zm*K0
+        for sgn in (1,-1):
+            I=c.inc(r,sgn*z)[:3]; e=at(r,sgn*z); T=[((I[a]+e[a])*W).ravel() for a in range(3)]; keep=np.abs(X).ravel()>0; Rr=np.repeat(r,len(z)); Zz=sgn*np.tile(z,len(r))
+            for f in ph:
+                er=2j*T[0]*math.sin(f); ep=2*T[1]*math.cos(f); ez=2j*T[2]*math.sin(f)
+                S.append(np.stack([Rr*math.cos(f),Rr*math.sin(f),Zz],1)[keep]); Q.append(np.stack([er*math.cos(f)-ep*math.sin(f),er*math.sin(f)+ep*math.cos(f),ez],1)[keep])
         return np.concatenate(S),np.concatenate(Q)
+    def at(c,r,z):
+        """least-squares field E at a tensor grid (z of one sign)"""
+        sg=1 if z[0]>=0 else -1; o=np.zeros((3,len(r),len(z)),complex); g=[1,1,-1]; ei=np.clip(np.searchsorted(c.re*K0,r)-1,0,c.nr-1); ej=np.clip(np.searchsorted(c.ze*K0,abs(z))-1,0,c.nz-1); sx,sg0=c.x,c.g; F,D,P=c.F,c.D,c.P
+        for i in set(ei):
+            for j in set(ej):
+                a,b=np.where(ei==i)[0],np.where(ej==j)[0]; h1=(c.re[i+1]-c.re[i])/2*K0; h2=(c.ze[j+1]-c.ze[j])/2*K0; x=(r[a]-c.re[i]*K0)/h1-1; y=(abs(z[b])-c.ze[j]*K0)/h2-1
+                Fx,Dx,Px=shp(c.p,x); Fy,Dy,Py=shp(c.p,y); T=lambda A,B:np.einsum('ax,bz->xzab',A,B).reshape(len(a)*len(b),-1); rr=np.repeat(r[a],len(b))[:,None]; Z=lambda n:np.zeros((len(a)*len(b),n)); na=Fx.shape[0]*Px.shape[0]
+                E=[np.hstack([T(Dx/h1,Fy),rr*T(Px/h1,Fy),Z(na)])/1j,np.hstack([T(Fx,Fy)/rr,Z(na),Z(na)]),np.hstack([T(Fx,Dy/h2),Z(na),rr*T(Fx,Py/h2)])/1j]
+                q=c.maps[i,j]; q=q[:len(q)//2]
+                for k in range(3): o[(k,)+np.ix_(a,b)]=(E[k]@((c.sol[1][q]+c.sol[-1][q]) if sg>0 else g[k]*(c.sol[1][q]-c.sol[-1][q]))).reshape(len(a),len(b))
+        return o
     def ext(c,field):
         S,Q=c.sources(field); print('   dipoles',len(S),flush=True); out={}; key=[];X0=[];X1=[]
         for i in range(len(c.re)-1):
@@ -177,7 +185,7 @@ class Cert:
         T0=1-1j*k*At/W0; T=T0-1j*k*cor/W0; bound=abs(k)**2/(c.s*abs(W0))*(q2+g2)
         big=sorted(part.items(),key=lambda a:-a[1])[:6]; tot=q2+g2
         return dict(T=[T.real,T.imag],T_uncorrected=[T0.real,T0.imag],q2=q2,g2=g2,shell2=sh2,W=abs(W0),bound=bound,passivity_min=mn,big=[[c.re[a[0]],c.ze[a[1]],b/tot] for a,b in big])
-def galerkin(c,p=7,h=1.):
+def galerkin(c,p=8,h=1.):
     """start field from the existing PML code, at the complex frequency"""
     C=cell.Cell(p=p,plasma=c.plasma,win=c.cellon,ring=c.cellon,h=h); k2=c.k**2; nu=cell.nuw
     if c.plasma: R,Z=C.pc[0]; C.pc[0]=(R*(1+1j*nu)/(c.k*(c.k+1j*nu)),Z)
@@ -196,14 +204,12 @@ def interp(C,e,c):
         for a,xx in enumerate(x):
             el=min(max(np.searchsorted(D.e,xx)-1,0),D.ne-1); sl=slice(el*D.nq,(el+1)*D.nq); M[a,sl]=BI(D.x[sl],np.eye(D.nq))(xx)
         return M
-    def field(i,j):
-        rm,zm,r,z,*_=c.geo(i,j); A=mat(C.r,r); return [[A@e[a]@mat(C.z,s*z).T for a in range(3)] for s in(1,-1)]
-    return field
+    return lambda r,z:[mat(C.r,r)@e[a]@mat(C.z,z).T for a in range(3)]
 def run(kw,iters=2,out=None):
     t=time.time(); c=Cert(**kw); print(kw,'elements',len(c.re)-1,len(c.ze)-1,flush=True); C,e=galerkin(c); f=interp(C,e,c); res=[]
     for it in range(iters):
         x=c.ext(f); c.solve(x); r=c.evaluate(x); r.update(kw=kw,iter=it,sec=time.time()-t); print(json.dumps(r),flush=True); res.append(r)
-        def f(i,j): E,Cu=c.ops(i,j); return c.halves(i,j,E,Cu)
+        f=c.at
     if out: json.dump(res,open(out,'w'),indent=1)
     return c,res
 if __name__=='__main__':

@@ -12,6 +12,6 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install -q numpy scipy numba
-      - run: cd research/qlens-scattering-image && python -u events.py
+      - run: cd research/qlens-scattering-image && python -u events.py && echo B64BEGIN && base64 -w 2000 image.npz
       - uses: actions/upload-artifact@v4
         with: {name: events, path: 'research/qlens-scattering-image/*.*'}

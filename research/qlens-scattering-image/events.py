@@ -28,3 +28,4 @@ for N in (10**4,10**5,10**6,10**7):
     V=np.trapezoid(4*np.pi*qg**2*w**2*S/m,qg)/((2*np.pi)**6*Phi); B=(w/m).max()/((2*np.pi)**3*Phi); bd=math.sqrt(2*V*L)+B*L/3
     res.append(dict(N=N,max_error=errs,bound=bd,peak=ex.max())); ims[str(N)]=im; print(json.dumps(res[-1]),flush=True)
 np.savez_compressed('image.npz',g=g,exact=ex.reshape(73,73),q=qg,F=F,**{'N'+k:v.reshape(73,73) for k,v in ims.items()}); json.dump(res,open('events.json','w'),indent=1)
+# rerun: print result to log
