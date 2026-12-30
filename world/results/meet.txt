@@ -1,0 +1,25 @@
+79.15(i) the condition to stay is concave                cases   4000  violations 0 
+79.15(ii) no cycle does better than fixed payments       cases    670  violations 0 
+without prudence: cycles do better in 0 of 300
+  solver 9 least income -0.08 first try 11.254878 formula -0.814545 again -0.814545
+  solver 0 least income -0.29 first try 17.403875 formula 0.219370 again 0.219370
+  solver 9 least income -0.14 first try 13.547513 formula 0.438385 again 0.438385
+  solver 7 least income -0.00 first try 20.117380 formula 0.061208 again 0.061208
+  solver 9 least income -0.14 first try 9.615260 formula 0.152203 again 0.152203
+  solver 9 least income -0.22 first try 16.807353 formula 0.445082 again 0.445082
+  solver 0 least income -0.09 first try 4.652940 formula -0.974584 again -0.974584
+  solver 7 least income -0.19 first try 16.900612 formula 0.786314 again 0.786314
+  solver 7 least income -0.24 first try 7.717720 formula -0.090936 again -0.090936
+  solver 7 least income -0.04 first try 8.206056 formula 0.449554 again 0.449554
+  solver 9 least income -0.16 first try 11.404282 formula -0.481612 again -0.481612
+  solver 9 least income -0.32 first try 13.766676 formula 0.076614 again 0.076614
+  solver 9 least income -0.19 first try -6.480451 formula -1.114379 again -1.114379
+  solver 9 least income -0.76 first try 6.229888 formula -2.428953 again -2.428953
+  solver 9 least income -0.34 first try 18.716936 formula -1.526738 again -1.526738
+  solver 9 least income -0.11 first try 11.334892 formula -0.301123 again -0.301123
+  solver 9 least income -0.38 first try 6.836440 formula 0.042888 again 0.042888
+  solver 9 least income -0.46 first try 18.364345 formula -1.182854 again -1.182854
+  solver 7 least income -0.15 first try 17.792924 formula -0.037972 again -0.037972
+79.16 with a bank only the present value counts          cases   1500  violations 0 
+79.17 lots: conditions and weights                       cases   4000  violations 0 (2593 possible)
+done
