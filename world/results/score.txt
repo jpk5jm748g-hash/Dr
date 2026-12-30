@@ -1,0 +1,4 @@
+selftest with invented numbers
+p 0.125 by listing 0.125
+passed by chance 0.05425 (at most 0.05 expected)
+perfect order p 1.2899896800825593e-05 reversed p 1.0
