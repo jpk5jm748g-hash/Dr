@@ -11,12 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         kw: 
-          - '{"p":7,"h":6,"lev":3,"nphi":140,"plasma":true}'
-          - '{"p":7,"h":6,"lev":3,"nphi":140,"plasma":false}'
-          - '{"p":9,"h":5,"lev":3,"nphi":140,"plasma":true}'
-          - '{"p":9,"h":5,"lev":3,"nphi":140,"plasma":false}'
-          - '{"p":11,"h":5,"lev":4,"nphi":140,"plasma":true}'
-          - '{"p":11,"h":5,"lev":4,"nphi":140,"plasma":false}'
+          - '{"p":8,"h":5,"hm":2.6,"lev":3,"nphi":140,"plasma":true}'
+          - '{"p":8,"h":5,"hm":2.6,"lev":3,"nphi":140,"plasma":false}'
+          - '{"p":10,"h":5,"hm":2.6,"lev":4,"nphi":140,"plasma":true}'
+          - '{"p":10,"h":5,"hm":2.6,"lev":4,"nphi":140,"plasma":false}'
+          - '{"p":12,"h":4.5,"hm":2.6,"lev":5,"nphi":140,"plasma":true}'
+          - '{"p":12,"h":4.5,"hm":2.6,"lev":5,"nphi":140,"plasma":false}'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

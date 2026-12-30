@@ -15,8 +15,8 @@ def shp(p,x):
     f=np.array([(1-x)/2,(1+x)/2]+[(P[j+1]-P[j-1])/math.sqrt(4*j+2) for j in range(1,p)]); g=np.array([-.5+0*x,.5+0*x]+[P[j]*math.sqrt((2*j+1)/2) for j in range(1,p)])
     return f,g,np.array([P[j]*math.sqrt((2*j+1)/2) for j in range(p)])
 def grade(brk,sing,h,lev,fac=.15):
-    out=[]
-    for a,b in zip(brk[:-1],brk[1:]):
+    out=[]; hs=h if isinstance(h,(list,tuple)) else [h]*(len(brk)-1)
+    for a,b,h in zip(brk[:-1],brk[1:],hs):
         L=b-a; pts=[a,b]; la=a in sing; lb=b in sing; d=min(h,L/(2 if la and lb else 1))
         if la: pts+=[a+d*fac**i for i in range(0 if d<L else 1,lev+1)]
         if lb: pts+=[b-d*fac**i for i in range(0 if d<L else 1,lev+1)]
@@ -43,10 +43,10 @@ def _np(X,S,P,k):
     return np.array(E),np.array(H)
 dip=njit(parallel=True,fastmath=True)(_dip) if njit else _np
 class Cert:
-    def __init__(c,s=1e-3,w=15.,p=8,h=5.,lev=3,plasma=True,cellon=True,nphi=200):
+    def __init__(c,s=1e-3,w=15.,p=8,h=5.,lev=3,plasma=True,cellon=True,nphi=200,hm=2.6):
         c.s=s;c.k=1+1j*s;c.w=w*K0;c.p=p;c.plasma=plasma;c.cellon=cellon;c.nphi=nphi
         c.R1,c.R2,c.Z1,c.Z2=68.,80.,16.,28.
-        c.re=grade([0,30,48,62,c.R1,c.R2],(30,48,62),h,lev); c.ze=grade([0,5,10.13,c.Z1,c.Z2],(5,10.13),h,lev)
+        c.re=grade([0,30,48,62,c.R1,c.R2],(30,48,62),[h,hm,hm,h,h],lev); c.ze=grade([0,5,10.13,c.Z1,c.Z2],(5,10.13),[hm,hm,h,h],lev)
         c.x,c.g=Lg.leggauss(p+4); c.F,c.D,c.P=shp(p,c.x)
         x,g=Lg.leggauss(140); q=.9999*(x+1)/2; g=g*.9999/2; a=np.exp(-q*q*c.w**2/4)*q*g; c.bq=q; c.ba=a/a.sum(); c.bk=np.sqrt(c.k**2-q*q)
     def eps(c,r,z):  # mm, z>=0 ; chi at the complex frequency
@@ -109,7 +109,7 @@ class Cert:
                     y=A.conj().T@np.concatenate(b); f=fx[s][q]; it=(cnt[q]==1)&~f; ex=(cnt[q]>1)&~f
                     d=1/np.sqrt(np.real(np.diag(M)[it])); Mi=M[np.ix_(it,it)]*d[:,None]*d; ch=np.linalg.cholesky(Mi+1e-15*np.eye(len(d))); Bx=np.linalg.solve(ch,d[:,None]*np.hstack([M[np.ix_(it,ex)],y[it][:,None]]))
                     S=M[np.ix_(ex,ex)]-Bx[:,:-1].conj().T@Bx[:,:-1]; rhs[s][q[ex]]+=y[ex]-Bx[:,:-1].conj().T@Bx[:,-1]
-                    g=q[ex]; K[s][0].append(np.repeat(g,len(g))); K[s][1].append(np.tile(g,len(g))); K[s][2].append(S.ravel()); store[s,i,j]=(it,ex,ch,d,Bx)
+                    g=q[ex]; K[s][0].append(np.repeat(g,len(g))); K[s][1].append(np.tile(g,len(g))); K[s][2].append(S.ravel()); store[s,i,j]=(it,ex,d,np.linalg.solve(ch.conj().T,Bx))
         for s in fx:
             G=sp.csc_matrix((np.concatenate(K[s][2]),(np.concatenate(K[s][0]),np.concatenate(K[s][1]))),(2*N,2*N)); a=(cnt>1)&~fx[s]; G=G[a][:,a]; d=1/np.sqrt(G.diagonal().real); G=sp.diags(d)@G@sp.diags(d); f=d*rhs[s][a]
             lu=sla.splu(G.tocsc(),permc_spec='MMD_AT_PLUS_A',diag_pivot_thresh=0.,options=dict(SymmetricMode=True)); y=lu.solve(f)
@@ -117,7 +117,7 @@ class Cert:
             x=np.zeros(2*N,complex); x[a]=d*y
             for i in range(nr):
                 for j in range(nz):
-                    it,ex,ch,d1,Bx=store[s,i,j]; q=maps[i,j]; x[q[it]]=d1*np.linalg.solve(ch.conj().T,Bx[:,-1]-Bx[:,:-1]@x[q[ex]])
+                    it,ex,d1,Bx=store[s,i,j]; q=maps[i,j]; x[q[it]]=d1*(Bx[:,-1]-Bx[:,:-1]@x[q[ex]])
             c.sol[s]=x; print('   parity',s,'skeleton',a.sum(),'all',2*N,flush=True)
         c.maps=maps; c.nr,c.nz=nr,nz
     def halves(c,i,j,E,C):  # field and curl values for z>0 and z<0 : arrays [side][6]
@@ -127,7 +127,7 @@ class Cert:
         g=np.array([1,1,-1,-1,-1,1, -1,-1,1, 1,1,-1]); return [[o[1][a]+o[-1][a] for a in range(12)],[g[a]*(o[1][a]-o[-1][a]) for a in range(12)]]
     def sources(c,at):
         """dipoles on their own mesh: any positions and moments give an exact outgoing solution"""
-        re=grade([0,30,48,62],(30,48,62),2.6,1,.3); ze=grade([0,5,10.13],(5,10.13),2.6,1,.3); x,g=Lg.leggauss(5); S=[];Q=[]; ph=2*np.pi*(np.arange(c.nphi)+.25)/c.nphi
+        re=grade([0,30,48,62],(30,48,62),2.6,1,.3); ze=grade([0,5,10.13],(5,10.13),2.6,1,.3); x,g=Lg.leggauss(5); S=[];Q=[]; ph=2*np.pi*(np.arange(c.nphi)+.5)/c.nphi
         rm=(re[:-1,None]+(re[1:]-re[:-1])[:,None]*(x+1)/2).ravel(); wr=((re[1:]-re[:-1])[:,None]/2*g).ravel()*K0; zm=(ze[:-1,None]+(ze[1:]-ze[:-1])[:,None]*(x+1)/2).ravel(); wz=((ze[1:]-ze[:-1])[:,None]/2*g).ravel()*K0
         X=c.eps(rm[:,None],zm[None]); W=np.outer(wr*rm*K0,wz)*X*2*np.pi/c.nphi; r=rm*K0; z=zm*K0
         for sgn in (1,-1):
@@ -155,7 +155,7 @@ class Cert:
                 if rm.max()>c.R1 or zm.max()>c.Z1:
                     Rr=np.repeat(r,len(z)); Zz=np.tile(z,len(r)); key.append((i,j,len(Rr)))
                     for sg in (1,-1): X0.append(np.stack([Rr,0*Rr,sg*Zz],1)); X1.append(np.stack([0*Rr,Rr,sg*Zz],1))
-        t=time.time(); E0,H0=dip(np.concatenate(X0),S,Q,c.k); E1,H1=dip(np.concatenate(X1),S,Q,c.k); print('   dipole field',len(E0),'points %.0fs'%(time.time()-t),flush=True)
+        t=time.time(); h0=S[:,1]>0; h1=S[:,0]>0; E0,H0=dip(np.concatenate(X0),S[h0],2*Q[h0],c.k); E1,H1=dip(np.concatenate(X1),S[h1],2*Q[h1],c.k)  # mirror pairs contribute equally to the components used; print('   dipole field',len(E0),'points %.0fs'%(time.time()-t),flush=True)
         # phi=0: Ep=Ey (cos), Hr=Hx, Hz ; phi=pi/2: Er=Ey (sin), Ez ; Hp=-Hx (sin)
         o=0
         for i,j,n in key:
@@ -185,7 +185,7 @@ class Cert:
         T0=1-1j*k*At/W0; T=T0-1j*k*cor/W0; bound=abs(k)**2/(c.s*abs(W0))*(q2+g2)
         big=sorted(part.items(),key=lambda a:-a[1])[:6]; tot=q2+g2
         return dict(T=[T.real,T.imag],T_uncorrected=[T0.real,T0.imag],q2=q2,g2=g2,shell2=sh2,W=abs(W0),bound=bound,passivity_min=mn,big=[[c.re[a[0]],c.ze[a[1]],b/tot] for a,b in big])
-def galerkin(c,p=8,h=1.):
+def galerkin(c,p=8,h=.9):
     """start field from the existing PML code, at the complex frequency"""
     C=cell.Cell(p=p,plasma=c.plasma,win=c.cellon,ring=c.cellon,h=h); k2=c.k**2; nu=cell.nuw
     if c.plasma: R,Z=C.pc[0]; C.pc[0]=(R*(1+1j*nu)/(c.k*(c.k+1j*nu)),Z)
