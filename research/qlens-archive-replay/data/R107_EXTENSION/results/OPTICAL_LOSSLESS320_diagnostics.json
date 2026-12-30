@@ -1,0 +1,28 @@
+{
+  "name": "OPTICAL_LOSSLESS320",
+  "shape": [
+    320,
+    320,
+    48
+  ],
+  "physical_cells": 4992,
+  "iterations": 13,
+  "matvec_calls": 17,
+  "gmres_info": 0,
+  "grid_weighted_residual_V_m": 5.55832150468414e-11,
+  "modal_tail_diagnostic_V_m": 0.0812834979053592,
+  "max_field_on_grid_V_m": 1.0795025519877164,
+  "params": {
+    "a": 0.0005,
+    "L": 0.01,
+    "beta": 5.45721575e-05,
+    "delta": 0.0,
+    "alpha": 0.0,
+    "k": 8055365.778435366,
+    "R": 0.0101,
+    "T": 0.0202,
+    "kind": "opt",
+    "corner": false
+  },
+  "scope": "FFT midpoint collocation; no continuum or off-grid certification; optical shifted carrier band is incomplete"
+}

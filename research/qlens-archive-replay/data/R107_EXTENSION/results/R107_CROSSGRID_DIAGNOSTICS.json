@@ -1,0 +1,33 @@
+[
+  {
+    "comparison": "RF48 to RF80",
+    "weighted_modal_difference_V_m": 0.13769585845052326
+  },
+  {
+    "comparison": "RF80 to RF128",
+    "weighted_modal_difference_V_m": 0.05721503255848923
+  },
+  {
+    "comparison": "OPTICAL192 to OPTICAL320",
+    "weighted_modal_difference_V_m": 0.08472656092721155
+  },
+  {
+    "comparison": "OPTICAL320 to OPTICAL_LOSSLESS320",
+    "weighted_modal_difference_V_m": 0.0008719805357930788
+  },
+  {
+    "prolongation": "RF48 to RF80",
+    "fine_grid_weighted_residual_V_m": 0.14447312901704737,
+    "fine_grid_field_difference_V_m": 0.15057778354921839
+  },
+  {
+    "prolongation": "RF80 to RF128",
+    "fine_grid_weighted_residual_V_m": 0.06022408359808096,
+    "fine_grid_field_difference_V_m": 0.07915738123022446
+  },
+  {
+    "prolongation": "OPTICAL192 to OPTICAL320",
+    "fine_grid_weighted_residual_V_m": 0.2694452712247203,
+    "fine_grid_field_difference_V_m": 0.22547455918490694
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "scope": "Exact ideal analyzer and simulated fixed-N multinomial data. No real detector measurements.",
+  "classes": [
+    [
+      "ZI",
+      "IZ",
+      "ZZ"
+    ],
+    [
+      "XI",
+      "IX",
+      "XX"
+    ],
+    [
+      "YI",
+      "IY",
+      "YY"
+    ],
+    [
+      "XY",
+      "YZ",
+      "ZX"
+    ],
+    [
+      "XZ",
+      "YX",
+      "ZY"
+    ]
+  ],
+  "rows": 20,
+  "rank": 16,
+  "singular_values_squared_exact": [
+    "1/5",
+    "1/25",
+    "1/25",
+    "1/25",
+    "1/25",
+    "1/25",
+    "1/25",
+    "1/25",
+    "1/25",
+    "1/25",
+    "1/25",
+    "1/25",
+    "1/25",
+    "1/25",
+    "1/25",
+    "1/25"
+  ],
+  "equal_trace_rank_one_20port_optimal_min_sigma": "1/5",
+  "row_error_cap": "1/200",
+  "perturbed_min_sigma_strict_lower": "899/5000",
+  "synthetic_shots": 1200000,
+  "synthetic_state_purity": 0.671875,
+  "synthetic_HS_error": 0.0029412326492692185,
+  "exact_model_RMS": 0.003908124550215871,
+  "uniform_RMS_strict_upper": 0.003953,
+  "isometry_diagnostic_error": 2.2215620429366453e-16
+}

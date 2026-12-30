@@ -1,0 +1,30 @@
+{
+  "scope": "New analytical passive optical finite-cylinder model. Declared positive collision ratio and axial input, no executed spatial solution or measured device.",
+  "lambda_m": "39/50000000",
+  "a_m": "1/2000",
+  "L_m": "1/100",
+  "beta": "21828863/400000000000",
+  "delta": "1/1000",
+  "R_m": "101/10000",
+  "T_m": "101/5000",
+  "q_over_k_min_lower": "663/20200000",
+  "transverse_low_upper": "80802652/1989",
+  "transverse_high_upper": "3703576/91",
+  "longitudinal_upper": "20200663/663",
+  "V_norm_upper": 40699,
+  "B_norm_upper": 3223,
+  "angular_modes": [
+    -1,
+    1
+  ],
+  "continuum_degree_min_for_13uV": 19248,
+  "degree_with_margin": 20248,
+  "degree_with_margin_diagnostic_eta": 6.986404553744748e-06,
+  "degree_with_margin_strict_eta_upper_V_m": "7/1000000",
+  "bulk_transmission_lower_exact": "7757897501/7792200000",
+  "bulk_transmission_lower": 0.9955978415595083,
+  "density_frequency_ratio": 164138209.28059348,
+  "optical_edge_density_in_rf_critical_units": 8957.37620862851,
+  "rf_edge_density_in_opt_critical_units": 3.0462133234635966e-09,
+  "original_lossless_or_actual_hardware_certified": false
+}

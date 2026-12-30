@@ -1,0 +1,14 @@
+{
+  "stages": 11,
+  "transfer_max_entry_error": 1.1102230246251565e-16,
+  "stage_tolerance_requirement": 0.0004,
+  "global_transfer_error_cap": 0.0044,
+  "analyzer_sigma_lower": 0.1912,
+  "collected_power_lower": 0.99121936,
+  "calibrated_detector_gain_example_lower_0p99": 0.189288,
+  "synthetic_trials": 256,
+  "synthetic_min_sigma": 0.19923317851077393,
+  "synthetic_min_power": 0.9966485758396461,
+  "attenuation_fixture_min_power": 0.9912368616269959,
+  "physical_fabrication_verified": false
+}

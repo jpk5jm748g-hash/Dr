@@ -1,0 +1,12 @@
+{
+  "removed_redundant_R104_cumulative": "R104_REPLAY/manuscript/QLENS_R104_20261125_CUMULATIVE.pdf",
+  "removed_sha256": "91f3dbca512cc77ce467672c1f13b211496a174ce413e9b7ce85720e81291878",
+  "replaced_by": "R105_RECONSTRUCTION/manuscript/QLENS_R105_20261126_CUMULATIVE.pdf",
+  "first_521_page_text_identical": true,
+  "sample_pages_render_identical": [
+    1,
+    108,
+    490,
+    521
+  ]
+}

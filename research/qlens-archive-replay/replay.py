@@ -60,6 +60,13 @@ R94_EXTENSION/r94_two_witness_exact_lite.py
 R94_EXTENSION/r94_exact_weak_audit.py
 R94_EXTENSION/r94_exact_handoff_budget.py'''.split()
 L=[B+x for x in L]+[os.path.relpath(p,root) for p in sorted(glob.glob(root+'/R102_REPRODUCTION/scripts/r102_exact*.py')+glob.glob(root+'/R104_REPLAY/scripts/*exact*.py')+glob.glob(root+'/PDF_PUBLIC_GATES/*.py')+glob.glob(root+'/R103_AUDIT/R95_METHOD_MATCH/*verify*.py')+glob.glob(root+'/R101_REEXECUTION/r101_exact*.py'))]
+if len(sys.argv)>3:      # second round: programs that need files outside their own folder, and the programs of Sections 84-85
+    r94=os.path.join(root,'QLENS_R94_20261107')
+    for f in ('R57_EXTENSION/R57_PASSIVE_WEIGHTED_MAXWELL_CERTIFICATE_EN.tex','R60_EXTENSION/R60_SHARP_MAXWELL_CERTIFICATE_EN.tex','R64_EXTENSION/R64_CURVED_CYLINDER_MODAL_AND_TE0_EN.tex','R80_EXTENSION/QLENS_R80_EXACT_CONTINUUM_UPPER_AND_ARRAY_HANDOFF_EN.tex'):
+        if not os.path.exists(os.path.join(r94,f)): open(os.path.join(r94,f),'w').write('old text of the proof; only its checksum was recorded')
+    os.makedirs(os.path.join(r94,'R67_EXTENSION/QLENS_R66_20261104'),exist_ok=True); t=os.path.join(r94,'R67_EXTENSION/QLENS_R66_20261104/R66_EXTENSION')
+    if not os.path.exists(t): os.symlink(os.path.join(r94,'R66_EXTENSION'),t)
+    L=[B+x for x in ('R61_EXTENSION/r61_exact_curved_cylinder.py','R67_EXTENSION/r67_local_verifier.py','R84_EXTENSION/r84_exact_modal_26.py','R91_EXTENSION/r91_certified_adaptive_modal_array.py','R91_EXTENSION/r91_independent_certificate_replay.py')]+['R101_REEXECUTION/r101_exact_gram.py','R101_REEXECUTION/r101_exact_weak.py','REBUILT_NONORIGINAL/replay_exact_rebuilt_weak.py']+['R106_AUDIT/scripts/'+x for x in ('r106_fast_exact.py','r106_optical_gate.py','r106_incident_norm.py')]+['R107_EXTENSION/scripts/'+x for x in ('r107_exact_witness.py','r107_robust.py','r107_analyzer.py')]+['R108_EXTENSION/scripts/'+x for x in ('r108_bounds.py','r108_exact_witness.py')]+['R109_EXTENSION/scripts/'+x for x in ('r109_parameter_cover.py','r109_mesh_robust.py','r109_gated_test.py','r109_full_gram.py RF_SUB128 RF_SUBCORNER96','r109_full_gram.py OPT2B_128_8_D0')]
 def flat(o,p=''):
     if isinstance(o,dict):
         for k,v in o.items(): yield from flat(v,p+'/'+str(k))
@@ -78,9 +85,9 @@ def cmp(a,b):
     return d
 for q,s in enumerate(L):
     if q%n!=shard: continue
-    f=os.path.join(root,s); wd=os.path.dirname(f); sn={p:open(p,'rb').read() for p in glob.glob(root+'/**/*.json',recursive=True) if os.path.getsize(p)<3e7}
+    s,*ar=s.split(); f=os.path.join(root,s); wd=os.path.dirname(f); sn={p:open(p,'rb').read() for p in glob.glob(root+'/**/*.json',recursive=True) if os.path.getsize(p)<3e7}
     t=time.time()
-    try: r=subprocess.run([sys.executable,os.path.basename(f)],cwd=wd,capture_output=True,text=True,timeout=1000); rc,o=r.returncode,(r.stdout[-700:]+(' ERR '+r.stderr[-500:] if r.returncode else ''))
+    try: r=subprocess.run([sys.executable,os.path.basename(f)]+ar,cwd=wd,capture_output=True,text=True,timeout=1000); rc,o=r.returncode,(r.stdout[-700:]+(' ERR '+r.stderr[-500:] if r.returncode else ''))
     except subprocess.TimeoutExpired: rc,o='timeout',''
     diffs=[];same=0
     for p in glob.glob(root+'/**/*.json',recursive=True):
@@ -92,5 +99,5 @@ for q,s in enumerate(L):
             except Exception as e: d=[str(e)]
             if d: diffs.append((os.path.basename(p),d[:4],len(d)))
             else: same+=1
-    print('REPLAY',s.split('/')[-2],os.path.basename(s),'exit',rc,'%.0fs'%(time.time()-t),'certificates rewritten and equal',same,'different',diffs,flush=True)
+    print('REPLAY',s.split('/')[-2],os.path.basename(s),*ar,'exit',rc,'%.0fs'%(time.time()-t),'certificates rewritten and equal',same,'different',diffs,flush=True)
     print('  OUT',' '.join(o.split())[-420:],flush=True)

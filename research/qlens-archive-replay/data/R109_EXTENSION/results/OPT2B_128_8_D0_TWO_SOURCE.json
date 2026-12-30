@@ -1,0 +1,23 @@
+{
+  "name": "OPT2B_128_8_D0",
+  "scope": "exact two-source family, frozen binary64 least-squares weights; bounded residual of this candidate, not global optimum",
+  "weights_real_imag": [
+    [
+      0.4668012550843009,
+      -0.05517087614275109
+    ],
+    [
+      0.33824360658251373,
+      -0.21371269971504092
+    ]
+  ],
+  "squared_defect_diagnostic": 1.7707838238841374e-13,
+  "squared_defect_error_upper": 1.1161031574436601e-17,
+  "coefficient_error_upper": 4.5177384648305955e-12,
+  "source_defect_avg_lower": 4.207886229213797e-07,
+  "source_defect_avg_upper": 4.2082502294591593e-07,
+  "sufficient_residual_upper": 1.4795085032548723,
+  "certified_improvement_over_base": true,
+  "diagnostic_norm_ratio": 0.8826748882862745,
+  "target_pass": null
+}

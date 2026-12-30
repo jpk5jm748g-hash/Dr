@@ -1,0 +1,11 @@
+{
+  "scope": "Local compiled timing on fixed synthetic event arrays; NOT hardware WCET or acquisition timing",
+  "all_1792_counters_equal": true,
+  "dense_branch_exact": true,
+  "events": 163296,
+  "runs": 15,
+  "min_s": 0.02237224700002116,
+  "median_s": 0.02285927200000515,
+  "max_s": 0.027276294999978745,
+  "all_below_1_over_30_s": true
+}

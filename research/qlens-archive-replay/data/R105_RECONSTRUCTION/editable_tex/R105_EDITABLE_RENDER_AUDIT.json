@@ -1,0 +1,211 @@
+[
+  {
+    "version": 95,
+    "original_page": 491,
+    "rebuilt_page": 1,
+    "mean_absolute_pixel_difference": 0.5017719413508249,
+    "nonidentical_pixel_fraction": 0.014157798093556022,
+    "original_text_chars": 3330,
+    "reconstructed_text_chars": 3330,
+    "nonwhitespace_text_identical": true,
+    "raw_text_identical": true
+  },
+  {
+    "version": 95,
+    "original_page": 492,
+    "rebuilt_page": 2,
+    "mean_absolute_pixel_difference": 0.8633969317086622,
+    "nonidentical_pixel_fraction": 0.025189318877625662,
+    "original_text_chars": 2892,
+    "reconstructed_text_chars": 2892,
+    "nonwhitespace_text_identical": true,
+    "raw_text_identical": true
+  },
+  {
+    "version": 95,
+    "original_page": 493,
+    "rebuilt_page": 3,
+    "mean_absolute_pixel_difference": 0.9078093981605857,
+    "nonidentical_pixel_fraction": 0.02639071018629102,
+    "original_text_chars": 2973,
+    "reconstructed_text_chars": 2973,
+    "nonwhitespace_text_identical": true,
+    "raw_text_identical": true
+  },
+  {
+    "version": 96,
+    "original_page": 494,
+    "rebuilt_page": 1,
+    "mean_absolute_pixel_difference": 0.3472730190564601,
+    "nonidentical_pixel_fraction": 0.0099249994901845,
+    "original_text_chars": 3160,
+    "reconstructed_text_chars": 3160,
+    "nonwhitespace_text_identical": true,
+    "raw_text_identical": true
+  },
+  {
+    "version": 96,
+    "original_page": 495,
+    "rebuilt_page": 2,
+    "mean_absolute_pixel_difference": 0.700740961414503,
+    "nonidentical_pixel_fraction": 0.02015322837340483,
+    "original_text_chars": 2914,
+    "reconstructed_text_chars": 2914,
+    "nonwhitespace_text_identical": true,
+    "raw_text_identical": true
+  },
+  {
+    "version": 96,
+    "original_page": 496,
+    "rebuilt_page": 3,
+    "mean_absolute_pixel_difference": 1.2629270739220653,
+    "nonidentical_pixel_fraction": 0.037715707371222824,
+    "original_text_chars": 3897,
+    "reconstructed_text_chars": 3897,
+    "nonwhitespace_text_identical": true,
+    "raw_text_identical": true
+  },
+  {
+    "version": 97,
+    "original_page": 497,
+    "rebuilt_page": 1,
+    "mean_absolute_pixel_difference": 0.36681624210118463,
+    "nonidentical_pixel_fraction": 0.010300046371044607,
+    "original_text_chars": 3118,
+    "reconstructed_text_chars": 3118,
+    "nonwhitespace_text_identical": true,
+    "raw_text_identical": true
+  },
+  {
+    "version": 97,
+    "original_page": 498,
+    "rebuilt_page": 2,
+    "mean_absolute_pixel_difference": 0.8385950726110267,
+    "nonidentical_pixel_fraction": 0.023766268655922417,
+    "original_text_chars": 2902,
+    "reconstructed_text_chars": 2902,
+    "nonwhitespace_text_identical": true,
+    "raw_text_identical": true
+  },
+  {
+    "version": 97,
+    "original_page": 499,
+    "rebuilt_page": 3,
+    "mean_absolute_pixel_difference": 0.9891803851367946,
+    "nonidentical_pixel_fraction": 0.028797039346230336,
+    "original_text_chars": 3419,
+    "reconstructed_text_chars": 3419,
+    "nonwhitespace_text_identical": true,
+    "raw_text_identical": true
+  },
+  {
+    "version": 98,
+    "original_page": 500,
+    "rebuilt_page": 1,
+    "mean_absolute_pixel_difference": 0.5183041497208427,
+    "nonidentical_pixel_fraction": 0.015181862271791066,
+    "original_text_chars": 3144,
+    "reconstructed_text_chars": 3144,
+    "nonwhitespace_text_identical": true,
+    "raw_text_identical": true
+  },
+  {
+    "version": 98,
+    "original_page": 501,
+    "rebuilt_page": 2,
+    "mean_absolute_pixel_difference": 0.8917497665931645,
+    "nonidentical_pixel_fraction": 0.026247075210642463,
+    "original_text_chars": 2984,
+    "reconstructed_text_chars": 2984,
+    "nonwhitespace_text_identical": true,
+    "raw_text_identical": true
+  },
+  {
+    "version": 98,
+    "original_page": 502,
+    "rebuilt_page": 3,
+    "mean_absolute_pixel_difference": 1.0934788834419906,
+    "nonidentical_pixel_fraction": 0.031293805342689114,
+    "original_text_chars": 3636,
+    "reconstructed_text_chars": 3636,
+    "nonwhitespace_text_identical": true,
+    "raw_text_identical": true
+  },
+  {
+    "version": 98,
+    "original_page": 503,
+    "rebuilt_page": 4,
+    "mean_absolute_pixel_difference": 0.13409566266705325,
+    "nonidentical_pixel_fraction": 0.0036680116929509806,
+    "original_text_chars": 376,
+    "reconstructed_text_chars": 376,
+    "nonwhitespace_text_identical": true,
+    "raw_text_identical": true
+  },
+  {
+    "version": 98,
+    "original_page": 504,
+    "rebuilt_page": 5,
+    "mean_absolute_pixel_difference": 0.8427675799900519,
+    "nonidentical_pixel_fraction": 0.023176655947241633,
+    "original_text_chars": 1706,
+    "reconstructed_text_chars": 1706,
+    "nonwhitespace_text_identical": true,
+    "raw_text_identical": true
+  },
+  {
+    "version": 99,
+    "original_page": 505,
+    "rebuilt_page": 1,
+    "mean_absolute_pixel_difference": 0.3826054497946995,
+    "nonidentical_pixel_fraction": 0.011238993526673104,
+    "original_text_chars": 3009,
+    "reconstructed_text_chars": 3009,
+    "nonwhitespace_text_identical": true,
+    "raw_text_identical": true
+  },
+  {
+    "version": 99,
+    "original_page": 506,
+    "rebuilt_page": 2,
+    "mean_absolute_pixel_difference": 1.240136400028727,
+    "nonidentical_pixel_fraction": 0.030963976880088735,
+    "original_text_chars": 3180,
+    "reconstructed_text_chars": 3180,
+    "nonwhitespace_text_identical": true,
+    "raw_text_identical": true
+  },
+  {
+    "version": 100,
+    "original_page": 507,
+    "rebuilt_page": 1,
+    "mean_absolute_pixel_difference": 0.5380894242986047,
+    "nonidentical_pixel_fraction": 0.015271412472658372,
+    "original_text_chars": 3335,
+    "reconstructed_text_chars": 3335,
+    "nonwhitespace_text_identical": true,
+    "raw_text_identical": true
+  },
+  {
+    "version": 100,
+    "original_page": 508,
+    "rebuilt_page": 2,
+    "mean_absolute_pixel_difference": 1.396566414773478,
+    "nonidentical_pixel_fraction": 0.040526342388543246,
+    "original_text_chars": 4031,
+    "reconstructed_text_chars": 4031,
+    "nonwhitespace_text_identical": true,
+    "raw_text_identical": true
+  },
+  {
+    "version": 100,
+    "original_page": 509,
+    "rebuilt_page": 3,
+    "mean_absolute_pixel_difference": 0.40740819552798707,
+    "nonidentical_pixel_fraction": 0.011582121524055754,
+    "original_text_chars": 878,
+    "reconstructed_text_chars": 878,
+    "nonwhitespace_text_identical": true,
+    "raw_text_identical": true
+  }
+]

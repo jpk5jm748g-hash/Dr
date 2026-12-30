@@ -1,0 +1,158 @@
+{
+  "scope": "Exact rational interval arithmetic for selected lattice cylinder moments and the two-band axial coupling upper; decimal summaries are diagnostic, not directed floats. Large-array quadratic residual not evaluated.",
+  "cases": [
+    {
+      "model": "RF",
+      "m": 0,
+      "n": [
+        0,
+        0,
+        0
+      ],
+      "lower": 1.9634954084936207e-05,
+      "upper": 1.9634954084936207e-05,
+      "terms": 1
+    },
+    {
+      "model": "RF",
+      "m": 1,
+      "n": [
+        0,
+        0,
+        0
+      ],
+      "lower": 9.817477042468103e-06,
+      "upper": 9.817477042468103e-06,
+      "terms": 1
+    },
+    {
+      "model": "RF",
+      "m": 2,
+      "n": [
+        0,
+        0,
+        0
+      ],
+      "lower": 6.544984694978736e-06,
+      "upper": 6.544984694978736e-06,
+      "terms": 1
+    },
+    {
+      "model": "RF",
+      "m": 1,
+      "n": [
+        2,
+        3,
+        4
+      ],
+      "lower": -1.712596826012744e-06,
+      "upper": -1.712596826012744e-06,
+      "width_upper_diagnostic": 2.6683805465918764e-35,
+      "terms": 25
+    },
+    {
+      "model": "RF",
+      "m": 1,
+      "n": [
+        16,
+        10,
+        0
+      ],
+      "lower": 9.473447567404499e-08,
+      "upper": 9.473447567404499e-08,
+      "width_upper_diagnostic": 7.652487907997853e-35,
+      "terms": 62
+    },
+    {
+      "model": "RF",
+      "m": 1,
+      "n": [
+        0,
+        0,
+        51795
+      ],
+      "lower": 4.939369267264047e-10,
+      "upper": 4.939369267264047e-10,
+      "width_upper_diagnostic": 1.1903031602922507e-61,
+      "terms": 1
+    },
+    {
+      "model": "optical",
+      "m": 0,
+      "n": [
+        0,
+        0,
+        0
+      ],
+      "lower": 7.853981633974483e-09,
+      "upper": 7.853981633974483e-09,
+      "terms": 1
+    },
+    {
+      "model": "optical",
+      "m": 1,
+      "n": [
+        0,
+        0,
+        0
+      ],
+      "lower": 3.926990816987241e-09,
+      "upper": 3.926990816987241e-09,
+      "terms": 1
+    },
+    {
+      "model": "optical",
+      "m": 2,
+      "n": [
+        0,
+        0,
+        0
+      ],
+      "lower": 2.6179938779914945e-09,
+      "upper": 2.6179938779914945e-09,
+      "terms": 1
+    },
+    {
+      "model": "optical",
+      "m": 1,
+      "n": [
+        2,
+        3,
+        4
+      ],
+      "lower": -3.721799718341452e-11,
+      "upper": -3.721799718341452e-11,
+      "width_upper_diagnostic": 2.722727778704457e-42,
+      "terms": 12
+    },
+    {
+      "model": "optical",
+      "m": 1,
+      "n": [
+        16,
+        10,
+        0
+      ],
+      "lower": 1.7608806539880037e-10,
+      "upper": 1.7608806539880037e-10,
+      "width_upper_diagnostic": 5.537495689751304e-40,
+      "terms": 20
+    },
+    {
+      "model": "optical",
+      "m": 1,
+      "n": [
+        0,
+        0,
+        51795
+      ],
+      "lower": -1.3469676130820475e-14,
+      "upper": -1.3469676130820475e-14,
+      "width_upper_diagnostic": 8.242660119097994e-65,
+      "terms": 1
+    }
+  ],
+  "selected_25x25_axial_cross_band_operator_strict_upper": "0.000154",
+  "minimum_lattice_gap": 51771,
+  "zero_and_even_symmetry_tests_pass": true
+}

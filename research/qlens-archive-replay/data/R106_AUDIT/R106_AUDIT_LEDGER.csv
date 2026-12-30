@@ -1,0 +1,37 @@
+﻿id,item,authority,status,completed_scope,remaining_or_limit
+C01,R105 release,"R105 archive, verifier",CLOSED for input release,1295 hashes; archived certificate/19-page checks passed,Not complete older solver replay
+C02,R105 unfinished witness intervals,R105 pp522–525; R106 exact intervals,CLOSED,"15 positive-mode intervals, 3 exact legacy checks",All three fields fail target
+C03,Actual field residual upper,R106 direct incident norm,CLOSED bound only,"8.09584, 8.03911, 8.02285 V/m",No target pass
+C04,RF spectral enclosure,R105 pp523–524; R106 proof,CLOSED theorem,Fourier Parseval tail with finite termination,No actual accepted array
+C05,Nominal RF target,R105 pp524–525,OPEN computation,Exact Q2621 eta <11.875062 microV/m,Actual field upper <13 microV/m
+C06,Robust RF envelope,R41 pp302–306,OPEN computation,29-block cutoff and uncertainty envelope,"Uniform full-vector solutions and enclosure, not same nominal 26-mode model"
+C07,New passive optical benchmark,R106 optical certificate,CLOSED exact model only,M<3223; degree 20248 <7 microV/m,"Declared positive loss and axial unit incidence, no numerical field"
+C08,Original optical finite cylinder,R33 pp253–259; R41 p306,OPEN computation,Analytical optical benchmarks and R106 new passive model,Original lossless/physical dispersive finite field and enclosure
+P01,Ordinary photonic energy,"R32 pp245–246,251",MODEL only,Four-mode G1 estimator/rank ≤16,Actual calibrated optical transfer and scene energy
+P02,G1 and G2 correlations,R14 p67; R32 p251,MODEL only,Independent moment definitions/histogram,"Detector calibration, photon statistics and uncertainty"
+P03,RF plasma lens,R32 pp246–247; R105,OPEN computation + experiment,30 GHz passive model; stored fields; lower/upper bounds,Accepted field and measured focusing/density
+P04,Optical plasma lens,R32 pp246–247; R33; R106,OPEN computation + experiment,780 nm separate mode; local bulk absorption >0.9955978 for declared model,"Full optical transfer, actual density, loss and focusing"
+P05,Supercooling,R18 pp83–87; R32 p251,MODEL only,Cold hardware and heat-load criterion,"Actual temperatures, cooling cycle, heat budget"
+P06,Astronomy-first,R19 pp88–89; R32 p251,MODEL only,Finite-aperture and synthetic aperture calibration models,"Dated celestial observations, baselines, atmospheric phase"
+P07,Magnetic vector image,R32 p251,MODEL only,Calibrated rank inverse,"Actual signed vector data, noise, sensor positions"
+P08,Gravity image,R32 p251,MODEL only,Atomic phase and branch spacing,"Fringes, phase branches, platform acceleration"
+P09,Multisensor integration,R32 p251; R41 p306,OPEN interface,Rank/cross-talk conditions,"Real calibrated transfer Jacobians, joint space-time and covariance"
+P10,30 fps,R32 p251; R41 pp305–306,OPEN hardware,Timing/sample models,"Actual new-data age, acquisition, WCET and frame losses"
+P11,Arbitrary unknown 3D source,R32 p251,OPEN general / nonunique,Restricted inverse model; general nonuniqueness,Independent interior data; no arbitrary-source claim
+P12,Extra dimensions/new forces/dark matter,R07 p34; R32 pp251–252; 2014 source,UNESTABLISHED physical model,Exact identifiability obstruction,"SI-valued fields, coupling, source-specific signature, data"
+P13,Unlimited usable energy,R32 pp251–252; 2014 source,UNESTABLISHED; passive model forbids free energy,Conservation ledger,Quantified external reservoir and work balance
+P14,World-first device,R32 pp251–252,OPEN evidence,Concept and precedents,"Dated built demonstrator, novelty and independent replication"
+K01,Human-scale 8 m pattern,2014 Moscow; R32 p244,UNESTABLISHED / excluded before R106,No defined source-specific sensor output,Independent physical field and controlled measurements
+K02,Consciousness/circular/fractal patterns,2016 San Antonio; 2019 Tapestry; R32 p244,UNESTABLISHED / excluded before R106,Pattern shape not proof of new physics,Independent quantitative hypothesis and test
+K03,Merkabah and DNA,R32 p244,UNESTABLISHED / excluded,Explicit scope exclusion,No validated coupling or experimental data
+K04,Four geometry method,R07 p34; R105 p523,CLOSED distinction,"Synthetic and computational coordinates, conventional mode geometry",Actual calibrated topology-to-sensor transfer; not extra dimensions
+H01,R95 original sample diagnostics,R105 p525 and numerical ledger,OPEN historical,Recomputed 26-mode lower bounds and other public values,Original 32 coordinates/check conventions and last digits absent
+H02,R96 R97 published scalar results,R104 R105 ledgers,REPRODUCED published,"Gram and radiation quadrature values, exact scalar table",Not original missing binary identity
+H03,R98 midpoint diagnostics,R105 p522,REPRODUCED published,Three rounded values match with 799/800 correction,Separate off-grid issue
+H04,R98 original off-grid/high-order,R104 R105 ledgers,OPEN historical,Actual replacement Green actions and fields,Original 16/80 points and surface quadrature unspecified
+H05,R99 original complex values,R104 R105 ledgers,OPEN historical,Public lower thresholds certified for replacement,"Original R,I,D values and NPZ absent"
+H06,R100 three-witness,R104 pp519–521,REPRODUCED public conditions,30 tests and independent lower threshold,Original data identity not asserted
+H07,R100 seven-source,R105 p525; R106 intervals,OPEN historical,"Distinct seven sources executed, 15 intervals complete",Original seven inputs and holdout coordinates unknown; RMS mismatch
+H08,Editable LaTeX,R105 p525,CLOSED layout only,19 pages and six compilable editable glyph-run sources,Original semantic author macros missing
+H09,Original R100 byte recovery,R103 R105 ledgers,OPEN historical,R94 materials and R100 PDF preserved,Original archive manifest/absent bytes unknown
+E01,Experimental demonstration,All authority records,OPEN evidence,Analytical and simulation data only,"Fabrication, calibration, measurements, independent replication"

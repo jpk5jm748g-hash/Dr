@@ -1,0 +1,15 @@
+{
+  "source": "Chaumont-Frelet, Moiola, Spence, J. Math. Pures Appl. 179 (2023), 183-218, Theorem 1.1; DOI 10.1016/j.matpur.2023.09.004; extension to sharp cylinder proved in R108",
+  "scope": "exact rational inequalities; original lossless cylinder, arbitrary L2 volume-equation residual; no spatial discretization acceptance",
+  "epsilon_min": "399978171137/400000000000",
+  "gamma_lower": "399934513411/400000000000",
+  "radius_m": "51/10000",
+  "maxwell_source_gain_squared": "10652823907235896320000000000000000000000000/25588825299321542999802486843125996662609546249",
+  "A0_inverse_strict_upper_exact": "9973014243/1000000000",
+  "A0_inverse_strict_upper": 9.973014243,
+  "all_twist_V_norm_upper": 108526,
+  "passive_perturbation_product_upper": 0.0590651565575377,
+  "A_delta_inverse_upper": 10.599048714694392,
+  "RF_normalized_weighted_E_error_gain_upper": 33.34832996666667,
+  "RF_nominal_actual_acceptance_still_open": true
+}

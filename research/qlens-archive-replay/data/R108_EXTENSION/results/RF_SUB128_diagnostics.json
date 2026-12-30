@@ -1,0 +1,30 @@
+{
+  "name": "RF_SUB128",
+  "shape": [
+    128,
+    128,
+    128
+  ],
+  "physical_cells": 43232,
+  "iterations": 33,
+  "matvec_calls": 38,
+  "gmres_info": 0,
+  "grid_weighted_residual_V_m": 1.5393476864054782e-10,
+  "modal_tail_diagnostic_V_m": 0.007728374529993191,
+  "max_field_on_grid_V_m": 1.3470426172277135,
+  "params": {
+    "a": 0.025,
+    "L": 0.01,
+    "beta": 0.5,
+    "delta": 0.03,
+    "alpha": 0.3,
+    "k": 628.7535065855045,
+    "R": 0.052,
+    "T": 0.104,
+    "kind": "rf",
+    "corner": false,
+    "geometry_quadrature": "axial overlap exact formula; radial subcell midpoint",
+    "radial_subdivisions": 24
+  },
+  "scope": "RF volume-averaged material quadrature on cut cells; binary64 FFT; not a continuum certificate"
+}

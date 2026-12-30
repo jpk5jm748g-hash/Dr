@@ -1,0 +1,30 @@
+{
+  "name": "RF_SUBCORNER96",
+  "shape": [
+    96,
+    96,
+    96
+  ],
+  "physical_cells": 17960,
+  "iterations": 35,
+  "matvec_calls": 40,
+  "gmres_info": 0,
+  "grid_weighted_residual_V_m": 2.005262594695856e-10,
+  "modal_tail_diagnostic_V_m": 0.009573553029255735,
+  "max_field_on_grid_V_m": 1.3371926510332657,
+  "params": {
+    "a": 0.02525,
+    "L": 0.0101,
+    "beta": 0.525,
+    "delta": 0.027,
+    "alpha": 0.303,
+    "k": 628.7535065855045,
+    "R": 0.052,
+    "T": 0.104,
+    "kind": "rf",
+    "corner": true,
+    "geometry_quadrature": "axial overlap exact formula; radial subcell midpoint",
+    "radial_subdivisions": 24
+  },
+  "scope": "RF volume-averaged material quadrature on cut cells; binary64 FFT; not a continuum certificate"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "RF128",
+  "shape": [
+    128,
+    128,
+    128
+  ],
+  "physical_cells": 35904,
+  "iterations": 34,
+  "matvec_calls": 39,
+  "gmres_info": 0,
+  "grid_weighted_residual_V_m": 1.524821527707185e-10,
+  "modal_tail_diagnostic_V_m": 0.02573875579860566,
+  "max_field_on_grid_V_m": 1.3902550832144023,
+  "params": {
+    "a": 0.025,
+    "L": 0.01,
+    "beta": 0.5,
+    "delta": 0.03,
+    "alpha": 0.3,
+    "k": 628.7535065855045,
+    "R": 0.052,
+    "T": 0.104,
+    "kind": "rf",
+    "corner": false
+  },
+  "scope": "FFT midpoint collocation; no continuum or off-grid certification; optical shifted carrier band is incomplete"
+}

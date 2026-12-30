@@ -1,0 +1,22 @@
+{
+  "scope": "gated integer-nanosecond reference, exact within protocol; CPU timing diagnostic only",
+  "random_and_boundary_fixtures": 129,
+  "all_1792_counters_exact_each": true,
+  "dense_gates": 555555,
+  "dense_events": 4444440,
+  "dense_counter_oracle_pass": true,
+  "dense_cpu_seconds": 0.8264658800000007,
+  "max_count_each_bin": 1111110,
+  "required_bin_counter_bits": 21,
+  "single_counter_bits": 20,
+  "pairs": 28,
+  "delay_comparisons_per_gate": 1820,
+  "parallel_bin_update_lanes": 1792,
+  "histogram_plus_singles_payload_bytes": 14400,
+  "payload_bytes_per_second": 432000,
+  "gate_period_ns": 60,
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "RTL_synthesis_verified": false,
+  "hardware_WCET_verified": false
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "version": 95,
+    "pages": 3,
+    "native_text_runs": 2587,
+    "original_glyph_bytes": 7658,
+    "graphics_layer_has_no_text": true,
+    "source_file": "R105_RECONSTRUCTION/editable_tex/R95/R95_EDITABLE_LAYOUT.tex"
+  },
+  {
+    "version": 96,
+    "pages": 3,
+    "native_text_runs": 3106,
+    "original_glyph_bytes": 8212,
+    "graphics_layer_has_no_text": true,
+    "source_file": "R105_RECONSTRUCTION/editable_tex/R96/R96_EDITABLE_LAYOUT.tex"
+  },
+  {
+    "version": 97,
+    "pages": 3,
+    "native_text_runs": 2793,
+    "original_glyph_bytes": 7868,
+    "graphics_layer_has_no_text": true,
+    "source_file": "R105_RECONSTRUCTION/editable_tex/R97/R97_EDITABLE_LAYOUT.tex"
+  },
+  {
+    "version": 98,
+    "pages": 5,
+    "native_text_runs": 3361,
+    "original_glyph_bytes": 9824,
+    "graphics_layer_has_no_text": true,
+    "source_file": "R105_RECONSTRUCTION/editable_tex/R98/R98_EDITABLE_LAYOUT.tex"
+  },
+  {
+    "version": 99,
+    "pages": 2,
+    "native_text_runs": 1884,
+    "original_glyph_bytes": 5076,
+    "graphics_layer_has_no_text": true,
+    "source_file": "R105_RECONSTRUCTION/editable_tex/R99/R99_EDITABLE_LAYOUT.tex"
+  },
+  {
+    "version": 100,
+    "pages": 3,
+    "native_text_runs": 2161,
+    "original_glyph_bytes": 6903,
+    "graphics_layer_has_no_text": true,
+    "source_file": "R105_RECONSTRUCTION/editable_tex/R100/R100_EDITABLE_LAYOUT.tex"
+  }
+]

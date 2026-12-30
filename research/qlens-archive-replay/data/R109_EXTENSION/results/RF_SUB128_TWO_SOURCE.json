@@ -1,0 +1,23 @@
+{
+  "name": "RF_SUB128",
+  "scope": "exact two-source family, frozen binary64 least-squares weights; bounded residual of this candidate, not global optimum",
+  "weights_real_imag": [
+    [
+      0.9694496168381086,
+      -0.04799625057144793
+    ],
+    [
+      0.03816859442985546,
+      0.012377951784176461
+    ]
+  ],
+  "squared_defect_diagnostic": 5.371623127228809e-05,
+  "squared_defect_error_upper": 8.270772728984914e-07,
+  "coefficient_error_upper": 5.876550907326433e-07,
+  "source_defect_avg_lower": 0.007271898043051404,
+  "source_defect_avg_upper": 0.0073859392134485525,
+  "sufficient_residual_upper": 1.4230766604066076,
+  "certified_improvement_over_base": false,
+  "diagnostic_norm_ratio": 0.9936795169108472,
+  "target_pass": false
+}

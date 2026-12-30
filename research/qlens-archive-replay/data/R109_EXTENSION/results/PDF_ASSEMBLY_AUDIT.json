@@ -1,0 +1,14 @@
+{
+  "old_pages": 544,
+  "new_pages": 7,
+  "total_pages": 551,
+  "all_prior_page_text_equal": true,
+  "representative_prior_page_renders_equal": [
+    1,
+    538,
+    539,
+    544
+  ],
+  "new_appendix_all_pages_text_equal": true,
+  "assembled_pdf_sha256": "25726a1d0ec3d5772dfd54c85feb9bf76805017a024c4af4fd745deb856f5492"
+}

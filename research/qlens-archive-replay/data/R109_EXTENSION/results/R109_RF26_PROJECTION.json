@@ -1,0 +1,6 @@
+{
+  "scope": "Jacobi-Anger formula sampled on 20x16 grid, exact modal trial defined by analytic formula; samples are diagnostic, not a certified spline",
+  "mode_count": 26,
+  "spot_check_max_complex_difference": 1.7554167342883506e-16,
+  "target_pass": false
+}

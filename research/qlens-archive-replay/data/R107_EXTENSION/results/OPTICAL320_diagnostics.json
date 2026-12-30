@@ -1,0 +1,28 @@
+{
+  "name": "OPTICAL320",
+  "shape": [
+    320,
+    320,
+    48
+  ],
+  "physical_cells": 4992,
+  "iterations": 13,
+  "matvec_calls": 17,
+  "gmres_info": 0,
+  "grid_weighted_residual_V_m": 5.545499596707122e-11,
+  "modal_tail_diagnostic_V_m": 0.08121508205865134,
+  "max_field_on_grid_V_m": 1.0775369961210826,
+  "params": {
+    "a": 0.0005,
+    "L": 0.01,
+    "beta": 5.45721575e-05,
+    "delta": 0.001,
+    "alpha": 0.0,
+    "k": 8055365.778435366,
+    "R": 0.0101,
+    "T": 0.0202,
+    "kind": "opt",
+    "corner": false
+  },
+  "scope": "FFT midpoint collocation; no continuum or off-grid certification; optical shifted carrier band is incomplete"
+}

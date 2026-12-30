@@ -1,0 +1,96 @@
+{
+  "source_paths": [
+    "QLENS_R94_20261107/R93_REFINED_26MODE_20x16_SPATIAL_CANDIDATE.npz",
+    "QLENS_R94_20261107/QLENS_R94_EXECUTED_26MODE_WEAK_DEFLECTION.npz",
+    "QLENS_R94_20261107/QLENS_R94_EXECUTED_TWO_WITNESS_26MODE_ARRAY.npz",
+    "R103_AUDIT/R95_METHOD_MATCH/R103_R95_5500_Q4_PHI96_26MODE_20x16_RECREATED.npz",
+    "R104_REPLAY/results/R104_R98_RAW_s6_128_physical_midpoint_volume.npz",
+    "R104_REPLAY/results/R104_R98_HIGH_PICARD.npz",
+    "R104_REPLAY/results/R104_R98_FINAL_26MODE.npz"
+  ],
+  "distinct_field_hashes": [
+    "2e14075634f9bb32ed53e3bc2cae5fb414866ae6104e831e706cbc7f9e5ce044",
+    "855308f62f9ddeee67628b5958e32bd2f7d7da3e4eddf3cc2cc163e721c3dc37",
+    "11aa5b47568941c7d0314aecc80eff16fdeb3a47b7ccaf30e525dbbc904d9a47",
+    "9b7af6938590d756f401432823f4cdc746224e159d28a1cdb4e80a952cad690e",
+    "52a37d2ab80e6067823b3347567ccd6c7d0e03a9c0bab2c979279cf6546834c9",
+    "ed5587985924a1b5bee9e408476df1481d01773509ccbd7d26cfb73f733119b1",
+    "f56cdf758cb536540b48d29e824a1ea740c5aae6fadd27fec0c191b8f422a1dd"
+  ],
+  "r104_duplicate_verified": true,
+  "points": "R104 frozen seed, no historical metric fitting",
+  "volume": [
+    6,
+    128
+  ],
+  "surface": [
+    12,
+    192
+  ],
+  "reg": 0.06,
+  "rows": [
+    {
+      "rule": "unweighted",
+      "field": "R105_R100_SEVEN_DISTINCT_UNWEIGHTED.npz",
+      "self_normalized_rms": [
+        [
+          0.038680088636405256,
+          0.008148793440675582
+        ],
+        [
+          0.034625972734556705,
+          0.012091378413381381
+        ]
+      ],
+      "exact_volume_normalization_MC_rms": [
+        [
+          0.0406749673498959,
+          0.007790808833619696
+        ],
+        [
+          0.03641176533165697,
+          0.011560192124074787
+        ]
+      ],
+      "independent_max_difference": 5.398084850998442e-16,
+      "field_sha256": "064842fd09e5f3930a5c46cc85523fe90773d8e48bbc459eff907638062d0054"
+    },
+    {
+      "rule": "weighted",
+      "field": "R105_R100_SEVEN_DISTINCT_WEIGHTED.npz",
+      "self_normalized_rms": [
+        [
+          0.038680088636405256,
+          0.008148793440675582
+        ],
+        [
+          0.03459029519295317,
+          0.014307268568910207
+        ]
+      ],
+      "exact_volume_normalization_MC_rms": [
+        [
+          0.0406749673498959,
+          0.007790808833619696
+        ],
+        [
+          0.036374247764065816,
+          0.013678736019401902
+        ]
+      ],
+      "independent_max_difference": 4.936012307796019e-16,
+      "field_sha256": "83c125c1d7c828813deb80d107bdec63a75468b1f6d98eb2ab4d744203f390bb"
+    }
+  ],
+  "published_scores": [
+    [
+      0.008540764,
+      0.007873866
+    ],
+    [
+      0.003232383,
+      0.004143958
+    ]
+  ],
+  "global_upper_certified": false
+}

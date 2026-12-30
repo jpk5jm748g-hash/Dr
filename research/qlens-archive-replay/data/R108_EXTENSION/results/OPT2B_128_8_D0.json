@@ -1,0 +1,15 @@
+{
+  "name": "OPT2B_128_8_D0",
+  "scope": "two selected +/- carrier bands; exact axial coupling formula evaluated in binary64; transverse midpoint; not full spectrum, reflection coefficient, or certified continuum residual",
+  "interior_xy_cells": 32,
+  "selected_z_modes": 34,
+  "forward_index": 25897,
+  "backward_index": -25898,
+  "backward_wavenumber_detuning_rad_m": -39.87804841063917,
+  "relative_projected_residual": 2.0392927128579073e-12,
+  "gmres_iterations": 14,
+  "matvec_calls": 18,
+  "selected_scattered_backward_to_forward_coefficient_power": 1.9672735499198501e-10,
+  "elapsed_s": 1.4458078580000233,
+  "complete_continuum_certified": false
+}

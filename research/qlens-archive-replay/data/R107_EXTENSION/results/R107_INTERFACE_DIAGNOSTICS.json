@@ -1,0 +1,51 @@
+{
+  "scope": "All measurements here are synthetic or stipulated design benchmarks. No physical calibration or external solver run.",
+  "fusion_shape": [
+    36,
+    32
+  ],
+  "fusion_min_sigma": 0.1974149647450421,
+  "fusion_exact_bound": "19/100",
+  "fusion_error": 0.0029814382964553484,
+  "8SPAD_nominal_rate_per_detector_s": "306186370941121/500000000",
+  "synthetic_events_per_detector": 20412,
+  "total_events": 163296,
+  "raw_bytes_per_s": 78383710.96092698,
+  "raw_mean_bytes_per_frame": 2612790.3653642326,
+  "payload_bytes_per_frame": 14400,
+  "payload_bytes_per_s": 432000,
+  "hist_exact_bruteforce": true,
+  "hist_local_runtime_s": [
+    0.05968375600002673,
+    0.05774929200003953,
+    0.05755688699991879,
+    0.05879506100006893,
+    0.06008366800006115
+  ],
+  "runtime_is_not_WCET": true,
+  "g2_gate_duration_s": "333333/10000000",
+  "frame_period_s": "1/30",
+  "PNR_synthetic_g2": 1.9952183021912264,
+  "PNR_thermal_truth_g2": 2,
+  "portal_sideband_minus": "-5/18",
+  "portal_sideband_plus": "-5/22",
+  "portal_ODE": [
+    {
+      "epsilon": 0.002,
+      "max_first_order_error": 1.0064370477397882e-06
+    },
+    {
+      "epsilon": 0.001,
+      "max_first_order_error": 2.516100513836374e-07
+    },
+    {
+      "epsilon": 0.0005,
+      "max_first_order_error": 6.290615254211775e-08
+    }
+  ],
+  "thermal_illustrative_carnot": {
+    "hot_K": 300,
+    "cold_K": 4,
+    "min_work_per_cold_heat": "74"
+  }
+}

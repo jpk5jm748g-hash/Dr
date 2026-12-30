@@ -1,0 +1,16 @@
+name: qlens-interval-lens
+on:
+  push:
+    branches: [qlens-m9-certificate]
+    paths: ['research/qlens-interval-lens/**','.github/workflows/qlens-interval-lens.yml']
+jobs:
+  lens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: {fail-fast: false, matrix: {cmd: ['wall_iv.py','lens_iv.py 0','lens_iv.py 1','lens_iv.py 2','lens_iv.py 3','lens_iv.py 4 0','lens_iv.py 4 1','lens_iv.py 4 2','lens_iv.py 5 0','lens_iv.py 5 1','lens_iv.py 5 2']}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q numpy scipy
+      - run: cd research/qlens-interval-lens && python -u ${{ matrix.cmd }}

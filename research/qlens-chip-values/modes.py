@@ -42,7 +42,7 @@ if __name__=='__main__':
         a=max(a,math.sqrt(max(0,nsin(lam)**2-(lam/2/h)**2))+1e-9)
         for _ in range(100): m=(a+b)/2; a,b=(m,b) if f(m)>0 else (a,m)
         print('SLAB exact TE0',a); 
-        for d in (.02,.01): print('SLAB 6-um guide',d,solve([(0,6.)],h,d=d,nm=1,guess=1.75)[0].real,flush=True)
+        for d in (.02,.01): print('SLAB 6-um guide',d,solve([(0,6.)],h,d=d,nm=1,guess=a)[0].real,flush=True)
         for h in (.15,.2,.25):
             for w in (.3,.35,.4,.45,.5,.6):
                 n,fr,_=solve([(0,w)],h,nm=4,guess=nsin(lam)); print('GUIDE h %.2f w %.2f'%(h,w),[(round(float(x.real),5),round(y,3)) for x,y in zip(n,fr)],'clad %.4f'%nox(lam),'%.0fs'%(time.time()-T),flush=True)

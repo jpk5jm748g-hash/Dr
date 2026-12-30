@@ -1,0 +1,16 @@
+{
+  "scope": "Exact continuum operator polynomial, no stored array execution or continuum acceptance",
+  "diameter_sq_max": "132613/50000000",
+  "R_sq": "169/62500",
+  "uniform_B_norm_strict_upper": 388,
+  "robust_min_degree_for_retained_10uV": 2368,
+  "robust_degree": 2600,
+  "retained_residual_strict_upper_V_m": "31/10000000",
+  "angular_tail_strict_upper_V_m": "890481/1000000000000",
+  "near_scattered_error_strict_upper_V_m": "113/31250",
+  "far_scattered_error_strict_upper_V": "247/10000000",
+  "nominal_zero_start_min_degree_for_13uV": 2116,
+  "nominal_zero_start_degree": 2300,
+  "nominal_total_residual_strict_upper_V_m": "289/25000000",
+  "actual_accepted_array": false
+}

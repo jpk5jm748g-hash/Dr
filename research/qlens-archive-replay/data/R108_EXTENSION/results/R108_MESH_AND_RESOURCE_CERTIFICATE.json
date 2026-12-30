@@ -1,0 +1,17 @@
+{
+  "mesh_exact_split_power": "1/5",
+  "basis_two_mode_elements": 24,
+  "total_two_mode_elements": 40,
+  "max_complex_transfer_error": 5.551115123125783e-17,
+  "max_isometry_error": 2.220446049250313e-16,
+  "gated_click_resource_scope": "at most one event per 60 ns gate on each channel, no extra ungated events; not a PNR bound or measured detector",
+  "max_events_per_frame": 4444440,
+  "max_raw_tag_bytes_per_frame": 71111040,
+  "max_raw_tag_bytes_per_second": 2133331200,
+  "max_net_bytes_per_second_if_two_ms_transfer": 35555520000.0,
+  "triple_raw_buffer_bytes": 213333120,
+  "max_dense_histogram_pointer_and_outer_steps": 2022220200,
+  "uint64_counter_safe": true,
+  "histogram_64bin_28pair_bytes": 14336,
+  "WCET_verified": false
+}

@@ -1,0 +1,69 @@
+{
+  "reconstruction_not_original": true,
+  "source": "QLENS_R94_EXECUTED_TWO_WITNESS_26MODE_ARRAY.npz",
+  "input_sha256": "4a516dcae6dbf7e5cee3032c9d74982cbd0bf6aa40d2309c3684c8a63628905e",
+  "output_sha256": "0cc8a40e1b0434ab8c14d48c820024b73e4d9ffab7eb902452b328b175ce6b22",
+  "status": "30 floating weak constraints evaluated, no global Maxwell upper certification",
+  "modes": [
+    {
+      "s": 2,
+      "three_weak_numerators_after_abs": [
+        1.399606873320082e-13,
+        3.339550858072471e-13,
+        5.252732528980522e-13
+      ],
+      "heldout_weak_numerator_abs": 0.3698028642607319,
+      "max_coeff_update": 0.00021119949740528005,
+      "max_float_scaled_equation_residual": 8.785376840382758e-16,
+      "gram_condition": 306.33883362294745
+    },
+    {
+      "s": 3,
+      "three_weak_numerators_after_abs": [
+        2.2469334198890888e-14,
+        4.999900207649535e-14,
+        1.4559018921847493e-12
+      ],
+      "heldout_weak_numerator_abs": 0.1880122588561939,
+      "max_coeff_update": 0.00020786657232657035,
+      "max_float_scaled_equation_residual": 1.0129834521696388e-15,
+      "gram_condition": 344.6814465175759
+    },
+    {
+      "s": 4,
+      "three_weak_numerators_after_abs": [
+        4.2883936215050085e-14,
+        1.3154114303268e-13,
+        1.4953168872541373e-12
+      ],
+      "heldout_weak_numerator_abs": 0.009195044847886517,
+      "max_coeff_update": 0.00016889345529163847,
+      "max_float_scaled_equation_residual": 4.710277376051326e-16,
+      "gram_condition": 465.45379008968746
+    },
+    {
+      "s": 5,
+      "three_weak_numerators_after_abs": [
+        8.515866545276977e-14,
+        3.371350846476452e-14,
+        6.844854043943254e-13
+      ],
+      "heldout_weak_numerator_abs": 0.01585823392125359,
+      "max_coeff_update": 0.00010494124673441503,
+      "max_float_scaled_equation_residual": 2.237726045655905e-16,
+      "gram_condition": 566.0144183890269
+    },
+    {
+      "s": 6,
+      "three_weak_numerators_after_abs": [
+        6.075365190520855e-14,
+        1.3615630511101894e-14,
+        6.310643616181584e-13
+      ],
+      "heldout_weak_numerator_abs": 0.007884904720698369,
+      "max_coeff_update": 5.839886011078156e-05,
+      "max_float_scaled_equation_residual": 2.96997628699179e-16,
+      "gram_condition": 631.9158352727145
+    }
+  ]
+}

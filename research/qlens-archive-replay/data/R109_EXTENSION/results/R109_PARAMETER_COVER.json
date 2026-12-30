@@ -1,0 +1,17 @@
+{
+  "scope": "exact rational upper coefficients for all R41 parameter pairs, same k and twisted cube; an actual finite accepted covering is NOT computed",
+  "sqrt_Vmax_upper": 0.004497767539,
+  "radial_amplitude_coefficient": 42.42424242424242,
+  "radial_symmetric_difference_coefficient": 0.0016023693329634775,
+  "axial_symmetric_difference_coefficient": 0.002002961666204347,
+  "incident_angle_coefficient": 0.04053212528206223,
+  "common_weighted_residual_factor": 5832.030224133594,
+  "exact_rational": {
+    "sqrtV": "4497767539/1000000000000",
+    "radial_amplitude": "1400/33",
+    "radial_symdiff": "160236933296347749/100000000000000000000",
+    "axial_symdiff": "160236933296347749/80000000000000000000",
+    "angle": "2377930619622970647980199/58667800000000000000000000",
+    "factor": "2916015112066797/500000000000"
+  }
+}

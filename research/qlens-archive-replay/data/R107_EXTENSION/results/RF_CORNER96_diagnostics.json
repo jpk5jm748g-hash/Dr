@@ -1,0 +1,28 @@
+{
+  "name": "RF_CORNER96",
+  "shape": [
+    96,
+    96,
+    96
+  ],
+  "physical_cells": 16960,
+  "iterations": 38,
+  "matvec_calls": 43,
+  "gmres_info": 0,
+  "grid_weighted_residual_V_m": 2.2298633596825886e-10,
+  "modal_tail_diagnostic_V_m": 0.025139941318247018,
+  "max_field_on_grid_V_m": 1.4080273674960684,
+  "params": {
+    "a": 0.02525,
+    "L": 0.0101,
+    "beta": 0.525,
+    "delta": 0.027,
+    "alpha": 0.303,
+    "k": 628.7535065855045,
+    "R": 0.052,
+    "T": 0.104,
+    "kind": "rf",
+    "corner": true
+  },
+  "scope": "FFT midpoint collocation; no continuum or off-grid certification; optical shifted carrier band is incomplete"
+}

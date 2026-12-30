@@ -1,0 +1,254 @@
+{
+  "source_sha256": "0cc8a40e1b0434ab8c14d48c820024b73e4d9ffab7eb902452b328b175ce6b22",
+  "is_original_R100": false,
+  "all_15_trained_positive_mode_numerators_lt_1e_minus7_in_exact_rationals": true,
+  "global_residual_upper_certified": false,
+  "seconds": 53.66,
+  "results": [
+    {
+      "mode": 2,
+      "tests": [
+        {
+          "test": "P",
+          "s": 2,
+          "numerator_magnitude_upper_float": 1.2753537612362615e-09,
+          "numerator_abs_lt_1e_minus7_exact": true,
+          "strict_mode_eta_gt_13microvolt_exact": false,
+          "eta_mode_float_bounds": [
+            3.459143121766537e-14,
+            3.459143121766537e-14
+          ]
+        },
+        {
+          "test": "xP",
+          "s": 2,
+          "numerator_magnitude_upper_float": 2.9392528930327986e-09,
+          "numerator_abs_lt_1e_minus7_exact": true,
+          "strict_mode_eta_gt_13microvolt_exact": false,
+          "eta_mode_float_bounds": [
+            1.0662128454020626e-13,
+            1.0662128454020626e-13
+          ]
+        },
+        {
+          "test": "dyP",
+          "s": 2,
+          "numerator_magnitude_upper_float": 7.138292854838726e-09,
+          "numerator_abs_lt_1e_minus7_exact": true,
+          "strict_mode_eta_gt_13microvolt_exact": false,
+          "eta_mode_float_bounds": [
+            5.1300305277957477e-14,
+            5.1300305277957477e-14
+          ]
+        },
+        {
+          "test": "x2P",
+          "s": 2,
+          "numerator_magnitude_upper_float": 0.3698028614009551,
+          "numerator_abs_lt_1e_minus7_exact": false,
+          "strict_mode_eta_gt_13microvolt_exact": true,
+          "eta_mode_float_bounds": [
+            1.5485041551132376e-05,
+            1.5485041551132376e-05
+          ]
+        }
+      ]
+    },
+    {
+      "mode": 3,
+      "tests": [
+        {
+          "test": "P",
+          "s": 3,
+          "numerator_magnitude_upper_float": 8.320217898488337e-10,
+          "numerator_abs_lt_1e_minus7_exact": true,
+          "strict_mode_eta_gt_13microvolt_exact": false,
+          "eta_mode_float_bounds": [
+            2.5869384055667376e-14,
+            2.5869384055667376e-14
+          ]
+        },
+        {
+          "test": "xP",
+          "s": 3,
+          "numerator_magnitude_upper_float": 9.548476473277723e-10,
+          "numerator_abs_lt_1e_minus7_exact": true,
+          "strict_mode_eta_gt_13microvolt_exact": false,
+          "eta_mode_float_bounds": [
+            3.701364152847986e-14,
+            3.701364152847986e-14
+          ]
+        },
+        {
+          "test": "dyP",
+          "s": 3,
+          "numerator_magnitude_upper_float": 4.19219025898617e-09,
+          "numerator_abs_lt_1e_minus7_exact": true,
+          "strict_mode_eta_gt_13microvolt_exact": false,
+          "eta_mode_float_bounds": [
+            3.726718728137448e-14,
+            3.726718728137448e-14
+          ]
+        },
+        {
+          "test": "x2P",
+          "s": 3,
+          "numerator_magnitude_upper_float": 0.18801225841525535,
+          "numerator_abs_lt_1e_minus7_exact": false,
+          "strict_mode_eta_gt_13microvolt_exact": false,
+          "eta_mode_float_bounds": [
+            8.201551540451195e-06,
+            8.201551540451195e-06
+          ]
+        }
+      ]
+    },
+    {
+      "mode": 4,
+      "tests": [
+        {
+          "test": "P",
+          "s": 4,
+          "numerator_magnitude_upper_float": 6.91817324814215e-10,
+          "numerator_abs_lt_1e_minus7_exact": true,
+          "strict_mode_eta_gt_13microvolt_exact": false,
+          "eta_mode_float_bounds": [
+            3.269482107301237e-14,
+            3.269482107301237e-14
+          ]
+        },
+        {
+          "test": "xP",
+          "s": 4,
+          "numerator_magnitude_upper_float": 1.1001755763737229e-09,
+          "numerator_abs_lt_1e_minus7_exact": true,
+          "strict_mode_eta_gt_13microvolt_exact": false,
+          "eta_mode_float_bounds": [
+            6.007964702819408e-14,
+            6.007964702819408e-14
+          ]
+        },
+        {
+          "test": "dyP",
+          "s": 4,
+          "numerator_magnitude_upper_float": 3.0493604013843554e-09,
+          "numerator_abs_lt_1e_minus7_exact": true,
+          "strict_mode_eta_gt_13microvolt_exact": false,
+          "eta_mode_float_bounds": [
+            3.7194588410465986e-14,
+            3.7194588410465986e-14
+          ]
+        },
+        {
+          "test": "x2P",
+          "s": 4,
+          "numerator_magnitude_upper_float": 0.00919504630108921,
+          "numerator_abs_lt_1e_minus7_exact": false,
+          "strict_mode_eta_gt_13microvolt_exact": false,
+          "eta_mode_float_bounds": [
+            5.521407318649308e-07,
+            5.521407318649308e-07
+          ]
+        }
+      ]
+    },
+    {
+      "mode": 5,
+      "tests": [
+        {
+          "test": "P",
+          "s": 5,
+          "numerator_magnitude_upper_float": 7.249796247437428e-10,
+          "numerator_abs_lt_1e_minus7_exact": true,
+          "strict_mode_eta_gt_13microvolt_exact": false,
+          "eta_mode_float_bounds": [
+            3.634694577666909e-14,
+            3.634694577666909e-14
+          ]
+        },
+        {
+          "test": "xP",
+          "s": 5,
+          "numerator_magnitude_upper_float": 6.298904041222272e-10,
+          "numerator_abs_lt_1e_minus7_exact": true,
+          "strict_mode_eta_gt_13microvolt_exact": false,
+          "eta_mode_float_bounds": [
+            3.563810175472627e-14,
+            3.563810175472627e-14
+          ]
+        },
+        {
+          "test": "dyP",
+          "s": 5,
+          "numerator_magnitude_upper_float": 1.7316134924587733e-09,
+          "numerator_abs_lt_1e_minus7_exact": true,
+          "strict_mode_eta_gt_13microvolt_exact": false,
+          "eta_mode_float_bounds": [
+            2.3827205643159387e-14,
+            2.3827205643159387e-14
+          ]
+        },
+        {
+          "test": "x2P",
+          "s": 5,
+          "numerator_magnitude_upper_float": 0.015858234167815087,
+          "numerator_abs_lt_1e_minus7_exact": false,
+          "strict_mode_eta_gt_13microvolt_exact": false,
+          "eta_mode_float_bounds": [
+            9.785514942084491e-07,
+            9.785514942084491e-07
+          ]
+        }
+      ]
+    },
+    {
+      "mode": 6,
+      "tests": [
+        {
+          "test": "P",
+          "s": 6,
+          "numerator_magnitude_upper_float": 1.002568573308478e-10,
+          "numerator_abs_lt_1e_minus7_exact": true,
+          "strict_mode_eta_gt_13microvolt_exact": false,
+          "eta_mode_float_bounds": [
+            5.247612619143795e-15,
+            5.247612619143795e-15
+          ]
+        },
+        {
+          "test": "xP",
+          "s": 6,
+          "numerator_magnitude_upper_float": 6.593614745854566e-10,
+          "numerator_abs_lt_1e_minus7_exact": true,
+          "strict_mode_eta_gt_13microvolt_exact": false,
+          "eta_mode_float_bounds": [
+            3.8440265733212676e-14,
+            3.8440265733212676e-14
+          ]
+        },
+        {
+          "test": "dyP",
+          "s": 6,
+          "numerator_magnitude_upper_float": 1.3641473922286753e-09,
+          "numerator_abs_lt_1e_minus7_exact": true,
+          "strict_mode_eta_gt_13microvolt_exact": false,
+          "eta_mode_float_bounds": [
+            2.0509126907557983e-14,
+            2.0509126907557983e-14
+          ]
+        },
+        {
+          "test": "x2P",
+          "s": 6,
+          "numerator_magnitude_upper_float": 0.007884904285631099,
+          "numerator_abs_lt_1e_minus7_exact": false,
+          "strict_mode_eta_gt_13microvolt_exact": false,
+          "eta_mode_float_bounds": [
+            4.983154064145981e-07,
+            4.983154064145981e-07
+          ]
+        }
+      ]
+    }
+  ]
+}
