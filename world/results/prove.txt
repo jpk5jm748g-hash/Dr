@@ -49,6 +49,21 @@ PROVED       home: newcomers half paid
 PROVED       home: unemployment budget slope
 PROVED       world: import of a shielded shortfall
 PROVED       world: justice, heaviest punishment
+PROVED       more: dues for leaving, sign and others unharmed
+PROVED       more: list or majority
+PROVED       more: deposit separates honest from bought
+PROVED       more: refusals in the assembly
+PROVED       more: longer service, fewer in arms
+PROVED       more: top rate with a side door
+PROVED       more: top rate, all doors closed
+PROVED       more: dismissal charge
+PROVED       more: sale of a rival always possible
+PROVED       more: debt falls with the price
+PROVED       more: tax on the race
+PROVED       more: retirement age, balance
+PROVED       more: order of treatment
+PROVED       more: deposit replaces trust
+PROVED       more: floor with a share kept
 PROVED       69.31 allowance for every falling v
 PROVED       70.6(i) exchange of neighbours
 PROVED       70.7(i) below the ceiling stays
