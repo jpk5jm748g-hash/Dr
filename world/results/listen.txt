@@ -1,12 +1,13 @@
 79.28(i) nothing cheaper than the formula                      cases    700  violations 0 
-79.28(ii) formula reached if each circle has an own member     cases    504  violations 0 largest gap without own members 0.000
-79.28(ii) the payments of the proof                            cases   1500  violations 0 
-79.28(iii) bounds, equal circles, halves for h=2               cases   1260  violations 0 
-79.29 slack and proof within the bound                         cases    120  violations 0 greatest use of the bound 0.27
-   50 parties, 2^50 groups: slack reached 0.649, proved to be at most 0.679, bound on the gap 0.707
-   50 parties, 2^50 groups: slack reached -4.278, proved to be at most -4.275, bound on the gap 0.707
-   50 parties, 2^50 groups: slack reached 0.563, proved to be at most 0.597, bound on the gap 0.707
-   50 parties, 2^50 groups: slack reached 0.216, proved to be at most 0.251, bound on the gap 0.707
+79.28(ii) formula reached                                      cases    700  violations 0 (196 cases without own members)
+79.28(ii) the payments of the proof, no own members needed     cases   1500  violations 0 
+79.28(ii) the same with own members, truth in every case       cases   1500  violations 0 
+79.28(iii) bounds, equal circles, halves for h=2               cases   1280  violations 0 
+79.29 slack and proof within the bound                         cases    120  violations 0 greatest use of the bound 0.20
+   50 parties, 2^50 groups: slack reached 0.598, proved to be at most 0.635, bound on the gap 0.707
+   50 parties, 2^50 groups: slack reached 0.238, proved to be at most 0.274, bound on the gap 0.707
+   50 parties, 2^50 groups: slack reached 0.607, proved to be at most 0.640, bound on the gap 0.707
+   50 parties, 2^50 groups: slack reached 0.209, proved to be at most 0.241, bound on the gap 0.707
 79.29 fifty parties                                            cases     10  violations 0 
 79.30 fear                                                     cases 100000  violations 0 
    delta 0.50 R 32 margin  -11.0  faith needed none enough  share 9.8
