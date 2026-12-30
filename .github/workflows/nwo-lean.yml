@@ -17,7 +17,7 @@ jobs:
           mkdir -p world/results; cp -r world/lean /tmp/nwo; cd /tmp/nwo
           (lake update; lake exe cache get) > /tmp/setup.txt 2>&1 || true
           tail -5 /tmp/setup.txt
-          code=0; for f in NWO NWO2 NWO3 NWO4 NWO5 NWO6 NWO7 NWO8 NWO9 NWO10; do echo "== $f" >> /tmp/lean.txt; lake env lean $f.lean >> /tmp/lean.txt 2>&1 || code=1; done
+          code=0; for f in NWO NWO2 NWO3 NWO4 NWO5 NWO6 NWO7 NWO8 NWO9 NWO10 NWO11; do echo "== $f" >> /tmp/lean.txt; lake env lean $f.lean >> /tmp/lean.txt 2>&1 || code=1; done
           cd $GITHUB_WORKSPACE; (lean --version 2>/dev/null; cd /tmp/nwo && lake env lean --version; echo "exit $code"; tail -3 /tmp/setup.txt; cat /tmp/lean.txt) > world/results/lean.txt 2>&1 || true
           cat world/results/lean.txt
           git config user.name world; git config user.email world@users.noreply.github.com
