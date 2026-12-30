@@ -155,7 +155,7 @@ theorem payments_iff (c : Fin n → Fin n → ℝ) (hc : ∀ i j, 0 ≤ c i j) (
       have key := bump_lower d f a b e e0 (by linarith)
       have same : ∀ i, net (bump f b a (-e)) i = net (bump f a b e) i := by
         intro i; rw [net_bump, net_bump]
-        by_cases h1 : i = a <;> by_cases h2 : i = b <;> simp [h1, h2] <;> ring
+        split_ifs <;> ring
       have key2 : ∑ i, (sh d (bump f b a (-e)) i)^2 < ∑ i, (sh d f i)^2 := by
         have : ∀ i, sh d (bump f b a (-e)) i = sh d (bump f a b e) i := by
           intro i; unfold sh; rw [same i]
@@ -306,7 +306,11 @@ theorem fairness (p1 p2 v m F : ℝ) (h1 : 0 < p1) (h1' : p1 < 1) (h2 : 0 < p2) 
       have : 0 < p1 * (1-m) * (1-v) := by
         apply mul_pos (mul_pos h1 (by linarith)) (by linarith)
       linarith
-    exact pos_of_mul_pos_of_pos_right this (mul_pos (by linarith) hv).le
+    have hy : 0 < (1-p1) * v := mul_pos (by linarith) hv
+    by_contra hF
+    push_neg at hF
+    have := mul_nonneg (neg_nonneg.mpr hF) hy.le
+    linarith
   have h3 : 0 < (1-m) * (1-v) := mul_pos (by linarith) (by linarith)
   have h4 : (p1 - p2) * (F * v + (1-m)*(1-v)) = 0 := by linarith
   rcases mul_eq_zero.mp h4 with h | h
