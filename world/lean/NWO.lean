@@ -196,7 +196,7 @@ theorem judges {n : ℕ} (W : Finset (Fin n) → Prop) (hN : W univ) (h0 : ¬ W 
   · exact h
   · exact absurd hC (mem_compl.mp (hsub _ h hd))
 
-/-- 74.11 / 75.7(i) No answer that is told to a person who does the opposite is right. -/
+/-- 75.6(i) No answer that is told to a person who does the opposite is right. -/
 theorem told : ¬ ∃ p : Bool, p = !p := by decide
 
 /-- 75.1(i) Nobody loses if and only if every positive weighting of persons approves. -/
@@ -228,11 +228,11 @@ theorem common_ground {n : ℕ} (g : Fin n → ℝ) :
     rw [h2, h3] at h1
     linarith
 
-/-- 75.8(i) The golden rule: the social cost of a choice of somebody who cares with weight a. -/
+/-- 75.7(i) The golden rule: the social cost of a choice of somebody who cares with weight a. -/
 theorem golden (P X P' X' a : ℝ) (h : P' + a * X' ≤ P + a * X) :
     (P' + X') - (P + X) ≤ (1 - a) * (X' - X) := by nlinarith
 
-/-- 75.13(ii) Witnesses who may all err together: q is the chance that all confirm a falsehood. -/
+/-- 75.12(ii) Witnesses who may all err together: q is the chance that all confirm a falsehood. -/
 theorem witnesses (π r q p : ℝ) (h0 : 0 < π) (h1 : π < 1) (hr : 0 < r) (hq : r ≤ q)
     (hp1 : p ≤ 1) : π * p / ((1 - π) * q) ≤ π / ((1 - π) * r) := by
   have hq0 : 0 < q := lt_of_lt_of_le hr hq
