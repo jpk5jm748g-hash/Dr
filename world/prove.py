@@ -198,7 +198,7 @@ print('69.18 random step demands: equilibria',t,'violations',v_)
 # ---- attack on 70.63: random economies, exact formula, bounds
 q=np.random.default_rng(3);w1=w2=w3=0.;N_=0
 for _ in range(20000):
-    n_=q.integers(1,9);A_=q.random((n_,n_))*(q.random((n_,n_))<q.uniform(.2,1));A_*=q.uniform(.05,.97)/max(1e-12,abs(np.linalg.eigvals(A_)).max());l_=q.uniform(.01,1,n_);f_=q.exponential(1,n_)*(q.random(n_)<.8)+1e-6
+    n_=q.integers(1,9);A_=q.random((n_,n_))*(q.random((n_,n_))<q.uniform(.2,1));A_*=q.uniform(.05,.97)/max(1e-12,A_.sum(0).max());l_=q.uniform(.01,1,n_);f_=q.exponential(1,n_)*(q.random(n_)<.8)+1e-6
     s_=q.uniform(0,.95,n_)*(q.random(n_)<.6);I_=np.eye(n_);x_=np.linalg.solve(I_-A_,f_);p_=np.linalg.solve(I_-A_.T,l_);T_=1-s_;pn=np.linalg.solve(I_-(A_*T_).T,l_*T_);cn=l_+A_.T@pn
     L0=p_@f_;L1=pn@f_;w1=max(w1,abs(L1-(L0-(s_*cn*x_).sum()))/L0);w2=max(w2,(cn-p_).max()/p_.max(),(l_-cn).max());N_+=1
     u=q.uniform(0,.9);Lu=np.linalg.solve(I_-(A_*(1-u)).T,l_*(1-u))@f_;R_=np.linalg.solve(I_-A_.T,p_)@f_/L0;w3=max(w3,(1-u)**R_-Lu/L0)
@@ -214,3 +214,24 @@ for _ in range(20000):
 print('69.68(iv) deposits',N_,'largest gain of any plan',w,'(zero means exact)')
 # ---- 69.40(iv): the lot, five keys, officers true to their oath with o=1/7, everybody else follows the attackers
 M_=400000;units=(q.random((M_,5))<1/7).any(1).mean();print('69.40(iv) units left to the attacked side',units,'needed',.5*(1+.064/.936))
+
+# the same in exact fractions, spectral radius below one checked by nonnegative inverse; first run scaled by the eigenvalue, which is zero for tables without cycles
+from fractions import Fraction as F
+import random
+random.seed(5)
+def solve(M,b):
+    n=len(b);M=[r[:]+[b[i]] for i,r in enumerate(M)]
+    for i in range(n):
+        p=next(r for r in range(i,n) if M[r][i]!=0);M[i],M[p]=M[p],M[i];d=M[i][i];M[i]=[v/d for v in M[i]]
+        for r in range(n):
+            if r!=i and M[r][i]!=0:
+                m=M[r][i];M[r]=[v-m*w for v,w in zip(M[r],M[i])]
+    return [r[n] for r in M]
+ok=0
+for _ in range(400):
+    n=random.randint(1,5);A=[[F(random.randint(0,9),random.randint(10*n,14*n)) for _ in range(n)] for _ in range(n)];l=[F(random.randint(1,9),7) for _ in range(n)];f=[F(random.randint(1,9),5) for _ in range(n)];sv=[F(random.randint(0,9),10) for _ in range(n)]
+    I=lambda i,j:F(int(i==j));At=lambda t:[[I(i,j)-A[j][i]*t[i] for j in range(n)] for i in range(n)]
+    x=solve([[I(i,j)-A[i][j] for j in range(n)] for i in range(n)],f);p=solve(At([1]*n),l);t=[1-v for v in sv];pn=solve(At(t),[a*b for a,b in zip(l,t)])
+    c=[l[i]+sum(A[j][i]*pn[j] for j in range(n)) for i in range(n)];L=sum(a*b for a,b in zip(p,f));L1=sum(a*b for a,b in zip(pn,f))
+    assert L1==L-sum(sv[i]*c[i]*x[i] for i in range(n)) and all(l[i]<=c[i]<=p[i] for i in range(n));ok+=1
+print('70.63 in exact fractions: economies',ok,'violations 0')
