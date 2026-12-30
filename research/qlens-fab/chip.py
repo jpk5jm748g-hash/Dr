@@ -1,7 +1,26 @@
 """Layout of module M4 (28 outputs) from the verified netlist, written as GDSII, read back and compared with the 28 x 4 matrix of Section 13.
 Every coupler, phase shifter and bend is a parametrized cell; the two foundry-dependent numbers (coupler length, waveguide width) are at the top."""
-import json,math,numpy as np,gdstk
-NET=json.load(open('mesh28.json')); W=.50; GAP=.30; LC=30.; R=100.; P=250.; COL=1100.; LX,LY=64000.,14000.; NM=28; NC=45
+import json,math,cmath,numpy as np,gdstk
+NET=json.load(open('mesh28.json')); W=.50; GAP=.30; LC=30.; R=70.;
+# phases: element = diag(e^ia,e^ib) * B diag(e^{i 2t},1) B * diag(e^{i phi},1), B = 50:50 coupler; the phases a,b are passed on to the next element,
+# those left at the 28 outputs do not change any intensity
+FULL=json.load(open('mesh_full.json')); d_=np.exp(1j*np.array(FULL['exact_D_phase_values_rad'])); BS=np.array([[1,1j],[1j,1]])/math.sqrt(2)
+MZ=lambda t:BS@np.diag([cmath.exp(2j*t),1])@BS
+PH=[]
+for r_ in reversed(FULL['rotations']):
+    i_,j_=[q-1 for q in r_['modes_1based']]; A_=np.array([[complex(*c) for c in row] for row in r_['G_left_rows']]).conj().T@np.diag([d_[i_],d_[j_]])
+    t=math.atan2(abs(A_[0,0]),abs(A_[0,1])); Z=MZ(t)      # |Z00| = sin t, |Z01| = cos t
+    # A = diag(x,y) Z diag(p,1)
+    big=abs(A_[0,1])>1e-9; x_=(A_[0,1]/Z[0,1] if big else 1.); x_/=abs(x_)
+    p_=(A_[0,0]/Z[0,0]/x_ if abs(A_[0,0])>1e-9 else 1.); p_/=abs(p_)
+    y_=(A_[1,0]/Z[1,0]/p_ if big else A_[1,1]/Z[1,1]); y_/=abs(y_)
+    assert np.linalg.norm(np.diag([x_,y_])@Z@np.diag([p_,1])-A_)<1e-12
+    PH.append((i_,t,cmath.phase(p_)%(2*math.pi))); d_[i_],d_[j_]=x_,y_
+SET={}
+for m_ in range(28):
+    seq=[(t,ph) for i_,t,ph in PH if i_==m_]; ids=[n for n,e in sorted(enumerate(NET),key=lambda z:z[1][0]) if e[1]==m_]; assert len(seq)==len(ids)
+    for n,q in zip(ids,seq): SET[n]=q
+P=250.; COL=1100.; LX,LY=64000.,14000.; NM=28; NC=45
 Y=lambda i:LY/2+(13.5-i)*P; F=lambda i:LY/2+(13.5-i)*127.; X0=7250.
 off=(P-(W+GAP))/2; SL=math.sqrt(4*R*off-off*off)            # length of an S-bend of two arcs of radius R with the lateral shift off
 def sbend(path,dy):
@@ -13,7 +32,7 @@ def fan(path,y0,y1,L):
     r=(L*L/abs(dy)+abs(dy))/4; a=math.asin(min(1,L/(2*r))); s=1 if dy>0 else -1
     path.arc(r,-s*math.pi/2,-s*math.pi/2+s*a); path.arc(r,s*math.pi/2+s*a,s*math.pi/2)
 lib=gdstk.Library('QLENS_M4',unit=1e-6,precision=1e-9); top=lib.new_cell('QLENS_M4_28'); top.add(gdstk.rectangle((0,0),(LX,LY),layer=99))
-cols={}
+cols={}; HT=210.
 for n,(col,i,j,th) in enumerate(NET): assert j==i+1; cols.setdefault(int(col),{})[i]=(n,th)
 assert max(cols)+1==NC
 paths=[]
@@ -24,15 +43,16 @@ for m in range(NM):
         el=cols.get(c,{}); x=X0+c*COL
         if m in el or m-1 in el:
             up=(m-1 in el); dy=off if up else -off        # the lower guide moves up, the upper one down
-            p.segment((x+COL/2-(2*SL+LC+100),Y(m)))
-            for q in range(2): sbend(p,dy); p.segment((LC,0),relative=True); sbend(p,-dy); p.segment((200 if q==0 else 1,0),relative=True)
+            p.segment((x+COL-(4*SL+2*LC+HT+2),Y(m)))
+            for q in range(2): sbend(p,dy); p.segment((LC,0),relative=True); sbend(p,-dy); p.segment((HT if q==0 else 1,0),relative=True)
         p.segment((x+COL,Y(m)))
     fan(p,Y(m),F(m),LX-200-(X0+NC*COL)); p.segment((LX,F(m))); paths.append(p); top.add(p)
 heat=0
+xc=lambda c:X0+(c+1)*COL-1-2*SL-LC-HT/2                     # middle of the inner heater
 for n,(c,i,j,th) in enumerate(NET):
-    x=X0+c*COL+COL/2; top.add(gdstk.rectangle((x-90,Y(i)-2),(x+90,Y(i)+2),layer=10)); xs=X0+c*COL+5; w=x-(2*SL+LC+100)-xs-5
-    top.add(gdstk.rectangle((xs,Y(i)-2),(xs+w,Y(i)+2),layer=10)); heat+=2
-    top.add(gdstk.Label('E%03d theta=%.12f'%(n+1,th),(x,Y(i)-P/2),layer=20))
+    x=xc(c); top.add(gdstk.rectangle((x-HT/2+5,Y(i)-2),(x+HT/2-5,Y(i)+2),layer=10)); xs=X0+c*COL+5; w=COL-(4*SL+2*LC+HT+2)-15
+    top.add(gdstk.rectangle((xs,Y(i)-2),(xs+w,Y(i)+2),layer=10)); heat+=2; t,ph=SET[n]
+    top.add(gdstk.Label('E%03d inner=%.12f phi=%.12f'%(n+1,2*t,ph),(x,Y(i)-P/2),layer=20))
 for m in range(NM): top.add(gdstk.Label(('S%d'%(m+1) if m<4 else 'V%d'%(m+1)),(0,F(m)),layer=21)); top.add(gdstk.Label('OUT%02d'%(m+1),(LX,F(m)),layer=21))
 lib.write_gds('QLENS_M4_28_outputs.gds',max_points=4000); print('S-bend length',SL,'heater phase length',w,'heaters',heat)
 # ---- read back: geometry only
@@ -49,16 +69,22 @@ for a in range(len(G)-1):
 print('couplers found',len(found),'length min/max',min(f[2] for f in found),max(f[2] for f in found))
 lab={}
 for l in t.labels:
-    if l.text.startswith('E'): lab[l.text.split()[0]]=(l.origin,float(l.text.split('=')[1]))
+    if l.text.startswith('E'): lab[l.text.split()[0]]=(l.origin,[float(q.split('=')[1]) for q in l.text.split()[1:]])
 el=[]
 used=set()
 for name,((x,y),th) in lab.items():
     a=int(round((Y(0)-P/2-y)/P)); two=[k for k,f in enumerate(found) if f[0]==a and abs(f[1]-x)<COL/2]; assert len(two)==2,(name,two); used|=set(two); el.append((x,a,th))
 assert len(used)==len(found)==312
-el.sort(); M=np.eye(NM,dtype=complex)
-B=lambda th:np.array([[math.cos(th),-math.sin(th)],[math.sin(th),math.cos(th)]])
-T1=np.eye(NM)
-for x,a,th in el: T1[[a,a+1]]=B(th)@T1[[a,a+1]]
-print('READBACK |T| row norms of the 4 input columns', np.round(np.sum(T1[:,:4]**2,1)*7,6)[:28].tolist())
-json.dump(sorted([[int(round((x-X0-COL/2)/COL)),a,a+1,th] for x,a,th in el]),open('/tmp/back.json','w'))
-A=sorted([[int(c),i,j,round(th,12)] for c,i,j,th in NET]); Bk=sorted([[c,i,j,round(th,12)] for c,i,j,th in json.load(open('/tmp/back.json'))]); print('NETLIST equal',A==Bk,len(A))
+el.sort(key=lambda e:e[0]); T1=np.eye(NM,dtype=complex)
+for x,a,(inn,ph) in el: T1[[a,a+1]]=BS@np.diag([cmath.exp(1j*inn),1])@BS@np.diag([cmath.exp(1j*ph),1])@T1[[a,a+1]]
+C=T1[:,:4]; rows=[np.eye(4)[q]/math.sqrt(7) for q in range(4)]
+for a in range(4):
+    for b in range(a+1,4):
+        for q in range(4): v=np.zeros(4,complex); v[a]=1; v[b]=1j**q; rows.append(v/math.sqrt(14))
+Pm=[np.outer(v.conj(),v) for v in rows]; Qm=[np.outer(c.conj(),c) for c in C]; mt=[int(np.argmin([np.linalg.norm(p-q) for p in Pm])) for q in Qm]
+print('READBACK largest deviation of a detected mode from Section 13',max(np.linalg.norm(Pm[mt[q]]-Qm[q]) for q in range(28)),'order',mt==list(range(28)),'isometry',np.linalg.norm(C.conj().T@C-np.eye(4)))
+sv=np.linalg.svd(np.array([[np.trace(H@q).real for H in HB] for q in Qm]) if 0 else np.array([np.concatenate([np.diag(q).real,[math.sqrt(2)*q[a,b].real for a in range(4) for b in range(a+1,4)],[math.sqrt(2)*q[a,b].imag for a in range(4) for b in range(a+1,4)]]) for q in Qm]),compute_uv=False); print('READBACK smallest singular value',sv.min(),'1/7 =',1/7)
+A=sorted([[int(c),i,j] for c,i,j,th in NET]); Bk=sorted([int(round((x-xc(0))/COL)),a,a+1] for x,a,_ in el); print('NETLIST equal',A==Bk,len(A))
+import csv; f=open('QLENS_M4_heater_settings.csv','w'); wr=csv.writer(f); wr.writerow(['element','column','upper mode','inner heater (rad)','phase heater (rad)'])
+for n,(c,i,j,th) in enumerate(NET): wr.writerow([n+1,int(c)+1,i+1,'%.9f'%(2*SET[n][0]),'%.9f'%SET[n][1]])
+f.close(); print('heater lengths inner',HT-10,'phase',w,'needed index change for 2 pi at 780 nm',.78/w)

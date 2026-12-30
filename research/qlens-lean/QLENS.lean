@@ -1,7 +1,7 @@
 import Mathlib
 /-! Machine-checked core steps of the Q-LENS paper. Every theorem names the statement of the paper whose decisive step it is. -/
 namespace QLENS
-open scoped InnerProductSpace ComplexConjugate
+open scoped InnerProductSpace ComplexOrder
 
 /-- Section 40 (basis of all RF certificates): an operator with `Re⟨Q,BQ⟩ ≥ ‖Q‖²` is stable with constant 1. -/
 theorem accretive_stable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] (B : H →ₗ[ℂ] H)
@@ -88,7 +88,7 @@ theorem analyzer_28_sharp : ∃ (x : Fin 6 → ℝ), x ≠ 0 ∧
     (1/49 : ℝ) * (2 * ∑ k, x k ^ 2) = ∑ k, ((2 * x k / 14)^2 + (0/14:ℝ)^2 + (-2 * x k/14)^2 + (0/14:ℝ)^2) := by
   refine ⟨fun _ => 1, ?_, ?_⟩
   · intro h; simpa using congrFun h 0
-  · simp [Fin.sum_univ_six]; norm_num
+  · simp; norm_num
 
 /-- Theorem 8.1: mean displaced photon number bounds the fidelity from below, `p₀ ≥ 1 - Σ n pₙ`. -/
 theorem fidelity (N : ℕ) (p : ℕ → ℝ) (hp : ∀ n, 0 ≤ p n) (h1 : ∑ n ∈ Finset.range (N+1), p n = 1) :
@@ -153,13 +153,13 @@ theorem threshold_attained (S₁ S₂ q : ℝ) (h1 : 0 < S₁) (h2 : 0 < S₂) (
 
 /-- Integer comparisons that decide the polynomial degrees of Theorems 41.1, 43.1, 44.1 and 45.1. -/
 theorem degree_41 : 200000 * 3599 ^ 21971 < 3601 ^ 21971 := by
-  set_option exponentiation.threshold 100000 in exact Nat.lt_of_ble_eq_true rfl
+  set_option exponentiation.threshold 100000 in decide +kernel
 theorem degree_43 : 200000 * 1434 ^ 8758 < 1436 ^ 8758 := by
-  set_option exponentiation.threshold 100000 in exact Nat.lt_of_ble_eq_true rfl
+  set_option exponentiation.threshold 100000 in decide +kernel
 theorem degree_44 : 200000 * 859 ^ 5249 < 861 ^ 5249 := by
-  set_option exponentiation.threshold 100000 in exact Nat.lt_of_ble_eq_true rfl
+  set_option exponentiation.threshold 100000 in decide +kernel
 theorem degree_45 : 200000 * 295 ^ 3607 < 296 ^ 3607 := by
-  set_option exponentiation.threshold 100000 in exact Nat.lt_of_ble_eq_true rfl
+  set_option exponentiation.threshold 100000 in decide +kernel
 
 #print axioms accretive_stable
 #print axioms step_contracts
@@ -174,5 +174,9 @@ theorem degree_45 : 200000 * 295 ^ 3607 < 296 ^ 3607 := by
 #print axioms classical_threshold
 #print axioms threshold_attained
 #print axioms degree_41
+#print axioms degree_43
+#print axioms degree_44
 #print axioms degree_45
+#print axioms residual_bounds_error
+#print axioms classical_threshold_both
 end QLENS
