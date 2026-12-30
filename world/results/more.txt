@@ -1,0 +1,26 @@
+PROVED       courts (i) own costs
+PROVED       courts (i) loser pays
+PROVED       courts (i) harder
+PROVED       courts (ii)
+PROVED       hidden fee (iii) total
+PROVED       floods (iii)
+PROVED       waste (i)
+PROVED       fish (iii)
+PROVED       switch (ii)
+not proved: 0
+accidents: largest excess of an equilibrium over the least total, grid step 0.025: 0.05033533623962638
+organs: graphs 2598 not largest 0 patients who lose by one more exchange that fits 0
+votes: tournaments 1098 winners differ from T 0
+science: false 0.36 after one repetition 0.033962264150943396
+science: more tries never better, violations 0
+private answers: sd 0.0008660254037844386
+cables n 3 k 2 least 3 formula 3 
+cables n 4 k 2 least 4 formula 4 
+cables n 4 k 3 least 6 formula 6 
+cables n 5 k 2 least 5 formula 5 
+cables n 5 k 3 least 8 formula 8 
+cables n 5 k 4 least 10 formula 10 
+cables n 6 k 2 least 6 formula 6 
+cables n 6 k 3 least 9 formula 9 
+cables n 6 k 4 least 12 formula 12 
+cables n 6 k 5 least 15 formula 15 
