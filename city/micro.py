@@ -50,4 +50,16 @@ for _ in range(300):
     q=r.standard_normal(n);vv=r.standard_normal(n);f=r.standard_normal(2);acc=np.linalg.solve(M,-K@q-C@vv+B@f);y=Phi[:,0]
     w=max(w,abs(y@M@acc+lam[0]*(y@M@q)))
 rep('Q.23',w<1e-8,w)
+# Q.24: damped layers
+w=0
+for _ in range(20000):
+    n=int(r.integers(1,7));Z=np.exp(r.normal(0,.8,n+1))
+    if _%2: Z=np.sort(Z)
+    h=r.uniform(.01,3,n);de=r.uniform(0,1.2,n)*(r.random()<.9);v,s=1+0j,0j;kap=0;Q=1.
+    for j in range(n):
+        zc=Z[j]*np.exp(1j*de[j]/2);k=h[j]*np.exp(-1j*de[j]/2) # rho=Z, |G|=Z, c=1, omega=1
+        v,s=v*np.cos(k)+1j*s/zc*np.sin(k),s*np.cos(k)+1j*v*zc*np.sin(k);kap+=h[j]*(1-math.cos(de[j]));Q*=max(Z[j+1]/Z[j],Z[j]/Z[j+1])
+    a=abs(v+s/Z[-1])/2;b=abs(v-s/Z[-1])/2;assert b<=a*(1+1e-9)
+    w=max(w,1/(2*a)**2/(Z[-1]/Z[0]*Q*math.exp(kap)))
+rep('Q.24',w<=1+1e-9,w)
 print('failed',bad);raise SystemExit(bad>0)
