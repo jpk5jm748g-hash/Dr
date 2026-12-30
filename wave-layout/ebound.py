@@ -136,7 +136,11 @@ if __name__=='__main__' and sys.argv[1]=='test':
         print('box',s,h,'median gap MWh %.3f'%np.median(gap),'violations',bad,'centre',np.round(cd,6).tolist(),flush=True)
 if __name__=='__main__' and sys.argv[1]=='run':
     Rs,TG=float(sys.argv[2]),float(sys.argv[3]);sh,ns=int(sys.argv[4]),int(sys.argv[5]);TM=float(sys.argv[6])*60;t0=time.time()
-    B=grid0(Rs);C0=ctrl0();N0=len(B);idx=np.random.default_rng(1).permutation(N0)[sh::ns];st=[(B[i],C0) for i in idx[::-1]]
+    C0=ctrl0()
+    if len(sys.argv)>7: # continue with the boxes an earlier run left
+        import glob;B=np.array(sorted(b for f in glob.glob(sys.argv[7]+'/**/left_*.json',recursive=True) for q in [json.load(open(f))] if abs(q['site']-Rs)<1e-6 for b in q['boxes']))
+    else: B=grid0(Rs)
+    N0=len(B);idx=np.random.default_rng(1).permutation(N0)[sh::ns];st=[(B[i],C0) for i in idx[::-1]]
     np_=0;nc=0;worst=0.;smin=9.;opened=0
     while st and time.time()-t0<TM:
         b=st[-16:];del st[-16:];BB=np.array([x[0] for x in b]);Q,r=pos(BB)
@@ -154,3 +158,4 @@ if __name__=='__main__' and sys.argv[1]=='run':
                 if kp[u]: st.append((K[u],O))
     left=len({tuple(x[0].ravel()) for x in st})
     print(f"RESULT site {Rs} target {TG} shard {sh}/{ns} start boxes {len(idx)} of {N0} position boxes {np_} controller boxes {nc} smallest {smin:.4f} worst {worst:.3f} open {opened} left {left} "+('PROVED' if not opened and not st else 'NOT FINISHED')+f" {time.time()-t0:.0f} s",flush=True)
+    json.dump(dict(site=Rs,target=TG,boxes=[x[0].tolist() for x in st]),open(f'left_{Rs}_{sh}.json','w'))
