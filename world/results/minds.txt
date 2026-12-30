@@ -1,0 +1,4 @@
+79.12(i) steady years, any taste and patience        cases   2500  violations 0 (1093 possible)
+79.13 asking against not asking                      cases    400  violations 0 (44 possible)
+79.14 money that is kept                             cases   1200  violations 0 (293 possible)
+done
