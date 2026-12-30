@@ -1,0 +1,18 @@
+name: shelby
+on: {push: {branches: [solver/shelby-resilience-20261230]}}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        a: ["pairs 0 3","pairs 1 3","pairs 2 3","worst 0.5","worst 1.0","worst 0.0","start","repair 0.1 0 8","repair 0.1 8 16","repair 0.2 0 5","repair 0.2 5 10","repair 0.2 10 15","repair 0.3 0 5","repair 0.3 5 10","repair 0.3 10 15"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q numpy scipy networkx && cd shelby && timeout 2200 python run.py ${{ matrix.a }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: "out-${{ strategy.job-index }}", path: shelby/out_*.json}
