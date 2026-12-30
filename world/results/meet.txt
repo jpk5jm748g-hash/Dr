@@ -1,6 +1,0 @@
-79.15(i) the condition to stay is concave                cases   4000  violations 0 
-79.15(ii) no cycle does better than fixed payments       cases    670  violations 0 
-without prudence: cycles do better in 0 of 300
-79.16 with a bank only the present value counts          cases   1500  violations 11 
-79.17 lots: conditions and weights                       cases   4000  violations 0 (2602 possible)
-done
