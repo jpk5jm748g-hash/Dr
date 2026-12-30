@@ -86,16 +86,17 @@ def exact_defl(b):
     r0=brentq(lambda r:r/np.sqrt(1-1/r)-b,1.5000001,b+2)
     f=lambda w:1/np.sqrt(r0*r0/b/b-w*w*(1-w/r0))
     return 2*quad(f,0,1,limit=200)[0]-np.pi
-bs=np.array([4,6,8,10,15,20,30,50,80,120]);dev=[];ex=[]
+bs=np.array([4,6,8,10,15,20,30,50,80,120]);dev=[];ex=[];beff=[]
 for b in bs:
     X0=2000*b;s=solve_ivp(flow_rhs,[0,2*X0],[-X0,b,1,0],method='DOP853',rtol=1e-12,atol=1e-14)
-    dev.append(-np.arctan2(s.y[3,-1],s.y[2,-1]));ex.append(exact_defl(b))
-dev=np.array(dev);ex=np.array(ex);bb=np.linspace(3.5,130,300)
+    r_=np.hypot(X0,b);om=1+(-r_**-0.5)*(-X0/r_);be=b/om
+    dev.append(-np.arctan2(s.y[3,-1],s.y[2,-1]));ex.append(exact_defl(be));beff.append(be)
+dev=np.array(dev);ex=np.array(ex);bs=np.array(beff);bb=np.linspace(3.5,130,300)
 plt.loglog(bs,dev,'ko',ms=4,label='flow equation (Theorem 37.1), numerical')
 plt.loglog(bs,ex,'r+',ms=7,label='Schwarzschild null geodesic, exact integral')
 plt.loglog(bb,2/bb+15*np.pi/16/bb**2,'b',lw=1,label=r'$2r_s/b+\frac{15\pi}{16}(r_s/b)^2$')
 plt.xlabel(r'$b/r_s$');plt.ylabel('deflection (rad)');plt.legend(fontsize=7);save('f15_flow_deflection')
-np.savetxt(O+'f15_deflection.txt',np.c_[bs,dev,ex,2/bs+15*np.pi/16/bs**2],header='b/rs  flow-equation  exact-Schwarzschild  series')
+np.savetxt(O+'f15_deflection.txt',np.c_[bs,dev,ex,2/bs+15*np.pi/16/bs**2],header='b_eff/rs(=L/omega)  flow-equation  exact-Schwarzschild  series')
 t=np.linspace(0,3,300);a=np.exp(t)
 plt.plot(a,1/a,'k',lw=1,label=r'$|k|\,a_0/|k_0|$ from $dk/dt=-Hk$');plt.xlabel(r'$a/a_0$');plt.ylabel(r'$|k|/|k_0|$');plt.legend();save('f16_redshift')
 print('batch2 ok')
