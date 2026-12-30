@@ -1,0 +1,12 @@
+79.21 circles: asking against not asking                 cases    700  violations 0 (worst news not common in 529)
+Traceback (most recent call last):
+  File "/home/runner/work/Dr/Dr/world/circle.py", line 48, in <module>
+    DD=[grow(n,1.) for _ in range(m)];Dn=after(par);full=2**n
+        ^^^^^^^^^^
+  File "/home/runner/work/Dr/Dr/world/circle.py", line 43, in grow
+    return np.array([sum(m[i] for i in range(n) if B>>i&1)+sum(W[i,j] for i in range(n) for j in range(i) if B>>i&1 and B>>j&1 for W in (W.T,))+u*max(0,bin(B).count('1')-n+1) for B in range(2**n)])*size
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Dr/Dr/world/circle.py", line 43, in <genexpr>
+    return np.array([sum(m[i] for i in range(n) if B>>i&1)+sum(W[i,j] for i in range(n) for j in range(i) if B>>i&1 and B>>j&1 for W in (W.T,))+u*max(0,bin(B).count('1')-n+1) for B in range(2**n)])*size
+                                                                                                                                         ^
+UnboundLocalError: cannot access local variable 'W' where it is not associated with a value
