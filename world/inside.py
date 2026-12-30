@@ -88,10 +88,11 @@ for _ in range(1500):
     Bs=[B for k in range(1,n) for B in itertools.combinations(range(n),k)];rB=R.normal(-.3,.6,size=len(Bs));N=np.zeros((n,len(ar)))
     for k,(i,j) in enumerate(ar):N[i,k]-=1;N[j,k]+=1
     A=np.array([np.r_[-N[list(B)].sum(0),1] for B in Bs]);z=linprog(np.r_[np.zeros(len(ar)),-1],A_ub=A,b_ub=-rB,bounds=[(0,C[x]) for x in ar]+[(None,None)],method='highs-ds');w=-z.ineqlin.marginals;a=np.array([sum(w[k] for k,B in enumerate(Bs) if i in B) for i in range(n)])
-    cut=0;lv=sorted(set(np.round(a,12))|{0.})
+    a[a<1e-9]=0;a=np.round(a,9);cut=0;lv=sorted(set(a)|{0.})
     for lo,hi in zip(lv,lv[1:]):
-        In=[i for i in range(n) if a[i]>lo+1e-13];cut+=(hi-lo)*C[np.ix_([j for j in range(n) if j not in In],In)].sum()
-    c+=1;b+=abs((cut-(w*rB).sum())-(-z.fun))>1e-6
+        In=[i for i in range(n) if a[i]>lo+1e-10];cut+=(hi-lo)*C[np.ix_([j for j in range(n) if j not in In],In)].sum()
+    arcs=sum(C[i,j]*max(0,a[j]-a[i]) for i,j in ar)
+    c+=1;b+=abs((cut-(w*rB).sum())-(-z.fun))>1e-6 or abs(arcs-cut)>1e-6
     sup=[k for k in range(len(Bs)) if w[k]>1e-9]
     if len(sup)>n:
         # the solver names more than n groups: are n of them enough?
