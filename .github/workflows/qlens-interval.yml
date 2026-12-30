@@ -3,23 +3,71 @@ on:
   push:
     branches: [qlens-m9-certificate]
     paths: ['research/qlens-interval/**','.github/workflows/qlens-interval.yml']
+env:
+  K0: '{"p":8,"h":5,"hm":2.6,"lev":3,"nphi":160,"metal":false,"plasma":true}'
+  K1: '{"p":8,"h":5,"hm":2.6,"lev":3,"nphi":160,"metal":false,"plasma":false}'
+  K2: '{"p":8,"h":5,"hm":2.6,"lev":3,"nphi":160,"metal":true,"plasma":true}'
+  K3: '{"p":8,"h":5,"hm":2.6,"lev":3,"nphi":160,"metal":true,"plasma":false}'
+  K4: '{"p":8,"h":5,"hm":2.6,"lev":2,"nphi":160,"w":8.5,"s":0.02,"plasma":true}'
+  K5: '{"p":8,"h":5,"hm":2.6,"lev":2,"nphi":160,"w":8.5,"s":0.02,"plasma":false}'
 jobs:
-  iv:
+  solve:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      matrix:
-        cmd:
-          - certify.py '{"p":8,"h":5,"hm":2.6,"lev":3,"nphi":160,"metal":false,"plasma":true}'
-          - certify.py '{"p":8,"h":5,"hm":2.6,"lev":3,"nphi":160,"metal":false,"plasma":false}'
-          - certify.py '{"p":8,"h":5,"hm":2.6,"lev":3,"nphi":160,"metal":true,"plasma":true}'
-          - certify.py '{"p":8,"h":5,"hm":2.6,"lev":3,"nphi":160,"metal":true,"plasma":false}'
-          - certify_any.py '{"p":8,"h":5,"hm":2.6,"lev":2,"nphi":160,"w":8.5,"s":0.02,"plasma":true}'
-          - certify_any.py '{"p":8,"h":5,"hm":2.6,"lev":2,"nphi":160,"w":8.5,"s":0.02,"plasma":false}'
+    timeout-minutes: 20
+    strategy: {fail-fast: false, matrix: {k: [0,1,2,3,4,5]}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install -q numpy scipy numba
-      - run: cd research/qlens-interval && python -u ${{ matrix.cmd }}
+      - run: |
+          cd research/qlens-interval; K=K${{ matrix.k }}; P=certify.py; [ ${{ matrix.k }} -ge 4 ] && P=certify_any.py
+          python -u $P solve "${!K}" /tmp/f${{ matrix.k }}.npz; ls -la /tmp/*.npz; sha256sum /tmp/f${{ matrix.k }}.npz
+      - uses: actions/upload-artifact@v4
+        with: {name: 'field-${{ matrix.k }}', path: '/tmp/f${{ matrix.k }}.npz'}
+  eval:
+    needs: solve
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: {fail-fast: false, matrix: {k: [0,1,2,3,4,5], h: [0,1,2,3,4,5]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q numpy scipy numba
+      - uses: actions/download-artifact@v4
+        with: {name: 'field-${{ matrix.k }}', path: /tmp}
+      - run: |
+          cd research/qlens-interval; K=K${{ matrix.k }}; export SHARD=${{ matrix.h }}/6; P=certify.py; [ ${{ matrix.k }} -ge 4 ] && P=certify_any.py
+          python -u $P eval "${!K}" /tmp/f${{ matrix.k }}.npz /tmp/p-${{ matrix.k }}-${{ matrix.h }}.json
+      - uses: actions/upload-artifact@v4
+        with: {name: 'part-${{ matrix.k }}-${{ matrix.h }}', path: '/tmp/p-*.json'}
+  outer:
+    needs: solve
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: {fail-fast: false, matrix: {k: [4,5]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q numpy scipy numba
+      - uses: actions/download-artifact@v4
+        with: {name: 'field-${{ matrix.k }}', path: /tmp}
+      - run: cd research/qlens-interval; K=K${{ matrix.k }}; python -u certify_any.py outer "${!K}" /tmp/f${{ matrix.k }}.npz
+  sum:
+    needs: eval
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q numpy scipy numba
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'part-*', path: /tmp/parts, merge-multiple: true}
+      - run: |
+          cd research/qlens-interval; for k in 0 1 2 3 4 5; do K=K$k; python -u certify.py sum "${!K}" /tmp/parts/p-$k-*.json; done

@@ -9,7 +9,7 @@ import certm as cm, cell
 from ball import *
 try: from numba import njit,prange
 except ImportError: njit=None; prange=range
-K0=cell.K0; NG=16; PIECE=1.5; G4=1/(4*math.pi)
+K0=cell.K0; NG=int(os.environ.get('NG','16')); PIECE=float(os.environ.get('PIECE','1.5')); G4=1/(4*math.pi)
 gx,gw=gauss(NG); GX,GW=np.array(gx.m),np.array(gw.m)
 def _ring(r,z,rs,zs,P,M,k,s,out,rad):
     """field amplitudes (E_r,E_phi,E_z,H_r,H_phi,H_z) at phi=0 of the rings; radius = rounding + trapezoidal error"""
@@ -126,7 +126,9 @@ class Eval:
         A,dA=st(r,c.R1,c.R2,c.re[i+1]>c.R1+1e-9); Bz,dB=st(z,c.Z1,c.Z2,c.ze[j+1]>c.Z1+1e-9); A,dA=A.resh(-1,1),dA.resh(-1,1); Bz,dB=Bz.resh(1,-1),dB.resh(1,-1); return A*Bz,dA*Bz,A*dB
     def run(e,eta=None):
         c=e.c; k,ik=e.k,e.ik; g6=[1,1,-1,-1,-1,1]; Q2=0.; R2=0.; mn=1e9; cor=B(np.array(0j)); co_r=0.; sf=0.; r1=0.; r1r=0.; etam=0.; t0=time.time(); npt=0; ak=abs(c.k)*(1+1e-12); worst=[]
+        SH,NS=[int(v) for v in os.environ.get('SHARD','0/1').split('/')]
         for i in range(c.nr):
+            if i%NS!=SH: continue
             a,b=c.re[i],c.re[i+1]; kn=[x for x in e.kx if a+1e-7<x<b-1e-7] if (c.plasma and b<=30.0001) else []; kn=[a]+kn+[b]
             jobs=[]
             for j in range(c.nz):
@@ -216,7 +218,9 @@ class Eval:
         for zs in np.unique(G.z):
             sel=np.where(G.z==zs)[0]; I=[x[:,0] for x in e.beam(B(G.r[sel]),B(np.array([-zs])))]; P,M=[B(G.P[sel,t]) for t in range(3)],[B(G.M[sel,t]) for t in range(3)]
             fl=fl+(-4*(P[0]*I[0])+4*(P[1]*I[1])+4*(P[2]*I[2])).sum()-(-4*(M[0]*I[3])+4*(M[1]*I[4])+4*(M[2]*I[5])).sum()
-        T0=1-ik*inp(math.pi)*fl/w; cor=B(cor.m,cor.r+co_r); T=T0-ik*cor/w; aW=float(w.lo()); D2=Q2+R2; base=ak*ak/(c.s*aW)*(1+1e-12)
+        T0=1-ik*inp(math.pi)*fl/w; cor=B(cor.m,cor.r+co_r)
+        if NS>1: return dict(shard=[SH,NS],Q2=Q2,R2=R2,cor=[float(cor.m.real),float(cor.m.imag),float(cor.r)],T0=[float(T0.m.real),float(T0.m.imag),float(T0.r)],W=[float(w.m.real),float(w.m.imag),float(w.r)],metalH2=sf,passivity_min=mn,r1=r1,r1r=r1r,s=c.s,metal=bool(c.metal),points=npt,sec=time.time()-t0),0.
+        T=T0-ik*cor/w; aW=float(w.lo()); D2=Q2+R2; base=ak*ak/(c.s*aW)*(1+1e-12)
         o=dict(T=[float(T.m.real),float(T.m.imag)],T_radius=float(T.r),T_uncorrected=[float(T0.m.real),float(T0.m.imag)],defect2=Q2,remainder2=R2,W=[float(abs(w.m)),float(w.r)],bound=base*D2+float(T.r),metalH2=sf,passivity_min=mn,points=npt,sec=time.time()-t0)
         if c.metal: o['bound_with_metal_3e-3']=o['bound']+ak/aW*3.4143*3e-3*sf*(1+1e-9)
         if eta is not None: o.update(r1_2=r1,r1_rem=r1r)
@@ -227,5 +231,23 @@ def prepare(kw,iters=2):
         x=c.ext(f); c.solve(x); r=c.evaluate(x); print('FLOAT',json.dumps({q:r[q] for q in ('T','T_uncorrected','q2','g2','bound','metalH2','W')}),'%.0fs'%(time.time()-t),flush=True)
         if it<iters-1: f=c.at
     return c
+def save(c,f,**kw): np.savez_compressed(f,sp=c.sol[1],sm=c.sol[-1],S=c.S,Q=c.Q,M=c.M,re=c.re,ze=c.ze,bq=c.bq,ba=c.ba,Z=[c.Z1,c.Z2],**kw)
+def load(f,kw):
+    d=np.load(f); c=cm.Cert(**kw); c.sol={1:d['sp'],-1:d['sm']}; c.S,c.Q,c.M,c.re,c.ze,c.bq,c.ba=[d[q] for q in ('S','Q','M','re','ze','bq','ba')]; c.Z1,c.Z2=[float(q) for q in d['Z']]; c.bk=np.sqrt(c.k**2-c.bq**2); m,c.nr,c.nz=c.dofs(); N=c.N; assert len(c.sol[1])==2*N; c.maps={}
+    for i in range(c.nr):
+        for j in range(c.nz): q=m(i,j); c.maps[i,j]=np.concatenate([q,q+N])
+    return c,d
+def combine(P):
+    """sums of the shards; same formulas as at the end of Eval.run"""
+    n=P[0]['shard'][1]; assert sorted(p['shard'][0] for p in P)==list(range(n)) and all(abs(complex(*p['T0'][:2])-complex(*P[0]['T0'][:2]))<=p['T0'][2]+P[0]['T0'][2] and abs(p['W'][0]-P[0]['W'][0])<=p['W'][2]+P[0]['W'][2] for p in P)     # each shard encloses T0 and w; the first enclosure is used
+    p=P[0]; k=1+1j*p['s']; ak=abs(k)*(1+1e-12); w=complex(*p['W'][:2]); aW=abs(w)-p['W'][2]; cor=sum(complex(*q['cor'][:2]) for q in P); cr=sum(q['cor'][2] for q in P)*(1+1e-12)+1e-15*abs(cor); Q2=sum(q['Q2'] for q in P)*(1+1e-14); R2=sum(q['R2'] for q in P)*(1+1e-14); base=ak*ak/(p['s']*aW)*(1+1e-12)
+    T=complex(*p['T0'][:2])-1j*k*cor/w; Tr=p['T0'][2]+ak*(cr+abs(cor)*p['W'][2]/aW)/aW*(1+1e-12)+1e-14; sf=sum(q['metalH2'] for q in P); o=dict(T=[T.real,T.imag],T_radius=Tr,defect2=Q2,remainder2=R2,bound=base*(Q2+R2)+Tr,W=aW,metalH2=sf,passivity_min=min(q['passivity_min'] for q in P),points=sum(q['points'] for q in P))
+    if p['metal']: o['bound_with_metal_3e-3']=o['bound']+ak/aW*3.4143*3e-3*sf*(1+1e-9)
+    r=sum(q['r1'] for q in P); rr=sum(q['r1r'] for q in P)
+    if r: o.update(cut2=r,cut_remainder=rr,change_inner=2*base*(r+rr),base=base)
+    return o
 if __name__=='__main__':
-    kw=json.loads(sys.argv[1]); it=kw.pop('it',2); c=prepare(kw,it); e=Eval(c); o,_=e.run(); o['kw']=kw; print('INTERVAL',json.dumps(o),flush=True)
+    mode=sys.argv[1]
+    if mode=='solve': kw=json.loads(sys.argv[2]); c=prepare(dict(kw),2); save(c,sys.argv[3])
+    if mode=='eval': kw=json.loads(sys.argv[2]); c,_=load(sys.argv[3],kw); o,_=Eval(c).run(); print('PART',json.dumps(o),flush=True); json.dump(o,open(sys.argv[4],'w'))
+    if mode=='sum': print('INTERVAL',sys.argv[2],json.dumps(combine([json.load(open(f)) for f in sys.argv[3:]])),flush=True)

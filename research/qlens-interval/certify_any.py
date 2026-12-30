@@ -1,10 +1,12 @@
 """Interval evaluation of Theorem 104.7 (30-GHz cell in arbitrary surroundings)."""
-import sys,json,time; from certify import *
-import certify; certify.PIECE=2.6
+import sys,os,json,time; os.environ.setdefault('NG','22'); os.environ.setdefault('PIECE','4.1'); from certify import *
 import re
-src=open('anyring.py').read(); src=src[:src.index('kw=json.loads(sys.argv[1])')].replace('    # outside r=79','    return dict(c=c,y=y,loc=loc,mx=mx)\n    # outside r=79'); assert 'return dict(c=c' in src
-kw=json.loads(sys.argv[1]); ns={}; exec(src,ns); ns['c_h']=(kw.pop('hm',2.6),kw.pop('h',5.),kw.pop('lev',2)); ns['quick']=0; it=kw.pop('it',None); t0=time.time(); d=ns['main'](kw); c=d['c']; print('solved %.0fs'%(time.time()-t0),flush=True)
-c.bk=np.sqrt(c.k**2-c.bq**2); e=Eval(c); o,base=e.run((d['y'],d['loc'])); print('INNER',json.dumps(o),flush=True)
+src=open('anyring.py').read(); src=src[:src.index('kw=json.loads(sys.argv[1])')].replace('    # outside r=79','    return dict(c=c,y=y,loc=loc,mx=mx)\n    # outside r=79')
+MODE=sys.argv[1]; kw=json.loads(sys.argv[2]); t0=time.time(); kk={q:v for q,v in kw.items() if q not in ('hm','h','lev')}
+if MODE=='solve':
+    ns={}; exec(src,ns); ns['c_h']=(kw.get('hm',2.6),kw.get('h',5.),kw.get('lev',2)); ns['quick']=0; d=ns['main'](dict(kk)); c=d['c']; I=np.array([d['loc'][i,j] for i in range(c.nr) for j in range(c.nz)]); save(c,sys.argv[3],y=d['y'],loc=I); sys.exit()
+c,d=load(sys.argv[3],dict(kk,metal=False)); loc={(i,j):d['loc'][i*c.nz+j] for i in range(c.nr) for j in range(c.nz)}; e=Eval(c)
+if MODE=='eval': o,_=e.run((d['y'],loc)); print('PART',json.dumps(o),flush=True); json.dump(o,open(sys.argv[4],'w')); sys.exit()
 # outside r = R2: eta = 1-(1-ramp(z/r)) chi(r)
 n=18; import certify; x,w=gauss(n); R2=c.R2; z0,z1=c.Z1/R2,c.Z2/R2; ed=R2*np.arange(1,4.01,.125); sp_=[z0*t/4 for t in range(5)]+[(z0+z1)/2,z1]; tot=0.; rm=0.; wo=[]; k,ik=e.k,e.ik
 for a,b in zip(ed[:-1],ed[1:]):
@@ -33,5 +35,4 @@ for a,b in zip(ed[:-1],ed[1:]):
                 f=max(e.rg.sup(x0,x1,zz[0],zz[1],Y),e.rg.sup(x0,x1,-zz[1],-zz[0],Y))+e.beam_sup(*yb); D=1/(z1-z0); chm=1+hr_*2*E/(2*R2*K0); rmp=1+2*hs*E*D; g=(sx/rn*D*chm+(1+rmp)/(2*R2*K0)+D/rn*chm) if rise else (sx*0+2/(2*R2*K0))
                 M=2*math.pi*hr_*hs*rx*rx*4*2*6*(2*g*f)**2; best[ax]=min(best[ax],2*rem(M,rho,n))
         rm+=sum(best); wo.append((sum(best),float(a),float(u),best))
-wo.sort(key=lambda t:-t[0]); print('WORST',wo[:4]); print('OUTER',tot,'remainder',rm,'%.0fs'%(time.time()-t0),flush=True)
-q=o['r1_2']+o['r1_rem']+tot+rm; print('INTERVAL',json.dumps(dict(kw=kw,T=o['T'],T_radius=o['T_radius'],homogeneous=o['bound'],r_total2=q,change=2*base*q*(1+1e-9),total=o['bound']+2*base*q*(1+1e-9),sec=time.time()-t0)),flush=True)
+wo.sort(key=lambda t:-t[0]); print('WORST',wo[:4]); print('INTERVAL OUTER',json.dumps(kw),'2*base*(sum) with base = |k|^2/(s w):',2*abs(c.k)**2/(c.s*(130.69896))*(tot+rm),tot,'remainder',rm,'%.0fs'%(time.time()-t0),flush=True)
