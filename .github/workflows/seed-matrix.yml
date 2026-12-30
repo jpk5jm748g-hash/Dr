@@ -1,0 +1,26 @@
+name: seed-matrix
+on:
+  push:
+    branches: [massless-levitation-static-20261224]
+    paths: ['research/massless-levitation/seed_matrix.py','.github/workflows/seed-matrix.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        m: [1, 2, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy
+      - run: python seed_matrix.py ${{ matrix.m }}
+        working-directory: research/massless-levitation
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seed-${{ matrix.m }}
+          path: research/massless-levitation/seed_*.json
