@@ -1,0 +1,8 @@
+79.1 few requirements, weights, prices         cases   3000  violations 0 
+79.2(ii) worth of mistaken beliefs             cases   3000  violations 0 
+79.2(iv) peace                                 cases   3000  violations 0 
+79.2(v) shares and covers                      cases   1500  violations 0 (875 exist)
+79.2(i), 79.5 groups                           cases   4500  violations 0 
+79.3 Rawls and Bentham                         cases   1500  violations 0 (1118 need a lot)
+79.4 what comes back                           cases 2000000  violations 0 
+done
