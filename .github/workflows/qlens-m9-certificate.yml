@@ -1,0 +1,24 @@
+name: qlens-m9-certificate
+on:
+  push:
+    branches: [qlens-m9-certificate]
+    paths: ['research/qlens-m9-certificate/**','.github/workflows/qlens-m9-certificate.yml']
+jobs:
+  cert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        kw: 
+          - '{"p":5,"h":8,"lev":2,"nphi":160}'
+          - '{"p":7,"h":6,"lev":3,"nphi":160}'
+          - '{"p":7,"h":6,"lev":3,"nphi":160,"plasma":false}'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q numpy scipy numba
+      - run: cd research/qlens-m9-certificate && python -u cert.py '${{ matrix.kw }}' 2 result-${{ strategy.job-index }}.json
+      - uses: actions/upload-artifact@v4
+        with: {name: 'result-${{ strategy.job-index }}', path: 'research/qlens-m9-certificate/result-*.json'}
