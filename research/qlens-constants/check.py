@@ -32,7 +32,7 @@ Ff=lambda t:abs(exp(j*t)*(t*t+j*t-1)+1)/t**2; print('kernel max on [1,8]',nstr(m
 bb=mpf(1887)/800; tn=lambda n:bb**(2*n)/factorial(n)**2
 Th=lambda M:sqrt(2*tn(M)/(M+2)+2*tn(M+1)/(M+3)+4*tn(M+2)/((M+4)*(1-bb**2/(M+3)**2))); print('Th13',nstr(Th(13),6),'<4.160e-6','Th15',nstr(Th(15),6),'<1.032e-7')
 print('Th16',nstr(sqrt(18*bb**32/(factorial(16)**2*(1-(bb/17)**2))),6),'<1.88e-7')
-I=lambda n:quad(lambda x:2*x*besselj(n,2*(kp*a/2)*x)**2,[0,1])   # x=r/a
+I=lambda n:quad(lambda x:4*x**3*besselj(n,2*(kp*a/2)*x)**2,[0,1])   # x=r/a ; weight w r dr ~ x^3 dx
 I_=[I(n) for n in range(12,24)]; t25=I_[0]+I_[1]+2*sum(I_[2:]); t27=I_[1]+I_[2]+2*sum(I_[3:]); t26=(t25+t27)/2; print('tau25',nstr(sqrt(t25),7),'>1.3944e-5; tau26',nstr(sqrt(t26),7),'<1.157e-5; tau27',nstr(sqrt(t27),7),'<3e-6; L12',nstr(sqrt(I_[0]),7))
 print('74 theta',nstr(sqrt(I_[0]/2+I_[1]+mpf(3)/2*I_[2]+2*sum(I_[3:])),8),'<1.1360750e-5')
 # Section 104.7
