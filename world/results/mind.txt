@@ -1,0 +1,15 @@
+putting off: violations 0
+fines: violations 0
+witnesses: violations 0
+giving up: cases 117 above the bound 0 | chance, threshold, gives up without help, after 20 paid tries [(0.3, 0.1, 0.046, 0.009), (0.3, 0.2, 0.401, 0.1927), (0.5, 0.1, 0.002, 0.0), (0.5, 0.2, 0.072, 0.0017), (0.5, 0.4, 0.701, 0.2986), (0.7, 0.1, 0.0, 0.0), (0.7, 0.2, 0.008, 0.0), (0.7, 0.4, 0.336, 0.0029), (0.7, 0.6, 1.0, 0.3323), (0.9, 0.1, 0.0, 0.0), (0.9, 0.2, 0.0, 0.0), (0.9, 0.4, 0.101, 0.0), (0.9, 0.6, 1.0, 0.0005)]
+one biased reader, p .6: part on the false side for q=.05,.10,.16,.25,.40 [0.0, 0.0, 0.009, 0.171, 0.293]
+two opposed readers: counted 0.6001 true among counted 0.5997
+herds: wrong [(0.55, 0.4008, 0.401), (0.6, 0.3065, 0.3077), (0.7, 0.1549, 0.1552)]
+250 alone wrong at most 0.0067 exact 0.0008611237770271892
+opinions: violations 0
+camps [(0.05, np.float64(0.7143), 0.7143), (0.15, np.float64(0.4545), 0.4545)]
+treadmill g=1, a=.3: 3.333333 1/a 3.333333 factor 13: 13.0
+care: violations 0
+pay: violations 0
+fear: violations 0
+revenge: violations 0 1/1.38 = 0.7246
