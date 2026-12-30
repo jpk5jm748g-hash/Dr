@@ -1,0 +1,25 @@
+one price at which total use stays the same (won per kWh before tax); nobody loses; company, cost and environment unchanged
+  response 0.1: price 174.0, gain 51 billion a year (51 to 51), per household and month 188 won, least 0.06, use that moves 2.3%, change of total use 9e-17
+  response 0.2: price 174.9, gain 101 billion a year (101 to 101), per household and month 373 won, least 0.12, use that moves 4.4%, change of total use 1e-17
+  response 0.3: price 175.8, gain 150 billion a year (150 to 150), per household and month 555 won, least 0.18, use that moves 6.5%, change of total use 1e-16
+  response 0 to 0.4 by lot: price 175.6, gain 101 billion a year (96 to 105), per household and month 372 won, least 0.00, use that moves 4.3%, change of total use 3e-17
+  response 0 to 0.6 by lot: price 176.3, gain 151 billion a year (143 to 157), per household and month 556 won, least 0.00, use that moves 6.4%, change of total use 7e-17
+
+measured, not assumed: price moved from the old one to the new one in N equal steps, only use is read off
+  response 0.1, N= 1: gain between    0.0 and   98.9 billion, true   50.9
+  response 0.1, N= 2: gain between   25.8 and   75.3 billion, true   50.9
+  response 0.1, N= 4: gain between   38.4 and   63.2 billion, true   50.9
+  response 0.1, N= 8: gain between   44.7 and   57.1 billion, true   50.9
+  response 0.1, N=12: gain between   46.8 and   55.0 billion, true   50.9
+  response 0.2, N= 1: gain between    0.0 and  195.8 billion, true  101.0
+  response 0.2, N= 2: gain between   51.3 and  149.1 billion, true  101.0
+  response 0.2, N= 4: gain between   76.3 and  125.3 billion, true  101.0
+  response 0.2, N= 8: gain between   88.7 and  113.2 billion, true  101.0
+  response 0.2, N=12: gain between   92.8 and  109.2 billion, true  101.0
+  response 0.3, N= 1: gain between    0.0 and  290.5 billion, true  150.4
+  response 0.3, N= 2: gain between   76.4 and  221.7 billion, true  150.4
+  response 0.3, N= 4: gain between  113.7 and  186.3 billion, true  150.4
+  response 0.3, N= 8: gain between  132.1 and  168.4 billion, true  150.4
+  response 0.3, N=12: gain between  138.2 and  162.4 billion, true  150.4
+
+attack: 18000 households in 4000 economies; violations: loss 0, total use 0, balance 0, better division 0, bounds 0, width 0; time 1 s
