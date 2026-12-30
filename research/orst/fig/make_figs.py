@@ -65,3 +65,30 @@ plt.axhline(1,lw=.6);plt.xlabel(r'$10^7\,\delta$');plt.ylabel(r'slow multiplier 
 # F13 Chapter 16.2 V144.2
 t=np.arange(1,21);plt.step(t,t-1,where='post',color='k');plt.xlabel(r'$\lceil 1/\varepsilon\rceil$');plt.ylabel(r'max $a_\varepsilon$, VC dim 1');save('f13_vc1')
 print('ok')
+# ---- batch 2: Supplement S101, flow equation of light (c=1, r_s=1) ----
+def flow_rhs(t,y):
+    x,yy,kx,ky=y;r=np.hypot(x,yy);kn=np.hypot(kx,ky)
+    g=-r**-1.5;gp=1.5*r**-2.5;xk=x*kx+yy*ky
+    return [kx/kn+g*x,ky/kn+g*yy,-(g*kx+gp*x*xk/r),-(g*ky+gp*yy*xk/r)]
+def hit(t,y):return np.hypot(y[0],y[1])-1.0005
+hit.terminal=True
+fig,ax=plt.subplots(figsize=(5.2,4.2))
+for b in [1.5,2.2,2.6,3.0,4,6,9]:
+    s=solve_ivp(flow_rhs,[0,60],[-25,b,1,0],rtol=1e-10,atol=1e-12,events=hit,max_step=0.05)
+    ax.plot(s.y[0],s.y[1],lw=.9)
+th=np.linspace(0,2*np.pi,200);ax.fill(np.cos(th),np.sin(th),'k');ax.plot(1.5*np.cos(th),1.5*np.sin(th),'k--',lw=.6)
+X,Y=np.meshgrid(np.linspace(-12,12,13),np.linspace(-10,10,11));R=np.hypot(X,Y);R[R<1.2]=np.nan
+ax.quiver(X,Y,-X/R*R**-0.5,-Y/R*R**-0.5,color='gray',alpha=.5,scale=12)
+ax.set_xlim(-14,14);ax.set_ylim(-11,11);ax.set_aspect('equal');ax.set_xlabel(r'$x/r_s$');ax.set_ylabel(r'$y/r_s$');save('f14_flow_rays')
+bs=np.array([8,10,15,20,30,50,80,120]);dev=[]
+for b in bs:
+    X0=40*b;s=solve_ivp(flow_rhs,[0,2*X0],[-X0,b,1,0],rtol=1e-11,atol=1e-13,max_step=b/4)
+    dev.append(-np.arctan2(s.y[3,-1],s.y[2,-1]))
+dev=np.array(dev);bb=np.linspace(7,130,300)
+plt.loglog(bs,dev,'ko',ms=4,label='flow equation (Theorem 37.1), numerical')
+plt.loglog(bb,2/bb+15*np.pi/16/bb**2,'b',lw=1,label=r'$2r_s/b+\frac{15\pi}{16}(r_s/b)^2$')
+plt.xlabel(r'$b/r_s$');plt.ylabel('deflection (rad)');plt.legend(fontsize=7);save('f15_flow_deflection')
+np.savetxt(O+'f15_deflection.txt',np.c_[bs,dev,2/bs+15*np.pi/16/bs**2],header='b/rs  numerical  2/b+15pi/16/b^2')
+t=np.linspace(0,3,300);a=np.exp(t)
+plt.plot(a,1/a,'k',lw=1,label=r'$|k|\,a_0/|k_0|$ from $dk/dt=-Hk$');plt.xlabel(r'$a/a_0$');plt.ylabel(r'$|k|/|k_0|$');plt.legend();save('f16_redshift')
+print('batch2 ok')
