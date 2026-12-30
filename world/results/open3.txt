@@ -1,0 +1,4 @@
+79.18(i) least payment that keeps her                    cases   1134  violations 0 
+79.19 lots and turns                                     cases   9000  violations 0 
+79.20(i) asking against not asking, with plots           cases   1200  violations 0 (776 possible)
+done
