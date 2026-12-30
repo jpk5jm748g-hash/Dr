@@ -34,6 +34,21 @@ PROVED       70.6(i) gain before loss
 PROVED       70.6(i) two losses
 PROVED       69.5(ii) with hatred of any degree
 PROVED       69.23, 69.39, 69.40 all forces cut in step
+PROVED       home: winner with little more than a quarter
+PROVED       home: runoff example, screens lose 2 eps
+PROVED       home: wage floor hires, markdown
+PROVED       home: top rate solves first-order condition
+PROVED       home: wealth tax as tax on return
+PROVED       home: merger sign
+PROVED       home: one round of forced sales
+PROVED       home: births first-order condition
+PROVED       home: race symmetric
+PROVED       home: working life share
+PROVED       home: right to try
+PROVED       home: newcomers half paid
+PROVED       home: unemployment budget slope
+PROVED       world: import of a shielded shortfall
+PROVED       world: justice, heaviest punishment
 PROVED       69.31 allowance for every falling v
 PROVED       70.6(i) exchange of neighbours
 PROVED       70.7(i) below the ceiling stays
