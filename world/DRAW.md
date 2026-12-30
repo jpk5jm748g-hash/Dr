@@ -1,11 +1,13 @@
-# Test of the gap A - P - D on 20 agreements
-Written before the draw (30 December 2026).
+# Test of the gap on 20 agreements
+The rules (1) to (4) were fixed in Chapter 69 of the book (section on the gap in five wars) before the draw and are not changed.
+(1) From the 345 agreements of `results/wars_used.csv` (UCDP Peace Agreement Dataset 22.2), without the five agreements already used, 20 are drawn by a published lot.
+(2) Two people who are not told the outcome write down for each, from sources older than the agreement, what a year of war brings a fighter after costs and what a year of peace is offered to bring, and publish both numbers.
+(3) The agreements are ordered by the difference, and only then are the outcomes opened.
+(4) Statistic: the number of pairs, one broken and one kept, in which the broken one has the larger difference. The theory passes if so high a number would come from a random order with probability below five percent.
 
-Frame: the 345 agreements of `results/wars_used.csv` (UCDP Peace Agreement Dataset 22.2, signed 1975-2016, outcome after five years known).
-Draw: rank by SHA-256 of the seed in `draw.py`, a bar and the id of the agreement; go down the list, at most one agreement per conflict, until there are 20. Anybody can recompute it.
-Coding: two people who do not work together and who have not seen the outcome or `wars_used.csv`. For each case they use only sources dated before the signature. For the party with the most reason to fight again they write, per fighter and year in dollars of the time, the low, middle and high value of
- A what a year of war brings, P what a year of peace brings under the agreement, D what a breach costs (deposit, guarantee, lost aid), and the source of each number.
-The coded gap is (A-P-D)/(A+P+D) at the middle values. Coders also mark how sure they are that they do not know the outcome; a case that a coder recognizes is replaced by the next on the list for both.
-Agreement between coders: rank correlation of the two gaps. Below 0.6 the method is corrected first and no test is made.
-Prediction: agreements that broke within five years had the larger mean gap. Test: one-sided rank test at 5 percent, once.
-Result either way is published. Twenty cases are a trial of the method; see the power table printed by `draw.py`.
+Details of the lot, set before it was run: rank by SHA-256 of the seed in `draw.py`, a bar and the UCDP id; go down the list, at most one agreement per conflict. None of the five agreements already used came up.
+
+Correction of 30 December 2026, before anybody has coded: the first version of this file named another formula, (A-P-D)/(A+P+D), and a rule for replacing cases. Both are withdrawn, because the book had already fixed (2) and (4). The draw did not depend on them.
+
+Practical points that change none of the rules: coders do not work together, do not open `wars_used.csv` or the UCDP file, note every source with its date, and note whether they believe that they know how the agreement ended. If a number cannot be found, they write "not found"; a case without numbers from either coder cannot be ordered and is listed as such. The results are given for each coder and for the mean of both.
+The next 40 agreements on the list (`draw60.csv`) are kept for a second, separate test.

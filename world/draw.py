@@ -13,6 +13,7 @@ print('columns',list(d.columns)[:45])
 idc='paid' if 'paid' in a else 'pa_id' if 'pa_id' in a else a.columns[0]
 a['h']=[hashlib.sha256((SEED+'|'+str(x)).encode()).hexdigest() for x in a[idc]]
 a=a.sort_values('h');s=a.drop_duplicates('conflict_id').head(20)
+q=a.drop_duplicates('conflict_id').iloc[20:60].sort_values('pa_date');q[['paid','conflict_id','pa_name','pa_date']].to_csv('results/draw60.csv',index=False)
 name=[c for c in ('pa_name','conflict_name','gwno','region') if c in a]
 s=s.sort_values('pa_date');print('id column',idc,'names',name)
 with open('results/draw20.csv','w',newline='') as f:
