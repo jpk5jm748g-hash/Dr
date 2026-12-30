@@ -1,5 +1,5 @@
 element,column,upper mode,type,heater 1 (rad),heater 2 (rad)
-1,1,27,"splitter: inner, phase",1.570796327,6.283185307
+1,1,27,"splitter: inner, phase",1.570796327,0.000000000
 2,2,26,"splitter: inner, phase",1.230959417,2.356194490
 3,3,27,"splitter: inner, phase",1.823476582,5.204057990
 4,3,25,"splitter: inner, phase",1.047197551,4.542470526
