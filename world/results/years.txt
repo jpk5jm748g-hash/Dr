@@ -1,7 +1,0 @@
-79.9(i),(ii) the test                                cases   3500  violations 0 (487 possible)
-79.9(iii) best course, nobody renegotiates           cases    250  violations 0 (185 change the plan)
-/home/runner/work/Dr/Dr/world/years.py:113: RuntimeWarning: invalid value encountered in multiply
-  n=int(R.integers(2,4));m=int(R.integers(2,7));par,pr=tree(m);be=weights(par,pr,R.uniform(.4,1));g,h,rho,C,a,bb=make(n,m);rho=rho*0-np.inf
-79.10(i) the worth of insurance                      cases    463  violations 0 (463 with a gain)
-two villages                                         cases     56  violations 0 
-done

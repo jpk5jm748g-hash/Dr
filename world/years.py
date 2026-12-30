@@ -110,7 +110,7 @@ while c<250:
 say('79.9(iii) best course, nobody renegotiates',c,b,'(%d change the plan)'%ch)
 c=b=w=0
 for _ in range(1500):
-    n=int(R.integers(2,4));m=int(R.integers(2,7));par,pr=tree(m);be=weights(par,pr,R.uniform(.4,1));g,h,rho,C,a,bb=make(n,m);rho=rho*0-np.inf
+    n=int(R.integers(2,4));m=int(R.integers(2,7));par,pr=tree(m);be=weights(par,pr,R.uniform(.4,1));g,h,rho,C,a,bb=make(n,m);rho=np.full_like(g,-np.inf)
     g=g+.6
     def m0(e,S):
         o=[i for i in range(n) if i not in S];return min(g[e,list(S)].sum()+h[e,list(Y)].sum()+C[e][np.ix_([j for j in range(n) if j not in S and j not in Y],list(S)+list(Y))].sum() for q in range(len(o)+1) for Y in itertools.combinations(o,q))
@@ -121,6 +121,27 @@ for _ in range(1500):
     l1=lp((g,h,rho,C,A1,Z),par,be);l2=lp((g,h,rho,C,~A1,B1),par,be);c+=1;w+=two>one+1e-6
     b+=l1 is None or l2 is None or abs(l1-one)>1e-6 or abs(l2-two)>1e-6 or two<one-1e-9
 say('79.10(i) the worth of insurance',c,b,'(%d with a gain)'%w)
+# the fund
+c=b=y=0
+for _ in range(1500):
+    n=int(R.integers(2,5));m=int(R.integers(2,6));par,pr=tree(m);be=weights(par,pr,R.uniform(.4,1));k=R.normal(.2,.8,size=(m,n));C=R.uniform(0,1.3,size=(m,n+1,n+1))*(R.random((m,n+1,n+1))<.7)
+    for e in range(m):np.fill_diagonal(C[e],0)
+    ar=[(e,i,j) for e in range(m) for i in range(n+1) for j in range(n+1) if C[e,i,j]>0];A=np.zeros((m*n,len(ar)));cost=np.zeros(len(ar))
+    for z,(e,i,j) in enumerate(ar):
+        if i<n:A[e*n+i,z]+=1
+        else:cost[z]+=be[e]
+        if j<n:A[e*n+j,z]-=1
+        else:cost[z]-=be[e]
+    r=linprog(cost,A_ub=A,b_ub=k.ravel(),bounds=[(0,C[x]) for x in ar],method='highs')
+    want=0;can=True
+    for e in range(m):
+        w=-1e9
+        for q in range(n+1):
+            for S in itertools.combinations(range(n),q):
+                S=list(S);o=[j for j in range(n) if j not in S];w=max(w,-k[e,S].sum()-C[e][np.ix_(o,S+[n])].sum());can&=k[e,S].sum()+C[e][np.ix_(o+[n],S)].sum()>=-1e-12
+        want+=be[e]*w
+    c+=1;y+=can;b+=(r.status==0)!=can or can and abs(r.fun-want)>1e-6
+say('79.10(iii) the least fund',c,b,'(%d possible)'%y)
 # the two villages: long tree of coins, the end is closed by the fixed payments of the text
 b=c=0
 for dl in np.linspace(.4,.95,56):
