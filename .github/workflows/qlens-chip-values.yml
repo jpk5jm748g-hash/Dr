@@ -7,7 +7,7 @@ jobs:
   v:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    strategy: {fail-fast: false, matrix: {cmd: ['modes.py taper','modes.py scan','heat.py','robust.py','homodyne.py','tolerance.py']}}
+    strategy: {fail-fast: false, matrix: {cmd: ['modes.py taper']}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

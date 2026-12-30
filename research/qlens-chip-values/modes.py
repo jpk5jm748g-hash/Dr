@@ -58,7 +58,7 @@ if __name__=='__main__':
         for R in (10.,15.,20.,30.,70.): n=solve([(0,w)],h,nm=1,guess=n0,R=R,padx=1.2)[0][0]; print('BEND R %.0f'%R,n,'loss dB per 90 deg',8.686*2*math.pi/lam*abs(n.imag)*R*math.pi/2,flush=True)
     if part=='taper':     # narrow end of the guide: overlap of its mode with a round Gaussian beam of radius w (field 1/e)
         h=.2
-        for w in (.08,.10,.12,.14,.16,.18,.20,.25,.5):
-            n,fr,(v,nx,ny,X,Y)=solve([(0,w)],h,d=.02,padx=4.,pady=4.,nm=1,guess=1.4545 if w<.15 else 1.47 if w<.21 else 1.52 if w<.3 else 1.66); f=np.abs(v[:nx*ny,0]).reshape(ny,nx); x=X[:-1]; y=(Y[:-1]+Y[1:])/2; o=[]
+        for w,gs in ((.10,1.4546),(.11,1.4555),(.12,1.4568),(.13,1.4585),(.14,1.4612),(.15,1.4645)):
+            n,fr,(v,nx,ny,X,Y)=solve([(0,w)],h,d=.02,padx=4.,pady=4.,nm=4,guess=gs); c=[i for i in range(4) if fr[i]>.9][0]; n=[n[c]]; fr=[fr[c]]; f=np.abs(v[:nx*ny,c]).reshape(ny,nx); x=X[:-1]; y=(Y[:-1]+Y[1:])/2; o=[]
             for wg in (1.0,1.25,1.5,2.0,2.65): g=np.exp(-(y[:,None]**2+x[None]**2)/wg**2); o.append(round(float((f*g).sum()**2/(f*f).sum()/(g*g).sum()),4))
             print('TAPER width %.2f'%w,'n_eff',round(float(n[0].real),5),'x fraction',round(fr[0],3),'overlap with beam radius 1.0,1.25,1.5,2.0,2.65 um',o,'%.0fs'%(time.time()-T),flush=True)
