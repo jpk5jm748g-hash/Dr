@@ -1,0 +1,28 @@
+frame 345 conflicts 73
+columns ['paid', 'region', 'gwno', 'conflict_id', 'conflict_name', 'dyad_id', 'dyad_name', 'actor_id', 'actor_name', 'incompatibility', 'pa_name', 'year', 'pa_date', 'pa_comment', 'pa_sign', 'c_sign', 'pa_3rd', 'c_3rd', 'ended', 'duration', 'c_duration', 'cease', 'intarmy', 'ddr', 'withd', 'mil_prov', 'pp', 'intgov', 'intciv', 'elections', 'interim', 'natalks', 'shagov', 'pol_prov', 'aut', 'fed', 'ind', 'ref ', 'shaloc', 'regdev', 'cul', 'demarcation', 'locgov', 'terr_prov', 'amn']
+id column paid names ['pa_name', 'conflict_name', 'gwno', 'region']
+1 1417 324 Agreement concerning the Use of Frontier Watercourses 1975-12-26 Government of Iran, Government of Iraq
+2 1107 316 The Compressed Negotiations 1991-09-25 United Nations, Government of El Salvador, FMLN
+3 1128 333 Afghan Peace Accord and Annex on the Division of Powers ("Islamabad accord") 1993-03-07 Hizb-i Wahdat, Government of Afghanistan, Government of Afghanistan, Hizb-i Islami-yi Afghanistan, Hizb-i Wahdat
+4 1323 374 The Protocol of Agreement between the Government of the Republic of Rwanda and the Rwandese Patriotic Front on the Repatriation of Refugees and the Resettlement of Displaced Persons 1993-06-09 Government of Tanzania, OAU, Government of Rwanda, FPR
+5 1066 381 The Governors Island agreement 1993-07-03 Government of Haiti, Military faction (forces of Raol Cédras) 
+6 1086 233 The Agreement on a Timetable for Negotiations on a Firm and Lasting Peace in Guatemala 1994-03-29 United Nations, Government of Guatemala, URNG
+7 1016 341 Akosombo Peace Agreement 1994-09-12 ULIMO - K, ECOWAS, United Nations, Government of Ghana, Government of Liberia, NPFL
+8 1064 308 Final agreement on the implementation of the 1976 Tripoli Agreement between the Government of the Republic of the Philippines (GRP) and the Moro National Liberation Front (MNLF) 1996-09-02 Government of Indonesia, OIC, Government of Philippines, MNLF
+9 1118 288 Reconciliation agreement 1999-07-03 Government of Chad, MDD
+10 1024 407 The Famboni Declaration 2000-08-26 Government of Comoros, MPA/Republic of Anjouan
+11 1146 379 Accord de reforme et concorde civile 2001-05-12 Government of Djibouti, FRUD-C
+12 1080 369 Bougainville Peace Agreement 2001-08-30 Government of Papua New Guinea, BRA
+13 1328 289 San Francisco de la Sombra Accord 2001-10-05 Government of Colombia, FARC
+14 1145 314 Yumbe Peace Agreement 2002-12-24 Government of Uganda, UNRF II
+15 1582 408 Accords de Paix et de cessation des hostilités dans le département de Pool 2003-03-17 Government of Congo, Ntsiloulous
+16 1547 309 The Implementation Modalities of the Protocol on Power Sharing, dated 26th May, 2004 2004-12-31 Government of Sudan, SPLM/A
+17 1336 287 Comprehensive Ceasefire Agreement between the Government of Burundi and the Palipehutu-FNL 2006-09-07 Government of Tanzania, Government of Uganda, Government of South Africa, African Union, United Nations, Government of Burundi, Palipehutu-FNL
+18 1432 435 Agreement between the State of Eritrea and the Republic of Djibouti 2010-06-06 Government of Qatar, Government of Djibouti, Government of Eritrea
+19 1457 11348 Addis Ababa Agreement on Security Arrangements 2012-09-27 African Union, Government of South Sudan, Government of Sudan
+20 1480 11345 Agreement on the Resolution of the Conflict in Jonglei state 2014-05-09 Government of South Sudan, SSDM/A - Cobra Faction
+power of a one-sided test at 5 percent; rows: true chance that a broken agreement had the larger gap; columns: number of cases; reliability of coding 0.8
+0.6 {20: np.float64(0.15), 40: np.float64(0.24), 60: np.float64(0.29), 100: np.float64(0.43), 200: np.float64(0.67)}
+0.7 {20: np.float64(0.36), 40: np.float64(0.59), 60: np.float64(0.75), 100: np.float64(0.92), 200: np.float64(1.0)}
+0.8 {20: np.float64(0.63), 40: np.float64(0.9), 60: np.float64(0.98), 100: np.float64(1.0), 200: np.float64(1.0)}
+0.9 {20: np.float64(0.9), 40: np.float64(1.0), 60: np.float64(1.0), 100: np.float64(1.0), 200: np.float64(1.0)}
