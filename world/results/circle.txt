@@ -1,0 +1,5 @@
+79.21 circles: asking against not asking                 cases    700  violations 0 (worst news not common in 529)
+79.22 shifting alliances: voices                         cases   2401  violations 0 (494 possible; 0 impossible ones that no set shows)
+the example of the book: least slack over all sets 0, voices -1, payments do not exist
+79.23 bundles                                            cases    160  violations 0 
+done
