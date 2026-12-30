@@ -1,6 +1,6 @@
 """Midpoint-radius interval arithmetic (balls) on numpy arrays.  Every radius bounds the distance between the stored number and the exact value of the
 expression, rounding included.  u = 2^-53; all factors are rounded upwards (complex product error <= sqrt5 u |a||b|, sums of n terms: gamma_n = n u/(1-n u))."""
-import numpy as np, math
+import numpy as np, math, elem as el
 U=2.0**-53; UP=1+2.0**-40; TINY=1e-290
 class B:
     __slots__=('m','r'); __array_priority__=100
@@ -35,8 +35,8 @@ def upsq(l):   # upper bound of sum |x|^2 pointwise
     return sum(x.up()**2 for x in l)*(1+40*U)
 def usum(x): x=np.asarray(x); return float(np.sum(x))*(1+(x.size+4)*2*U)
 def sqrtb(a): m=np.sqrt(a.m); return B(m,(a.r/np.maximum(np.sqrt(np.maximum(np.abs(a.m)-a.r,1e-300)),1e-150)+4*U*np.abs(m))*UP)   # Re>0
-def expi(x):   # exp(i x), x ball (complex allowed); library functions accurate to 4 units in the last place
-    m=np.exp(1j*x.m); A=np.abs(m); return B(m,A*(np.expm1(np.minimum(x.r*UP,1.))*UP+12*U))
+def expi(x):   # exp(i x), x ball (complex allowed); exponential, sine and cosine from elem.py, error <= 10u
+    m=el.cexp(1j*x.m); A=np.abs(m); return B(m,A*(np.minimum(x.r*UP,1.)*(1+np.minimum(x.r*UP,1.))*UP+12*U))
 def gauss(n):
     """nodes and weights from Newton iteration with 50 digits; stored as balls"""
     from decimal import Decimal as D,getcontext; getcontext().prec=50; X=[];W=[]
@@ -71,5 +71,5 @@ def bessel01(x):
     J0=np.zeros(x.m.shape); J1=J0.copy(); D=J0.copy(); a=np.abs(x.m)
     for j in range(N//4+1):      # symmetric: angles t in [0, pi/2]
         t=2*math.pi*j/N; w=(2. if j in (0,N//4) else 4.)/N
-        s=math.sin(t); c=math.cos(t); y=x.m*s; cy=np.cos(y); J0+=w*cy; J1+=w*s*np.sin(y); D+=w*c*c*cy     # J1(x)/x = (1/2pi) int cos^2 t cos(x sin t) dt
+        s,c=[float(q) for q in el.sincos(t)]; sy,cy=el.sincos(x.m*s); J0+=w*cy; J1+=w*s*sy; D+=w*c*c*cy     # J1(x)/x = (1/2pi) int cos^2 t cos(x sin t) dt
     e=(4*(a+1)+N/4+20)*2*U+x.r+1e-16; return B(J0,e),B(J1,e),B(D,e)

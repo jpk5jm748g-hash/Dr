@@ -6,7 +6,7 @@ on:
 jobs:
   lens:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     strategy: {fail-fast: false, matrix: {cmd: ['wall_iv.py','lens_iv.py 0','lens_iv.py 1','lens_iv.py 2','lens_iv.py 3','lens_iv.py 4 0','lens_iv.py 4 1','lens_iv.py 4 2','lens_iv.py 5 0','lens_iv.py 5 1','lens_iv.py 5 2']}}
     steps:
       - uses: actions/checkout@v4

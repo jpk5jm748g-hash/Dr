@@ -7,6 +7,7 @@ import sys,os,json,math,time,numpy as np
 H=os.path.dirname(os.path.abspath(__file__)); C0=os.path.join(H,'..','qlens-cell-metal'); sys.path[:0]=[H,C0]; os.chdir(C0)
 import certm as cm, cell
 from ball import *
+from elem import sincos1,exp1
 try: from numba import njit,prange
 except ImportError: njit=None; prange=range
 K0=cell.K0; NG=int(os.environ.get('NG','16')); PIECE=float(os.environ.get('PIECE','1.5')); G4=1/(4*math.pi)
@@ -17,16 +18,16 @@ def _ring(r,z,rs,zs,P,M,k,s,out,rad):
     for i in prange(len(r)):
         S=np.zeros(6,np.complex128); A=0.; T=0.; r0=r[i]
         for j in range(len(rs)):
-            q=rs[j]; dz=z[i]-zs[j]; sq=r0*r0+q*q+dz*dz; rq=2*r0*q; am=math.acosh(max(sq/rq,1.0)) if rq>0 else 5.; al=min(.7*am,.3); ch=math.cosh(al); sh=math.sinh(al)
+            q=rs[j]; dz=z[i]-zs[j]; sq=r0*r0+q*q+dz*dz; rq=2*r0*q; am=math.acosh(max(sq/rq,1.0)) if rq>0 else 5.; al=min(.7*am,.3); ea=exp1(al); ch=.5*(ea+1/ea); sh=.5*(ea-1/ea)
             m2=(sq-rq*ch)*(1-1e-9); m=math.sqrt(m2); im=min(q*sh,rq*sh/(2*m)) ; n=int(math.ceil((40+im)/al))+4; pn=0.
             for a in range(3): pn+=abs(P[j,a])+abs(M[j,a])
-            v=1/m; ker=(2*ak*ak+4*ak*v+4*v*v)*(1+2*q*q*sh*sh/m2)+ak*(ak+v)*(1+2*q*q*sh*sh/m2); T+=2*2*math.pi*pn*math.exp(2*al)*2*ker*math.exp(ak*im)*v*0.0795775/(math.exp(al*n)-1)
+            v=1/m; ker=(2*ak*ak+4*ak*v+4*v*v)*(1+2*q*q*sh*sh/m2)+ak*(ak+v)*(1+2*q*q*sh*sh/m2); T+=2*2*math.pi*pn*exp1(2*al)*2*ker*exp1(ak*im)*v*0.0795775/(exp1(al*n)-1)
             w=2*math.pi/n; B0=np.zeros(6,np.complex128)
             for t in range(n):
-                f=2*math.pi*(t+.5)/n; c=math.cos(f); d=math.sin(f); e=complex(c,d)*w
+                f=2*math.pi*(t+.5)/n; d,c=sincos1(f); e=complex(c,d)*w
                 p0=(P[j,0]*c-P[j,1]*d)*e; p1=(P[j,0]*d+P[j,1]*c)*e; p2=P[j,2]*e; m0=(M[j,0]*c-M[j,1]*d)*e; m1=(M[j,0]*d+M[j,1]*c)*e; m_2=M[j,2]*e
                 a=r0-q*c; b=-q*d; R=math.sqrt(a*a+b*b+dz*dz); a/=R; b/=R; g=dz/R; y=1/R
-                G=math.exp(-s*R)*complex(math.cos(R),math.sin(R))*y*0.07957747154594767; kk=k*k; ik=1j*k; X=G*(kk+ik*y-y*y); Y=G*(-kk-3*ik*y+3*y*y); Z=ik*G*(ik-y)
+                sR,cR=sincos1(R); G=exp1(-s*R)*complex(cR,sR)*y*0.07957747154594767; kk=k*k; ik=1j*k; X=G*(kk+ik*y-y*y); Y=G*(-kk-3*ik*y+3*y*y); Z=ik*G*(ik-y)
                 h=(a*p0+b*p1+g*p2)*Y; l=(a*m0+b*m1+g*m_2)*Y
                 B0[0]+=X*p0+a*h+Z*(b*m_2-g*m1); B0[1]+=X*p1+b*h+Z*(g*m0-a*m_2); B0[2]+=X*p2+g*h+Z*(a*m1-b*m0)
                 B0[3]+=X*m0+a*l-Z*(b*p2-g*p1); B0[4]+=X*m1+b*l-Z*(g*p0-a*p2); B0[5]+=X*m_2+g*l-Z*(a*p1-b*p0)
@@ -57,13 +58,13 @@ class Rings:
         """bound of |E|+|H| for real parts in the box, imaginary displacement <= Y (arrays over arcs)"""
         dx=np.maximum(np.maximum(x0[:,None]-s.r,s.r-x1[:,None]),0); dz=np.maximum(np.maximum(z0[:,None]-s.z,s.z-z1[:,None]),0); m2=(dx*dx+dz*dz-Y[:,None]**2)*(1-1e-9)
         if np.min(m2)<=1e-3: return np.inf
-        v=1/np.sqrt(m2); h=1+2*Y[:,None]**2/m2; a=1.001; return float(np.max((((2*a*a+4*a*v+4*v*v)*h+a*(a+v)*h)*np.exp(1.001*Y)[:,None]*v*G4)@s.n)*2*math.pi*1.0001)
+        v=1/np.sqrt(m2); h=1+2*Y[:,None]**2/m2; a=1.001; return float(np.max((((2*a*a+4*a*v+4*v*v)*h+a*(a+v)*h)*el.exp(1.001*Y)[:,None]*v*G4)@s.n)*2*math.pi*1.0001)
 ARC=np.linspace(0,math.pi,97); AM=(ARC[1:]+ARC[:-1])/2; DA=(ARC[1]-ARC[0])/2
 def ellipse(xc,h,rho):
-    a,b=(rho+1/rho)/2,(rho-1/rho)/2; m=a*h*DA+1e-12; X=xc+h*a*np.cos(AM); return X-m,X+m,h*b*np.minimum(1,np.sin(AM)+DA)
+    a,b=(rho+1/rho)/2,(rho-1/rho)/2; m=a*h*DA+1e-12; X=xc+h*a*el.cos(AM); return X-m,X+m,h*b*np.minimum(1,el.sin(AM)+DA)
 def par(x0,h,E,bb):   # smallest E' with the sub-ellipse inside the parent ellipse of parameter E'
     if x0==0 and h==1: return E
-    z=x0+h*(E*np.cos(ARC)+1j*bb*np.sin(ARC)); return max(1.,float(np.max(np.abs(z-1)+np.abs(z+1)))/2+h*E*DA*2)
+    z=x0+h*(E*el.cos(ARC)+1j*bb*el.sin(ARC)); return max(1.,float(np.max(np.abs(z-1)+np.abs(z+1)))/2+h*E*DA*2)
 RHO=(1.15,1.25,1.4,1.6,1.8,2.1,2.5,3.,3.6,4.3,5.2,6.5,9.,14.,25.)
 def rem(M,rho,N=NG): return 64/15*M*rho**(2-2*N)/(1-rho**-2)*1.000001
 class Eval:
@@ -82,7 +83,7 @@ class Eval:
         col=lambda J,w:matmul(B(J.m*w.m,(np.abs(J.m)*w.r+J.r*(np.abs(w.m)+w.r)+4*U*np.abs(J.m*w.m))*UP),E); iK=1j*K
         psi=col(j0,a); cc=col(j1,a*q/iK); psz=col(j0,a*iK); psr=-col(j1,a*q); c_r=col(jd,a*q*q/iK); ccr=col(j0-jd,a*q*q/iK)   # c_r = cc/r, ccr = d cc/dr
         ik=e.ik; return [psi*(-.5j),psi*.5,cc*(-.5j),(c_r*.5-psz*.5)/ik,((psz-ccr)*(-.5j))/ik,psr*.5/ik]
-    def beam_sup(e,Yr,Yz): return e.A*2.2*math.exp(e.qm*Yr+1.001*Yz)
+    def beam_sup(e,Yr,Yz): return e.A*2.2*float(el.exp(e.qm*Yr+1.001*Yz))
     def poly(e,xr,xz,hr,hz,q):   # element fields: value of E(3), H(3), curlE(3), curlH(3) for the coefficient vector (one parity); r-factor supplied
         pass
     def tabs(e,x): return shapes(e.c.p,x)
@@ -109,7 +110,7 @@ class Eval:
     def chi(e,i,j,a,b,r,z):   # r-factor and z-factor lists of the susceptibility on one cell; a,b: r-interval in mm
         c=e.c; zm=(c.ze[j]+c.ze[j+1])/2; rm=(a+b)/2; L=[]; pl=None
         if c.plasma and rm<30 and zm<5:
-            i0=min(max(np.searchsorted(e.kx,rm)-1,0),len(e.kx)-2); t=r/K0-e.kx[i0]; c3,c2,c1,c0=e.kc[:,i0]; d=((c3*t+c2)*t+c1)*t+c0; f=(-math.pi/2)*inp(1.)/(e.k*(e.k+1j*e.nu)); w=B(np.sin(np.pi*(5-z.m/K0)/10),(z.r/K0+20*U)*UP); pl=(d,w*f,i0)
+            i0=min(max(np.searchsorted(e.kx,rm)-1,0),len(e.kx)-2); t=r/K0-e.kx[i0]; c3,c2,c1,c0=e.kc[:,i0]; d=((c3*t+c2)*t+c1)*t+c0; f=(-math.pi/2)*inp(1.)/(e.k*(e.k+1j*e.nu)); w=B(el.sin(np.pi*(5-z.m/K0)/10),(z.r/K0+20*U)*UP); pl=(d,w*f,i0)
         const=0.
         if zm>5 and zm<10.13 and rm<48: const=cell.EPS_W-1
         if zm<5 and 30<rm<62: const=(6.+.3j if (c.metal and 32.69<rm<35.31 and zm>3.27) else cell.EPS_R)-1
@@ -180,7 +181,7 @@ class Eval:
                                 else: s12=e.sups(i,j,1.,Ez_,rmx,rmn,float(hr.m),float(hz.m),False)
                             Xs=abs(eps)
                             if pl is not None:
-                                c3,c2,c1,c0=np.abs(e.kc[:,pl[2]]); t=(v-e.kx[pl[2]])+(v-u)*E; Xs+=(((c3*t+c2)*t+c1)*t+c0)*(math.pi/2)*(math.cosh(math.pi/10*hzf/K0*bb) if ax else 1.)*1.0001
+                                c3,c2,c1,c0=np.abs(e.kc[:,pl[2]]); t=(v-e.kx[pl[2]])+(v-u)*E; Xs+=(((c3*t+c2)*t+c1)*t+c0)*(math.pi/2)*(float(el.cosh(math.pi/10*hzf/K0*bb)) if ax else 1.)*1.0001
                             sq=[s12[6+a_]/1.+s12[3+a_] for a_ in range(3)]; sg_=[s12[9+a_]+Xs*s12[a_] for a_ in range(3)]; sV=sum(s12[:6])
                             if shell:
                                 A,b0=(ellipse(rc,hu,rho),(zc-hzf,zc+hzf)) if ax==0 else (ellipse(zc,hzf,rho),(rc-hu,rc+hu)); n=np.ones(len(AM))

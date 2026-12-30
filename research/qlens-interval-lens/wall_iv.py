@@ -31,7 +31,7 @@ def run(m,NR=48,NZ=24,panels=(0.,.25,.5,.75,1.)):
     z0=lambda v:B(np.array([v])); A=slab(z0(0.))*L
     t=xz*.5+.5; Bs=sum(float(wz.up()[i])*slab(t[i:i+1]*inp(EXT)) for i in range(NZ))*EXT; Cc=0.
     for i in range(NZ):
-        ti=t[i:i+1]; S=ti*ti*(3-2*ti); dS=6*ti*(1-ti)/inp(LR); ddS=(6-12*ti)/(inp(LR)*inp(LR)); z=inp(EXT)+ti*inp(LR); Q=float((1+z*z/(inp(zR)*inp(zR))).m[0]); X=2/(W*Q); G=math.exp(-X)*sum(X**j/factorial(j) for j in range(m+1))*(1+1e-12)
+        ti=t[i:i+1]; S=ti*ti*(3-2*ti); dS=6*ti*(1-ti)/inp(LR); ddS=(6-12*ti)/(inp(LR)*inp(LR)); z=inp(EXT)+ti*inp(LR); Q=float((1+z*z/(inp(zR)*inp(zR))).m[0]); X=2/(W*Q); G=float(el.exp(-X))*sum(X**j/factorial(j) for j in range(m+1))*(1+1e-12)
         Cc+=float(wz.up()[i])*(slab(z,(S,dS,ddS))+4*k*k*float(dS.up()[0])**2*G)
     Cc*=LR
     # remainders: in r the integrand is entire; on the ellipse rho=6 of a panel (half length 1/8) |r| <= 1.4, |Im r| <= .37

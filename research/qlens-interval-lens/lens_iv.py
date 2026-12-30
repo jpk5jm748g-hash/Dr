@@ -46,7 +46,35 @@ def hermite(t):   # quintic Hermite basis on [0,1]: values and derivatives; orde
         for q in range(5,-1,-1): y=y*t+x; x=x*t+float(c[q])
         v.append(x); d.append(y)
     return v,d
-def run(name,shape,taper,scales,ws,nu=0.,NZ=20,rep=1.05,nsub=4,DZ=None):
+def intime(m,propagate,slab,law,nz,dz,BIG,th,REM,Ts,R_,gwz,sc_,t0):
+    """Density n(t)=f(t) n.  The trial field is sum_k l_k(f(t)) V_k with the Lagrange polynomials l_k of n nodes f_k.  The operator is linear in f, so its defect is
+    sum_k l_k(f) F_k + omega(f) sum_k chi V_k/omega'(f_k): a polynomial in f.  Its norm is a quadratic form with a Gram matrix; the mean over the pulse is integrated
+    over all instants |t| <= 6 sigma by composite Gauss rules with a bound of the remainder."""
+    fl,fh,n,f_of,df=law; c=(fl+fh)/2; h=(fh-fl)/2; fk=c+h*np.cos(np.pi*(np.arange(n)+.5)/n); om=np.array([math.prod(float(fk[j]-fk[q]) for q in range(n) if q!=j) for j in range(n)]); Cs=[]; T_=[]
+    for f in fk: q,t_=propagate(float(f)); Cs.append(q); T_.append(t_)
+    print('LENS fields solved %.0fs'%(time.time()-t0),flush=True); GM=np.zeros((n+1,n+1),complex); GR=np.zeros((n+1,n+1)); RM=np.zeros((n+1,n+1))
+    for i in range(nz):
+        O=[slab(i,Cs[j],float(fk[j])) for j in range(n)]; flat=O[0][2]
+        for q in range(len(O[0][0])):
+            D=O[0][0][q][0]; w2=(R_(gwz)*D['wm'].resh(1,-1)*(inp(dz)*.5)).resh(-1); Fs=[O[j][0][q][1] for j in range(n)]; Vs=[O[j][0][q][2] for j in range(n)]; wm=D['wm'].up()
+            last=B(np.zeros(Fs[0].shape,complex))
+            if Vs[0] is not None:
+                for j in range(n): last=last+Vs[j]*B(np.array(1/om[j]),np.array(8*n*U/abs(om[j])))
+            A=B(np.array([x.m.ravel() for x in Fs+[last]]),np.array([x.r.ravel() for x in Fs+[last]])); P=matmul(B(np.conj(A.m)*w2.m,(np.abs(A.m)*w2.r+A.r*(np.abs(w2.m)+w2.r)+4*U*np.abs(A.m*w2.m))*UP),A.T()); GM+=P.m; GR+=P.r+4*U*np.abs(GM)
+            if not flat:
+                sup=np.array([np.max(BIG*(O[j][0][q][1].up()+(1+th)*O[j][0][q][3]*float(abs(fk[j]))),0) for j in range(n)]); lv=sum(np.max(O[j][0][q][3]*np.ones((1,1)),0)*BIG*th/abs(om[j]) for j in range(n)) if Vs[0] is not None else 0*sup[0]
+                sup=np.vstack([sup,lv]); RM+=(sup*wm)@sup.T*REM
+    GA=(np.abs(GM)+GR+RM); ell=lambda f:np.array([math.prod(float(f-fk[q]) for q in range(n) if q!=j)/om[j] for j in range(n)]+[math.prod(float(f-q) for q in fk)])
+    gt,gw=np.polynomial.legendre.leggauss(16); cells=np.linspace(-6,6,49); tot=0.; rem=0.; nor=0.; T0=0.; n0=0.; mx=0.
+    for u,v in zip(cells[:-1],cells[1:]):
+        for x,w in zip(gt,gw):
+            t=(u+v)/2+(v-u)/2*x; f=f_of(t); e=ell(f); val=float(np.real(np.conj(e)@GM@e)); err=float(np.abs(e)@(GR+RM+(60*n*U)*np.abs(GM))@np.abs(e)); g=float(el.exp(-t*t/2)); tot+=w*(v-u)/2*g*(val+err); nor+=w*(v-u)/2*g; mx=max(mx,val+err)
+            g2=float(el.exp(-t*t)); T0+=w*(v-u)/2*g2*np.dot(e[:n],np.array(T_)); n0+=w*(v-u)/2*g2
+        rho=4.; E=(rho+1/rho)/2; bb=(rho-1/rho)/2; tm,hh=(u+v)/2,(v-u)/2; r=df(tm,hh*E); es=np.array([math.prod(abs(float(f_of(tm)-fk[q]))+r for q in range(n) if q!=j)/abs(om[j]) for j in range(n)]+[math.prod(abs(float(f_of(tm)-q))+r for q in fk)])
+        rem+=hh*rem_(rho,16)*float(es@GA@es)*float(el.exp(-max(0.,abs(tm)-hh*E)**2/2+(hh*bb)**2/2))
+    Ts.append(T0/n0); G=(tot+rem)/nor*(1+1e-10); print('LENS time mean: remainder in t %.1e, largest value at one instant / mean %.4f, interpolation term %.1e'%(rem/tot,mx/(tot/nor),float(GA[n,n])*max(abs(ell(q)[n]) for q in np.linspace(fl,fh,400))**2/(tot/nor)),flush=True)
+    return G*sc_,float(np.max(np.diag(RM)))*sc_,0.
+def run(name,shape,taper,tlaw=None,nu=0.,NZ=20,rep=1.05,nsub=4,DZ=None):
     t0=time.time(); nz=DZ or 1440; zz=np.linspace(-18e-3,18e-3,nz+1); dz=zz[1]-zz[0]; gx,gw=gauss(32); gz,gwz=gauss(NZ); K2=k*k; out=[];phases=[]; nb=len(KN)-DEG-1; T=[]
     # the wave is computed with a density that levels off for t > 0.95 (the true one stays in the defect); density: spline in t inside the cut radius; outside, where the trial field vanishes in the bore, a continuation that only shapes the wave
     from scipy.interpolate import make_interp_spline
@@ -89,7 +117,7 @@ def run(name,shape,taper,scales,ws,nu=0.,NZ=20,rep=1.05,nsub=4,DZ=None):
             D['lap']=4*D['t']*D['b'][2]+4*(m+1)*D['b'][1]
         # value and t-derivative of g at TC: from the last inner interval
         _,e0,e1,_=bspl(IC-1,B(np.array([TC]))); je=T[IC-1]['j']; res=[];Ts=[]; ka2=2j*k*a*a
-        for f,wt in zip(scales,ws):
+        def propagate(f):
             # fourth-order commutator-free Magnus steps with full matrix exponentials (only the size of the defect depends on this choice)
             C=np.zeros((nz+1,len(M)),complex); C[0]=y0; hh=dz/nsub; psi=y0.copy(); va0=1j*k/2*chi0*f*(1-1j*nu); free=(KV*np.exp(-1j*kv*dz))@KV.T; vr=k/2*chi0*f; decay=lambda h:(XV*np.exp(vr*nu*h*xv))@XV.T; ident=np.eye(len(M))
             def ex(a_,b_,h):     # exp(-i h (a Ko - b vr (1-i nu) Xo)) from the eigenvectors of the Hermitian part; absorption by a symmetric product
@@ -105,40 +133,45 @@ def run(name,shape,taper,scales,ws,nu=0.,NZ=20,rep=1.05,nsub=4,DZ=None):
                     for q_ in range(nsub): A1,A2=ax(z+(q_+.5-q3)*hh),ax(z+(q_+.5+q3)*hh); psi=ex(.5,p1*A1+p2*A2,hh)@psi; psi=ex(.5,p2*A1+p1*A2,hh)@psi
                 C[i+1]=psi
             va=1j*k/2*chi0*f*(1-1j*nu); az,daz=ax(zz)[:,None],dax(zz)[:,None]; dC=-1j*C@Ko+az*va*(C@Xo); ddC=-1j*dC@Ko+az*va*(dC@Xo)+daz*va*(C@Xo)
-            Ts.append(np.vdot(Ci@rhs[1],C[-1])); C,dC,ddC=[q@Ci for q in (C,dC*dz,ddC*dz*dz)]; pad=np.zeros((nz+1,3)); C,dC,ddC=[np.hstack([q,pad]) for q in (C,dC,ddC)]; ga=0.; remz=0.; edge=0.; part=np.zeros(3)
-            tb=gz*.5+.5; hv,hd=hermite(tb); hv=B(np.array([q.m for q in hv]).T,np.array([q.r for q in hv]).T); hd=B(np.array([q.m for q in hd]).T,np.array([q.r for q in hd]).T); R_=lambda b:b.resh(-1,1)
-            DZR={};DX={}
+            T_=np.vdot(Ci@rhs[1],C[-1]); C,dC,ddC=[q@Ci for q in (C,dC*dz,ddC*dz*dz)]; pad=np.zeros((nz+1,3)); return [np.hstack([q,pad]) for q in (C,dC,ddC)],T_
+        tb=gz*.5+.5; hv,hd=hermite(tb); hv=B(np.array([q.m for q in hv]).T,np.array([q.r for q in hv]).T); hd=B(np.array([q.m for q in hd]).T,np.array([q.r for q in hd]).T); R_=lambda b:b.resh(-1,1)
+        rho=5. if taper>4e-4 else 3.; hf=dz/2; yy=(rho-1/rho)/2*hf/(taper/4); assert yy<1.45,yy; th=max(1.,float(el.tan(yy))*1.000001)
+        def slab(i,Cs,f):
+            """defect on one interval in z: list of (interval in t, defect F, trial field times susceptibility per unit f, bound of the wave's own defect)"""
+            C,dC,ddC=Cs; z0,z1=zz[i],zz[i+1]; Y=np.stack([C[i],dC[i],ddC[i],C[i+1],dC[i+1],ddC[i+1]]); c=matmul(hv,B(Y)); d=matmul(hd,B(Y))*(1/inp(dz)); z=tb*inp(dz)+inp(z0); zm=(z0+z1)/2; sgn=1. if zm>0 else -1.; mid=abs(zm)<8e-3-1e-9
+            axb=B(.5*(el.tanh((z.m+L.L/2)/(taper/4))-el.tanh((z.m-L.L/2)/(taper/4))),(z.r+1e-17)/(taper/4)+12*U); po1=axb*(K2*chi0*(1-1j*nu)*a*a)
+            if mid: S=B(np.zeros(NZ)); dS=B(np.zeros(NZ))
+            else: q_=(sgn*z-inp(8e-3))/inp(10e-3); S=q_*q_*(3-2*q_); dS=6*q_*(1-q_)/inp(10e-3)*sgn
+            cl=slice(je,je+DEG+1); v,s_=matmul(c[:,cl],e0),matmul(c[:,cl],e1); dv,dsl=matmul(d[:,cl],e0),matmul(d[:,cl],e1); ed=(v.up()+s_.up()+(dv.up()+dsl.up())*1e-3); o=[]
+            for D in T:
+                if mid and not D['inn']: continue
+                jl=slice(D['j'],D['j']+DEG+1); c_,d_=c[:,jl],d[:,jl]; ps=matmul(c_,D['b'][0]); La=matmul(c_,D['lap'])+ka2*matmul(d_,D['b'][0])
+                if D['inn']:
+                    p1=R_(po1)*D['sh'].resh(1,-1); po=f*p1; La=La+po*ps; ph=v*D['ph'][0].resh(1,-1)+s_*D['ph'][1].resh(1,-1); dp=dv*D['ph'][0].resh(1,-1)+dsl*D['ph'][1].resh(1,-1); Lp=v*D['lp'][0].resh(1,-1)+s_*D['lp'][1].resh(1,-1)+po*ph+ka2*dp
+                    F=La-(1-R_(S))*Lp+(ka2*R_(dS))*ph; F=B(F.m,F.r+mis*ed*1e5); tr=ps-(1-R_(S))*ph; o.append((D,F,p1*tr,(D['sh'].resh(1,-1)*tr).up()*abs(K2*chi0*(1-1j*nu)*a*a),La))
+                else: o.append((D,R_(S)*La+(ka2*R_(dS))*ps,None,0.,None))
+            return o,mid,(max(ax(z0),ax(z1))<1e-14 or min(ax(z0),ax(z1))>1-1e-14)
+        sc_=a**-4*k**-4*(1+1e-12); REM=rem_(rho,NZ)*hf
+        if tlaw is None:
+            f=1.; Cs,T_=propagate(f); Ts.append(T_); ga=0.; remz=0.; part=0.
             for i in range(nz):
-                z0,z1=zz[i],zz[i+1]; Y=np.stack([C[i],dC[i],ddC[i],C[i+1],dC[i+1],ddC[i+1]]); c=matmul(hv,B(Y)); d=matmul(hd,B(Y))*(1/inp(dz)); z=tb*inp(dz)+inp(z0); zm=(z0+z1)/2; sgn=1. if zm>0 else -1.; mid=abs(zm)<8e-3-1e-9
-                axb=B(.5*(np.tanh((z.m+L.L/2)/(taper/4))-np.tanh((z.m-L.L/2)/(taper/4))),(z.r+1e-17)/(taper/4)+8*U); pot=axb*(K2*chi0*f*(1-1j*nu)*a*a)
-                if mid: S=B(np.zeros(NZ)); dS=B(np.zeros(NZ))
-                else: q_=(sgn*z-inp(8e-3))/inp(10e-3); S=q_*q_*(3-2*q_); dS=6*q_*(1-q_)/inp(10e-3)*sgn
-                cl=slice(je,je+DEG+1); v,s_=matmul(c[:,cl],e0),matmul(c[:,cl],e1); dv,dsl=matmul(d[:,cl],e0),matmul(d[:,cl],e1); ed=(v.up()+s_.up()+(dv.up()+dsl.up())*1e-3); edge=max(edge,float(ed.max())); I=0.
-                rho=5. if taper>4e-4 else 3.; hf=dz/2; bb=(rho-1/rho)/2*hf; yy=bb/(taper/4); assert yy<1.45,yy; th=max(1.,math.tan(yy)); Mz=0.; flat=max(ax(z0),ax(z1))<1e-14 or min(ax(z0),ax(z1))>1-1e-14; pa=abs(K2*chi0*f*(1-1j*nu)*a*a); dg=5 if mid else 8
-                for D in T:
-                    if mid and not D['inn']: continue
-                    jl=slice(D['j'],D['j']+DEG+1); c_,d_=c[:,jl],d[:,jl]; ps=matmul(c_,D['b'][0]); La=matmul(c_,D['lap'])+ka2*matmul(d_,D['b'][0]); G=0.
-                    if D['inn']:
-                        po=R_(pot)*D['sh'].resh(1,-1); La=La+po*ps; ph=v*D['ph'][0].resh(1,-1)+s_*D['ph'][1].resh(1,-1); dp=dv*D['ph'][0].resh(1,-1)+dsl*D['ph'][1].resh(1,-1); Lp=v*D['lp'][0].resh(1,-1)+s_*D['lp'][1].resh(1,-1)+po*ph+ka2*dp
-                        F=La-(1-R_(S))*Lp+(ka2*R_(dS))*ph; F=B(F.m,F.r+mis*ed*1e5)
-                        G=(D['sh'].resh(1,-1)*(ps-(1-R_(S))*ph)).up()*pa
-                        R0=usum((R_(gwz)*D['wm'].resh(1,-1)).up()*La.up()**2); part[0]+=R0*dz/2; DZR[i]=DZR.get(i,0)+R0*dz/2; DX[D['i']]=DX.get(D['i'],0)+R0*dz/2
-                    else: F=R_(S)*La+(ka2*R_(dS))*ps
-                    if D['inn']: part[1]+=usum((R_(gwz)*D['wm'].resh(1,-1)).up()*(F-La).up()**2)*dz/2
-                    I+=usum((R_(gwz)*D['wm'].resh(1,-1)).up()*F.up()**2); Mz+=0. if flat else float(D['wm'].up()@np.max((LEB*rho**dg)*(F.up()+(1+th)*G),0)**2)
-                remz+=Mz*rem_(rho,NZ)*hf; ga+=I*(dz/2)*(1+1e-12)
-            q=a**-4*k**-4*(1+1e-12)
-            if os.environ.get('DIAG'): print([(round(zz[i]*1e3,2),'%.0e'%(v*q)) for i,v in list(DZR.items())[::30]]); print([(round(BR[i],3),'%.0e'%(v*q)) for i,v in DX.items()])
-            res.append(((ga+remz)*q,remz*q,part[0]*q,part[1]*q))
-        G=sum(w_*g_[0] for w_,g_ in zip(ws,res)); out.append(G); phases.append(sum(w_*t_ for w_,t_ in zip(ws,Ts)))
-        print('LENS',name,'density spline: deviation %.0e'%dev,'m',m,'int |g|^2 <= %.4e'%G,'part of the wave itself %.1e'%max(g_[2] for g_ in res),'cut alone, inside %.3e'%max(g_[3] for g_ in res),'z-remainder %.1e'%max(g_[1] for g_ in res),'mismatch %.0e'%mis,'%.0fs'%(time.time()-t0),flush=True)
+                o,mid,flat=slab(i,Cs,f)
+                for D,F,V_,G,La in o:
+                    w2=(R_(gwz)*D['wm'].resh(1,-1)).up(); ga+=usum(w2*F.up()**2)*(dz/2)*(1+1e-12)
+                    if La is not None: part+=usum(w2*La.up()**2)*dz/2
+                    if not flat: remz+=float(D['wm'].up()@np.max((LEB*rho**(5 if mid else 8))*(F.up()+(1+th)*G*f),0)**2)*REM
+            res=((ga+remz)*sc_,remz*sc_,part*sc_)
+        else: res=intime(m,propagate,slab,tlaw,nz,dz,LEB*rho**8,th,REM,Ts,R_,gwz,sc_,t0)
+        G=res[0]; out.append(G); phases.append(Ts[-1])
+        print('LENS',name,'density spline: deviation %.0e'%dev,'m',m,'int |g|^2 <= %.4e'%G,'part of the wave itself %.1e'%res[2],'z-remainder %.1e'%res[1],'mismatch %.0e'%mis,'%.0fs'%(time.time()-t0),flush=True)
     if len(MS)<3: print('LENS PART',name,'m',MS,'bound',[1.7724539*k*om*sig*rep*g for g in out],'T',phases,flush=True); return
     F=1.7724539*k*om*sig*rep; b=[F*g for g in out]; print('LENS RESULT',json.dumps(dict(name=name,bounds=b,sum=b[0]+2*b[1]+b[2],phase_10=float(np.angle(phases[1]/phases[0])),phase_11=float(np.angle(phases[2]/phases[0])),sec=time.time()-t0)),flush=True)
 if __name__=='__main__':
-    q=sys.argv[1]; one=([1.],[1.]); MS=[int(c) for c in (sys.argv[2] if len(sys.argv)>2 else '012')]; ts=np.linspace(-3.3,3.3,13)*sig; w=np.exp(-ts**2/2/sig**2); w=w/w.sum(); kw={}
-    if q=='0': run('design parabola',L.par,.2e-3,*one,DZ=2880)
-    if q=='1': run('discharge, ends 0.5 mm',L.nprof,.5e-3,*one)
-    if q=='2': run('discharge, ends 1 mm',L.nprof,1e-3,*one)
-    if q=='3': run('discharge, absorption',L.nprof,1e-3,*one,nu=2.5e-8/1.6e-4)
-    if q=='4': run('density rises',L.nprof,1e-3,[1+.1*t/.5e-6 for t in ts],w)
-    if q=='5': run('density maximum',L.nprof,1e-3,[1-.1*(t/.5e-6)**2 for t in ts],w)
+    q=sys.argv[1]; MS=[int(c) for c in (sys.argv[2] if len(sys.argv)>2 else '012')]; b_=.1*(sig/.5e-6)
+    if q=='0': run('design parabola',L.par,.2e-3,DZ=2880)
+    if q=='1': run('discharge, ends 0.5 mm',L.nprof,.5e-3)
+    if q=='2': run('discharge, ends 1 mm',L.nprof,1e-3)
+    if q=='3': run('discharge, absorption',L.nprof,1e-3,nu=2.5e-8/1.6e-4)
+    # x = t/sigma; laws f(x), and a bound of |f(z)-f(x)| for complex |z-x| <= r
+    if q=='4': run('density rises',L.nprof,1e-3,(1-6*b_,1+6*b_,15,lambda x:1+b_*x,lambda x,r:b_*r))
+    if q=='5': c_=.1*(sig/.5e-6)**2; run('density maximum',L.nprof,1e-3,(1/(1+36*c_),1.,15,lambda x:1/(1+c_*x*x),lambda x,r:(c_*(2*abs(x)*r+r*r))/max(1e-9,(1+c_*x*x))/max(1e-9,1+c_*x*x-c_*(2*abs(x)*r+r*r))))
