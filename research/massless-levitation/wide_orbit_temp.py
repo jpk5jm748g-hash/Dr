@@ -8,6 +8,7 @@ Checked in rational arithmetic: P > 0 and
 usage: wide_orbit_cert.py LA DA HA
 """
 import sys,json,numpy as np
+EPS=1e-6
 from fractions import Fraction as F
 import wide_orbit as w
 from scipy.linalg import solve_continuous_are as care,eigvals
@@ -80,7 +81,7 @@ if __name__=='__main__':
         gu=max(g*1.05,min(.97,g*1.15));K,P=ric(o,N1,W1,N2,W2,gu,lam);K=np.array([[float('%.6g'%v) for v in K[0]]])
         Ac,Q1,Q2=closed(o,K,W1,W2);P=P  # Riccati solution for gu<1 leaves slack at gamma=1
         def feas(o_,N1,W1,N2,W2):
-            Ac,Q1,Q2=closed(o_,K,W1,W2);E=np.zeros((11,11));E[5:10,5:10]=N1+N2/lam;Q=Q1+lam*Q2+1e-6*np.eye(11);out=None
+            Ac,Q1,Q2=closed(o_,K,W1,W2);E=np.zeros((11,11));E[5:10,5:10]=N1+N2/lam;Q=Q1+lam*Q2+EPS*np.eye(11);out=None
             I=np.eye(11);H=np.block([[Ac,E],[-Q,-Ac.T]])          # bounded-real Riccati for fixed K
             v,V=np.linalg.eig(H);k=np.argsort(v.real)[:11]
             if np.abs(v.real).min()<1e-9:return None
@@ -90,7 +91,9 @@ if __name__=='__main__':
         L0=lam
         for cs in (.05,.052,.054,.056,.0581):
             oo,n1,ww1,n2,ww2,_=forms(la,da,ha,cs,chi=.0581);r_=None
-            for lam in (L0,L0*.75,L0*1.33):
-                r_=feas(oo,n1,ww1,n2,ww2)
+            for EPS in (1e-6,1e-5,1e-4,1e-3):
+              for f_ in (1.,.9,1.1,.8,1.2,.7,1.4,1.7):
+                lam=round(L0*f_,4);r_=feas(oo,n1,ww1,n2,ww2)
                 if r_ and r_[0][0][0] and r_[0][1][0]:break
-            print('TEMP',json.dumps(dict(chi_static=cs,lam=lam,exact=r_,b=oo.b,alpha=oo.al,Omega=oo.Om,residual=max(map(abs,oo.res)),K=K[0].tolist())),flush=True)
+              if r_ and r_[0][0][0] and r_[0][1][0]:break
+            print('TEMP',json.dumps(dict(chi_static=cs,lam=lam,eps=EPS,exact=r_,b=oo.b,alpha=oo.al,Omega=oo.Om,residual=max(map(abs,oo.res)),K=K[0].tolist())),flush=True)
