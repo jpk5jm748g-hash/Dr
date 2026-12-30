@@ -1,0 +1,6 @@
+79.5 formula, fixed payments                         cases   6000  violations 0 (2084 possible)
+79.5(ii) payments that change with time              cases   2500  violations 0 (857 possible)
+79.6(i) time and distrust                            cases   4000  violations 0 
+79.6(ii) how the gain is divided                     cases   4000  violations 0 (1558 possible)
+example [(0, None), (0.59, None), (0.6, None), (0.7, np.float64(0.9999999999999991)), (0.8, np.float64(2.0)), (0.9, np.float64(2.0))]
+done
