@@ -43,9 +43,22 @@ for _ in range(700):
     z=linprog(cost,A_ub=np.array(A),b_ub=rhs,A_eq=np.array(Ae),b_eq=be,bounds=[(None,None)]*N,method='highs')
     want=-g0.sum()-sum(E)+cover(n,C,r)[0];c+=1
     if z.status!=0 or z.fun<want-1e-6:b+=1
-    if own:c2+=1;b2+=z.status!=0 or abs(z.fun-want)>1e-6
-    elif z.status==0:worst=max(worst,z.fun-want)
-say('79.28(i) nothing cheaper than the formula',c,b);say('79.28(ii) formula reached if each circle has an own member',c2,b2,'largest gap without own members %.3f'%worst)
+    c2+=1;b2+=z.status!=0 or abs(z.fun-want)>1e-6;worst+=not own
+say('79.28(i) nothing cheaper than the formula',c,b);say('79.28(ii) formula reached',c2,b2,'(%d cases without own members)'%worst)
+# payments without the correction: at least the promise in every case, truth in the mean
+c3=b3=0
+for _ in range(1500):
+    m=int(R.integers(2,5));n=int(R.integers(1,6));C=[sorted(R.choice(n,size=int(R.integers(1,n+1)),replace=False)) for q in range(m)];X=3
+    P=[R.dirichlet([1]*X) for _ in C];gc=[{i:R.normal(0,1,size=X) for i in D} for D in C]
+    s=[sum(gc[q][i] for i in D) for q,D in enumerate(C)];G=[v.min() for v in s];r=[P[q]@s[q]-G[q] for q in range(m)];val,zb=cover(n,C,r)
+    w=[sum(zb[i] for i in D)-r[q] for q,D in enumerate(C)];f=[(s[q]-G[q]+w[q])/(r[q]+w[q]) for q in range(m)];ok=all((v>-1e-9).all() for v in f)
+    mean=0;S=np.zeros((m,X))
+    for x in itertools.product(range(X),repeat=m):
+        p=np.prod([P[q][x[q]] for q in range(m)]);z=[zb[i]*np.prod([f[q][x[q]] for q in range(m) if i in C[q]]) for i in range(n)]
+        t=[z[i]-sum(gc[q][i][x[q]] for q in range(m) if i in C[q]) for i in range(n)];ok&=min(z)>-1e-9;mean+=p*sum(t)
+        for q,D in enumerate(C):S[q,x[q]]+=p/P[q][x[q]]*sum(t[i] for i in D)
+    ok&=np.ptp(S,axis=1).max()<1e-7 and abs(mean-(val-sum(P[q]@s[q] for q in range(m))))<1e-7;c3+=1;b3+=not ok
+say('79.28(ii) the payments of the proof, no own members needed',c3,b3)
 # the construction itself
 c=b=0
 for _ in range(1500):
@@ -62,7 +75,7 @@ for _ in range(1500):
         mean+=p*sum(t)
         for q,D in enumerate(C):S.setdefault((q,x[:q]+x[q+1:]),[]).append(sum(t[i] for i in D))
     ok&=all(max(v)-min(v)<1e-7 for v in S.values());ok&=abs(mean-(val-sum(P[q]@s[q] for q in range(m))))<1e-7;c+=1;b+=not ok
-say('79.28(ii) the payments of the proof',c,b)
+say('79.28(ii) the same with own members, truth in every case',c,b)
 # (iii)
 c=b=0
 for m in range(2,8):

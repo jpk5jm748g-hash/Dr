@@ -4,7 +4,7 @@ open Finset
 namespace NWO
 
 /-- Theorem 79.28(i), last step: whoever stands in the middle, weights on circles bound the cost from below. -/
-theorem cover_bound {P C : Type*} [Fintype P] [Fintype C] (m : P → C → ℝ) (hm : ∀ i c, 0 ≤ m i c)
+theorem cover_bound {P C : Type*} [Fintype P] [Fintype C] (m : P → C → ℝ) 
     (z : P → ℝ) (R y : C → ℝ) (hz : ∀ i, 0 ≤ z i) (hy : ∀ c, 0 ≤ y c)
     (hc : ∀ c, R c ≤ ∑ i, m i c * z i) (hi : ∀ i, ∑ c, m i c * y c ≤ 1) :
     ∑ c, y c * R c ≤ ∑ i, z i := by
@@ -35,6 +35,7 @@ theorem loudest (a d : ℕ → ℝ) (η n : ℝ) (hη : 0 < η) (ha : ∀ k, 0 �
   have h2 := ha K
   have h3 : a 0 / (2 * η) + K * (η * n / 2) = (a 0 + K * (η ^ 2 * n)) / (2 * η) := by
     field_simp
+    ring
   rw [h3, le_div_iff₀ (by positivity)]
   linarith
 
