@@ -78,7 +78,7 @@ for kind in('grows with company','any'):
         if a==0:continue
         rows=[-N[list(B)].sum(0) for B in gs]+[-N[i] for i in range(n)]*2;rhs=[K0[B] for B in gs]+list(h)+list(g-lam)
         r=linprog(np.zeros(a),A_ub=np.array(rows),b_ub=rhs,bounds=[(0,x) for x in cap],method='highs')
-        w=min(g[list(T)].sum()-lam*len(T)+K[tuple(i for i in A if i not in T)]+sum(C[j,i] for i in A for j in range(n) if j not in A) for A in subs(range(n)) for T in subs(A))
+        w=min(g[list(T)].sum()-lam*len(T)+K[tuple(i for i in A if i not in T)]+sum(C[j,i] for i in A for j in range(n) if j not in A) for A in subs(range(n)) if A for T in subs(A))
         if abs(w)<1e-7:continue
         c+=1;y+=r.status==0
         if kind[0]=='g':b+=(r.status==0)!=(w>0)
