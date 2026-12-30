@@ -42,15 +42,15 @@ for _ in range(300):
     for j in range(n): co,si=np.cos(om*tau[j]),np.sin(om*tau[j]);v,s=v*co+1j*s/Z[j]*si,s*co+1j*v*Z[j]*si
     H=1/(v+s/Z[-1]);w=max(w,(np.abs(np.fft.irfft(np.fft.rfft(a)*H,N))**2).sum()/(a**2).sum()/(Z[-1]/Z[0])**2)
 rep('Q.22i',w<=1+1e-9,w)
-# Q.23
+# Q.24
 w=0
 for _ in range(300):
     n=6;L=r.standard_normal((n,n));M=L@L.T+n*np.eye(n);Mi=np.linalg.inv(np.linalg.cholesky(M));P,_x=np.linalg.qr(r.standard_normal((n,n)));Phi=Mi.T@P # M-orthonormal
     lam=r.uniform(1,5,n);MP=M@Phi;K=MP@np.diag(lam)@MP.T;S=np.zeros((n,n));G=r.standard_normal((n-1,n-1));S[1:,1:]=G@G.T;C=MP@S@MP.T;B=MP[:,1:]@r.standard_normal((n-1,2))
     q=r.standard_normal(n);vv=r.standard_normal(n);f=r.standard_normal(2);acc=np.linalg.solve(M,-K@q-C@vv+B@f);y=Phi[:,0]
     w=max(w,abs(y@M@acc+lam[0]*(y@M@q)))
-rep('Q.23',w<1e-8,w)
-# Q.24: damped layers
+rep('Q.24',w<1e-8,w)
+# Q.23: damped layers
 w=0
 for _ in range(20000):
     n=int(r.integers(1,7));Z=np.exp(r.normal(0,.8,n+1))
@@ -61,7 +61,7 @@ for _ in range(20000):
         v,s=v*np.cos(k)+1j*s/zc*np.sin(k),s*np.cos(k)+1j*v*zc*np.sin(k);kap+=h[j]*(1-math.cos(de[j]));Q*=max(Z[j+1]/Z[j],Z[j]/Z[j+1])
     a=abs(v+s/Z[-1])/2;b=abs(v-s/Z[-1])/2;assert b<=a*(1+1e-9)
     w=max(w,1/(2*a)**2/(Z[-1]/Z[0]*Q*math.exp(kap)))
-rep('Q.24',w<=1+1e-9,w)
+rep('Q.23',w<=1+1e-9,w)
 # Q.25 (iii): real part of the surface impedance of layered ground, any order of layers
 w=9
 for _ in range(40000):
