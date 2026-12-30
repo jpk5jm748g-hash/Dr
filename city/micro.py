@@ -62,4 +62,34 @@ for _ in range(20000):
     a=abs(v+s/Z[-1])/2;b=abs(v-s/Z[-1])/2;assert b<=a*(1+1e-9)
     w=max(w,1/(2*a)**2/(Z[-1]/Z[0]*Q*math.exp(kap)))
 rep('Q.24',w<=1+1e-9,w)
+# Q.25 (iii): real part of the surface impedance of layered ground, any order of layers
+w=9
+for _ in range(40000):
+    n=int(r.integers(1,8));Z=np.exp(r.normal(0,.8,n+1));Z=np.sort(Z) if _%2 else Z
+    v,s=1+0j,Z[-1]+0j;Q=1.
+    for j in range(n-1,-1,-1):
+        th=r.uniform(0,2*np.pi) if _%3 else np.pi/2
+        v,s=v*np.cos(th)+1j*s/Z[j]*np.sin(th),s*np.cos(th)+1j*v*Z[j]*np.sin(th);Q*=max(Z[j+1]/Z[j],Z[j]/Z[j+1])
+    w=min(w,(s/v).real/(Z[0]*(Q-math.sqrt(Q*Q-1))))
+rep('Q.25iii',w>=1-1e-9,w)
+# Q.25 (ii): hardening-softening oscillator on one layer over rock, method of characteristics, random shaking
+w=0
+for _ in range(400):
+    m1,m0=r.uniform(.3,2,2);k=r.uniform(1,40);c=r.uniform(.05,1);Zs=r.uniform(.5,5);Pi=r.uniform(1,5);rf=(Zs-Zs*Pi)/(Zs+Zs*Pi);dt=.002;D=int(r.integers(20,400));N=8000
+    a=np.convolve(r.standard_normal(N),np.ones(25)/25,'same')*4;a[3000:]=0;al=r.uniform(-.2,.5);dn=np.zeros(N+1);u=vu=x=vx=0.;J=0;E=0
+    # ground velocity relative to free motion: vx = up+down, force on ground = Zs*(down-up), up(t)=rf*down(t-2 tau)
+    for i in range(N):
+        up=rf*dn[i-D] if i>=D else 0.
+        y=u-x;f=k*y*(1+al*y*y/(1+y*y))+c*(m0+m1)*0;g=c*m1*(vu-vx)
+        vu+=dt*(-(f+g)/m1-a[i]);vx=(vx+dt*((f+g)/m0-a[i]+2*Zs*up/m0))/(1+dt*Zs/m0);dn[i]=vx-up;u+=dt*vu;x+=dt*vx
+        y=u-x;V=k*(.5*(1+al)*y*y-.5*al*math.log(1+y*y));J+=a[i]**2*dt;M=m0+m1;x0=Zs*(Pi-math.sqrt(Pi*Pi-1))
+        # damping acts on m1 only here: load on m0 is carried by the ground term
+        b=m1*J/(4*c)+(m0+m1)**2*J/(4*x0);E=.5*(m1*vu*vu+m0*vx*vx)+V
+        if b>1e-6: w=max(w,E/b)
+rep('Q.25ii',w<=1.01,w)
+# H.45: surviving share for random residence times
+w=-9
+for _ in range(20000):
+    n=int(r.integers(1,6));T=np.exp(r.normal(0,1.5,n));p=r.dirichlet(np.ones(n));m=(p/T).sum();K=m*r.uniform(1,20);w=max(w,(p*np.exp(-K*T)).sum()-m/(math.e*K))
+rep('H.45',w<=1e-12,w)
 print('failed',bad);raise SystemExit(bad>0)
