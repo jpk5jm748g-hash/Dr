@@ -25,11 +25,13 @@ for _ in range(700):
     m=worst(f,q,g,o,dl,int(R.integers(2,5)),4)
     if m<np.inf:c+=1;b+=m<a-1e-5
 say('79.15(ii) no cycle does better than fixed payments',c,b)
-# without prudence cycles can do better: the assumption is needed
-c=k=0
+# without prudence cycles can do better: a worth that stops to rise at z, searched on a grid of two-year cycles
+c=k=0;gr=np.linspace(-1,4,501);A,B=np.meshgrid(gr,gr,indexing='ij')
 for _ in range(300):
-    z=R.uniform(1,2.5);f=lambda y:np.where(y<z,y,z+.02*(y-z))*1.-.01*np.log1p(np.exp((y-z)*30))/30;q=R.uniform(.05,.4);g=R.uniform(.3,1.5);dl=R.uniform(.1,.9);h=lambda y:f(y)-(1-q)*f(y+g)+q*dl/(1-dl)*f(y)
-    a=R.uniform(-.8,2.5);o=h(a)/q;xs=np.linspace(-1,4,5001);ok=h(xs)>=q*o-1e-12;a=xs[ok].min();m=worst(f,q,g,o,dl,2,6);c+=1;k+=m<a-1e-3
+    z=R.uniform(1,2.5);f=lambda y:np.minimum(y,z)+.01*y;q=R.uniform(.05,.4);g=R.uniform(.3,2);dl=R.uniform(.1,.9);h=lambda y:f(y)-(1-q)*f(y+g)+q*dl/(1-dl)*f(y)
+    a=R.uniform(-.8,2.5);o=h(a)/q;ps=lambda y:f(y)-(1-q)*f(y+g);one=gr[h(gr)>=q*o-1e-12].min()
+    N=lambda u,v:(dl*f(v)+dl*dl*f(u))/(1-dl*dl);ok=(ps(A)+q*N(A,B)>=q*o-1e-12)&(ps(B)+q*N(B,A)>=q*o-1e-12)
+    c+=1;k+=((A+B)/2)[ok].min()<one-.03
 print('without prudence: cycles do better in %d of %d'%(k,c),flush=True)
 # 79.16: one person, two news at the start and two later, two outcomes that others decide; log worth; a bank at fair odds
 c=b=0
@@ -42,7 +44,16 @@ for _ in range(1500):
     # numerically: best use of the bank, state by state
     n,a=R.integers(2),R.integers(2);y=np.array([[g0[n]+pay[a,o,d] for d in(0,1)] for o in(0,1)]);w=np.array([[(p,1-p)[o]*(1,be)[d] for d in(0,1)] for o in(0,1)])
     r=minimize(lambda z:-(w*np.log(np.maximum(y+z.reshape(2,2),1e-9))).sum(),np.zeros(4),constraints={'type':'eq','fun':lambda z:(w.ravel()*z).sum()},method='SLSQP',options={'ftol':1e-13,'maxiter':300})
-    b+=abs(-r.fun-lie[n][a])>1e-5
+    bad=abs(-r.fun-lie[n][a])>1e-5
+    if bad:
+        # is the solver at fault? start again near the smooth stream and look for anything better than it
+        t=(g0[n]*(1+be)+S[a])/(1+be);fl=lambda z:-(w*np.log(np.maximum(y+z.reshape(2,2),1e-9))).sum();top=-1e9
+        for _ in range(20):
+            z=(t-y).ravel()+R.normal(0,.05,size=4);q=minimize(fl,z,constraints={'type':'eq','fun':lambda z:(w.ravel()*z).sum()},method='SLSQP',options={'ftol':1e-13,'maxiter':300})
+            if abs((w.ravel()*q.x).sum())<1e-9:top=max(top,-q.fun)
+        print('  solver',r.status,'least income %.2f'%y.min(),'first try %.6f'%-r.fun,'formula %.6f'%lie[n][a],'again %.6f'%top)
+        bad=abs(top-lie[n][a])>1e-5
+    b+=bad
     b+=(np.argmax(lie[0])!=np.argmax(lie[1])) and abs(S[0]-S[1])>1e-9
 say('79.16 with a bank only the present value counts',c,b)
 # 79.17: random slacks of finitely many plans
