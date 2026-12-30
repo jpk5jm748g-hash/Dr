@@ -1,4 +1,4 @@
 79.7 one division is best for all                    cases    700  violations 0 (574 unequal, at most 4 steps)
-79.8 alliances, temptation grows with company        cases   1657  violations 0 (0 possible)
-79.8 alliances, temptation any                       cases   1000  violations 0 (0 possible)
+79.8 alliances, temptation grows with company        cases   2447  violations 0 (790 possible)
+79.8 alliances, temptation any                       cases   1462  violations 0 (458 possible)
 done
