@@ -40,7 +40,7 @@ def ext(f,a):
     return v
 def grow(n,size):
     W=np.triu(R.uniform(0,.8,size=(n,n))*(R.random((n,n))<.6),1);m=R.normal(-.3,.6,size=n);u=R.uniform(0,.6)
-    return np.array([sum(m[i] for i in range(n) if B>>i&1)+sum(W[i,j] for i in range(n) for j in range(i) if B>>i&1 and B>>j&1 for W in (W.T,))+u*max(0,bin(B).count('1')-n+1) for B in range(2**n)])*size
+    return np.array([sum(m[i] for i in range(n) if B>>i&1)+sum(W[j,i] for i in range(n) for j in range(i) if B>>i&1 and B>>j&1)+u*max(0,bin(B).count('1')-n+1) for B in range(2**n)])*size
 c=b=y=hole=0
 for _ in range(2500):
     n=int(R.integers(2,5));m=int(R.integers(1,4));par,pr=tree(m);be=weights(par,pr,R.uniform(.5,1));g=R.normal(.1,.8,size=(m,n));k=R.uniform(0,1,size=(m,n));C=R.uniform(0,1,size=(m,n,n))*(R.random((m,n,n))<.5)
@@ -91,6 +91,17 @@ for _ in range(2500):
             return w
         if n<4 or m<3:hole+=sets()>=-1e-9
 say('79.22 shifting alliances: voices',c,b,'(%d possible; %d impossible ones that no set shows)'%(y,hole))
+# the example of the book: persons 1 to 4 are 0 to 3, two years, person 3 gains 1 in the second and can pay 1 and 2
+def example():
+    n,m,full=4,2,16;g=np.zeros((2,4));g[1,3]=1;k=np.zeros((2,4));k[1,3]=1;C=np.zeros((2,4,4));C[1,3,1]=C[1,3,2]=1;D=np.zeros((2,16))
+    for B in range(16):D[0,B]=(B&3)==3;D[1,B]=(B&5)==5
+    assert all(D[e,A]+D[e,B]<=D[e,A|B]+D[e,A&B] for e in(0,1) for A in range(16) for B in range(16))
+    me=np.array([[min(sum(g[e,i] if S>>i&1 else k[e,i] for i in range(4) if A>>i&1)+sum(C[e,j,i] for i in range(4) if A>>i&1 for j in range(4) if not A>>j&1) for A in range(16) if A&S==S) for S in range(16)] for e in(0,1)])
+    w=min(me[0,a]-D[0,a]+me[1,b]-D[1,b&~a] for a in range(16) for b in range(16) if b&a==a)
+    z=linprog(np.zeros(2),A_ub=[[1,1],[-1,0],[0,-1]],b_ub=[1,-1,-1],bounds=[(0,1)]*2,method='highs')
+    v0,v1=np.array([1.,1,0,0]),np.array([2.,1,1,0]);t=ext(me[0],v0)+ext(me[1],v1)-ext(D[0],v0)-ext(D[1],v1-v0)
+    print('the example of the book: least slack over all sets %g, voices %g, payments %s'%(w,t,'exist' if z.status==0 else 'do not exist'),flush=True)
+example()
 # 79.23
 c=b=0
 for M in range(2,6):
