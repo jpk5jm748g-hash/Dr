@@ -2,11 +2,23 @@ name: shelby-voltage
 on: {push: {branches: [solver/shelby-voltage-20261230]}}
 permissions: {contents: read}
 jobs:
-  test:
+  run:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 50
+    strategy: {fail-fast: false, matrix: {j: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - run: pip install -q numpy scipy networkx cvxpy clarabel casadi && cd shelby && python -W ignore volt.py test && python -W ignore volt.py run 1 0 6
+      - run: |
+          pip install -q numpy scipy networkx cvxpy clarabel casadi && cd shelby && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+          for q in 0 1 2 3; do (python -W ignore volt.py run 1 $((4*${{ matrix.j }}+q)) 64; python -W ignore volt.py run 2 $((4*${{ matrix.j }}+q)) 64) > o$q.txt 2>&1 & done; wait; cat o?.txt
+          python - <<'P'
+          import json,glob
+          L=[r for f in glob.glob('out_v2_*.json') for r in json.load(open(f)) if r[3] is not None]
+          L.sort(key=lambda r:r[2])
+          for r in L[:25]: print('LOW',r[0],[round(x,6) for x in r[1:4]])
+          print('COUNT',len(L),'noloss',sum(r[3]>1-1e-5 for r in L),'extra>1e-5',sum(r[1]-r[2]>1e-5 for r in L),'extra>1e-3',sum(r[1]-r[2]>1e-3 for r in L),'loss>.05',sum(r[2]<.95 for r in L),'sumloss_flow',sum(1-r[1] for r in L),'sumloss_lower',sum(1-r[3] for r in L),'sumloss_upper',sum(1-r[2] for r in L),'maxhv',max(r[6].get('vmax',0) for r in L))
+          P
+      - uses: actions/upload-artifact@v4
+        with: {name: "volt-${{ matrix.j }}", path: "shelby/out_v*.json"}
