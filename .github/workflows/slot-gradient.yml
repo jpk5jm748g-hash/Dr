@@ -1,0 +1,22 @@
+name: slot-gradient
+on:
+  push:
+    branches: [massless-levitation-static-20261224]
+    paths: ['research/massless-levitation/slot_gradient.py','.github/workflows/slot-gradient.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        m: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy
+      - run: python slot_gradient.py ${{ matrix.m }}
+        working-directory: research/massless-levitation
