@@ -23,7 +23,7 @@ X_,S_=robust.build(np.zeros((len(robust.E),3))); assert robust.rowerr(X_)<1e-12
 SET={}; SWAP={}
 for m_ in range(28):
     seq=[(S_[n_],robust.swap[n_]) for n_,e_ in enumerate(robust.E) if e_[0]==m_]; ids=[n for n,e in sorted(enumerate(NET),key=lambda z:z[1][0]) if e[1]==m_]; assert len(seq)==len(ids)
-    for n,(q,w_) in zip(ids,seq): SET[n]=q; SWAP[n]=w_
+    for n,(q,w_) in zip(ids,seq): SET[n]=tuple(0. if v>2*math.pi-1e-9 else v for v in q); SWAP[n]=w_
 P=250.; COL=1100.; LX,LY=64000.,14000.; NM=28; NC=45
 Y=lambda i:LY/2+(13.5-i)*P; F=lambda i:LY/2+(13.5-i)*127.; X0=7250.
 off=(P-(W+GAP))/2; SL=math.sqrt(4*R*off-off*off)            # length of an S-bend of two arcs of radius R with the lateral shift off
