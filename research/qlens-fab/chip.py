@@ -3,7 +3,7 @@ Every coupler, phase shifter and bend is a parametrized cell; the values that de
 research/qlens-chip-values).  86 elements have two couplers, an inner heater and a phase heater; the 70 elements that exchange two guides have three couplers and
 two inner heaters, so that every element reaches its setting although the couplers are not exactly 50:50."""
 import json,math,cmath,os,numpy as np,gdstk
-NET=json.load(open('mesh28.json')); W=.50; GAP=.30; LC=float(json.load(open('../qlens-chip-values/coupler.json'))['straight_length_um']); R=70.;
+NET=json.load(open('mesh28.json')); W=.50; GAP=.30; LC=float(json.load(open('../qlens-chip-values/coupler.json'))['straight_length_um']); R=70.; WT=json.load(open('../qlens-chip-values/coupler.json'))['end_width_um'];
 # phases: element = diag(e^ia,e^ib) * B diag(e^{i 2t},1) B * diag(e^{i phi},1), B = 50:50 coupler; the phases a,b are passed on to the next element,
 # those left at the 28 outputs do not change any intensity
 FULL=json.load(open('mesh_full.json')); d_=np.exp(1j*np.array(FULL['exact_D_phase_values_rad'])); BS=np.array([[1,1j],[1j,1]])/math.sqrt(2)
@@ -41,7 +41,7 @@ for n,(col,i,j,th) in enumerate(NET): assert j==i+1; cols.setdefault(int(col),{}
 assert max(cols)+1==NC
 paths=[]
 for m in range(NM):
-    p=gdstk.RobustPath((0,F(m)),W,layer=1,tolerance=2e-3,max_evals=20000); p.segment((200,0),relative=True); fan(p,F(m),Y(m),X0-200)
+    p=gdstk.RobustPath((0,F(m)),WT,layer=1,tolerance=2e-3,max_evals=20000); p.segment((200,0),width=W,relative=True); fan(p,F(m),Y(m),X0-200)
     for c in range(NC):
         el=cols.get(c,{}); x=X0+c*COL
         if m in el or m-1 in el:
@@ -54,7 +54,7 @@ for m in range(NM):
                 p.segment((x+COL-(4*SL+2*LC+HT+2),Y(m)))
                 for q in range(2): sbend(p,dy); p.segment((LC,0),relative=True); sbend(p,-dy); p.segment((HT if q==0 else 1,0),relative=True)
         p.segment((x+COL,Y(m)))
-    fan(p,Y(m),F(m),LX-200-(X0+NC*COL)); p.segment((LX,F(m))); paths.append(p); top.add(p)
+    fan(p,Y(m),F(m),LX-200-(X0+NC*COL)); p.segment((LX,F(m)),width=WT); paths.append(p); top.add(p)
 heat=0
 def heater(x0,x1,y):
     global heat
@@ -99,7 +99,7 @@ for a in range(4):
 Pm=[np.outer(v.conj(),v) for v in rows]; Qm=[np.outer(c.conj(),c) for c in C]; mt=[int(np.argmin([np.linalg.norm(p-q) for p in Pm])) for q in Qm]
 print('READBACK largest deviation of a detected mode from Section 13',max(np.linalg.norm(Pm[mt[q]]-Qm[q]) for q in range(28)),'order',mt==list(range(28)),'isometry',np.linalg.norm(C.conj().T@C-np.eye(4)))
 sv=np.linalg.svd(np.array([[np.trace(H@q).real for H in HB] for q in Qm]) if 0 else np.array([np.concatenate([np.diag(q).real,[math.sqrt(2)*q[a,b].real for a in range(4) for b in range(a+1,4)],[math.sqrt(2)*q[a,b].imag for a in range(4) for b in range(a+1,4)]]) for q in Qm]),compute_uv=False); print('READBACK smallest singular value',sv.min(),'1/7 =',1/7)
-A=sorted([[int(c),i,j] for c,i,j,th in NET]); Bk=sorted([int(round((x-xm(0))/COL)),a,a+1] for x,a,_ in el); print('NETLIST equal',A==Bk,len(A))
+A=sorted([[int(c),i,j] for c,i,j,th in NET]); Bk=sorted([int(round((x-xm(0))/COL)),a,a+1] for x,a,*_ in el); print('NETLIST equal',A==Bk,len(A))
 import csv; f=open('QLENS_M4_heater_settings.csv','w'); wr=csv.writer(f); wr.writerow(['element','column','upper mode','type','heater 1 (rad)','heater 2 (rad)'])
 for n,(c,i,j,th) in enumerate(NET): wr.writerow([n+1,int(c)+1,i+1,'exchange: inner, inner' if SWAP[n] else 'splitter: inner, phase','%.9f'%SET[n][0],'%.9f'%SET[n][1]])
 f.close()

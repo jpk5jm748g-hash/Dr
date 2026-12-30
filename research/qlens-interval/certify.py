@@ -248,6 +248,6 @@ def combine(P):
     return o
 if __name__=='__main__':
     mode=sys.argv[1]
-    if mode=='solve': kw=json.loads(sys.argv[2]); c=prepare(dict(kw),2); save(c,sys.argv[3])
+    if mode=='solve': kw=json.loads(sys.argv[2]); c=prepare(dict(kw),int(os.environ.get('IT','2'))); save(c,sys.argv[3])
     if mode=='eval': kw=json.loads(sys.argv[2]); c,_=load(sys.argv[3],kw); o,_=Eval(c).run(); print('PART',json.dumps(o),flush=True); json.dump(o,open(sys.argv[4],'w'))
     if mode=='sum': print('INTERVAL',sys.argv[2],json.dumps(combine([json.load(open(f)) for f in sys.argv[3:]])),flush=True)
