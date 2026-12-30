@@ -1,7 +1,7 @@
 Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)
 exit 0
 Decompressing 5826 file(s)
-Unpacked in 150 ms
+Unpacked in 93 ms
 Completed successfully!
 == NWO
 NWO.lean:240:6: warning: `div_le_div_iff` has been deprecated: use `div_le_div_iff₀` instead
@@ -73,3 +73,6 @@ consider restructuring your `variable` declarations so that the variables are no
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
 'NWO6.payments_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NWO6.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+== NWO7
+'NWO.stay_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.prudent' depends on axioms: [propext, Classical.choice, Quot.sound]
