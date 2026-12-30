@@ -1,0 +1,19 @@
+79.33(i): 1500 networks, formula against linear program with changing payments: violations 0, largest gap 1.8e-15, impossible in both 485
+79.33(ii): 3000 promises, greatest mean payment against b+dw+(1-d)p: violations 0, largest gap 5.2e-10
+
+FIGURES, billion won. Sources: ministry data as reported to the National Assembly
+rural fund, Jan 2017 to Oct 2026, 118 months: total 339.4 per year 34.5 share of promise 33.9%
+  firms up to Aug 2024: 94.7; since last date 12.3 a year; public bodies 19.5 a year
+  firms up to Jul 2025: 115.3; since last date 22.5 a year; public bodies 11.0 a year
+  firms up to Jul 2026: 153.3; since last date 38.0 a year; public bodies 11.9 a year
+  firms, all 115 months: 16.0 a year; public bodies 17.9
+supplier fund, firms, Jan 2011 to Aug 2024, 164 months: 172.0 a year; rural fund, firms, to the same date: 12.3; ratio 13.9
+  if only the last 92 months had counted and the first 72 brought nothing: at most 306.6 a year
+treaty with China alone: forecast loss of output 18.1; with the promise +81.9; with what was paid +16.4; with firms alone -2.1
+the three treaties of 2015: forecast loss of output 43.5; with the promise +56.5; with what was paid -9.0; with firms alone -27.5
+promise as share of forecast rise of factory output (1390): 7.2%; of tariffs saved at the end (6190.7): 1.6%
+  to hold the promise with b=16.0: withdrawable gain w >= 168.0 a year at delta 0.5, or pledge p >= 168.0
+  to hold the promise with b=16.0: withdrawable gain w >= 105.0 a year at delta 0.8, or pledge p >= 420.0
+  to hold the promise with b=16.0: withdrawable gain w >= 93.3 a year at delta 0.9, or pledge p >= 840.1
+missing at end of October 2026: 660.6
+time 5 s
