@@ -56,3 +56,9 @@ if __name__=='__main__':
         for nm_,kw in (('width +10 nm at fixed pitch',dict(g=g-.01,w=w+.01)),('width -10 nm at fixed pitch',dict(g=g+.01,w=w-.01)),('thickness +5 nm',dict(g=g,h=h+.005)),('thickness -5 nm',dict(g=g,h=h-.005)),('wavelength +1 nm',dict(g=g,lam=lam+.001)),('grid 0.0067',dict(g=g,d=.0067))): x=dn(**kw)[0]; print('SENS',nm_,x,'relative',x/b-1,flush=True)
         n0=solve([(0,w)],h,nm=1,guess=1.75)[0][0].real; n1=solve([(0,w)],h,nm=1,guess=1.75,dT=100.)[0][0].real; print('DNDT',(n1-n0)/100,'n_eff',n0); ng=n0-lam*(solve([(0,w)],h,lam=lam+.005,nm=1,guess=1.75)[0][0].real-solve([(0,w)],h,lam=lam-.005,nm=1,guess=1.75)[0][0].real)/.01; print('NGROUP',ng); print('DNDW per nm',(solve([(0,w+.01)],h,nm=1,guess=1.75)[0][0].real-n0)/10,'DNDH per nm',(solve([(0,w)],h+.005,nm=1,guess=1.75)[0][0].real-n0)/5)
         for R in (10.,15.,20.,30.,70.): n=solve([(0,w)],h,nm=1,guess=n0,R=R,padx=1.2)[0][0]; print('BEND R %.0f'%R,n,'loss dB per 90 deg',8.686*2*math.pi/lam*abs(n.imag)*R*math.pi/2,flush=True)
+    if part=='taper':     # narrow end of the guide: overlap of its mode with a round Gaussian beam of radius w (field 1/e)
+        h=.2
+        for w in (.08,.10,.12,.14,.16,.18,.20,.25,.5):
+            n,fr,(v,nx,ny,X,Y)=solve([(0,w)],h,d=.02,padx=4.,pady=4.,nm=1,guess=1.4545 if w<.15 else 1.47 if w<.21 else 1.52 if w<.3 else 1.66); f=np.abs(v[:nx*ny,0]).reshape(ny,nx); x=X[:-1]; y=(Y[:-1]+Y[1:])/2; o=[]
+            for wg in (1.0,1.25,1.5,2.0,2.65): g=np.exp(-(y[:,None]**2+x[None]**2)/wg**2); o.append(round(float((f*g).sum()**2/(f*f).sum()/(g*g).sum()),4))
+            print('TAPER width %.2f'%w,'n_eff',round(float(n[0].real),5),'x fraction',round(fr[0],3),'overlap with beam radius 1.0,1.25,1.5,2.0,2.65 um',o,'%.0fs'%(time.time()-T),flush=True)
