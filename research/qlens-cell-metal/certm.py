@@ -242,3 +242,4 @@ def run(kw,iters=1,out=None):
         x=c.ext(f); c.solve(x); r=c.evaluate(x); r.update(kw=kw,iter=it,sec=time.time()-t); print(json.dumps(r),flush=True); res.append(r); f=c.at
     return c,res
 if __name__=='__main__': run(json.loads(sys.argv[1]),int(sys.argv[2]) if len(sys.argv)>2 else 1)
+
