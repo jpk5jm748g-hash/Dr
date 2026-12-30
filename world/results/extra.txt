@@ -1,0 +1,30 @@
+77.1(i) trade                                cases    49896  violations 0 
+77.1(ii) who loses                           cases   199736  violations 0 
+77.2(i) the last person                      cases    20000  violations 0 
+77.2(ii) one tax is enough                   cases    50000  violations 0 
+77.4 too much capital                        cases    19994  violations 0 
+77.6 public goods                            cases    50000  violations 0 
+77.8(i) discrimination                       cases    63635  violations 0 
+78.1(i) jury                                 cases     1500  violations 0 
+78.1(ii) weights                             cases      400  violations 0 
+78.2 May, all rules n=2                      cases        9  violations 0 
+78.2 May, all rules n=3                      cases       81  violations 0 
+78.3 agenda in three votes                   cases    99996  violations 0 
+78.4(ii) seats by lot                        cases     3000  violations 0 
+78.4(i) example                              cases        1  violations 0 
+    third candidate 0.4 0.35 0.25 ['1.30e-02', '2.89e-07', '2.08e-25']
+    third candidate 0.45 0.3 0.25 ['4.87e-02', '1.03e-05', '1.22e-20']
+    third candidate 0.36 0.33 0.31 ['5.83e-01', '2.44e-01', '1.33e-02']
+    third candidate 0.5 0.3 0.2 ['1.13e-04', '3.88e-16', '3.90e-62']
+78.5 deserted                                cases        4  violations 0 
+78.7 joint draw                              cases    18000  violations 0 
+78.8 search                                  cases     2996  violations 0 
+78.9 fast or right                           cases       44  violations 0 
+78.11 back to the mean                       cases    16810  violations 0 
+78.12 neighborhoods                          cases    20000  violations 0 
+78.13 languages                              cases      374  violations 0 
+78.16 fairness                               cases   100000  violations 0 
+78.17 persuasion                             cases   100000  violations 0 
+78.18 a lot partly obeyed                    cases    43956  violations 0 
+78.19 hard equilibria                        cases      300  violations 0 
+done
