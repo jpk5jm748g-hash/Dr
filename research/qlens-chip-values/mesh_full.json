@@ -1,0 +1,4878 @@
+{
+  "mode_count": 28,
+  "inputs_science": 4,
+  "inputs_vacuum_ancilla": 24,
+  "output_rows": 28,
+  "total_two_mode_unitary_rotations": 156,
+  "exact_D_phase_values_rad": [
+    0.0,
+    1.0691058840368785e-50,
+    0.0,
+    -5.345529420184392e-51,
+    0.0,
+    -1.9259299443872363e-34,
+    0.0,
+    0.0,
+    0.0,
+    -9.62964972193618e-35,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    6.162975822039156e-33,
+    2.1176301392448792e-17,
+    1.925929944387236e-34,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.4651903288156624e-32,
+    3.141592653589793,
+    0.0,
+    0.0,
+    0.0,
+    -3.141592653589793
+  ],
+  "reconstructed_unitary_spectral_residual": 1.2968268539160377e-15,
+  "matrix_source": "numerical orthonormal completion of the closed-form 28x4 analysis isometry",
+  "implementation_scope": "ideal 28-port two-mode interferometer mesh; actual fabrication, phase and loss calibration remain unperformed",
+  "rotations": [
+    {
+      "index": 1,
+      "modes_1based": [
+        15,
+        16
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.7071067811865475,
+            -0.0
+          ],
+          [
+            0.7071067811865475,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.7071067811865475,
+            0.0
+          ],
+          [
+            0.7071067811865475,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 0.7853981633974483
+    },
+    {
+      "index": 2,
+      "modes_1based": [
+        14,
+        15
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.5773502691896258,
+            -0.0
+          ],
+          [
+            0.816496580927726,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.816496580927726,
+            0.0
+          ],
+          [
+            0.5773502691896258,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 0.9553166181245092
+    },
+    {
+      "index": 3,
+      "modes_1based": [
+        13,
+        14
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.5,
+            -0.0
+          ],
+          [
+            0.8660254037844386,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.8660254037844386,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.0471975511965976
+    },
+    {
+      "index": 4,
+      "modes_1based": [
+        12,
+        13
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.447213595499958,
+            -0.0
+          ],
+          [
+            0.8944271909999157,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.8944271909999157,
+            0.0
+          ],
+          [
+            0.447213595499958,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.1071487177940904
+    },
+    {
+      "index": 5,
+      "modes_1based": [
+        11,
+        12
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.40824829046386313,
+            -0.0
+          ],
+          [
+            0.9128709291752768,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9128709291752768,
+            0.0
+          ],
+          [
+            0.40824829046386313,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.1502619915109313
+    },
+    {
+      "index": 6,
+      "modes_1based": [
+        10,
+        11
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.3779644730092273,
+            -0.0
+          ],
+          [
+            0.9258200997725514,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9258200997725514,
+            0.0
+          ],
+          [
+            0.3779644730092273,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.1831996401397158
+    },
+    {
+      "index": 7,
+      "modes_1based": [
+        9,
+        10
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.35355339059327384,
+            -0.0
+          ],
+          [
+            0.9354143466934853,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9354143466934853,
+            0.0
+          ],
+          [
+            0.35355339059327384,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.2094292028881888
+    },
+    {
+      "index": 8,
+      "modes_1based": [
+        8,
+        9
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.3333333333333334,
+            -0.0
+          ],
+          [
+            0.9428090415820635,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9428090415820635,
+            0.0
+          ],
+          [
+            0.3333333333333334,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.2309594173407745
+    },
+    {
+      "index": 9,
+      "modes_1based": [
+        7,
+        8
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.316227766016838,
+            -0.0
+          ],
+          [
+            0.9486832980505139,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9486832980505139,
+            0.0
+          ],
+          [
+            0.316227766016838,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.2490457723982544
+    },
+    {
+      "index": 10,
+      "modes_1based": [
+        6,
+        7
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.30151134457776363,
+            -0.0
+          ],
+          [
+            0.9534625892455924,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9534625892455924,
+            0.0
+          ],
+          [
+            0.30151134457776363,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.2645189576252271
+    },
+    {
+      "index": 11,
+      "modes_1based": [
+        5,
+        6
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.28867513459481287,
+            -0.0
+          ],
+          [
+            0.957427107756338,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.957427107756338,
+            0.0
+          ],
+          [
+            0.28867513459481287,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.277953555066321
+    },
+    {
+      "index": 12,
+      "modes_1based": [
+        4,
+        5
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 13,
+      "modes_1based": [
+        3,
+        4
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 14,
+      "modes_1based": [
+        2,
+        3
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 15,
+      "modes_1based": [
+        1,
+        2
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.3779644730092272,
+            -0.0
+          ],
+          [
+            0.9258200997725514,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9258200997725514,
+            0.0
+          ],
+          [
+            0.3779644730092272,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.183199640139716
+    },
+    {
+      "index": 16,
+      "modes_1based": [
+        23,
+        24
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.7071067811865475,
+            -0.0
+          ],
+          [
+            0.7071067811865475,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.7071067811865475,
+            0.0
+          ],
+          [
+            0.7071067811865475,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 0.7853981633974483
+    },
+    {
+      "index": 17,
+      "modes_1based": [
+        22,
+        23
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.5773502691896258,
+            -0.0
+          ],
+          [
+            0.816496580927726,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.816496580927726,
+            0.0
+          ],
+          [
+            0.5773502691896258,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 0.9553166181245092
+    },
+    {
+      "index": 18,
+      "modes_1based": [
+        21,
+        22
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.5,
+            -0.0
+          ],
+          [
+            0.8660254037844386,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.8660254037844386,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.0471975511965976
+    },
+    {
+      "index": 19,
+      "modes_1based": [
+        20,
+        21
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.447213595499958,
+            -0.0
+          ],
+          [
+            0.8944271909999157,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.8944271909999157,
+            0.0
+          ],
+          [
+            0.447213595499958,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.1071487177940904
+    },
+    {
+      "index": 20,
+      "modes_1based": [
+        19,
+        20
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.40824829046386313,
+            -0.0
+          ],
+          [
+            0.9128709291752768,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9128709291752768,
+            0.0
+          ],
+          [
+            0.40824829046386313,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.1502619915109313
+    },
+    {
+      "index": 21,
+      "modes_1based": [
+        18,
+        19
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.3779644730092273,
+            -0.0
+          ],
+          [
+            0.9258200997725514,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9258200997725514,
+            0.0
+          ],
+          [
+            0.3779644730092273,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.1831996401397158
+    },
+    {
+      "index": 22,
+      "modes_1based": [
+        17,
+        18
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.35355339059327384,
+            -0.0
+          ],
+          [
+            0.9354143466934853,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9354143466934853,
+            0.0
+          ],
+          [
+            0.35355339059327384,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.2094292028881888
+    },
+    {
+      "index": 23,
+      "modes_1based": [
+        16,
+        17
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 24,
+      "modes_1based": [
+        15,
+        16
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 25,
+      "modes_1based": [
+        14,
+        15
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 26,
+      "modes_1based": [
+        13,
+        14
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 27,
+      "modes_1based": [
+        12,
+        13
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 28,
+      "modes_1based": [
+        11,
+        12
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 29,
+      "modes_1based": [
+        10,
+        11
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 30,
+      "modes_1based": [
+        9,
+        10
+      ],
+      "G_left_rows": [
+        [
+          [
+            5.809009821810583e-17,
+            -0.316227766016838
+          ],
+          [
+            0.9486832980505138,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9486832980505138,
+            0.0
+          ],
+          [
+            5.809009821810583e-17,
+            0.316227766016838
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.2490457723982544
+    },
+    {
+      "index": 31,
+      "modes_1based": [
+        8,
+        9
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.3030457633656633,
+            0.03367175148507375
+          ],
+          [
+            0.9523809523809523,
+            -3.6830825105686756e-33
+          ]
+        ],
+        [
+          [
+            -0.9523809523809523,
+            -3.6830825105686756e-33
+          ],
+          [
+            0.3030457633656633,
+            -0.03367175148507375
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.2609516870532695
+    },
+    {
+      "index": 32,
+      "modes_1based": [
+        7,
+        8
+      ],
+      "G_left_rows": [
+        [
+          [
+            -0.028867513459481322,
+            0.3175426480542942
+          ],
+          [
+            0.947804480540862,
+            1.965169400815484e-18
+          ]
+        ],
+        [
+          [
+            -0.947804480540862,
+            1.965169400815484e-18
+          ],
+          [
+            -0.028867513459481322,
+            -0.3175426480542942
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.2462781931223152
+    },
+    {
+      "index": 33,
+      "modes_1based": [
+        6,
+        7
+      ],
+      "G_left_rows": [
+        [
+          [
+            -0.30151134457776363,
+            7.896342151217255e-18
+          ],
+          [
+            0.9534625892455924,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9534625892455924,
+            0.0
+          ],
+          [
+            -0.30151134457776363,
+            -7.896342151217255e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.2645189576252271
+    },
+    {
+      "index": 34,
+      "modes_1based": [
+        5,
+        6
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 35,
+      "modes_1based": [
+        4,
+        5
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 36,
+      "modes_1based": [
+        3,
+        4
+      ],
+      "G_left_rows": [
+        [
+          [
+            -0.3779644730092272,
+            0.0
+          ],
+          [
+            0.9258200997725514,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9258200997725514,
+            0.0
+          ],
+          [
+            -0.3779644730092272,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.183199640139716
+    },
+    {
+      "index": 37,
+      "modes_1based": [
+        2,
+        3
+      ],
+      "G_left_rows": [
+        [
+          [
+            -5.501330151316823e-18,
+            9.164312413233532e-18
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            -5.501330151316823e-18,
+            -9.164312413233532e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 38,
+      "modes_1based": [
+        27,
+        28
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.7071067811865475,
+            -0.0
+          ],
+          [
+            0.7071067811865475,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.7071067811865475,
+            0.0
+          ],
+          [
+            0.7071067811865475,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 0.7853981633974483
+    },
+    {
+      "index": 39,
+      "modes_1based": [
+        26,
+        27
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.5773502691896258,
+            -0.0
+          ],
+          [
+            0.816496580927726,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.816496580927726,
+            0.0
+          ],
+          [
+            0.5773502691896258,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 0.9553166181245092
+    },
+    {
+      "index": 40,
+      "modes_1based": [
+        25,
+        26
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.5,
+            -0.0
+          ],
+          [
+            0.8660254037844386,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.8660254037844386,
+            0.0
+          ],
+          [
+            0.5,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.0471975511965976
+    },
+    {
+      "index": 41,
+      "modes_1based": [
+        24,
+        25
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 42,
+      "modes_1based": [
+        23,
+        24
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 43,
+      "modes_1based": [
+        22,
+        23
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 44,
+      "modes_1based": [
+        21,
+        22
+      ],
+      "G_left_rows": [
+        [
+          [
+            7.499399432609232e-17,
+            -0.408248290463863
+          ],
+          [
+            0.9128709291752768,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9128709291752768,
+            0.0
+          ],
+          [
+            7.499399432609232e-17,
+            0.408248290463863
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.1502619915109316
+    },
+    {
+      "index": 45,
+      "modes_1based": [
+        20,
+        21
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.38348249442368526,
+            0.07669649888473712
+          ],
+          [
+            0.9203579866168445,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9203579866168445,
+            0.0
+          ],
+          [
+            0.38348249442368526,
+            -0.07669649888473712
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.1689948881241883
+    },
+    {
+      "index": 46,
+      "modes_1based": [
+        19,
+        20
+      ],
+      "G_left_rows": [
+        [
+          [
+            -0.05892556509887903,
+            0.41247895569215276
+          ],
+          [
+            0.9090593428863095,
+            4.957385254465432e-18
+          ]
+        ],
+        [
+          [
+            -0.9090593428863095,
+            4.957385254465432e-18
+          ],
+          [
+            -0.05892556509887903,
+            -0.41247895569215276
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.141020895490369
+    },
+    {
+      "index": 47,
+      "modes_1based": [
+        18,
+        19
+      ],
+      "G_left_rows": [
+        [
+          [
+            -0.3779644730092273,
+            -1.6002960265898502e-17
+          ],
+          [
+            0.9258200997725514,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9258200997725514,
+            0.0
+          ],
+          [
+            -0.3779644730092273,
+            1.6002960265898502e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.1831996401397158
+    },
+    {
+      "index": 48,
+      "modes_1based": [
+        17,
+        18
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            1.0,
+            -1.0191063350762167e-33
+          ]
+        ],
+        [
+          [
+            -1.0,
+            -1.0191063350762167e-33
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 49,
+      "modes_1based": [
+        16,
+        17
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 50,
+      "modes_1based": [
+        15,
+        16
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 51,
+      "modes_1based": [
+        14,
+        15
+      ],
+      "G_left_rows": [
+        [
+          [
+            -5.5386735456565933e-17,
+            0.30151134457776363
+          ],
+          [
+            0.9534625892455924,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9534625892455924,
+            0.0
+          ],
+          [
+            -5.5386735456565933e-17,
+            -0.30151134457776363
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.2645189576252271
+    },
+    {
+      "index": 52,
+      "modes_1based": [
+        13,
+        14
+      ],
+      "G_left_rows": [
+        [
+          [
+            -0.29361010975735174,
+            -0.05872202195147041
+          ],
+          [
+            0.954119923063242,
+            1.854198045168351e-33
+          ]
+        ],
+        [
+          [
+            -0.954119923063242,
+            1.854198045168351e-33
+          ],
+          [
+            -0.29361010975735174,
+            0.05872202195147041
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.2667066563736846
+    },
+    {
+      "index": 53,
+      "modes_1based": [
+        12,
+        13
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.04682929057908475,
+            -0.3278050340535929
+          ],
+          [
+            0.9435840594207717,
+            -1.9698651527929772e-18
+          ]
+        ],
+        [
+          [
+            -0.9435840594207717,
+            -1.9698651527929772e-18
+          ],
+          [
+            0.04682929057908475,
+            0.3278050340535929
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.2332921687361669
+    },
+    {
+      "index": 54,
+      "modes_1based": [
+        11,
+        12
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.3086066999241839,
+            1.306636234182838e-17
+          ],
+          [
+            0.9511897312113419,
+            1.8737155052077408e-18
+          ]
+        ],
+        [
+          [
+            -0.9511897312113419,
+            1.8737155052077408e-18
+          ],
+          [
+            0.3086066999241839,
+            -1.306636234182838e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.2570684403333012
+    },
+    {
+      "index": 55,
+      "modes_1based": [
+        10,
+        11
+      ],
+      "G_left_rows": [
+        [
+          [
+            -7.291977949687184e-18,
+            1.457222817754877e-17
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            -7.291977949687184e-18,
+            -1.457222817754877e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 56,
+      "modes_1based": [
+        9,
+        10
+      ],
+      "G_left_rows": [
+        [
+          [
+            2.2086183454041464e-18,
+            -7.354163292651188e-19
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            2.2086183454041464e-18,
+            7.354163292651188e-19
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 57,
+      "modes_1based": [
+        8,
+        9
+      ],
+      "G_left_rows": [
+        [
+          [
+            1.4422765476000738e-17,
+            7.217186455160078e-18
+          ],
+          [
+            1.0,
+            -1.804322399371123e-52
+          ]
+        ],
+        [
+          [
+            -1.0,
+            -1.804322399371123e-52
+          ],
+          [
+            1.4422765476000738e-17,
+            -7.217186455160078e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 58,
+      "modes_1based": [
+        7,
+        8
+      ],
+      "G_left_rows": [
+        [
+          [
+            5.9442994193472835e-18,
+            1.7852049547587193e-17
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            5.9442994193472835e-18,
+            -1.7852049547587193e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 59,
+      "modes_1based": [
+        6,
+        7
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 60,
+      "modes_1based": [
+        5,
+        6
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.3779644730092272,
+            -0.0
+          ],
+          [
+            0.9258200997725514,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9258200997725514,
+            0.0
+          ],
+          [
+            0.3779644730092272,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.183199640139716
+    },
+    {
+      "index": 61,
+      "modes_1based": [
+        4,
+        5
+      ],
+      "G_left_rows": [
+        [
+          [
+            3.288881808000349e-18,
+            9.877241513353547e-18
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            3.288881808000349e-18,
+            -9.877241513353547e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 62,
+      "modes_1based": [
+        3,
+        4
+      ],
+      "G_left_rows": [
+        [
+          [
+            3.28888180800035e-18,
+            9.877241513353551e-18
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            3.28888180800035e-18,
+            -9.877241513353551e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 63,
+      "modes_1based": [
+        27,
+        28
+      ],
+      "G_left_rows": [
+        [
+          [
+            -0.2500000000000001,
+            0.75
+          ],
+          [
+            0.4330127018922193,
+            0.4330127018922194
+          ]
+        ],
+        [
+          [
+            -0.4330127018922193,
+            0.4330127018922194
+          ],
+          [
+            -0.2500000000000001,
+            -0.75
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 0.659058035826409
+    },
+    {
+      "index": 64,
+      "modes_1based": [
+        26,
+        27
+      ],
+      "G_left_rows": [
+        [
+          [
+            -0.5773502691896257,
+            -6.021882111712723e-17
+          ],
+          [
+            0.816496580927726,
+            -2.0246102973703743e-17
+          ]
+        ],
+        [
+          [
+            -0.816496580927726,
+            -2.0246102973703743e-17
+          ],
+          [
+            -0.5773502691896257,
+            6.021882111712723e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 0.9553166181245093
+    },
+    {
+      "index": 65,
+      "modes_1based": [
+        25,
+        26
+      ],
+      "G_left_rows": [
+        [
+          [
+            -0.3162277660168379,
+            -0.31622776601683794
+          ],
+          [
+            0.894427190999916,
+            -2.5781577573980727e-33
+          ]
+        ],
+        [
+          [
+            -0.894427190999916,
+            -2.5781577573980727e-33
+          ],
+          [
+            -0.3162277660168379,
+            0.31622776601683794
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.1071487177940906
+    },
+    {
+      "index": 66,
+      "modes_1based": [
+        24,
+        25
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.158113883008419,
+            -0.47434164902525683
+          ],
+          [
+            0.8660254037844387,
+            1.0055412576335685e-17
+          ]
+        ],
+        [
+          [
+            -0.8660254037844387,
+            1.0055412576335685e-17
+          ],
+          [
+            0.158113883008419,
+            0.47434164902525683
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.0471975511965979
+    },
+    {
+      "index": 67,
+      "modes_1based": [
+        23,
+        24
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.4082482904638629,
+            4.2581136766980313e-17
+          ],
+          [
+            0.9128709291752768,
+            9.17929382180032e-18
+          ]
+        ],
+        [
+          [
+            -0.9128709291752768,
+            9.17929382180032e-18
+          ],
+          [
+            0.4082482904638629,
+            -4.2581136766980313e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.1502619915109316
+    },
+    {
+      "index": 68,
+      "modes_1based": [
+        22,
+        23
+      ],
+      "G_left_rows": [
+        [
+          [
+            -3.6467553761879106e-17,
+            2.3751267355248104e-17
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            -3.6467553761879106e-17,
+            -2.3751267355248104e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 69,
+      "modes_1based": [
+        21,
+        22
+      ],
+      "G_left_rows": [
+        [
+          [
+            1.0327442620537157e-17,
+            2.1808251270041403e-18
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.0327442620537157e-17,
+            -2.1808251270041403e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 70,
+      "modes_1based": [
+        20,
+        21
+      ],
+      "G_left_rows": [
+        [
+          [
+            2.3042113893640606e-17,
+            3.537872378073371e-17
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            2.3042113893640606e-17,
+            -3.537872378073371e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 71,
+      "modes_1based": [
+        19,
+        20
+      ],
+      "G_left_rows": [
+        [
+          [
+            -8.991772349639095e-18,
+            4.2581136766980326e-17
+          ],
+          [
+            1.0,
+            -1.1314353177429754e-49
+          ]
+        ],
+        [
+          [
+            -1.0,
+            -1.1314353177429754e-49
+          ],
+          [
+            -8.991772349639095e-18,
+            -4.2581136766980326e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 72,
+      "modes_1based": [
+        18,
+        19
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.23570226039551578,
+            0.23570226039551584
+          ],
+          [
+            0.9428090415820634,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9428090415820634,
+            0.0
+          ],
+          [
+            0.23570226039551578,
+            -0.23570226039551584
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.2309594173407747
+    },
+    {
+      "index": 73,
+      "modes_1based": [
+        17,
+        18
+      ],
+      "G_left_rows": [
+        [
+          [
+            -0.12500000000000003,
+            0.37499999999999994
+          ],
+          [
+            0.9185586535436918,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9185586535436918,
+            0.0
+          ],
+          [
+            -0.12500000000000003,
+            -0.37499999999999994
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.1644185461105663
+    },
+    {
+      "index": 74,
+      "modes_1based": [
+        16,
+        17
+      ],
+      "G_left_rows": [
+        [
+          [
+            -0.3333333333333333,
+            -3.476735258225532e-17
+          ],
+          [
+            0.9428090415820632,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9428090415820632,
+            0.0
+          ],
+          [
+            -0.3333333333333333,
+            3.476735258225532e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.2309594173407747
+    },
+    {
+      "index": 75,
+      "modes_1based": [
+        15,
+        16
+      ],
+      "G_left_rows": [
+        [
+          [
+            1.8260938542815563e-17,
+            -2.2966270229246936e-17
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.8260938542815563e-17,
+            2.2966270229246936e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 76,
+      "modes_1based": [
+        14,
+        15
+      ],
+      "G_left_rows": [
+        [
+          [
+            -2.754401517250711e-18,
+            -1.0543229033284287e-17
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            -2.754401517250711e-18,
+            1.0543229033284287e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 77,
+      "modes_1based": [
+        13,
+        14
+      ],
+      "G_left_rows": [
+        [
+          [
+            -9.915390746092162e-18,
+            -2.483270802171577e-17
+          ],
+          [
+            1.0,
+            -5.773831677987593e-51
+          ]
+        ],
+        [
+          [
+            -1.0,
+            -5.773831677987593e-51
+          ],
+          [
+            -9.915390746092162e-18,
+            2.483270802171577e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 78,
+      "modes_1based": [
+        12,
+        13
+      ],
+      "G_left_rows": [
+        [
+          [
+            5.954946712229881e-18,
+            -2.8200046724238726e-17
+          ],
+          [
+            1.0,
+            -4.619065342390075e-50
+          ]
+        ],
+        [
+          [
+            -1.0,
+            -4.619065342390075e-50
+          ],
+          [
+            5.954946712229881e-18,
+            2.8200046724238726e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 79,
+      "modes_1based": [
+        11,
+        12
+      ],
+      "G_left_rows": [
+        [
+          [
+            1.6308785836937975e-17,
+            -1.0621889671621285e-17
+          ],
+          [
+            1.0,
+            -2.3095326711950373e-50
+          ]
+        ],
+        [
+          [
+            -1.0,
+            -2.3095326711950373e-50
+          ],
+          [
+            1.6308785836937975e-17,
+            1.0621889671621285e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 80,
+      "modes_1based": [
+        10,
+        11
+      ],
+      "G_left_rows": [
+        [
+          [
+            -2.720409039148107e-18,
+            -5.744632631998878e-19
+          ],
+          [
+            1.0,
+            2.3095326711950373e-50
+          ]
+        ],
+        [
+          [
+            -1.0,
+            2.3095326711950373e-50
+          ],
+          [
+            -2.720409039148107e-18,
+            5.744632631998878e-19
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 81,
+      "modes_1based": [
+        9,
+        10
+      ],
+      "G_left_rows": [
+        [
+          [
+            -1.051294433350809e-17,
+            -1.614151181676359e-17
+          ],
+          [
+            1.0,
+            -1.804322399371123e-52
+          ]
+        ],
+        [
+          [
+            -1.0,
+            -1.804322399371123e-52
+          ],
+          [
+            -1.051294433350809e-17,
+            1.614151181676359e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 82,
+      "modes_1based": [
+        8,
+        9
+      ],
+      "G_left_rows": [
+        [
+          [
+            4.643331275072074e-18,
+            -2.1988804474812682e-17
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            4.643331275072074e-18,
+            2.1988804474812682e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 83,
+      "modes_1based": [
+        7,
+        8
+      ],
+      "G_left_rows": [
+        [
+          [
+            -0.3779644730092272,
+            0.0
+          ],
+          [
+            0.9258200997725514,
+            -1.0691058840368783e-50
+          ]
+        ],
+        [
+          [
+            -0.9258200997725514,
+            -1.0691058840368783e-50
+          ],
+          [
+            -0.3779644730092272,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.183199640139716
+    },
+    {
+      "index": 84,
+      "modes_1based": [
+        6,
+        7
+      ],
+      "G_left_rows": [
+        [
+          [
+            2.569077814182598e-18,
+            -1.2166039076280091e-17
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            2.569077814182598e-18,
+            1.2166039076280091e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 85,
+      "modes_1based": [
+        5,
+        6
+      ],
+      "G_left_rows": [
+        [
+          [
+            2.569077814182598e-18,
+            -1.2166039076280091e-17
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            2.569077814182598e-18,
+            1.2166039076280091e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 86,
+      "modes_1based": [
+        4,
+        5
+      ],
+      "G_left_rows": [
+        [
+          [
+            2.5690778141825985e-18,
+            -1.2166039076280092e-17
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            2.5690778141825985e-18,
+            1.2166039076280092e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 87,
+      "modes_1based": [
+        8,
+        9
+      ],
+      "G_left_rows": [
+        [
+          [
+            -1.5246911758273856e-18,
+            8.994722930834554e-18
+          ],
+          [
+            1.0,
+            -1.2444913716233504e-19
+          ]
+        ],
+        [
+          [
+            -1.0,
+            -1.2444913716233504e-19
+          ],
+          [
+            -1.5246911758273856e-18,
+            -8.994722930834554e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 88,
+      "modes_1based": [
+        7,
+        8
+      ],
+      "G_left_rows": [
+        [
+          [
+            -6.51544210954299e-18,
+            6.705866309190258e-18
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            -6.51544210954299e-18,
+            -6.705866309190258e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 89,
+      "modes_1based": [
+        6,
+        7
+      ],
+      "G_left_rows": [
+        [
+          [
+            -0.3015113445777637,
+            -1.6259809394755681e-18
+          ],
+          [
+            0.9534625892455925,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9534625892455925,
+            0.0
+          ],
+          [
+            -0.3015113445777637,
+            1.6259809394755681e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.2645189576252271
+    },
+    {
+      "index": 90,
+      "modes_1based": [
+        5,
+        6
+      ],
+      "G_left_rows": [
+        [
+          [
+            -0.28867513459481287,
+            1.3960411628462847e-18
+          ],
+          [
+            0.9574271077563382,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9574271077563382,
+            0.0
+          ],
+          [
+            -0.28867513459481287,
+            -1.3960411628462847e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.2779535550663212
+    },
+    {
+      "index": 91,
+      "modes_1based": [
+        9,
+        10
+      ],
+      "G_left_rows": [
+        [
+          [
+            5.43230336798264e-18,
+            -5.163825136420814e-18
+          ],
+          [
+            0.9999999999999999,
+            1.7562748517026978e-18
+          ]
+        ],
+        [
+          [
+            -0.9999999999999999,
+            1.7562748517026978e-18
+          ],
+          [
+            5.43230336798264e-18,
+            5.163825136420814e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 92,
+      "modes_1based": [
+        8,
+        9
+      ],
+      "G_left_rows": [
+        [
+          [
+            8.013323004895774e-18,
+            3.087618100730667e-20
+          ],
+          [
+            1.0,
+            -2.1311698858782695e-34
+          ]
+        ],
+        [
+          [
+            -1.0,
+            -2.1311698858782695e-34
+          ],
+          [
+            8.013323004895774e-18,
+            -3.087618100730667e-20
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 93,
+      "modes_1based": [
+        7,
+        8
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.028867513459481332,
+            0.31754264805429433
+          ],
+          [
+            0.9478044805408621,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9478044805408621,
+            0.0
+          ],
+          [
+            0.028867513459481332,
+            -0.31754264805429433
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.2462781931223152
+    },
+    {
+      "index": 94,
+      "modes_1based": [
+        6,
+        7
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.3015113445777637,
+            -2.9046266043792867e-18
+          ],
+          [
+            0.9534625892455924,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9534625892455924,
+            0.0
+          ],
+          [
+            0.3015113445777637,
+            2.9046266043792867e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.2645189576252271
+    },
+    {
+      "index": 95,
+      "modes_1based": [
+        10,
+        11
+      ],
+      "G_left_rows": [
+        [
+          [
+            -1.0814628368645312e-18,
+            -2.740144476546904e-20
+          ],
+          [
+            0.9999999999999999,
+            9.599935265639417e-19
+          ]
+        ],
+        [
+          [
+            -0.9999999999999999,
+            9.599935265639417e-19
+          ],
+          [
+            -1.0814628368645312e-18,
+            2.740144476546904e-20
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 96,
+      "modes_1based": [
+        9,
+        10
+      ],
+      "G_left_rows": [
+        [
+          [
+            -8.1470506739279105e-19,
+            -8.210076414489336e-19
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            -8.1470506739279105e-19,
+            8.210076414489336e-19
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 97,
+      "modes_1based": [
+        8,
+        9
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.30304576336566336,
+            -0.03367175148507376
+          ],
+          [
+            0.9523809523809522,
+            -8.804191805844756e-53
+          ]
+        ],
+        [
+          [
+            -0.9523809523809522,
+            -8.804191805844756e-53
+          ],
+          [
+            0.30304576336566336,
+            0.03367175148507376
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.2609516870532695
+    },
+    {
+      "index": 98,
+      "modes_1based": [
+        7,
+        8
+      ],
+      "G_left_rows": [
+        [
+          [
+            -0.3162277660168381,
+            7.475057507898243e-18
+          ],
+          [
+            0.9486832980505138,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9486832980505138,
+            0.0
+          ],
+          [
+            -0.3162277660168381,
+            -7.475057507898243e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.2490457723982542
+    },
+    {
+      "index": 99,
+      "modes_1based": [
+        11,
+        12
+      ],
+      "G_left_rows": [
+        [
+          [
+            -6.1947436579807425e-18,
+            -5.4885981706928526e-18
+          ],
+          [
+            1.0,
+            1.9195199129926296e-33
+          ]
+        ],
+        [
+          [
+            -1.0,
+            1.9195199129926296e-33
+          ],
+          [
+            -6.1947436579807425e-18,
+            5.4885981706928526e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 100,
+      "modes_1based": [
+        10,
+        11
+      ],
+      "G_left_rows": [
+        [
+          [
+            -8.737059250944336e-19,
+            -8.09636483946499e-18
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            -8.737059250944336e-19,
+            8.09636483946499e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 101,
+      "modes_1based": [
+        9,
+        10
+      ],
+      "G_left_rows": [
+        [
+          [
+            -6.80782277007418e-17,
+            -0.316227766016838
+          ],
+          [
+            0.9486832980505137,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9486832980505137,
+            0.0
+          ],
+          [
+            -6.80782277007418e-17,
+            0.316227766016838
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.2490457723982544
+    },
+    {
+      "index": 102,
+      "modes_1based": [
+        8,
+        9
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.33333333333333354,
+            -1.923570708053065e-17
+          ],
+          [
+            0.9428090415820635,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9428090415820635,
+            0.0
+          ],
+          [
+            0.33333333333333354,
+            1.923570708053065e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.2309594173407745
+    },
+    {
+      "index": 103,
+      "modes_1based": [
+        12,
+        13
+      ],
+      "G_left_rows": [
+        [
+          [
+            -1.6319986148636475e-18,
+            1.1496497036329421e-17
+          ],
+          [
+            1.0,
+            1.1090489894102894e-18
+          ]
+        ],
+        [
+          [
+            -1.0,
+            1.1090489894102894e-18
+          ],
+          [
+            -1.6319986148636475e-18,
+            -1.1496497036329421e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 104,
+      "modes_1based": [
+        11,
+        12
+      ],
+      "G_left_rows": [
+        [
+          [
+            -0.3086066999241838,
+            6.703770525354578e-18
+          ],
+          [
+            0.9511897312113419,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9511897312113419,
+            0.0
+          ],
+          [
+            -0.3086066999241838,
+            -6.703770525354578e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.2570684403333012
+    },
+    {
+      "index": 105,
+      "modes_1based": [
+        10,
+        11
+      ],
+      "G_left_rows": [
+        [
+          [
+            5.276174372589635e-18,
+            -0.0
+          ],
+          [
+            0.9999999999999999,
+            -4.117811430186072e-34
+          ]
+        ],
+        [
+          [
+            -0.9999999999999999,
+            -4.117811430186072e-34
+          ],
+          [
+            5.276174372589635e-18,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 106,
+      "modes_1based": [
+        9,
+        10
+      ],
+      "G_left_rows": [
+        [
+          [
+            -0.353553390593274,
+            -6.025955368932486e-18
+          ],
+          [
+            0.9354143466934853,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9354143466934853,
+            0.0
+          ],
+          [
+            -0.353553390593274,
+            6.025955368932486e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.2094292028881886
+    },
+    {
+      "index": 107,
+      "modes_1based": [
+        13,
+        14
+      ],
+      "G_left_rows": [
+        [
+          [
+            6.084235204383805e-18,
+            -8.545140023643041e-18
+          ],
+          [
+            0.9999999999999999,
+            -1.5422499286788179e-18
+          ]
+        ],
+        [
+          [
+            -0.9999999999999999,
+            -1.5422499286788179e-18
+          ],
+          [
+            6.084235204383805e-18,
+            8.545140023643041e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 108,
+      "modes_1based": [
+        12,
+        13
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.04682929057908475,
+            0.32780503405359296
+          ],
+          [
+            0.9435840594207716,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9435840594207716,
+            0.0
+          ],
+          [
+            0.04682929057908475,
+            -0.32780503405359296
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.2332921687361669
+    },
+    {
+      "index": 109,
+      "modes_1based": [
+        11,
+        12
+      ],
+      "G_left_rows": [
+        [
+          [
+            -1.0946052239004679e-17,
+            -2.2087206821629935e-35
+          ],
+          [
+            0.9999999999999999,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9999999999999999,
+            0.0
+          ],
+          [
+            -1.0946052239004679e-17,
+            2.2087206821629935e-35
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 110,
+      "modes_1based": [
+        10,
+        11
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.37796447300922764,
+            2.1312934220303325e-18
+          ],
+          [
+            0.9258200997725514,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9258200997725514,
+            0.0
+          ],
+          [
+            0.37796447300922764,
+            -2.1312934220303325e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.1831996401397156
+    },
+    {
+      "index": 111,
+      "modes_1based": [
+        14,
+        15
+      ],
+      "G_left_rows": [
+        [
+          [
+            -2.0956607011533366e-18,
+            3.781512825271341e-18
+          ],
+          [
+            1.0,
+            1.99167244254953e-18
+          ]
+        ],
+        [
+          [
+            -1.0,
+            1.99167244254953e-18
+          ],
+          [
+            -2.0956607011533366e-18,
+            -3.781512825271341e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 112,
+      "modes_1based": [
+        13,
+        14
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.2936101097573518,
+            -0.05872202195147041
+          ],
+          [
+            0.954119923063242,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.954119923063242,
+            0.0
+          ],
+          [
+            0.2936101097573518,
+            0.05872202195147041
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.2667066563736846
+    },
+    {
+      "index": 113,
+      "modes_1based": [
+        12,
+        13
+      ],
+      "G_left_rows": [
+        [
+          [
+            1.2649942267124086e-17,
+            7.601177430610145e-18
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            1.2649942267124086e-17,
+            -7.601177430610145e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 114,
+      "modes_1based": [
+        11,
+        12
+      ],
+      "G_left_rows": [
+        [
+          [
+            -0.4082482904638633,
+            1.9684328879175154e-17
+          ],
+          [
+            0.9128709291752768,
+            1.0691058840368783e-50
+          ]
+        ],
+        [
+          [
+            -0.9128709291752768,
+            1.0691058840368783e-50
+          ],
+          [
+            -0.4082482904638633,
+            -1.9684328879175154e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.1502619915109311
+    },
+    {
+      "index": 115,
+      "modes_1based": [
+        15,
+        16
+      ],
+      "G_left_rows": [
+        [
+          [
+            -5.7523501780929044e-18,
+            -1.0396200517228798e-17
+          ],
+          [
+            1.0,
+            -1.3161134877962582e-20
+          ]
+        ],
+        [
+          [
+            -1.0,
+            -1.3161134877962582e-20
+          ],
+          [
+            -5.7523501780929044e-18,
+            1.0396200517228798e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 116,
+      "modes_1based": [
+        14,
+        15
+      ],
+      "G_left_rows": [
+        [
+          [
+            -7.370023267452843e-17,
+            -0.30151134457776346
+          ],
+          [
+            0.9534625892455924,
+            1.6822305763875973e-36
+          ]
+        ],
+        [
+          [
+            -0.9534625892455924,
+            1.6822305763875973e-36
+          ],
+          [
+            -7.370023267452843e-17,
+            0.30151134457776346
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.2645189576252274
+    },
+    {
+      "index": 117,
+      "modes_1based": [
+        13,
+        14
+      ],
+      "G_left_rows": [
+        [
+          [
+            -5.253067224265903e-18,
+            -9.309503074677272e-18
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            -5.253067224265903e-18,
+            9.309503074677272e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 118,
+      "modes_1based": [
+        12,
+        13
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.4472135954999581,
+            -4.12696692803382e-18
+          ],
+          [
+            0.8944271909999159,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.8944271909999159,
+            0.0
+          ],
+          [
+            0.4472135954999581,
+            4.12696692803382e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.1071487177940904
+    },
+    {
+      "index": 119,
+      "modes_1based": [
+        16,
+        17
+      ],
+      "G_left_rows": [
+        [
+          [
+            -0.3333333333333332,
+            1.468608606342989e-17
+          ],
+          [
+            0.9428090415820635,
+            3.1559920518099607e-18
+          ]
+        ],
+        [
+          [
+            -0.9428090415820635,
+            3.1559920518099607e-18
+          ],
+          [
+            -0.3333333333333332,
+            -1.468608606342989e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.2309594173407747
+    },
+    {
+      "index": 120,
+      "modes_1based": [
+        15,
+        16
+      ],
+      "G_left_rows": [
+        [
+          [
+            9.263829114998355e-18,
+            -6.409875621278547e-17
+          ],
+          [
+            1.0,
+            6.671617030993991e-34
+          ]
+        ],
+        [
+          [
+            -1.0,
+            6.671617030993991e-34
+          ],
+          [
+            9.263829114998355e-18,
+            6.409875621278547e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 121,
+      "modes_1based": [
+        14,
+        15
+      ],
+      "G_left_rows": [
+        [
+          [
+            1.3634522127996595e-17,
+            -4.0061722632990905e-18
+          ],
+          [
+            1.0,
+            -9.875977119054473e-50
+          ]
+        ],
+        [
+          [
+            -1.0,
+            -9.875977119054473e-50
+          ],
+          [
+            1.3634522127996595e-17,
+            4.0061722632990905e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 122,
+      "modes_1based": [
+        13,
+        14
+      ],
+      "G_left_rows": [
+        [
+          [
+            -0.5000000000000002,
+            -9.200771601669631e-18
+          ],
+          [
+            0.8660254037844386,
+            -5.345529420184391e-51
+          ]
+        ],
+        [
+          [
+            -0.8660254037844386,
+            -5.345529420184391e-51
+          ],
+          [
+            -0.5000000000000002,
+            9.200771601669631e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.0471975511965976
+    },
+    {
+      "index": 123,
+      "modes_1based": [
+        17,
+        18
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.12499999999999997,
+            0.3749999999999997
+          ],
+          [
+            0.9185586535436918,
+            -6.398974243941047e-18
+          ]
+        ],
+        [
+          [
+            -0.9185586535436918,
+            -6.398974243941047e-18
+          ],
+          [
+            0.12499999999999997,
+            -0.3749999999999997
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.1644185461105665
+    },
+    {
+      "index": 124,
+      "modes_1based": [
+        16,
+        17
+      ],
+      "G_left_rows": [
+        [
+          [
+            -2.4226744965457622e-17,
+            7.365258092348643e-17
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            -2.4226744965457622e-17,
+            -7.365258092348643e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 125,
+      "modes_1based": [
+        15,
+        16
+      ],
+      "G_left_rows": [
+        [
+          [
+            -1.3364566309927443e-17,
+            -1.1331166295920986e-17
+          ],
+          [
+            1.0,
+            2.0950111175179803e-49
+          ]
+        ],
+        [
+          [
+            -1.0,
+            2.0950111175179803e-49
+          ],
+          [
+            -1.3364566309927443e-17,
+            1.1331166295920986e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 126,
+      "modes_1based": [
+        14,
+        15
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.577350269189626,
+            4.1948315659216944e-17
+          ],
+          [
+            0.8164965809277259,
+            2.1382117680737565e-50
+          ]
+        ],
+        [
+          [
+            -0.8164965809277259,
+            2.1382117680737565e-50
+          ],
+          [
+            0.577350269189626,
+            -4.1948315659216944e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 0.9553166181245091
+    },
+    {
+      "index": 127,
+      "modes_1based": [
+        18,
+        19
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.23570226039551573,
+            -0.2357022603955157
+          ],
+          [
+            0.9428090415820634,
+            -9.813077866773595e-18
+          ]
+        ],
+        [
+          [
+            -0.9428090415820634,
+            -9.813077866773595e-18
+          ],
+          [
+            0.23570226039551573,
+            0.2357022603955157
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.230959417340775
+    },
+    {
+      "index": 128,
+      "modes_1based": [
+        17,
+        18
+      ],
+      "G_left_rows": [
+        [
+          [
+            5.781387451270259e-17,
+            -1.2757001226805674e-16
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            5.781387451270259e-17,
+            1.2757001226805674e-16
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 129,
+      "modes_1based": [
+        16,
+        17
+      ],
+      "G_left_rows": [
+        [
+          [
+            1.9856250728903157e-17,
+            1.9626155733547193e-17
+          ],
+          [
+            1.0,
+            -9.676441861234118e-49
+          ]
+        ],
+        [
+          [
+            -1.0,
+            -9.676441861234118e-49
+          ],
+          [
+            1.9856250728903157e-17,
+            -1.9626155733547193e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 130,
+      "modes_1based": [
+        15,
+        16
+      ],
+      "G_left_rows": [
+        [
+          [
+            -0.7071067811865476,
+            -6.274997555343745e-17
+          ],
+          [
+            0.7071067811865475,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.7071067811865475,
+            0.0
+          ],
+          [
+            -0.7071067811865476,
+            6.274997555343745e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 0.7853981633974483
+    },
+    {
+      "index": 131,
+      "modes_1based": [
+        19,
+        20
+      ],
+      "G_left_rows": [
+        [
+          [
+            -1.896408418791307e-18,
+            -2.3616907633759318e-17
+          ],
+          [
+            -1.0,
+            7.441184387714175e-19
+          ]
+        ],
+        [
+          [
+            1.0,
+            7.441184387714175e-19
+          ],
+          [
+            -1.896408418791307e-18,
+            2.3616907633759318e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 132,
+      "modes_1based": [
+        18,
+        19
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.37796447300922725,
+            -9.854497699211869e-18
+          ],
+          [
+            0.9258200997725514,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9258200997725514,
+            0.0
+          ],
+          [
+            0.37796447300922725,
+            9.854497699211869e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.183199640139716
+    },
+    {
+      "index": 133,
+      "modes_1based": [
+        17,
+        18
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.3535533905932738,
+            3.211700634559125e-18
+          ],
+          [
+            0.9354143466934854,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9354143466934854,
+            0.0
+          ],
+          [
+            0.3535533905932738,
+            -3.211700634559125e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.2094292028881888
+    },
+    {
+      "index": 134,
+      "modes_1based": [
+        20,
+        21
+      ],
+      "G_left_rows": [
+        [
+          [
+            1.2978858009865248e-17,
+            -1.8797818310319882e-17
+          ],
+          [
+            -1.0,
+            -6.419779031051975e-18
+          ]
+        ],
+        [
+          [
+            1.0,
+            -6.419779031051975e-18
+          ],
+          [
+            1.2978858009865248e-17,
+            1.8797818310319882e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 135,
+      "modes_1based": [
+        19,
+        20
+      ],
+      "G_left_rows": [
+        [
+          [
+            -0.05892556509887901,
+            -0.4124789556921527
+          ],
+          [
+            0.9090593428863095,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9090593428863095,
+            0.0
+          ],
+          [
+            -0.05892556509887901,
+            0.4124789556921527
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.141020895490369
+    },
+    {
+      "index": 136,
+      "modes_1based": [
+        18,
+        19
+      ],
+      "G_left_rows": [
+        [
+          [
+            -0.3779644730092272,
+            -9.15658788782886e-18
+          ],
+          [
+            0.9258200997725515,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9258200997725515,
+            0.0
+          ],
+          [
+            -0.3779644730092272,
+            9.15658788782886e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.183199640139716
+    },
+    {
+      "index": 137,
+      "modes_1based": [
+        21,
+        22
+      ],
+      "G_left_rows": [
+        [
+          [
+            5.617375827393225e-18,
+            -1.028656571976698e-18
+          ],
+          [
+            -1.0,
+            2.0647339245002404e-18
+          ]
+        ],
+        [
+          [
+            1.0,
+            2.0647339245002404e-18
+          ],
+          [
+            5.617375827393225e-18,
+            1.028656571976698e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 138,
+      "modes_1based": [
+        20,
+        21
+      ],
+      "G_left_rows": [
+        [
+          [
+            -0.38348249442368526,
+            0.0766964988847371
+          ],
+          [
+            0.9203579866168445,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9203579866168445,
+            0.0
+          ],
+          [
+            -0.38348249442368526,
+            -0.0766964988847371
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.1689948881241883
+    },
+    {
+      "index": 139,
+      "modes_1based": [
+        19,
+        20
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.4082482904638631,
+            -5.49543984324995e-18
+          ],
+          [
+            0.9128709291752768,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.9128709291752768,
+            0.0
+          ],
+          [
+            0.4082482904638631,
+            5.49543984324995e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.1502619915109313
+    },
+    {
+      "index": 140,
+      "modes_1based": [
+        22,
+        23
+      ],
+      "G_left_rows": [
+        [
+          [
+            -2.1356759273173528e-17,
+            -1.877541098655643e-17
+          ],
+          [
+            -1.0,
+            -1.3850619928588944e-34
+          ]
+        ],
+        [
+          [
+            1.0,
+            -1.3850619928588944e-34
+          ],
+          [
+            -2.1356759273173528e-17,
+            1.877541098655643e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 141,
+      "modes_1based": [
+        21,
+        22
+      ],
+      "G_left_rows": [
+        [
+          [
+            7.1760752867304e-17,
+            0.4082482904638631
+          ],
+          [
+            0.912870929175277,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.912870929175277,
+            0.0
+          ],
+          [
+            7.1760752867304e-17,
+            -0.4082482904638631
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.1502619915109316
+    },
+    {
+      "index": 142,
+      "modes_1based": [
+        20,
+        21
+      ],
+      "G_left_rows": [
+        [
+          [
+            -0.4472135954999579,
+            5.283774233832898e-18
+          ],
+          [
+            0.8944271909999159,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.8944271909999159,
+            0.0
+          ],
+          [
+            -0.4472135954999579,
+            -5.283774233832898e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.1071487177940904
+    },
+    {
+      "index": 143,
+      "modes_1based": [
+        23,
+        24
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.4082482904638628,
+            -1.9466796898145767e-17
+          ],
+          [
+            -0.9128709291752769,
+            -1.0705329806347954e-17
+          ]
+        ],
+        [
+          [
+            0.9128709291752769,
+            -1.0705329806347954e-17
+          ],
+          [
+            0.4082482904638628,
+            1.9466796898145767e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.1502619915109318
+    },
+    {
+      "index": 144,
+      "modes_1based": [
+        22,
+        23
+      ],
+      "G_left_rows": [
+        [
+          [
+            -9.779943532258851e-19,
+            0.0
+          ],
+          [
+            1.0,
+            -1.3343234061987984e-33
+          ]
+        ],
+        [
+          [
+            -1.0,
+            -1.3343234061987984e-33
+          ],
+          [
+            -9.779943532258851e-19,
+            0.0
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 145,
+      "modes_1based": [
+        21,
+        22
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.5,
+            2.259251456206879e-18
+          ],
+          [
+            0.8660254037844386,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.8660254037844386,
+            0.0
+          ],
+          [
+            0.5,
+            -2.259251456206879e-18
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.0471975511965976
+    },
+    {
+      "index": 146,
+      "modes_1based": [
+        24,
+        25
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.15811388300841892,
+            0.47434164902525644
+          ],
+          [
+            -0.8660254037844388,
+            -1.745471263956603e-18
+          ]
+        ],
+        [
+          [
+            0.8660254037844388,
+            -1.745471263956603e-18
+          ],
+          [
+            0.15811388300841892,
+            -0.47434164902525644
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.0471975511965983
+    },
+    {
+      "index": 147,
+      "modes_1based": [
+        23,
+        24
+      ],
+      "G_left_rows": [
+        [
+          [
+            -1.305453521076438e-19,
+            1.9104782383653569e-34
+          ],
+          [
+            1.0,
+            8.49837472194074e-18
+          ]
+        ],
+        [
+          [
+            -1.0,
+            8.49837472194074e-18
+          ],
+          [
+            -1.305453521076438e-19,
+            -1.9104782383653569e-34
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 148,
+      "modes_1based": [
+        22,
+        23
+      ],
+      "G_left_rows": [
+        [
+          [
+            -0.5773502691896258,
+            -7.135247812457028e-17
+          ],
+          [
+            0.8164965809277261,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.8164965809277261,
+            0.0
+          ],
+          [
+            -0.5773502691896258,
+            7.135247812457028e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 0.9553166181245093
+    },
+    {
+      "index": 149,
+      "modes_1based": [
+        25,
+        26
+      ],
+      "G_left_rows": [
+        [
+          [
+            -0.3162277660168376,
+            0.3162277660168377
+          ],
+          [
+            -0.894427190999916,
+            9.813077866773595e-18
+          ]
+        ],
+        [
+          [
+            0.894427190999916,
+            9.813077866773595e-18
+          ],
+          [
+            -0.3162277660168376,
+            -0.3162277660168377
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.1071487177940909
+    },
+    {
+      "index": 150,
+      "modes_1based": [
+        24,
+        25
+      ],
+      "G_left_rows": [
+        [
+          [
+            -2.821724672565764e-18,
+            -1.9626155733547193e-17
+          ],
+          [
+            1.0,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -1.0,
+            0.0
+          ],
+          [
+            -2.821724672565764e-18,
+            1.9626155733547193e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.5707963267948966
+    },
+    {
+      "index": 151,
+      "modes_1based": [
+        23,
+        24
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.7071067811865476,
+            1.7030137032332137e-16
+          ],
+          [
+            0.7071067811865475,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.7071067811865475,
+            0.0
+          ],
+          [
+            0.7071067811865476,
+            -1.7030137032332137e-16
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 0.7853981633974483
+    },
+    {
+      "index": 152,
+      "modes_1based": [
+        26,
+        27
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.5773502691896256,
+            -6.409875621278549e-17
+          ],
+          [
+            0.8164965809277263,
+            -1.9937219466493556e-17
+          ]
+        ],
+        [
+          [
+            -0.8164965809277263,
+            -1.9937219466493556e-17
+          ],
+          [
+            0.5773502691896256,
+            6.409875621278549e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 0.9553166181245095
+    },
+    {
+      "index": 153,
+      "modes_1based": [
+        25,
+        26
+      ],
+      "G_left_rows": [
+        [
+          [
+            -0.5000000000000002,
+            -1.70573218711966e-17
+          ],
+          [
+            0.8660254037844387,
+            -0.0
+          ]
+        ],
+        [
+          [
+            -0.8660254037844387,
+            0.0
+          ],
+          [
+            -0.5000000000000002,
+            1.70573218711966e-17
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 1.0471975511965976
+    },
+    {
+      "index": 154,
+      "modes_1based": [
+        27,
+        28
+      ],
+      "G_left_rows": [
+        [
+          [
+            -0.25,
+            -0.7499999999999998
+          ],
+          [
+            0.4330127018922193,
+            0.4330127018922194
+          ]
+        ],
+        [
+          [
+            -0.4330127018922193,
+            0.4330127018922194
+          ],
+          [
+            -0.25,
+            0.7499999999999998
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 0.6590580358264091
+    },
+    {
+      "index": 155,
+      "modes_1based": [
+        26,
+        27
+      ],
+      "G_left_rows": [
+        [
+          [
+            0.5773502691896261,
+            1.3559120580700777e-16
+          ],
+          [
+            0.816496580927726,
+            -5.551115123125784e-17
+          ]
+        ],
+        [
+          [
+            -0.816496580927726,
+            -5.551115123125784e-17
+          ],
+          [
+            0.5773502691896261,
+            -1.3559120580700777e-16
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 0.9553166181245091
+    },
+    {
+      "index": 156,
+      "modes_1based": [
+        27,
+        28
+      ],
+      "G_left_rows": [
+        [
+          [
+            -0.7071067811865477,
+            -1.2159822682771387e-16
+          ],
+          [
+            -0.7071067811865474,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.7071067811865474,
+            -0.0
+          ],
+          [
+            -0.7071067811865477,
+            1.2159822682771387e-16
+          ]
+        ]
+      ],
+      "synthesis_transfer": "G conjugate-transpose (reverse listed order after diagonal phases)",
+      "mixing_angle_radian": 0.7853981633974481
+    }
+  ]
+}

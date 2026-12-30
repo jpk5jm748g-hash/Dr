@@ -1,0 +1,16 @@
+name: qlens-chip-values
+on:
+  push:
+    branches: [qlens-m9-certificate]
+    paths: ['research/qlens-chip-values/**','.github/workflows/qlens-chip-values.yml']
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: {fail-fast: false, matrix: {cmd: ['modes.py scan','modes.py coupler .15 .45','modes.py coupler .2 .35','modes.py coupler .2 .4','heat.py']}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q numpy scipy
+      - run: cd research/qlens-chip-values && python -u ${{ matrix.cmd }}
