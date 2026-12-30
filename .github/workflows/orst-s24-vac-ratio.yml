@@ -1,0 +1,25 @@
+name: ORST S24 vacuum ratio exact certificate
+on:
+  push:
+    branches: [orst-s24-vac-ratio-20261230]
+    paths: ['research/orst/vac_ratio_cert.py','.github/workflows/orst-s24-vac-ratio.yml']
+permissions:
+  contents: read
+jobs:
+  cert:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact rational root enclosure
+        run: |
+          set -euo pipefail
+          mkdir -p ev && cd ev
+          printf '%s\n%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > provenance.txt
+          python3 ../research/orst/vac_ratio_cert.py 27575/100 27585/100 | tee cert.log
+          sha256sum * > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orst-s24-vac-ratio
+          path: ev/
