@@ -1,0 +1,7 @@
+79.24(i) linked circles act as one                       cases   1500  violations 0 
+79.24(iii) least gift: without asking 2, with asking 1.500000
+79.25(i) trust inside a circle                           cases   2500  violations 0 
+79.26(ii) persons, pairs and odd rings                   cases   2500  violations 0 (1513 possible, a ring decides in 630)
+79.26(i) weights, at most n groups                       cases   1425  violations 17 
+79.27 wheels                                             cases   1150  violations 0 
+done
