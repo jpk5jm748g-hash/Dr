@@ -86,7 +86,7 @@ X,Z_=np.meshgrid(np.linspace(-.12,.12,161),np.linspace(-.07,.07,95));f,a=ax_(2,2
 for ax,sg,tt in ((a[0],1,'same sense'),(a[1],-1,'opposite sense')):
     b1=loop(X,Z_,-.03,-.0025,Rr);b2=loop(X,Z_,.03,.0025,Rr);bx=b1[0]+sg*b2[0];bz=b1[1]+sg*b2[1];ax.streamplot(X*100,Z_*100,bx,bz,density=1.1,color=T,linewidth=.6,arrowsize=.6)
     for x0,z0,cl,s in ((-.03,-.0025,C,1),(.03,.0025,B_,sg)):
-        for q in (-1,1): ax.plot((x0+q*Rr)*100,z0*100,'o',ms=7,mfc='white',mec=cl,zorder=5);ax.plot((x0+q*Rr)*100,z0*100,'.' if q*s>0 else 'x',ms=4 if q*s>0 else 3.6,mew=1,color=cl,zorder=6)
+        for q in (-1,1): ax.plot((x0+q*Rr)*100,z0*100,'o',ms=7,mfc='white',mec=cl,zorder=5);ax.plot((x0+q*Rr)*100,z0*100,'.' if q*s<0 else 'x',ms=4 if q*s<0 else 3.6,mew=1,color=cl,zorder=6)
     ax.set(xlabel='x (cm)',ylabel='z (cm)',aspect='equal',xlim=(-12,12),ylim=(-7,7));ax.annotate(tt,(0,1.035),xycoords='axes fraction',xytext=(17,0),textcoords='offset points',va='bottom')
 save(f,'fj07')
 # ---- 8 transfer efficiency
