@@ -80,15 +80,22 @@ th=np.linspace(0,2*np.pi,200);ax.fill(np.cos(th),np.sin(th),'k');ax.plot(1.5*np.
 X,Y=np.meshgrid(np.linspace(-12,12,13),np.linspace(-10,10,11));R=np.hypot(X,Y);R[R<1.2]=np.nan
 ax.quiver(X,Y,-X/R*R**-0.5,-Y/R*R**-0.5,color='gray',alpha=.5,scale=12)
 ax.set_xlim(-14,14);ax.set_ylim(-11,11);ax.set_aspect('equal');ax.set_xlabel(r'$x/r_s$');ax.set_ylabel(r'$y/r_s$');save('f14_flow_rays')
-bs=np.array([8,10,15,20,30,50,80,120]);dev=[]
+from scipy.integrate import quad
+from scipy.optimize import brentq
+def exact_defl(b):
+    r0=brentq(lambda r:r/np.sqrt(1-1/r)-b,1.5000001,b+2)
+    f=lambda w:1/np.sqrt(r0*r0/b/b-w*w*(1-w/r0))
+    return 2*quad(f,0,1,limit=200)[0]-np.pi
+bs=np.array([4,6,8,10,15,20,30,50,80,120]);dev=[];ex=[]
 for b in bs:
-    X0=40*b;s=solve_ivp(flow_rhs,[0,2*X0],[-X0,b,1,0],rtol=1e-11,atol=1e-13,max_step=b/4)
-    dev.append(-np.arctan2(s.y[3,-1],s.y[2,-1]))
-dev=np.array(dev);bb=np.linspace(7,130,300)
+    X0=2000*b;s=solve_ivp(flow_rhs,[0,2*X0],[-X0,b,1,0],method='DOP853',rtol=1e-12,atol=1e-14)
+    dev.append(-np.arctan2(s.y[3,-1],s.y[2,-1]));ex.append(exact_defl(b))
+dev=np.array(dev);ex=np.array(ex);bb=np.linspace(3.5,130,300)
 plt.loglog(bs,dev,'ko',ms=4,label='flow equation (Theorem 37.1), numerical')
+plt.loglog(bs,ex,'r+',ms=7,label='Schwarzschild null geodesic, exact integral')
 plt.loglog(bb,2/bb+15*np.pi/16/bb**2,'b',lw=1,label=r'$2r_s/b+\frac{15\pi}{16}(r_s/b)^2$')
 plt.xlabel(r'$b/r_s$');plt.ylabel('deflection (rad)');plt.legend(fontsize=7);save('f15_flow_deflection')
-np.savetxt(O+'f15_deflection.txt',np.c_[bs,dev,2/bs+15*np.pi/16/bs**2],header='b/rs  numerical  2/b+15pi/16/b^2')
+np.savetxt(O+'f15_deflection.txt',np.c_[bs,dev,ex,2/bs+15*np.pi/16/bs**2],header='b/rs  flow-equation  exact-Schwarzschild  series')
 t=np.linspace(0,3,300);a=np.exp(t)
 plt.plot(a,1/a,'k',lw=1,label=r'$|k|\,a_0/|k_0|$ from $dk/dt=-Hk$');plt.xlabel(r'$a/a_0$');plt.ylabel(r'$|k|/|k_0|$');plt.legend();save('f16_redshift')
 print('batch2 ok')
