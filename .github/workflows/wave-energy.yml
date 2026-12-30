@@ -1,6 +1,6 @@
 name: wave-energy-bound
 on: {push: {branches: [solver/wave-free-positions-20261230]}}
-permissions: {contents: read}
+permissions: {contents: read, actions: read}
 jobs:
   bound:
     runs-on: ubuntu-latest
@@ -9,53 +9,28 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {site: 20.2073, target: 442, j: 0, n: 1}
-          - {site: 28.8675, target: 448, j: 0, n: 18}
-          - {site: 28.8675, target: 448, j: 1, n: 18}
-          - {site: 28.8675, target: 448, j: 2, n: 18}
-          - {site: 28.8675, target: 448, j: 3, n: 18}
-          - {site: 28.8675, target: 448, j: 4, n: 18}
-          - {site: 28.8675, target: 448, j: 5, n: 18}
-          - {site: 28.8675, target: 448, j: 6, n: 18}
-          - {site: 28.8675, target: 448, j: 7, n: 18}
-          - {site: 28.8675, target: 448, j: 8, n: 18}
-          - {site: 28.8675, target: 448, j: 9, n: 18}
-          - {site: 28.8675, target: 448, j: 10, n: 18}
-          - {site: 28.8675, target: 448, j: 11, n: 18}
-          - {site: 28.8675, target: 448, j: 12, n: 18}
-          - {site: 28.8675, target: 448, j: 13, n: 18}
-          - {site: 28.8675, target: 448, j: 14, n: 18}
-          - {site: 28.8675, target: 448, j: 15, n: 18}
-          - {site: 28.8675, target: 448, j: 16, n: 18}
-          - {site: 28.8675, target: 448, j: 17, n: 18}
-          - {site: 46.188, target: 461.5, j: 0, n: 20}
-          - {site: 46.188, target: 461.5, j: 1, n: 20}
-          - {site: 46.188, target: 461.5, j: 2, n: 20}
-          - {site: 46.188, target: 461.5, j: 3, n: 20}
-          - {site: 46.188, target: 461.5, j: 4, n: 20}
-          - {site: 46.188, target: 461.5, j: 5, n: 20}
-          - {site: 46.188, target: 461.5, j: 6, n: 20}
-          - {site: 46.188, target: 461.5, j: 7, n: 20}
-          - {site: 46.188, target: 461.5, j: 8, n: 20}
-          - {site: 46.188, target: 461.5, j: 9, n: 20}
-          - {site: 46.188, target: 461.5, j: 10, n: 20}
-          - {site: 46.188, target: 461.5, j: 11, n: 20}
-          - {site: 46.188, target: 461.5, j: 12, n: 20}
-          - {site: 46.188, target: 461.5, j: 13, n: 20}
-          - {site: 46.188, target: 461.5, j: 14, n: 20}
-          - {site: 46.188, target: 461.5, j: 15, n: 20}
-          - {site: 46.188, target: 461.5, j: 16, n: 20}
-          - {site: 46.188, target: 461.5, j: 17, n: 20}
-          - {site: 46.188, target: 461.5, j: 18, n: 20}
-          - {site: 46.188, target: 461.5, j: 19, n: 20}
+          - {site: 20.2073, target: 442, j: 0, n: 6}
+          - {site: 20.2073, target: 442, j: 1, n: 6}
+          - {site: 20.2073, target: 442, j: 2, n: 6}
+          - {site: 20.2073, target: 442, j: 3, n: 6}
+          - {site: 20.2073, target: 442, j: 4, n: 6}
+          - {site: 20.2073, target: 442, j: 5, n: 6}
+          - {site: 46.188, target: 461.5, j: 0, n: 6}
+          - {site: 46.188, target: 461.5, j: 1, n: 6}
+          - {site: 46.188, target: 461.5, j: 2, n: 6}
+          - {site: 46.188, target: 461.5, j: 3, n: 6}
+          - {site: 46.188, target: 461.5, j: 4, n: 6}
+          - {site: 46.188, target: 461.5, j: 5, n: 6}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "left-*", path: old, run-id: 52770374455, github-token: "${{ github.token }}"}
       - run: pip install -q numpy scipy numba
       - run: |
           cd wave-layout && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1
-          for q in 0 1 2 3; do python -W ignore ebound.py run ${{ matrix.site }} ${{ matrix.target }} $((4*${{ matrix.j }}+q)) $((4*${{ matrix.n }})) 16 > o$q.txt 2>&1 & done; wait
+          for q in 0 1 2 3; do python -W ignore ebound.py run ${{ matrix.site }} ${{ matrix.target }} $((4*${{ matrix.j }}+q)) $((4*${{ matrix.n }})) 16 ../old > o$q.txt 2>&1 & done; wait
           grep -h OPEN o?.txt | head -20 || true
           tail -qn 2 o?.txt
       - uses: actions/upload-artifact@v4
