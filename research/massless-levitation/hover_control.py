@@ -20,7 +20,7 @@ full=lambda N:comb((N,loop(.2675,.075,'z')),(-N,loop(.2675,-.075,'z')));h=.2/2**
 uni=lambda R,a,ax:comb((1,loop(R,a,ax)),(1,loop(R,-a,ax)))
 DEV=dict(A=(comb((392,P),(-392,Q)),trX,trY,.05,3.),B=(comb((1,loop(.12,.04,'z')),(-1,loop(.12,-.04,'z'))),uni(.11,.03,'x'),uni(.11,.03,'y'),.03,None),
   CD=(full(392),trX,trY,.05,3.),E=(full(960),trX,trY,.05,3.),N=(comb((1,loop(.17,hg,'z')),(-1,loop(.17,-hg,'z'))),uni(.2,h,'x'),uni(.2,h,'y'),(.5/RHO*3/4/np.pi)**(1/3),None))
-nm=sys.argv[1];d0,a1,a2,r,lim=DEV[nm];C=[d0,a1,a2];off=np.cumsum([0]+[len(c[0]) for c in C]);q=np.vstack([c[0] for c in C]);dl=np.vstack([c[1] for c in C])
+nm=sys.argv[1];d0,a1,a2,r,lim=DEV[nm];lim=float(sys.argv[3]) if len(sys.argv)>3 and lim else lim;C=[d0,a1,a2];off=np.cumsum([0]+[len(c[0]) for c in C]);q=np.vstack([c[0] for c in C]);dl=np.vstack([c[1] for c in C])
 Mb=RHO*4/3*np.pi*r**3;mom=MAG*4/3*np.pi*r**3;J=.4*Mb*r*r
 def BG(x):                                         # field (3,3coils) and gradient dB_i/dx_j (3,3,3coils), per ampere
     R=x-q;n2=(R*R).sum(1);n=np.sqrt(n2);c=np.cross(dl,R);b=MU*c/(n2*n)[:,None]
@@ -66,9 +66,9 @@ def run(amp,sc=1.,T=8.,push=0.,seed=0):
         if i%10==0:tr.append([dist*1e3,float(np.degrees(np.arccos(np.clip(u@u0,-1,1))))])
         if dist>.4*r+.01 or u@u0<.7:return dict(ok=False,t=t)
     tr=np.array(tr);return dict(ok=True,peak=pk.tolist(),final_mm=float(tr[-100:,0].mean()),final_deg=float(tr[-100:,1].mean()),max_mm=float(tr[:,0].max()),trace=[round(float(z),4) for z in tr[::4,0]])
-out=dict(refine=m,device=nm,mass=Mb,I_eq=float(Ie[0]),offset_mm=delta*1e3,eq_residual=float(res),open_loop=float(open_.real.max()),ctrl_min_sv=float(ctr[-1]/ctr[0]),rho_control=rho,rho_filter=rhoL)
-out['runs']={f'{a}':run(a*1e-3,push=.05) for a in(.5,1,2,3,5)}
+out=dict(trim_limit=lim,refine=m,device=nm,mass=Mb,I_eq=float(Ie[0]),offset_mm=delta*1e3,eq_residual=float(res),open_loop=float(open_.real.max()),ctrl_min_sv=float(ctr[-1]/ctr[0]),rho_control=rho,rho_filter=rhoL)
+out['runs']={f'{a}/{b}':run(a*1e-3,push=b) for a in(.25,.5,1,2,3) for b in(0,.02,.05)}
 out['remanence']={f'{s}':run(5e-4,sc=s) for s in(.97,1.03)}
 for v in list(out['runs'].values())+list(out['remanence'].values()):
-    if v.get('ok') and v is not out['runs']['1']:v.pop('trace')
+    if v.get('ok') and v is not out['runs']['0.5/0']:v.pop('trace')
 print(json.dumps(out,indent=1))

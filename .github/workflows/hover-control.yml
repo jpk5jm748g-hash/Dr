@@ -13,12 +13,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        dev: [A, B, CD, E, N]
-        m: [1, 2]
+        dev: [A, CD]
+        lim: [3, 6, 12, 24, 48, 96]
+        m: [2]
+        include:
+          - {dev: B, m: 2, lim: 0}
+          - {dev: N, m: 2, lim: 0}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install numpy scipy
-      - run: python hover_control.py ${{ matrix.dev }} ${{ matrix.m }}
+      - run: python hover_control.py ${{ matrix.dev }} ${{ matrix.m }} ${{ matrix.lim }}
         working-directory: research/massless-levitation
