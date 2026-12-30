@@ -1,0 +1,44 @@
+name: qlens-interval-refine
+on:
+  push:
+    branches: [qlens-m9-certificate]
+    paths: ['.github/workflows/qlens-interval-refine.yml']
+permissions: {contents: read, actions: read}
+env:
+  K0: '{"p":8,"h":5,"hm":2.6,"lev":3,"nphi":160,"metal":false,"plasma":true}'
+  K1: '{"p":8,"h":5,"hm":2.6,"lev":3,"nphi":160,"metal":false,"plasma":false}'
+  K2: '{"p":8,"h":5,"hm":2.6,"lev":3,"nphi":160,"metal":true,"plasma":true}'
+  K3: '{"p":8,"h":5,"hm":2.6,"lev":3,"nphi":160,"metal":true,"plasma":false}'
+  K4: '{"p":8,"h":5,"hm":2.6,"lev":2,"nphi":160,"w":8.5,"s":0.02,"plasma":true}'
+  K5: '{"p":8,"h":5,"hm":2.6,"lev":2,"nphi":160,"w":8.5,"s":0.02,"plasma":false}'
+  K6: '{"p":8,"h":5,"hm":2.6,"lev":3,"nphi":240,"metal":false,"plasma":true}'
+  K7: '{"p":8,"h":5,"hm":2.6,"lev":3,"nphi":240,"metal":false,"plasma":false}'
+jobs:
+  solve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q numpy scipy numba
+      - uses: actions/download-artifact@v4
+        with: {name: 'field-6', path: /tmp/a, run-id: 52822600782, github-token: '${{ github.token }}'}
+      - run: cd research/qlens-interval; python -u certify.py refine "$K6" /tmp/a/f6.npz /tmp/f6.npz 2; sha256sum /tmp/f6.npz
+      - uses: actions/upload-artifact@v4
+        with: {name: 'field-6', path: '/tmp/f6.npz'}
+  second:
+    needs: solve
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: {fail-fast: false, matrix: {k: [6], h: [0,1,2]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q numpy scipy numba
+      - uses: actions/download-artifact@v4
+        with: {name: 'field-${{ matrix.k }}', path: /tmp}
+      - run: |
+          cd research/qlens-interval; K=K${{ matrix.k }}; export SHARD=${{ matrix.h }}/3; python -u certify.py eval "${!K}" /tmp/f${{ matrix.k }}.npz /tmp/p.json

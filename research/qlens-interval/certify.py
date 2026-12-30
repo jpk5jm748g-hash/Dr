@@ -257,5 +257,9 @@ def combine(P):
 if __name__=='__main__':
     mode=sys.argv[1]
     if mode=='solve': kw=json.loads(sys.argv[2]); c=prepare(dict(kw),int(os.environ.get('IT','2'))); save(c,sys.argv[3])
+    if mode=='refine':     # further iterations of the outer field, starting from a stored field
+        import copy; kw=json.loads(sys.argv[2]); c,_=load(sys.argv[3],kw)
+        for it in range(int(sys.argv[5])): d=copy.copy(c); f=d.at; x=c.ext(f); c.solve(x); r=c.evaluate(x); print('FLOAT',json.dumps({q:r[q] for q in ('T','q2','g2','bound')}),flush=True)
+        save(c,sys.argv[4])
     if mode=='eval': kw=json.loads(sys.argv[2]); c,_=load(sys.argv[3],kw); o,_=Eval(c).run(); print('PART',json.dumps(o),flush=True); json.dump(o,open(sys.argv[4],'w'))
     if mode=='sum': print('INTERVAL',sys.argv[2],json.dumps(combine([json.load(open(f)) for f in sys.argv[3:]])),flush=True)

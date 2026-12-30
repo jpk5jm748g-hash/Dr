@@ -2,7 +2,7 @@ name: qlens-interval
 on:
   push:
     branches: [qlens-m9-certificate]
-    paths: ['research/qlens-interval/**','.github/workflows/qlens-interval.yml']
+    paths: ['.github/workflows/qlens-interval.yml']
 permissions: {contents: read, actions: read}
 env:
   K0: '{"p":8,"h":5,"hm":2.6,"lev":3,"nphi":160,"metal":false,"plasma":true}'
