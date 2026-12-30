@@ -11,15 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         kw:
-          - '{"p":9,"h":5,"hm":2.6,"lev":2,"nphi":200,"plasma":true}'
-          - '{"p":9,"h":5,"hm":2.6,"lev":2,"nphi":200,"plasma":false}'
-          - '{"p":8,"h":5,"hm":2.6,"lev":3,"nphi":200,"plasma":true}'
-          - '{"p":8,"h":5,"hm":2.6,"lev":3,"nphi":200,"plasma":false}'
-          - '{"p":10,"h":5,"hm":2.6,"lev":2,"nphi":200,"plasma":true}'
-          - '{"p":10,"h":5,"hm":2.6,"lev":2,"nphi":200,"plasma":false}'
+          - '{"p":8,"h":5,"hm":2.6,"lev":2,"nphi":160,"plasma":true}'
+          - '{"p":8,"h":5,"hm":2.6,"lev":2,"nphi":160,"plasma":false}'
+          - '{"p":8,"h":5,"hm":2.6,"lev":2,"nphi":160,"plasma":true,"s":0.01}'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install -q numpy scipy numba
-      - run: cd research/qlens-cell-metal && python -u certm.py '${{ matrix.kw }}' 2
+      - run: cd research/qlens-cell-metal && python -u local.py '${{ matrix.kw }}'
