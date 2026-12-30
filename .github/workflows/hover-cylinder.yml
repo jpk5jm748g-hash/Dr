@@ -2,7 +2,7 @@ name: hover-cylinder
 on:
   push:
     branches: [massless-levitation-static-20261224]
-    paths: ['research/massless-levitation/hover_cylinder.py','research/massless-levitation/harness_design.py','.github/workflows/hover-cylinder.yml']
+    paths: ['research/massless-levitation/hover_cylinder.py','.github/workflows/hover-cylinder.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,37 +13,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {dev: B, m: 1, lim: 0, amp: "5"}
-          - {dev: B, m: 1, lim: 0, amp: "3"}
-          - {dev: B, m: 1, lim: 0, amp: "1"}
-          - {dev: N, m: 1, lim: 0, amp: "5"}
-          - {dev: N, m: 1, lim: 0, amp: "3"}
-          - {dev: N, m: 1, lim: 0, amp: "1"}
-          - {dev: CD, m: 1, lim: 3, amp: "0.5"}
-          - {dev: CD, m: 1, lim: 12, amp: "2"}
-          - {dev: CD, m: 1, lim: 24, amp: "3"}
-          - {dev: CD, m: 1, lim: 48, amp: "3"}
-          - {dev: A, m: 1, lim: 3, amp: "0.25"}
-          - {dev: A, m: 1, lim: 24, amp: "3"}
-          - {dev: A, m: 1, lim: 48, amp: "3"}
-          - {dev: CD, m: 2, lim: 24, amp: "3"}
+        dev: [B, N]
+        amp: ["1", "3", "5"]
+        push: ["0", "0.05"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install numpy scipy
-      - run: python hover_cylinder.py ${{ matrix.dev }} ${{ matrix.m }} ${{ matrix.lim }} ${{ matrix.amp }}
-        working-directory: research/massless-levitation
-  harness:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    strategy:
-      matrix: {m: [1, 2]}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: '3.12'}
-      - run: pip install numpy
-      - run: python harness_design.py ${{ matrix.m }}
+      - run: python hover_cylinder.py ${{ matrix.dev }} 1 0 ${{ matrix.amp }} ${{ matrix.push }}
         working-directory: research/massless-levitation

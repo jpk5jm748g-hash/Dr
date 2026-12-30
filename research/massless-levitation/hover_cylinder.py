@@ -85,7 +85,7 @@ out['shape']=dict(R_mm=RC*1e3,H_mm=HC*1e3,nodes=len(ND))
 c0=BG(x0);Fd=mom*(c0[1]@Ie).T@u0;out['lift_ratio_to_dipole']=float((wrench(x0,u0,Ie)[0]+Mb*g0*up)@up/(Fd@up))
 out['runs']={};out['remanence']={}
 for a in [float(z) for z in sys.argv[4].split(',')]:
-    for b in(0,.02,.05):
+    for b in([float(z) for z in sys.argv[5].split(',')] if len(sys.argv)>5 else (0,.02,.05)):
         w_=run(a*1e-3,push=b);w_.pop('trace',None);out['runs'][f'{a}/{b}']=w_
         if not w_['ok']:break
 print(json.dumps(out,indent=1))
