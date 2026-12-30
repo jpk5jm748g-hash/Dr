@@ -1,0 +1,29 @@
+name: Free Energy device calculations
+on:
+  push:
+    branches: [free-energy-yoke]
+    paths: ['research/free-energy-device/*.py', '.github/workflows/free-energy-device.yml']
+concurrency:
+  group: free-energy-device
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  device:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: free-energy-yoke}
+      - run: sudo apt-get update -q && sudo apt-get install -y -q lmodern
+      - run: pip install numpy scipy matplotlib
+      - run: cd research/free-energy-device && python device.py 2>&1 | tee run.log
+      - name: Store the results on this branch
+        if: always()
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add research/free-energy-device
+          git commit -m "Add device results"
+          git pull --rebase origin free-energy-yoke
+          git push origin HEAD:free-energy-yoke
