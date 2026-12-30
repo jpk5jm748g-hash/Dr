@@ -334,6 +334,64 @@ theorem agenda_last {n : ℕ} (b y : Fin n → ℝ) (j : Fin n) (e : ℝ)
   intro i hi
   simp only [mem_erase, mem_filter, mem_univ, true_and, and_true] at *
   exact lt_of_le_of_lt (h1 i hi) (h2 i)
+/-- What a person can be trusted to give: her cash, or less if she is tempted. -/
+noncomputable def trust (g h ρ : ℝ) (δ : ℝ) : ℝ := min h ((1 - δ) * (h - ρ) + δ * g)
+
+/-- The demand of trust, equation (79.3), solved for the net receipt. -/
+theorem keeps_iff (g h ρ t δ : ℝ) (h1 : δ < 1) :
+    ρ ≤ h + t + δ / (1 - δ) * (g + t) ↔ -((1 - δ) * (h - ρ) + δ * g) ≤ t := by
+  have hp : 0 < 1 - δ := by linarith
+  have e : (1 - δ) * (h + t + δ / (1 - δ) * (g + t)) = (1 - δ) * h + t + δ * g := by
+    field_simp; ring
+  constructor
+  · intro H
+    have := mul_le_mul_of_nonneg_left H hp.le
+    rw [e] at this; linarith
+  · intro H
+    have : (1 - δ) * ρ ≤ (1 - δ) * (h + t + δ / (1 - δ) * (g + t)) := by rw [e]; linarith
+    exact le_of_mul_le_mul_left this hp
+
+/-- Theorem 79.5, the formula: payments that give everybody l, that everybody can pay and
+under which nobody is tempted, exist if and only if no pair of groups forbids them. -/
+theorem what_can_be_had (c : Fin n → Fin n → ℝ) (hc : ∀ i j, 0 ≤ c i j) (g h ρ : Fin n → ℝ)
+    (δ : ℝ) (h1 : δ < 1) (l : ℝ) :
+    (∃ f : Fin n → Fin n → ℝ, (∀ i j, 0 ≤ f i j ∧ f i j ≤ c i j) ∧
+      ∀ i, l ≤ g i + net f i ∧ 0 ≤ h i + net f i ∧
+        ρ i ≤ h i + net f i + δ / (1 - δ) * (g i + net f i)) ↔
+    ∀ A T : Finset (Fin n), T ⊆ A →
+      l * T.card ≤ ∑ i ∈ T, g i + ∑ i ∈ A \ T, trust (g i) (h i) (ρ i) δ + capIn c A := by
+  rw [← common_gain_iff c hc g (fun i => trust (g i) (h i) (ρ i) δ) l]
+  unfold Settles
+  constructor
+  · rintro ⟨f, hf, H⟩
+    refine ⟨f, hf, fun i => ⟨(H i).1, ?_⟩⟩
+    have a := (H i).2.1
+    have b := (keeps_iff (g i) (h i) (ρ i) (net f i) δ h1).1 (H i).2.2
+    have : - net f i ≤ trust (g i) (h i) (ρ i) δ := le_min (by linarith) (by linarith)
+    show 0 ≤ trust (g i) (h i) (ρ i) δ + net f i
+    linarith
+  · rintro ⟨f, hf, H⟩
+    refine ⟨f, hf, fun i => ⟨(H i).1, ?_, ?_⟩⟩
+    · have a : 0 ≤ trust (g i) (h i) (ρ i) δ + net f i := (H i).2
+      have b : trust (g i) (h i) (ρ i) δ ≤ h i := min_le_left _ _
+      linarith
+    · have a : 0 ≤ trust (g i) (h i) (ρ i) δ + net f i := (H i).2
+      have b : trust (g i) (h i) (ρ i) δ ≤ (1 - δ) * (h i - ρ i) + δ * g i := min_le_right _ _
+      exact (keeps_iff (g i) (h i) (ρ i) (net f i) δ h1).2 (by linarith)
+
+/-- Theorem 79.6(i): if the horizon is long enough, distrust costs nothing. -/
+theorem time_for_courts (c : Fin n → Fin n → ℝ) (g h ρ : Fin n → ℝ)
+    (δ : ℝ) (h1 : δ < 1) (l : ℝ) (hl : ∀ i, (1 - δ) * (g i + ρ i - h i) ≤ l)
+    (H : Settles c g h l) :
+    ∃ f : Fin n → Fin n → ℝ, (∀ i j, 0 ≤ f i j ∧ f i j ≤ c i j) ∧
+      ∀ i, l ≤ g i + net f i ∧ 0 ≤ h i + net f i ∧
+        ρ i ≤ h i + net f i + δ / (1 - δ) * (g i + net f i) := by
+  obtain ⟨f, hf, H⟩ := H
+  refine ⟨f, hf, fun i => ⟨(H i).1, (H i).2, ?_⟩⟩
+  apply (keeps_iff (g i) (h i) (ρ i) (net f i) δ h1).2
+  have := hl i
+  have := (H i).1
+  nlinarith
 end NWO
 
 #print axioms NWO.payments_iff
@@ -343,3 +401,6 @@ end NWO
 #print axioms NWO.fairness
 #print axioms NWO.discrimination
 #print axioms NWO.agenda_last
+#print axioms NWO.keeps_iff
+#print axioms NWO.what_can_be_had
+#print axioms NWO.time_for_courts
