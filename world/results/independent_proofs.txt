@@ -1,0 +1,179 @@
+Wed Dec 30 17:49:20 UTC 2026
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+enclosure tests 15000000, failures 0
+derivative tests 100000, failures 0
+regime 19/20: transitions 6447 rejected 4823 admissible 1624 undecided 0 complete paths 8 least dose 5
+regime 21/20: transitions 8072 rejected 5909 admissible 2163 undecided 0 complete paths 62 least dose 4
+paths feasible in both 8, least common dose 5 (cost 3.5); with the signal: worst dose 5 (cost 3.5), favourable dose 4 (cost 3), first action 0000
+largest scores: first year = 515/3518, later = 783/3518
+229: total dose <= 11/4 with free scores: nodes 125 rejected 63 done 1
+word paths 16807 distinct 12359 maximal 13
+C* in [2.4907506544532262496680255, 2.4907506544532262496680255]
+  envelope 2605900 2605900 3855720 3961980 2605900  sum 3.320233943 nodes 39 dual 4 done 1
+  envelope 2605900 2605900 3855720 1356080 3855720  sum 3.843355533 nodes 27 dual 1 done 1
+  envelope 2605900 2605900 3855720 1249820 3961980  sum 3.892602145 nodes 23 dual 1 done 1
+  envelope 2605900 2605900 2605900 3855720 3961980  sum 3.106749923 nodes 43 dual 8 done 1
+  envelope 2605900 1249820 3961980 2605900 3855720  sum 3.489600562 nodes 35 dual 4 done 1
+  envelope 2605900 1249820 3961980 1249820 3961980  sum 4.118671567 nodes 19 dual 2 done 1
+  envelope 1356080 3855720 3961980 2605900 3855720  sum 3.15017735 nodes 61 dual 13 done 1
+  envelope 1356080 3855720 3961980 1249820 3961980  sum 3.767555768 nodes 35 dual 1 done 1
+  envelope 1356080 3855720 1433360 2127500 3961980  sum 3.761210674 nodes 33 dual 3 done 1
+  envelope 1356080 3855720 1356080 3855720 3961980  sum 3.273523592 nodes 37 dual 7 done 1
+  envelope 1356080 3855720 1249820 3961980 2605900  sum 3.681657087 nodes 31 dual 2 done 1
+  envelope 1249820 3961980 2605900 3855720 3961980 (optimal) sum 2.981501309 nodes 55 dual 10 done 1
+  envelope 1249820 3961980 1249820 3961980 2605900  sum 3.672833026 nodes 31 dual 3 done 1
+base optimum: optimal vector is maximal 1, all closed 1, nodes 469
+247: full cube, total <= 727/500: nodes 131 rejected 63 inside the stated box 3 done 1
+248: C+ in [1.7269335643195773820418168, 1.7269335643195773820418168]; cover with dual test nodes 59 rejected 18 dual 12 done 1
+     doses 0 0.16011493784401651046 0.20343606425432269733 0.44348524857973401984 0.64683087796108153646
+255: masks 30 envelopes 79 nodes 287 all excluded 1; maximal vectors over 32 masks 99, relaxed paths 32768 dominated 1
+263: masks with at most two active dates 16 nodes 76 all excluded 1
+control: just below the optimum the search ends without help yes; just above it, without the reference path, it does not end yes
+mask 11111: 13 envelopes
+mask 01111: 7 envelopes
+reference paths found among the envelopes: 3 of 3
+eps_2 (B, year 2028) in [0.3991243207698713641435, 0.3991243207698713641435]
+eps_3 (B, year 2029) in [0.6420028224893843660402, 0.6420028224893843660402]
+eps_4 (B, year 2030) in [0.8660999829132397882022, 0.8660999829132397882022]
+eps_5 (B, year 2031) in [1.0684090927353839778, 1.0684090927353839778]
+eps_0 (A = B) in [0.1290743345043530894284, 0.1290743345043530894284]
+plateau V = [2.553374961454239818539, 2.553374961454239818539]
+V on (0,1.0875]: cells 16 nodes 2644 closed 1
+B on [1.0685,2]: all four floors bind on 493 cells: 1
+slope of the cost sum of A on (0,.16]: only the first floor binds 1, slope at least 0.9574
+cost of D above cost of B on 545 cells: 1
+cost of A above cost of B beyond .15 on 871 cells: 1
+x_* in [1.191800635749816253979, 1.191800635749816253979]
+eps_h in [1.62522531769455193752, 1.62522531769455193752]
+mask 11001: gradient order on [.5,2]x[0,2] with 585 boxes: 1; first dose below .5 excluded 1 (11 nodes)
+best law: 14 mask problems besides 11001
+W on (0,1.6253]: cells 26 nodes 704 closed 1 (score-order boxes 91793)
+floor binds in year 2028 in [0.1601149378440165104552, 0.1601149378440165104552]
+floor binds in year 2029 in [0.2027062840852959958253, 0.2027062840852959958253]
+floor binds in year 2030 in [0.3953504940417621101993, 0.3953504940417621101993]
+floor binds in year 2031 in [0.5263512882497438837805, 0.5263512882497438837805]
+path B: equal-dose growth residuals of years two to five rise on [0.39,1.1], slope >= 0.0771, 182 cells
+four-date path: equal-dose growth residuals of years two to five rise on [0.15,0.56], slope >= 0.2388, 105 cells
+region: sixteen cells hold 1, least margin 0.0500, growth coefficients 1.4288 0.7205, reserve floor 33.384, monotone after 5 years
+228/231 rational schedule: cost 4994/2000, growth at the low shock 15.1718% 6.0089% 8.0097% 10.0236% 12.0375%; all shocks and all later years hold (boxes 1, idle years 0, least margin 0.36320)
+246 extra centre: cost 353/200, growth at the low shock 15.1690% 6.2255% 8.5390% 10.1435% 12.1931%; all shocks and all later years hold (boxes 1, idle years 0, least margin 0.30353)
+251 unbounded law, effective inputs (0,.126,.132,.287,.424), every delta<=1/1000 at once: squared growth margin >= 0.0108, all shocks and later years hold (idle years 0)
+    zero doses: second-year squared growth residual -0.037186 (<0, so cost 1 is not attained)
+221 doses (0,1,1,1,2) productivity 19/20: five years and all later years hold, idle years 0
+221 doses (0,1,1,1,2) productivity 21/20: five years and all later years hold, idle years 0
+221 doses (0,1,1,1,1) productivity 21/20: five years and all later years hold, idle years 0
+241 base optimum: all shocks and all later years hold (boxes 1, idle years 0, least margin 0.3624)
+248 full-cube optimum: all shocks and all later years hold (boxes 1, idle years 0, least margin 0.2909)
+252/257 path A                     floors [0,0.1291]: all shocks and all later years hold; cells 34, shock boxes 34, idle years to the region <= 0, least margin 0.3619
+257 path B                         floors [0.129,2]: all shocks and all later years hold; cells 240, shock boxes 240, idle years to the region <= 0, least margin 0.4097
+262/R37.1 four-date path           floors [0,1.064]: all shocks and all later years hold; cells 137, shock boxes 137, idle years to the region <= 0, least margin 0.2898
+R37.1 three-date path (x*,2,0,0,e) floors [1.0639,1.192]: all shocks and all later years hold; cells 17, shock boxes 17, idle years to the region <= 0, least margin 0.1888
+R37.1 three-date path (e,y,0,0,e)  floors [1.1918,1.9]: all shocks and all later years hold; cells 182, shock boxes 182, idle years to the region <= 0, least margin 0.1882
+264 path (0,e,e,e,0)               floors [1.9,2]: all shocks and all later years hold; cells 7, shock boxes 7, idle years to the region <= 0, least margin 0.2134
+derivative bound 0.966018, centre residual 4.14e-15, box is mapped into itself 1
+centre 9.47545534 10.4093645 0.370344601 0.678076815 25.5833535 0.727328693
+rational schedule: 16 shock boxes, every condition on the way 1, box entered after at most 68 idle years (least margin 0.1778)
+base optimum: 16 shock boxes, every condition on the way 1, box entered after at most 68 idle years (least margin 0.1779)
+eps_s in [1.0639335452499387513, 1.0639335452499387513]
+z(eps_s) in [1.0694949463879028334, 1.0694949463879028334]
+gap     in [0.0027807005689820410211, 0.0027807005689820410211]
+dose response z'(e) in [-0.2433, -0.2419] on 832 cells, between -2 and 0: 1
+gap at least 0.1222 on [.52,.8661] (178 cells)
+gap at least 0.4463 below .52
+gap at most 0.8264 up to .8, 0.5677 on [.8,1.0685], at most e/2 beyond
+no support, year 1: growth 15.169%, K 11.700 -> 13.150
+no support, year 2: growth 4.231%, K 13.150 -> 14.703
+no support, year 3: growth 5.770%, K 14.703 -> 16.153
+no support, year 4: growth 4.873%, K 16.153 -> 17.488
+no support, year 5: growth 4.096%, K 17.488 -> 18.708
+path A year 1: dose 0.0000, growth 15.169%, productivity -0.00%, tax rate 0.200, K 13.15
+path A year 2: dose 0.3013, growth 6.000%, productivity +1.25%, tax rate 0.351, K 14.74
+path A year 3: dose 0.5588, growth 8.000%, productivity +1.58%, tax rate 0.479, K 16.27
+path A year 4: dose 0.9017, growth 10.000%, productivity +4.05%, tax rate 0.651, K 17.88
+path A year 5: dose 1.2197, growth 12.000%, productivity +6.25%, tax rate 0.810, K 19.70
+sum 2.9815
+path B year 1: dose 0.0000, growth 15.169%, productivity -0.00%, tax rate 0.200, K 13.15
+path B year 2: dose 0.3991, growth 6.000%, productivity +1.10%, tax rate 0.400, K 14.72
+path B year 3: dose 0.5950, growth 8.000%, productivity +1.71%, tax rate 0.497, K 16.26
+path B year 4: dose 0.9020, growth 10.000%, productivity +4.11%, tax rate 0.651, K 17.87
+path B year 5: dose 1.2107, growth 12.000%, productivity +6.25%, tax rate 0.805, K 19.69
+sum 3.1067
+== resting economy, full use
+resting state: image inside the box 1, K 28.6341, margin 0.1895, growth of the resting economy in [-0.0000000,0.0000000]
+year  1 KLDK dose 0.964 growth in [4.001,7.007]% margin 0.657 tax/output<0.0393 K>28.63 J>1.047 R>36.84
+year  2 KLDK dose 1.487 growth in [6.004,10.505]% margin 0.925 tax/output<0.0535 K>28.69 J>1.572 R>37.13
+year  3 LDKL dose 1.714 growth in [8.006,13.011]% margin 1.042 tax/output<0.0594 K>29.02 J>2.335 R>37.71
+year  4 DKLD dose 1.396 growth in [10.009,15.625]% margin 0.891 tax/output<0.0508 K>29.8 J>3.169 R>38.61
+year  5 KLDK dose 1.380 growth in [12.001,17.928]% margin 0.878 tax/output<0.0504 K>31.28 J>3.768 R>39.82
+year  6 LDKL dose 1.676 growth in [12.006,17.522]% margin 1.019 tax/output<0.0582 K>33.45 J>4.373 R>41.52
+year  7 DKLD dose 1.213 growth in [12.008,17.665]% margin 0.796 tax/output<0.0458 K>36.16 J>5.25 R>43.78
+year  8 KLDK dose 1.042 growth in [12.001,17.469]% margin 0.705 tax/output<0.0412 K>39.67 J>5.751 R>46.45
+year 88 DKLD dose 0.899 growth in [12.434,15.396]% margin 0.623 tax/output<0.0373 K>3.16e+05 J>3.736e+04 R>2.923e+05
+year 89 KLDK dose 0.836 growth in [12.452,15.394]% margin 0.589 tax/output<0.0356 K>3.55e+05 J>4.135e+04 R>3.278e+05
+year 90 LDKL dose 1.119 growth in [12.343,15.213]% margin 0.726 tax/output<0.0434 K>3.991e+05 J>4.528e+04 R>3.676e+05
+for ever, phase DKLD dose 0.899: growth at least 12.1263%, at most 17.42%, margin 0.623, tax/output<0.0373
+for ever, phase KLDK dose 0.836: growth at least 12.2113%, at most 17.47%, margin 0.589, tax/output<0.0356
+for ever, phase LDKL dose 1.119: growth at least 12.0113%, at most 17.05%, margin 0.726, tax/output<0.0434
+tail box closed 1; from year 6 on growth >= 12%: PROVED; least margin 0.5740; largest tax share 0.0594
+== start of Chapter 44
+year  1 DKLD dose 0.000 growth in [15.169,15.169]% margin 1.222 tax/output<0.0115 K>11.7 J>1 R>46.91
+year  2 KLDK dose 0.302 growth in [6.004,7.019]% margin 0.363 tax/output<0.0207 K>13.15 J>1.652 R>44.83
+year  3 LDKL dose 0.559 growth in [8.000,9.514]% margin 0.465 tax/output<0.0281 K>14.74 J>1.596 R>42.93
+year  4 DKLD dose 0.903 growth in [10.006,13.705]% margin 0.635 tax/output<0.0377 K>16.27 J>1.654 R>41.43
+year  5 KLDK dose 1.222 growth in [12.007,17.487]% margin 0.795 tax/output<0.0464 K>17.88 J>1.883 R>40.41
+year  6 LDKL dose 1.593 growth in [12.001,17.363]% margin 0.979 tax/output<0.0563 K>19.69 J>2.282 R>39.89
+year  7 DKLD dose 1.204 growth in [12.006,17.752]% margin 0.794 tax/output<0.0457 K>21.71 J>2.882 R>39.9
+year  8 KLDK dose 1.052 growth in [12.009,17.611]% margin 0.712 tax/output<0.0416 K>24.14 J>3.273 R>40.33
+year 88 DKLD dose 0.909 growth in [12.425,15.793]% margin 0.623 tax/output<0.0376 K>1.928e+05 J>2.289e+04 R>1.785e+05
+year 89 KLDK dose 0.846 growth in [12.450,15.801]% margin 0.590 tax/output<0.0359 K>2.165e+05 J>2.531e+04 R>2.001e+05
+year 90 LDKL dose 1.133 growth in [12.344,15.621]% margin 0.728 tax/output<0.0438 K>2.434e+05 J>2.77e+04 R>2.243e+05
+for ever, phase DKLD dose 0.909: growth at least 12.1191%, at most 17.84%, margin 0.623, tax/output<0.0376
+for ever, phase KLDK dose 0.846: growth at least 12.2137%, at most 17.90%, margin 0.590, tax/output<0.0359
+for ever, phase LDKL dose 1.133: growth at least 12.0133%, at most 17.48%, margin 0.728, tax/output<0.0438
+tail box closed 1; from year 6 on growth >= 12%: PROVED; least margin 0.3627; largest tax share 0.0563
+500 random paths, largest difference between the two forms 8.526512829121202e-14
+26        holds  cap feasible from retention 0.485965889589692, direct schedule from 0.583825514862641; 402 grid checks
+26        holds  least total spending is reached by the direct schedule (400 random rivals)
+93        holds  146 growth rates, amplitude 0.05469, share 0.000931, archived draws p=0.8828 (3531 of 4000), 200,000 new draws p=0.8835
+172       holds  greatest addition 891/14050 = 0.0634163701068, growth 8.228742983%, inverse nonnegative, column sums {Fraction(100, 81)}, dual equality
+172       holds  8% target: least bill 0.212064595282, labour 0.07546782750, price quantile 0.01988052026
+173       holds  critical deviation in [0.0004726385264450, 0.0004726385264450]
+209       holds  nonzero launch triples KDL 77280, KLD 1249820, LDK 1356080, LKD 877680
+206       holds  phase 0 maximizes the gate at both attenuation ends (monotone in the cosine); worst product (9/10)^3
+207       holds  value added times inverse equals 4/5, imports 1/5, inverse nonnegative
+209       holds  delivery error 0%: least cost 300.460815 over all 3^20 words, attained by 3 (LKLD, KKLD, DKLD+KLDKLDKLDKLDKLDK), 1064 branches
+209       holds  delivery error 5%: least cost 373.760188 over all 3^20 words, attained by 3 (LKLD, KKLD, DKLD+KLDKLDKLDKLDKLDK), 1064 branches
+209       holds  delivery error 10%: least cost 472.003291 over all 3^20 words, attained by 3 (LKLD, KKLD, DKLD+KLDKLDKLDKLDKLDK), 1064 branches
+209       holds  delivery error 20%: least cost 795.563854 over all 3^20 words, attained by 3 (LKLD, KKLD, DKLD+KLDKLDKLDKLDKLDK), 1064 branches
+208       holds  settlement, throughput and six caps on every quarter of the three words; final combined debt 401.148091
+210       holds  ceiling 40457/2550000; sufficient period 13662; only tie [(21, 0)]
+213       holds  binding period in [13631.98151784170, 13631.98151784170]; the other 65 pairs hold one quarter earlier; separations of sectors 20 and 27 are 3 and 1; periods up to six excluded by sector 27
+213       holds  integer periods 2-40: no offset passes sectors 20, 21 and 27; from 10 on the least sample is at most 243 < 252, so sector 20 forces equal minimum sets and a zero shift
+213       holds  error constant 1852903/56100
+253       holds  largest score 783/3518, least active coordinate of 99 maximal vectors 247/3518 (of the 13 unrestricted ones 247/3518), leakage bound 0.070006 below 0.070210; exponent 12 would fail: True
+252       holds  word paths with the optimal score vector: 1; active first word needed: 1; the last four words are the same in all: True
+253       holds  120000 random phase paths of the explicit law (seven arbitrary centres) stay under a maximal vector
+254       holds  jet order: the blending factor vanishes to order 2p at each sample, p=1+k//2 gives 2p>k for k=0..200; circle value (1+cos 2 pi z)/4 covers [0,1/2]
+all exact checks hold
+{
+ "n_train": 139,
+ "n_test": 42,
+ "train_hac_wald_p": 0.2136567302217545,
+ "full_hac_wald_p": 0.2892473257733375,
+ "test_hac_wald_p": 0.9732799570876399,
+ "train_amp_pctpoint": 0.3201364952568581,
+ "test_amp_pctpoint": 0.028721864713449112,
+ "test_rmse_AR4": 1.0941302133412356,
+ "test_rmse_AR4_plus_sin3": 1.1151212014991645,
+ "test_MAE_AR4": 0.8466940553251812,
+ "test_MAE_AR4_plus_sin3": 0.8311325177252769,
+ "mean_squared_loss_advantage_ar4_minus_harmonic": -0.04637437028680256,
+ "loss_advantage_hac_p_two_sided": 0.5729863470571538
+}
+largest difference from the archived results 2.2537527399890678e-14
+all checks hold
+
+real	0m32.569s
+user	0m29.006s
+sys	0m1.080s
+exit 0
