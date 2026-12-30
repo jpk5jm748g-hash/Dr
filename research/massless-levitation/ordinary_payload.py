@@ -22,11 +22,11 @@ def bs(x,s):
 pair=lambda R,a:lambda x:loop(x,R,a)-loop(x,R,-a)
 P=sector(.235,.300,D(-60),D(120),.075,112*m,24*m);Q=sector(.235,.300,D(-240),D(-60),-.075,112*m,24*m)
 sect=lambda x:bs(x,P)-bs(x,Q)
-off=(np.arange(31)-15)/31*.34
+off=17*(np.arange(31)-15)/1500        # turn pitch of the packs
 def AH(x):
     B=np.zeros_like(x)
     for dr in off:
-        for dz in off:B+=219.267*loop(x,1.10+dr,.88+dz)-59.678*loop(x,1.10+dr,-.88+dz)
+        for dz in off:B+=219.267*loop(x,1.10+dr,.88+dz)+59.678*loop(x,1.10+dr,-.88+dz)     # both physical currents positive
     return B
 def grad(F,x,h):
     return np.stack([(F(x+h*e)-F(x-h*e))/(2*h) for e in np.eye(3)],2)       # dB_i/dx_j
