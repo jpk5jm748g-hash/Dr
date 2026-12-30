@@ -81,7 +81,7 @@ for _ in range(2500):
         if v>best:best=v;arg=D
     c+=1;y+=z.fun<=0;ring+=any(d[0]=='r' for d in arg);b+=abs(z.fun-best)>1e-7
 say('79.26(ii) persons, pairs and odd rings',c,b,'(%d possible, a ring decides in %d)'%(y,ring))
-c=b=mx=0
+c=b=few=0
 for _ in range(1500):
     n=int(R.integers(2,6));C=R.uniform(0,1,size=(n,n))*(R.random((n,n))<.6);np.fill_diagonal(C,0);ar=[(i,j) for i in range(n) for j in range(n) if C[i,j]>0]
     if not ar:continue
@@ -91,8 +91,16 @@ for _ in range(1500):
     cut=0;lv=sorted(set(np.round(a,12))|{0.})
     for lo,hi in zip(lv,lv[1:]):
         In=[i for i in range(n) if a[i]>lo+1e-13];cut+=(hi-lo)*C[np.ix_([j for j in range(n) if j not in In],In)].sum()
-    c+=1;b+=abs((cut-(w*rB).sum())-(-z.fun))>1e-6 or (w>1e-9).sum()>n
-say('79.26(i) weights, at most n groups',c,b)
+    c+=1;b+=abs((cut-(w*rB).sum())-(-z.fun))>1e-6
+    sup=[k for k in range(len(Bs)) if w[k]>1e-9]
+    if len(sup)>n:
+        # the solver names more than n groups: are n of them enough?
+        few+=1;ok=False
+        for Q in itertools.combinations(sup,n):
+            zz=linprog(np.r_[np.zeros(len(ar)),-1],A_ub=A[list(Q)],b_ub=-rB[list(Q)],bounds=[(0,C[x]) for x in ar]+[(None,None)],method='highs')
+            if zz.status==0 and abs(zz.fun-z.fun)<1e-7:ok=True;break
+        b+=not ok
+say('79.26(i) weights, at most n groups',c,b,'(in %d the solver named more, n of them are enough)'%few)
 # 79.27: wheels
 c=b=0
 for _ in range(300):
