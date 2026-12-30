@@ -1,0 +1,22 @@
+S-bend length 185.24265167611912 heater phase length 39.51469664776232 heaters 312
+waveguide polygons after union 28
+after growing by almost half the gap 28
+after growing by slightly more than half the gap 1
+couplers found 312 length min/max 32.711999999999534 32.715000000000146
+READBACK |T| row norms of the 4 input columns [1.0, 1.0, 1.0, 1.0, 1.0, 0.91698, 0.755053, 0.678176, 1.081224, 0.957324, 0.72628, 0.632046, 1.313229, 1.072976, 0.824975, 2.041736, 1.0, 0.876101, 0.645056, 0.550822, 1.232005, 0.991752, 0.743752, 1.960512, 1.0, 0.759747, 0.511746, 1.728507]
+NETLIST equal True 156
+chip exit 0
+VOL ring with grooves 78702.6765 78702.6765 ok
+VOL window 37132.1172 37132.1172 ok
+VOL flange 51582.8151 51582.8151 ok
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/cadquery/utils.py:82: FutureWarning: save will be removed in the next release.
+  warn(f"{f.__name__} will be removed in the next release.", FutureWarning)
+OVERLAP ring seal_1 59.27
+OVERLAP ring seal_2 59.27
+OVERLAP window_1 seal_1 59.27
+OVERLAP window_2 seal_2 59.27
+VOL sapphire half without slots 241.073 241.073 ok
+READ QLENS_M9_30GHz_cell.step solids 8 box 124.0 124.0 30.0
+READ QLENS_M2_780nm_cell.step solids 7 box 17.0 17.0 18.4
+DXF audit errors 0
+mech exit 0
