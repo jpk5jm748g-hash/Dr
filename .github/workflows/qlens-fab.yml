@@ -1,0 +1,20 @@
+name: qlens-fab
+on:
+  push:
+    branches: [qlens-m9-certificate]
+    paths: ['research/qlens-fab/*.py','.github/workflows/qlens-fab.yml']
+permissions: {contents: write}
+jobs:
+  fab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - shell: bash
+        run: |
+          pip install -q numpy gdstk ezdxf cadquery; sudo apt-get install -y -qq libgl1 > /dev/null 2>&1 || true
+          cd research/qlens-fab; mkdir -p out; (python -u chip.py; echo "chip exit $?"; python -u mech.py; echo "mech exit $?") 2>&1 | tee out/log.txt; mv *.gds *.csv *.step *.dxf out/ || true; ls -la out
+          cd $GITHUB_WORKSPACE; git config user.name qlens; git config user.email qlens@users.noreply.github.com; git add research/qlens-fab/out; git commit -qm "Q-LENS: generated fabrication files [skip ci]" || true
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done

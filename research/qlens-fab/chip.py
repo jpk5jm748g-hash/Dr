@@ -4,7 +4,7 @@ research/qlens-chip-values).  86 elements have two couplers, an inner heater and
 two inner heaters, so that every element reaches its setting although the couplers are not exactly 50:50."""
 import json,math,cmath,os,numpy as np,gdstk
 NET=json.load(open('mesh28.json')); W=.50; GAP=.30; LC=float(json.load(open('../qlens-chip-values/coupler.json'))['straight_length_um']); R=70.; WT=json.load(open('../qlens-chip-values/coupler.json'))['end_width_um'];
-# phases: element = diag(e^ia,e^ib) * B diag(e^{i 2t},1) B * diag(e^{i phi},1), B = 50:50 coupler; the phases a,b are passed on to the next element,
+# phases of one element: element = diag(e^ia,e^ib) * B diag(e^{i 2t},1) B * diag(e^{i phi},1), B = 50:50 coupler; the phases a,b are passed on to the next element,
 # those left at the 28 outputs do not change any intensity
 FULL=json.load(open('mesh_full.json')); d_=np.exp(1j*np.array(FULL['exact_D_phase_values_rad'])); BS=np.array([[1,1j],[1j,1]])/math.sqrt(2)
 MZ=lambda t:BS@np.diag([cmath.exp(2j*t),1])@BS
