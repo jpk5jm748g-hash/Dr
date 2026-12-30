@@ -88,13 +88,12 @@ PROVED       69.68(iv) two rules ask for no more than the dearer one
 PROVED       69.68(iv) value of a plan
 PROVED       70.64(ii) one ledger at two levels
 PROVED       70 right to try, balance
-/home/runner/work/Dr/Dr/world/prove.py:204: RuntimeWarning: overflow encountered in scalar power
-  u=q.uniform(0,.9);Lu=np.linalg.solve(I_-(A_*(1-u)).T,l_*(1-u))@f_;R_=np.linalg.solve(I_-A_.T,p_)@f_/L0;w3=max(w3,(1-u)**R_-Lu/L0)
 statements not proved by machine: 0
 70.1(iii) random curved preferences 20000 violations 0
 70.7(iv) runs of crises share above the 5% ceiling 0.00235 ok
 70.7(iv) random sizes share above the 5% ceiling 0.0033 ok
 69.18 random step demands: equilibria 3000 violations 0
-70.63 economies 20000 largest error of the formula 3765665.0556615256 bounds broken by 5.730689263650465e+56 Jensen bound broken by inf
+70.63 economies 20000 largest error of the formula 8.026794995901672e-16 bounds broken by 2.4952666966613557e-16 Jensen bound broken by 1.1102230246251565e-16
 69.68(iv) deposits 20000 largest gain of any plan 1.0658141036401503e-14 (zero means exact)
 69.40(iv) units left to the attacked side 0.536855 needed 0.5341880341880342
+70.63 in exact fractions: economies 400 violations 0
