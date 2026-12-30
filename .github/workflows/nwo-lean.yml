@@ -1,0 +1,25 @@
+name: nwo-lean
+on:
+  push:
+    branches: [econ-verify-20261224]
+    paths: ['world/lean/**','.github/workflows/nwo-lean.yml']
+permissions: {contents: write}
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH=$HOME/.elan/bin:$PATH
+          mkdir -p world/results; cp -r world/lean /tmp/nwo; cd /tmp/nwo
+          (lake update; lake exe cache get) > /tmp/setup.txt 2>&1 || true
+          tail -5 /tmp/setup.txt
+          lake env lean NWO.lean > /tmp/lean.txt 2>&1; code=$?
+          cd $GITHUB_WORKSPACE; (lean --version 2>/dev/null; cd /tmp/nwo && lake env lean --version; echo "exit $code"; tail -3 /tmp/setup.txt; cat /tmp/lean.txt) > world/results/lean.txt 2>&1 || true
+          cat world/results/lean.txt
+          git config user.name world; git config user.email world@users.noreply.github.com
+          git add world/results; git commit -qm "world: lean" || true
+          for i in 1 2 3 4 5 6; do git pull --rebase -X theirs && git push && exit 0; sleep $((i*5)); done; exit 1
