@@ -1,7 +1,7 @@
 Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)
 exit 0
 Decompressing 5826 file(s)
-Unpacked in 123 ms
+Unpacked in 115 ms
 Completed successfully!
 == NWO
 NWO.lean:240:6: warning: `div_le_div_iff` has been deprecated: use `div_le_div_iff₀` instead
@@ -81,3 +81,6 @@ NWO8.lean:8:82: warning: unused variable `hm1`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
 'NWO.softened' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NWO.own_die' depends on axioms: [propext, Classical.choice, Quot.sound]
+== NWO9
+'NWO.two_alliances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.bundles' depends on axioms: [propext, Classical.choice, Quot.sound]
