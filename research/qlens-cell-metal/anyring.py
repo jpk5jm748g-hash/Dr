@@ -1,13 +1,15 @@
 """30-GHz cell in arbitrary surroundings.  The trial field of the cell without metal is multiplied by eta(r,z), which vanishes in
-A = {r>=30, |z|<=5} u {r>=42, |z|<=19} u {r>=79, |z|<=19 r/79} (mm).  Everything in A may be any passive body (ring, seals, coil, flanges, screws,
+A = {r>=30, |z|<=5} u {r>=42, |z|<=22} u {r>=79, |z|<=22 r/79} (mm).  Everything in A may be any passive body (ring, seals, coil, flanges, screws,
 holes, gas, leads, holder).  Additional defect: q1 = grad eta x E, g1 = grad eta x H (units 1/k0, divided by |k|).  eta minimizes |q1|^2+|g1|^2 on the
 finite elements; every admissible eta gives a valid bound.  Exact outgoing dipole field and beam outside r=79."""
 import json,sys,math,time,numpy as np,scipy.sparse as sp,scipy.sparse.linalg as sla, certm as m
 from numpy.polynomial import legendre as Lg
 from scipy.special import jv
 K0=m.K0; g6=[1,1,-1,-1,-1,1]
+QC=.88      # largest transverse wave number of the beam (aperture of 62 degrees)
+spec=lambda q,w:np.exp(-q*q*w**2/4)*(1-(q/QC)**2)**2
 def inc_fine(c,r,z,n=3000):     # pairs (r,z)
-    x,g=Lg.leggauss(n); q=.9999*(x+1)/2; a=np.exp(-q*q*c.w**2/4)*q*g; a=a/a.sum(); K=np.sqrt(c.k**2-q*q); k=c.k
+    x,g=Lg.leggauss(n); q=QC*(x+1)/2; a=spec(q,c.w)*q*g; a=a/a.sum(); K=np.sqrt(c.k**2-q*q); k=c.k
     j0=jv(0,np.outer(r,q)); j1=jv(1,np.outer(r,q)); e=np.exp(1j*np.outer(z,K)); R=r
     psi=(j0*e)@a; cc=(j1*e)@(a*q/(1j*K)); psz=(j0*e)@(a*1j*K); psr=-(j1*e)@(a*q); ccr=(((j0-j1/np.outer(r,q))*q)*e)@(a*q/(1j*K))
     return [psi/2j,psi/2,cc/2j,(cc/2/R-psz/2)/(1j*k),(psz/2j-ccr/2j)/(1j*k),psr/2/(1j*k)]
@@ -20,7 +22,8 @@ def forms(F,W):                 # quadratic form in (eta_r,eta_z): weights rr, z
     for a in (0,3): rr=rr+abs(F[a+1])**2+abs(F[a+2])**2; zz=zz+abs(F[a+1])**2+abs(F[a])**2; rz=rz-(F[a]*np.conj(F[a+2])).real
     return 4*W*rr,4*W*zz,4*W*rz
 def main(kw):
-    t0=time.time(); c=m.Cert(metal=False,**kw); hm,h,lev=c_h
+    t0=time.time(); c=m.Cert(metal=False,**kw); hm,h,lev=c_h; c.Z1,c.Z2,c.Zs=22.,34.,20.
+    x,g=Lg.leggauss(140); q=QC*(x+1)/2; a=spec(q,c.w)*q*g; c.bq=q; c.ba=a/a.sum(); c.bk=np.sqrt(c.k**2-q*q)
     c.re=m.grade([0,24,30,42,48,62,c.R1,c.R2],(30,42,48,62),[h,hm,hm,hm,hm,h,h],lev); c.ze=m.grade([0,5,10.13,c.Z1,c.Z2],(5,10.13,c.Z1),[hm,hm,h,h],lev)
     C,e=m.galerkin(c); f=m.interp(C,e,c); del C; res=[]
     for it in range(2): x=c.ext(f); c.solve(x); r=c.evaluate(x); f=c.at; print(json.dumps(dict(it=it,T=r['T'],bound=r['bound_with_rounding'],W=r['W'],sec=time.time()-t0)),flush=True)
@@ -63,5 +66,5 @@ def main(kw):
         j=min(np.searchsorted(c.ze,zq,side='right')-1,nz-1)
         for i in range(nr):
             if c.re[i]<42: rm=c.re[i]; prof.append((round(float(rm),2),zq,float(y[i*N1z+j])))
-    print('ETA',prof[:60])
+    print('ETA',prof[:60]); print('OUT',[float('%.3g'%v) for v in o])
 kw=json.loads(sys.argv[1]); hm=kw.pop('hm',2.6); h=kw.pop('h',5.); lev=kw.pop('lev',2); quick=kw.pop('quick',0); c_h=(hm,h,lev); main(kw)

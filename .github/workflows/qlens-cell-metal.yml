@@ -11,14 +11,16 @@ jobs:
       fail-fast: false
       matrix:
         kw:
-          - '{"p":8,"h":5,"hm":2.6,"lev":2,"nphi":160,"w":9,"plasma":true}'
-          - '{"p":8,"h":5,"hm":2.6,"lev":2,"nphi":160,"w":9,"plasma":false}'
-          - '{"p":8,"h":5,"hm":2.6,"lev":2,"nphi":160,"w":10.5,"plasma":true}'
-          - '{"p":8,"h":5,"hm":2.6,"lev":2,"nphi":160,"w":10.5,"plasma":false}'
-          - '{"p":8,"h":5,"hm":2.6,"lev":2,"nphi":160,"w":7.5,"plasma":true}'
-          - '{"p":8,"h":5,"hm":2.6,"lev":2,"nphi":160,"w":7.5,"plasma":false}'
-          - '{"p":8,"h":5,"hm":2.6,"lev":2,"nphi":160,"w":12,"plasma":true}'
-          - '{"p":8,"h":5,"hm":2.6,"lev":2,"nphi":160,"w":12,"plasma":false}'
+          - '{"p":8,"h":5,"hm":2.6,"lev":2,"nphi":160,"w":9,"s":0.02,"plasma":true}'
+          - '{"p":8,"h":5,"hm":2.6,"lev":2,"nphi":160,"w":9,"s":0.02,"plasma":false}'
+          - '{"p":8,"h":5,"hm":2.6,"lev":2,"nphi":160,"w":10,"s":0.02,"plasma":true}'
+          - '{"p":8,"h":5,"hm":2.6,"lev":2,"nphi":160,"w":10,"s":0.02,"plasma":false}'
+          - '{"p":8,"h":5,"hm":2.6,"lev":2,"nphi":160,"w":11,"s":0.02,"plasma":true}'
+          - '{"p":8,"h":5,"hm":2.6,"lev":2,"nphi":160,"w":11,"s":0.02,"plasma":false}'
+          - '{"p":8,"h":5,"hm":2.6,"lev":2,"nphi":160,"w":10,"s":0.01,"plasma":true}'
+          - '{"p":8,"h":5,"hm":2.6,"lev":2,"nphi":160,"w":10,"s":0.01,"plasma":false}'
+          - '{"p":8,"h":5,"hm":2.6,"lev":2,"nphi":160,"w":10,"s":0.05,"plasma":true}'
+          - '{"p":8,"h":5,"hm":2.6,"lev":2,"nphi":160,"w":10,"s":0.05,"plasma":false}'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
