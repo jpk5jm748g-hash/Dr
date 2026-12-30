@@ -1,0 +1,10 @@
+name: tube-energy-limit
+on: {push: {branches: [solver/tube-energy-limit-20261231]}}
+permissions: {contents: read}
+jobs:
+  e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy && python tube/energy_limit.py
