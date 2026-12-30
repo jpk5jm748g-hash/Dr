@@ -1,7 +1,7 @@
 Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)
-exit 0
+exit 1
 Decompressing 5826 file(s)
-Unpacked in 92 ms
+Unpacked in 91 ms
 Completed successfully!
 == NWO
 NWO.lean:240:6: warning: `div_le_div_iff` has been deprecated: use `div_le_div_iff₀` instead
@@ -40,3 +40,111 @@ note: this linter can be disabled with `set_option linter.unusedSectionVars fals
 'NWO.repetition' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NWO.worst_off' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NWO.pairs_not_enough' does not depend on any axioms
+== NWO3
+Try this: ring_nf
+Try this: ring_nf
+Try this: ring_nf
+NWO3.lean:156:73: error: unsolved goals
+case pos
+n : ℕ
+c : Fin n → Fin n → ℝ
+hc : ∀ (i j : Fin n), 0 ≤ c i j
+d : Fin n → ℝ
+h : ∀ (A : Finset (Fin n)), ∑ i ∈ A, d i ≤ capIn c A
+K : Set (Fin n → Fin n → ℝ) := Set.univ.pi fun i => Set.univ.pi fun j => Set.Icc 0 (c i j)
+hK : IsCompact K
+hne : K.Nonempty
+hcont : Continuous fun f => ∑ i : Fin n, sh d f i ^ 2
+f : Fin n → Fin n → ℝ
+hfK : f ∈ K
+hmin : IsMinOn (fun f => ∑ i : Fin n, sh d f i ^ 2) K f
+hf : ∀ (i j : Fin n), 0 ≤ f i j ∧ f i j ≤ c i j
+hle : ∀ g ∈ K, ∑ i : Fin n, sh d f i ^ 2 ≤ ∑ i : Fin n, sh d g i ^ 2
+full : ∀ (a b : Fin n), sh d f a < sh d f b → f a b = c a b
+a b : Fin n
+hab : sh d f a < sh d f b
+hne' : ¬f b a = 0
+hlt : 0 < f b a
+e : ℝ := f b a ⊓ (sh d f b - sh d f a) / 2
+he : e = f b a ⊓ (sh d f b - sh d f a) / 2
+e0 : 0 < e
+e1 : e ≤ f b a
+e2 : e ≤ (sh d f b - sh d f a) / 2
+hba : a ≠ b
+key : ∑ i : Fin n, sh d (bump f a b e) i ^ 2 < ∑ i : Fin n, sh d f i ^ 2
+i : Fin n
+h1 : i = a
+h2 : i = b
+⊢ net f a + (-e - if a = b then -e else 0) = net f a - e + if a = b then e else 0
+
+case neg
+n : ℕ
+c : Fin n → Fin n → ℝ
+hc : ∀ (i j : Fin n), 0 ≤ c i j
+d : Fin n → ℝ
+h : ∀ (A : Finset (Fin n)), ∑ i ∈ A, d i ≤ capIn c A
+K : Set (Fin n → Fin n → ℝ) := Set.univ.pi fun i => Set.univ.pi fun j => Set.Icc 0 (c i j)
+hK : IsCompact K
+hne : K.Nonempty
+hcont : Continuous fun f => ∑ i : Fin n, sh d f i ^ 2
+f : Fin n → Fin n → ℝ
+hfK : f ∈ K
+hmin : IsMinOn (fun f => ∑ i : Fin n, sh d f i ^ 2) K f
+hf : ∀ (i j : Fin n), 0 ≤ f i j ∧ f i j ≤ c i j
+hle : ∀ g ∈ K, ∑ i : Fin n, sh d f i ^ 2 ≤ ∑ i : Fin n, sh d g i ^ 2
+full : ∀ (a b : Fin n), sh d f a < sh d f b → f a b = c a b
+a b : Fin n
+hab : sh d f a < sh d f b
+hne' : ¬f b a = 0
+hlt : 0 < f b a
+e : ℝ := f b a ⊓ (sh d f b - sh d f a) / 2
+he : e = f b a ⊓ (sh d f b - sh d f a) / 2
+e0 : 0 < e
+e1 : e ≤ f b a
+e2 : e ≤ (sh d f b - sh d f a) / 2
+hba : a ≠ b
+key : ∑ i : Fin n, sh d (bump f a b e) i ^ 2 < ∑ i : Fin n, sh d f i ^ 2
+i : Fin n
+h1 : i = a
+h2 : ¬i = b
+⊢ net f a + (-e - if a = b then -e else 0) = net f a - e + if a = b then e else 0
+
+case pos
+n : ℕ
+c : Fin n → Fin n → ℝ
+hc : ∀ (i j : Fin n), 0 ≤ c i j
+d : Fin n → ℝ
+h : ∀ (A : Finset (Fin n)), ∑ i ∈ A, d i ≤ capIn c A
+K : Set (Fin n → Fin n → ℝ) := Set.univ.pi fun i => Set.univ.pi fun j => Set.Icc 0 (c i j)
+hK : IsCompact K
+hne : K.Nonempty
+hcont : Continuous fun f => ∑ i : Fin n, sh d f i ^ 2
+f : Fin n → Fin n → ℝ
+hfK : f ∈ K
+hmin : IsMinOn (fun f => ∑ i : Fin n, sh d f i ^ 2) K f
+hf : ∀ (i j : Fin n), 0 ≤ f i j ∧ f i j ≤ c i j
+hle : ∀ g ∈ K, ∑ i : Fin n, sh d f i ^ 2 ≤ ∑ i : Fin n, sh d g i ^ 2
+full : ∀ (a b : Fin n), sh d f a < sh d f b → f a b = c a b
+a b : Fin n
+hab : sh d f a < sh d f b
+hne' : ¬f b a = 0
+hlt : 0 < f b a
+e : ℝ := f b a ⊓ (sh d f b - sh d f a) / 2
+he : e = f b a ⊓ (sh d f b - sh d f a) / 2
+e0 : 0 < e
+e1 : e ≤ f b a
+e2 : e ≤ (sh d f b - sh d f a) / 2
+hba : a ≠ b
+key : ∑ i : Fin n, sh d (bump f a b e) i ^ 2 < ∑ i : Fin n, sh d f i ^ 2
+i : Fin n
+h1 : ¬i = a
+h2 : i = b
+⊢ (net f b + e + if b = a then -e else 0) = net f b + (e - if b = a then e else 0)
+NWO3.lean:309:10: error: unknown identifier 'pos_of_mul_pos_of_pos_right'
+'NWO.payments_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'NWO.common_gain_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'NWO.largest_common_gain' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'NWO.loeb' does not depend on any axioms
+'NWO.fairness' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'NWO.discrimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.agenda_last' depends on axioms: [propext, Classical.choice, Quot.sound]
