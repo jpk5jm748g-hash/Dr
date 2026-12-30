@@ -1,0 +1,24 @@
+name: qlens-cell-metal
+on:
+  push:
+    branches: [qlens-m9-certificate]
+    paths: ['research/qlens-cell-metal/**']
+jobs:
+  cert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        kw:
+          - '{"p":5,"h":5,"hm":2.6,"lev":2,"plasma":true}'
+          - '{"p":5,"h":5,"hm":2.6,"lev":2,"plasma":false}'
+          - '{"p":7,"h":5,"hm":2.6,"lev":2,"plasma":true}'
+          - '{"p":7,"h":5,"hm":2.6,"lev":2,"plasma":false}'
+          - '{"p":8,"h":5,"hm":2.6,"lev":3,"plasma":true,"metal":false}'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q numpy scipy numba
+      - run: cd research/qlens-cell-metal && python -u certm.py '${{ matrix.kw }}' 1
