@@ -98,6 +98,26 @@ def fields2():
     P('more: deposit replaces trust',[a>0,b>0,b<=1,c>a/b],a-b*c<0)
     P('more: floor with a share kept',[a>0,0<b,b<1,c>=0],Or(And(a-b*c>=0,c+a-b*c>=a),And(a-b*c<0,c>=a)))
 fields2()
+def ring():
+    from itertools import combinations
+    g1,g2,g3,q1,q2,q3,D=R('g1 g2 g3 q1 q2 q3 D')
+    H=[g1>0,g2>0,g3>0,0<q1,q1<=q2,q2<=q3,q3<=1]
+    P('ring: one deposit, any dependence, 3 rules',H+[D*q1>=g1,D*q2>=g1+g2,D*q3>=g1+g2+g3],And(g1<=D*q1,g2<=D*q2,g3<=D*q3,g1+g2<=D*q2,g1+g3<=D*q3,g2+g3<=D*q3,g1+g2+g3<=D*q3))
+    P('ring: one deposit at most the separate ones',H,And((g1+g2)/q2<=g1/q1+g2/q2,(g1+g2+g3)/q3<=g1/q1+g2/q2+g3/q3))
+    P('ring: capture price',[g1>0,g2>0,D<3*g1],Or(D/3<g1,False))
+    v=c=0
+    for n in range(2,13):
+        for m in range(1,n):
+            for k in range(1,n):
+                for S in combinations(range(n),k):
+                    if 0 not in S: continue
+                    s=set(S);o=sum(1 for j in range(n) if j not in s and any((j-d)%n in s for d in range(1,m+1)));c+=1;v+=o<min(m,n-k)
+    print('ring: outside watchers, all sets up to 12 offices: cases',c,'violations',v)
+    v=0
+    for q in np.linspace(.02,1,50):
+        x=[k/(1-(1-q)**k) for k in range(1,60)];v+=any(b<a-1e-12 for a,b in zip(x,x[1:]))
+    print('ring: k/(1-(1-q)^k) rises: violations',v)
+ring()
 P('69.31 allowance for every falling v',[nn>=2,cc>0,0<=xx,xx<cc,vs>0,(xx+(nn-1)*cc)*vn<=nn*cc*vs],xx*vn<cc*vs)
 F,ya,yb,za,zb=R('F ya yb za zb')
 P('70.6(i) exchange of neighbours',[ya>=yb,yb>=0,za>ya,zb>yb,F>=ya,F+za-ya>=yb],And(F>=yb,F+zb-yb>=ya))
