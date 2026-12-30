@@ -9,32 +9,94 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {site: 46.188, target: 456, j: 0, n: 16}
-          - {site: 46.188, target: 456, j: 1, n: 16}
-          - {site: 46.188, target: 456, j: 2, n: 16}
-          - {site: 46.188, target: 456, j: 3, n: 16}
-          - {site: 46.188, target: 456, j: 4, n: 16}
-          - {site: 46.188, target: 456, j: 5, n: 16}
-          - {site: 46.188, target: 456, j: 6, n: 16}
-          - {site: 46.188, target: 456, j: 7, n: 16}
-          - {site: 46.188, target: 456, j: 8, n: 16}
-          - {site: 46.188, target: 456, j: 9, n: 16}
-          - {site: 46.188, target: 456, j: 10, n: 16}
-          - {site: 46.188, target: 456, j: 11, n: 16}
-          - {site: 46.188, target: 456, j: 12, n: 16}
-          - {site: 46.188, target: 456, j: 13, n: 16}
-          - {site: 46.188, target: 456, j: 14, n: 16}
-          - {site: 46.188, target: 456, j: 15, n: 16}
+          - {site: 20.2073, target: 433.8, j: 0, n: 8}
+          - {site: 20.2073, target: 433.8, j: 1, n: 8}
+          - {site: 20.2073, target: 433.8, j: 2, n: 8}
+          - {site: 20.2073, target: 433.8, j: 3, n: 8}
+          - {site: 20.2073, target: 433.8, j: 4, n: 8}
+          - {site: 20.2073, target: 433.8, j: 5, n: 8}
+          - {site: 20.2073, target: 433.8, j: 6, n: 8}
+          - {site: 20.2073, target: 433.8, j: 7, n: 8}
+          - {site: 28.8675, target: 439.3, j: 0, n: 24}
+          - {site: 28.8675, target: 439.3, j: 1, n: 24}
+          - {site: 28.8675, target: 439.3, j: 2, n: 24}
+          - {site: 28.8675, target: 439.3, j: 3, n: 24}
+          - {site: 28.8675, target: 439.3, j: 4, n: 24}
+          - {site: 28.8675, target: 439.3, j: 5, n: 24}
+          - {site: 28.8675, target: 439.3, j: 6, n: 24}
+          - {site: 28.8675, target: 439.3, j: 7, n: 24}
+          - {site: 28.8675, target: 439.3, j: 8, n: 24}
+          - {site: 28.8675, target: 439.3, j: 9, n: 24}
+          - {site: 28.8675, target: 439.3, j: 10, n: 24}
+          - {site: 28.8675, target: 439.3, j: 11, n: 24}
+          - {site: 28.8675, target: 439.3, j: 12, n: 24}
+          - {site: 28.8675, target: 439.3, j: 13, n: 24}
+          - {site: 28.8675, target: 439.3, j: 14, n: 24}
+          - {site: 28.8675, target: 439.3, j: 15, n: 24}
+          - {site: 28.8675, target: 439.3, j: 16, n: 24}
+          - {site: 28.8675, target: 439.3, j: 17, n: 24}
+          - {site: 28.8675, target: 439.3, j: 18, n: 24}
+          - {site: 28.8675, target: 439.3, j: 19, n: 24}
+          - {site: 28.8675, target: 439.3, j: 20, n: 24}
+          - {site: 28.8675, target: 439.3, j: 21, n: 24}
+          - {site: 28.8675, target: 439.3, j: 22, n: 24}
+          - {site: 28.8675, target: 439.3, j: 23, n: 24}
+          - {site: 46.188, target: 452.7, j: 0, n: 48}
+          - {site: 46.188, target: 452.7, j: 1, n: 48}
+          - {site: 46.188, target: 452.7, j: 2, n: 48}
+          - {site: 46.188, target: 452.7, j: 3, n: 48}
+          - {site: 46.188, target: 452.7, j: 4, n: 48}
+          - {site: 46.188, target: 452.7, j: 5, n: 48}
+          - {site: 46.188, target: 452.7, j: 6, n: 48}
+          - {site: 46.188, target: 452.7, j: 7, n: 48}
+          - {site: 46.188, target: 452.7, j: 8, n: 48}
+          - {site: 46.188, target: 452.7, j: 9, n: 48}
+          - {site: 46.188, target: 452.7, j: 10, n: 48}
+          - {site: 46.188, target: 452.7, j: 11, n: 48}
+          - {site: 46.188, target: 452.7, j: 12, n: 48}
+          - {site: 46.188, target: 452.7, j: 13, n: 48}
+          - {site: 46.188, target: 452.7, j: 14, n: 48}
+          - {site: 46.188, target: 452.7, j: 15, n: 48}
+          - {site: 46.188, target: 452.7, j: 16, n: 48}
+          - {site: 46.188, target: 452.7, j: 17, n: 48}
+          - {site: 46.188, target: 452.7, j: 18, n: 48}
+          - {site: 46.188, target: 452.7, j: 19, n: 48}
+          - {site: 46.188, target: 452.7, j: 20, n: 48}
+          - {site: 46.188, target: 452.7, j: 21, n: 48}
+          - {site: 46.188, target: 452.7, j: 22, n: 48}
+          - {site: 46.188, target: 452.7, j: 23, n: 48}
+          - {site: 46.188, target: 452.7, j: 24, n: 48}
+          - {site: 46.188, target: 452.7, j: 25, n: 48}
+          - {site: 46.188, target: 452.7, j: 26, n: 48}
+          - {site: 46.188, target: 452.7, j: 27, n: 48}
+          - {site: 46.188, target: 452.7, j: 28, n: 48}
+          - {site: 46.188, target: 452.7, j: 29, n: 48}
+          - {site: 46.188, target: 452.7, j: 30, n: 48}
+          - {site: 46.188, target: 452.7, j: 31, n: 48}
+          - {site: 46.188, target: 452.7, j: 32, n: 48}
+          - {site: 46.188, target: 452.7, j: 33, n: 48}
+          - {site: 46.188, target: 452.7, j: 34, n: 48}
+          - {site: 46.188, target: 452.7, j: 35, n: 48}
+          - {site: 46.188, target: 452.7, j: 36, n: 48}
+          - {site: 46.188, target: 452.7, j: 37, n: 48}
+          - {site: 46.188, target: 452.7, j: 38, n: 48}
+          - {site: 46.188, target: 452.7, j: 39, n: 48}
+          - {site: 46.188, target: 452.7, j: 40, n: 48}
+          - {site: 46.188, target: 452.7, j: 41, n: 48}
+          - {site: 46.188, target: 452.7, j: 42, n: 48}
+          - {site: 46.188, target: 452.7, j: 43, n: 48}
+          - {site: 46.188, target: 452.7, j: 44, n: 48}
+          - {site: 46.188, target: 452.7, j: 45, n: 48}
+          - {site: 46.188, target: 452.7, j: 46, n: 48}
+          - {site: 46.188, target: 452.7, j: 47, n: 48}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - uses: actions/download-artifact@v4
-        with: {pattern: "left-*", path: old, run-id: 52776899550, github-token: "${{ github.token }}"}
       - run: pip install -q numpy scipy numba
       - run: |
           cd wave-layout && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1
-          for q in 0 1 2 3; do python -W ignore ebound.py run ${{ matrix.site }} ${{ matrix.target }} $((4*${{ matrix.j }}+q)) $((4*${{ matrix.n }})) 16 ../old > o$q.txt 2>&1 & done; wait
+          for q in 0 1 2 3; do python -W ignore ebound.py run ${{ matrix.site }} ${{ matrix.target }} $((4*${{ matrix.j }}+q)) $((4*${{ matrix.n }})) 16 > o$q.txt 2>&1 & done; wait
           grep -h OPEN o?.txt | head -20 || true
           tail -qn 2 o?.txt
       - uses: actions/upload-artifact@v4
