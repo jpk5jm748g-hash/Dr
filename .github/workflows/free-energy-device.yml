@@ -17,7 +17,7 @@ jobs:
         with: {ref: free-energy-yoke}
       - run: sudo apt-get update -q && sudo apt-get install -y -q lmodern
       - run: pip install numpy scipy matplotlib
-      - run: cd research/free-energy-device && python device.py 2>&1 | tee run.log
+      - run: cd research/free-energy-device && python -W ignore device.py 2>&1 | grep -v timestamp | tee run.log && python coupling.py
       - name: Store the results on this branch
         if: always()
         run: |
