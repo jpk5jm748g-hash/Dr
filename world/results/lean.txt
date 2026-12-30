@@ -1,0 +1,24 @@
+Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)
+exit 0
+Decompressing 5826 file(s)
+Unpacked in 91 ms
+Completed successfully!
+NWO.lean:240:6: warning: `div_le_div_iff` has been deprecated: use `div_le_div_iff₀` instead
+'NWO.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.tender' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.revenge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.one_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.put_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.care' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.pay_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.forecast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.lost_messages' does not depend on any axioms
+'NWO.judges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.told' does not depend on any axioms
+'NWO.common_ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.simpson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.alike' depends on axioms: [propext, Classical.choice, Quot.sound]
