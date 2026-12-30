@@ -1,0 +1,22 @@
+name: wide-orbit-range
+on:
+  push:
+    branches: [massless-levitation-static-20261224]
+    paths: ['research/massless-levitation/wide_orbit_range.py','.github/workflows/wide-orbit-range.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shape: ["1.5 2 0.4 2","1.5 2 0.4 8","1.5 1 0.4 4"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy scipy
+      - run: cd research/massless-levitation && python wide_orbit_range.py ${{ matrix.shape }}
