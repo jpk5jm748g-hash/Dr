@@ -11,3 +11,5 @@ Correction of 30 December 2026, before anybody has coded: the first version of t
 
 Practical points that change none of the rules: coders do not work together, do not open `wars_used.csv` or the UCDP file, note every source with its date, and note whether they believe that they know how the agreement ended. If a number cannot be found, they write "not found"; a case without numbers from either coder cannot be ordered and is listed as such. The results are given for each coder and for the mean of both.
 The next 40 agreements on the list (`draw60.csv`) are kept for a second, separate test.
+
+Forms: `coder_A.csv` and `coder_B.csv`. Program: `score.py`. It was written before anybody had coded and was tried with invented numbers only. Where both coders give a number for a case their mean is used, where only one does, his. The result for the mean decides; those of the single coders are given beside it.
