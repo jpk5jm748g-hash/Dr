@@ -6,7 +6,7 @@ on:
 permissions: {contents: write}
 jobs:
   run:
-    strategy: {fail-fast: false, matrix: {p: [prove, draw, score, more]}}
+    strategy: {fail-fast: false, matrix: {p: [prove, draw, score, more, late]}}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
