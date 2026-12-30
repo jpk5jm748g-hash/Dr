@@ -16,7 +16,7 @@ W=[]
 for x in (50,100,150,200,250,300,350,400,450,600,800):
     p1=2*(B0(x)-B0(x,True)); p3=12*(B0(x)-c0*x); act=2*(B0(x)-B0(x,True,0,0))+10*(B0(x)-B0(x,False,0,0))
     print(f"{x:4d} | {B0(x):8.0f} | {p1:9.0f} | {p3:9.0f} | {act:9.0f}")
-xs=np.arange(1,1001); g3=np.array([B0(x)-c0*x for x in xs]); print("one price: gain from use",xs[(g3>0)][0],"kWh; least gain a year",round(12*g3.min()),"at",xs[g3.argmin()],"kWh")
+xs=np.arange(1,1001); g3=np.array([B0(x)-c0*x for x in xs]); print("one price: gain from use",xs[(g3>0)&(xs>50)][0],"kWh; least gain a year",round(12*g3.min()),"at",xs[g3.argmin()],"kWh")
 ga=np.array([2*(B0(x)-B0(x,True,0,0))+10*(B0(x)-B0(x,False,0,0)) for x in xs]); print("plan 1 with the end of the deduction: least gain",round(ga.min()),"for use",xs[ga<ga.min()+1][0],"to",xs[ga<ga.min()+1][-1],"kWh; losers up to",xs[ga<-1][-1],"kWh; with tax",round(ga.min()*1.137))
 # households by use, end of 2014 (KEEI 16-11, table 3): thousand households, million kWh a month
 bands=[(4104,171),(5112,780),(6899,1740),(5239,1790),(983,428),(238,191)]
@@ -37,7 +37,7 @@ for k in (100.,125.5,150.):
     for e in (.1,.2,.3):
         m=np.array([m0(x) for x in X]); f=lambda p: X*m**e*p**(1-e)/(1-e)
         gain=(f(m)-f(k))-X*(m-k); tot=(gain*w).sum()/1e6
-        print(f"  k={k:5.1f} elasticity {e}: least {gain.min():6.1f}, mean {np.average(gain,weights=w):6.0f} won; users above 400 kWh {np.average(gain[X>400],weights=w[X>400]):6.0f}; all {12*tot:6.1f} billion a year; use changes {100*((X*(k/m)**e-X)*w).sum()/(X*w).sum():+.1f}%")
+        print(f"  k={k:5.1f} elasticity {e}: least {gain.min():6.1f}, mean {np.average(gain,weights=w):6.0f} won; users above 400 kWh {np.average(gain[X>400],weights=w[X>400]):6.0f}; all {12*tot:6.1f} billion a year; use changes {100*((X*(m/k)**e-X)*w).sum()/(X*w).sum():+.1f}%")
 # attack on the proposition: random concave worths on a grid, random old tariffs
 rng=np.random.default_rng(7934); bad=0; mx=0; n1=0
 grid=np.arange(0,61)
