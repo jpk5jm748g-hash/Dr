@@ -1,0 +1,8 @@
+ID,Physical target,New R37 exact mathematical result,Remaining exact local step,Status
+G1a,30GHz high-m outgoing scattering,Material-loss passivity controls farfield power amplitude and detector electric magnetic error,No remainder for specified model's angular cutoff,CLOSED for specified lossy cylinder
+G1b,30GHz retained vector modes m=-45..45,Correct vector PDE blocks from R36 and R37 high-m tail bound,Compute certified open-domain full-vector solutions and a-posteriori continuum/PML errors,NOT CLOSED
+G1c,780nm finite plasma cylinder,Separate Drude branch model,Certified visible-band vector Maxwell open-boundary solution material tolerance and measurement,NOT CLOSED
+G2,Cryogenic RF optical instrument,Calibrated four-mode field-to-Poynting error transfer formula,Experimental cryogenic thermal vibration RF discharge and optical transfer data,NOT CLOSED
+G3,Astronomy magnetic gravitational image,Existing calibrated channel forward inverse mathematics,Real sensor acquisition with calibration and independent comparison,NOT CLOSED
+G4,Extra dimensions new forces dark matter,No new-physics identity inferred from Maxwell field images,Verified distinct interaction operator and discriminating measured data,NOT CLOSED
+G5,30fps measured integrated operation,Existing conditional scheduling and exact sensor-age limitation,Actual sensor capture acquisition latency transport WCET and frame timestamps,NOT CLOSED

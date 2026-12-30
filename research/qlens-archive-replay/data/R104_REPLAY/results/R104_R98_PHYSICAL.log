@@ -1,0 +1,3 @@
+action 32 8 160 16 256 sub False local None fields 1 sec 2.6206272689999537
+action 32 10 192 20 320 sub False local None fields 1 sec 4.6752846499999805
+{'source_sha256': '33d546a8f5da5e10a3f43b785f94b61d5e8232cf2078213eeb32fe030fd67b4b', 'grid': [20, 64, 16], 'exterior_grid': [2, 64, 16], 'E_max': 1.3142383025003261, 'H_max': 0.0032646236445618925, 'D_constitutive_max_diff': 9.03140663739495e-28, 'exterior_modal_two_rule_max_difference': 4.481581020569158e-09, 'published_exterior_max_difference': 4.107e-09, 'not_interval_bounds': True}

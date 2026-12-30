@@ -1,0 +1,8 @@
+{
+  "R89_exact_rational_release_replay": "PASS",
+  "R89_independent_gauss_replay": "PASS",
+  "R89_certificate_identical_excluding_execution_time": true,
+  "R89_result_tables_identical": true,
+  "R89_independent_numeric_results_identical": true,
+  "release_replay_log_sha256": "d382d37abfe3a4817b242a7f4632b15776d1caa839df73640364647de6523080"
+}

@@ -1,0 +1,62 @@
+{
+  "geometry_exact_sum_within_roundoff": true,
+  "independent_volume_surface_quadrature_agreement": true,
+  "29_modal_linear_reconstruction_coarse_medium_passed": true,
+  "R43_to_R44_discrete_changes": [
+    {
+      "h_mm": 2.5,
+      "R43_original_y_real_imag_V": [
+        -0.1271204661063235,
+        0.07676764650233582
+      ],
+      "R44_corrected_y_real_imag_V": [
+        -0.11851937613491537,
+        0.06609939474144061
+      ],
+      "abs_difference_discrete_V": 0.0137036617124804,
+      "NOTE": "Aggregate difference of three changes, NOT continuous error certificate."
+    },
+    {
+      "h_mm": 1.25,
+      "R43_original_y_real_imag_V": [
+        -0.1282239519494028,
+        0.07547934205801594
+      ],
+      "R44_corrected_y_real_imag_V": [
+        -0.12437000778056921,
+        0.07196502613989761
+      ],
+      "abs_difference_discrete_V": 0.0052156784821177785,
+      "NOTE": "Aggregate difference of three changes, NOT continuous error certificate."
+    },
+    {
+      "h_mm": 0.625,
+      "R43_original_y_real_imag_V": [
+        -0.12726482818680682,
+        0.07388006628380421
+      ],
+      "R44_corrected_y_real_imag_V": [
+        -0.12637025679474226,
+        0.0731240411033236
+      ],
+      "abs_difference_discrete_V": 0.0011712523421624653,
+      "NOTE": "Aggregate difference of three changes, NOT continuous error certificate."
+    },
+    {
+      "h_mm": 0.5,
+      "R43_original_y_real_imag_V": [
+        -0.12755497829267576,
+        0.0741299702456883
+      ],
+      "R44_corrected_y_real_imag_V": [
+        -0.12668448490669995,
+        0.07331370402498419
+      ],
+      "abs_difference_discrete_V": 0.0011933353586021862,
+      "NOTE": "Aggregate difference of three changes, NOT continuous error certificate."
+    }
+  ],
+  "continuum_Maxwell_certificate": false,
+  "transmission_780nm_finite_plasma_certificate": false,
+  "hardware_measurements": false
+}

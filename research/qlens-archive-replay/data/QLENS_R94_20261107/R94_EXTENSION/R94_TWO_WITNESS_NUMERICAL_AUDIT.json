@@ -1,0 +1,44 @@
+{
+  "version": "R94",
+  "source_array_sha256": "9fe29711b89e99001d30aac744472640fe1ff931da5ff1c7f6e962b384b154ce",
+  "output_array_sha256": "4a516dcae6dbf7e5cee3032c9d74982cbd0bf6aa40d2309c3684c8a63628905e",
+  "summary": [
+    {
+      "s": 2,
+      "initial_weak_num_norm": 13.944706140270458,
+      "after_weak_num_norm": 6.178249783968769e-13,
+      "correction_coeff_norm": 0.003954969979697926,
+      "weak_gram_condition": 1327.6289237714916
+    },
+    {
+      "s": 3,
+      "initial_weak_num_norm": 8.88774182161503,
+      "after_weak_num_norm": 1.8914655633551284e-13,
+      "correction_coeff_norm": 0.0016574603526836706,
+      "weak_gram_condition": 1865.8476076505278
+    },
+    {
+      "s": 4,
+      "initial_weak_num_norm": 12.411706533971506,
+      "after_weak_num_norm": 4.8956681314073356e-14,
+      "correction_coeff_norm": 0.002059611061333801,
+      "weak_gram_condition": 2282.1941282330117
+    },
+    {
+      "s": 5,
+      "initial_weak_num_norm": 10.359816683741204,
+      "after_weak_num_norm": 2.842257677890751e-14,
+      "correction_coeff_norm": 0.0018673424780080484,
+      "weak_gram_condition": 2850.701863543491
+    },
+    {
+      "s": 6,
+      "initial_weak_num_norm": 5.94282085104974,
+      "after_weak_num_norm": 6.240895336417929e-14,
+      "correction_coeff_norm": 0.0011825904517941538,
+      "weak_gram_condition": 3442.0084159848884
+    }
+  ],
+  "continuum_global_residual_upper_certified": false,
+  "R92_Chebyshev_4659_executed": false
+}

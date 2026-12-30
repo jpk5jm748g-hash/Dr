@@ -1,0 +1,194 @@
+[
+  {
+    "h_mm": 2.5,
+    "offset": [
+      1,
+      0,
+      0
+    ],
+    "direct_vs_surface_relative": 8.753032408720664e-16,
+    "direct_quadrature_32_vs_48_relative": 2.70639214709811e-16,
+    "surface_quadrature_32_vs_48_relative": 1.2260526371328385e-16,
+    "point_vs_exact_voxel_relative_frobenius": 0.20635582024132446,
+    "exact_K_00_real_imag": [
+      0.1975373955419369,
+      0.14363501691477498
+    ],
+    "point_K_00_real_imag": [
+      0.24999985211616502,
+      0.1594268970578557
+    ],
+    "exact_K_01_real_imag": [
+      -7.995991022080595e-19,
+      -6.776263578034403e-20
+    ]
+  },
+  {
+    "h_mm": 2.5,
+    "offset": [
+      1,
+      1,
+      0
+    ],
+    "direct_vs_surface_relative": 3.2583130363534427e-16,
+    "direct_quadrature_32_vs_48_relative": 2.4962355916230836e-16,
+    "surface_quadrature_32_vs_48_relative": 3.0948700596270783e-16,
+    "point_vs_exact_voxel_relative_frobenius": 0.1084490392429613,
+    "exact_K_00_real_imag": [
+      -0.02368643700580904,
+      0.07694988233180242
+    ],
+    "point_K_00_real_imag": [
+      -0.02587535011086605,
+      0.08540846555809484
+    ],
+    "exact_K_01_real_imag": [
+      0.08306016311423613,
+      0.03174806360745791
+    ]
+  },
+  {
+    "h_mm": 2.5,
+    "offset": [
+      2,
+      0,
+      0
+    ],
+    "direct_vs_surface_relative": 3.6640779470118405e-16,
+    "direct_quadrature_32_vs_48_relative": 3.3744700965488365e-16,
+    "surface_quadrature_32_vs_48_relative": 3.691588568367078e-16,
+    "point_vs_exact_voxel_relative_frobenius": 0.11002904550142334,
+    "exact_K_00_real_imag": [
+      -0.018548272046170378,
+      0.05628903345484991
+    ],
+    "point_K_00_real_imag": [
+      -0.0200303447890551,
+      0.062499852116208704
+    ],
+    "exact_K_01_real_imag": [
+      1.0328508000582125e-19,
+      -8.978549240895584e-20
+    ]
+  },
+  {
+    "h_mm": 2.5,
+    "offset": [
+      0,
+      0,
+      2
+    ],
+    "direct_vs_surface_relative": 4.2147106449168883e-16,
+    "direct_quadrature_32_vs_48_relative": 3.9139189425888706e-16,
+    "surface_quadrature_32_vs_48_relative": 3.608508142275982e-16,
+    "point_vs_exact_voxel_relative_frobenius": 0.11002904550142331,
+    "exact_K_00_real_imag": [
+      -0.07949530786362627,
+      -0.028353330500392685
+    ],
+    "point_K_00_real_imag": [
+      -0.08829534253018953,
+      -0.03146373990281605
+    ],
+    "exact_K_01_real_imag": [
+      -3.8116482626443515e-21,
+      2.541098841762901e-21
+    ]
+  },
+  {
+    "h_mm": 1.25,
+    "offset": [
+      1,
+      0,
+      0
+    ],
+    "direct_vs_surface_relative": 1.3100605386382698e-15,
+    "direct_quadrature_32_vs_48_relative": 1.6742629442439272e-16,
+    "surface_quadrature_32_vs_48_relative": 1.722654129329084e-16,
+    "point_vs_exact_voxel_relative_frobenius": 0.18881292171913042,
+    "exact_K_00_real_imag": [
+      0.17071498802698765,
+      0.0235824897554484
+    ],
+    "point_K_00_real_imag": [
+      0.20097594922723072,
+      0.02419928007301138
+    ],
+    "exact_K_01_real_imag": [
+      -2.371692252312041e-20,
+      2.276401045745932e-21
+    ]
+  },
+  {
+    "h_mm": 1.25,
+    "offset": [
+      1,
+      1,
+      0
+    ],
+    "direct_vs_surface_relative": 7.335991764512591e-16,
+    "direct_quadrature_32_vs_48_relative": 4.0461751790754143e-16,
+    "surface_quadrature_32_vs_48_relative": 2.5827819304849726e-16,
+    "point_vs_exact_voxel_relative_frobenius": 0.025184141170804277,
+    "exact_K_00_real_imag": [
+      0.026910976119465375,
+      0.02071384895999555
+    ],
+    "point_K_00_real_imag": [
+      0.027956392486136857,
+      0.021255604387287946
+    ],
+    "exact_K_01_real_imag": [
+      0.05246545632807732,
+      0.0014181930515351003
+    ]
+  },
+  {
+    "h_mm": 1.25,
+    "offset": [
+      2,
+      0,
+      0
+    ],
+    "direct_vs_surface_relative": 2.4822049701682706e-16,
+    "direct_quadrature_32_vs_48_relative": 3.6656599143704823e-16,
+    "surface_quadrature_32_vs_48_relative": 1.4975890385051677e-16,
+    "point_vs_exact_voxel_relative_frobenius": 0.03252772412136063,
+    "exact_K_00_real_imag": [
+      0.03015661475683909,
+      0.019420382818508684
+    ],
+    "point_K_00_real_imag": [
+      0.031249981514520627,
+      0.019928362132231963
+    ],
+    "exact_K_01_real_imag": [
+      4.235164736271502e-21,
+      -7.411538288475128e-21
+    ]
+  },
+  {
+    "h_mm": 1.25,
+    "offset": [
+      0,
+      0,
+      2
+    ],
+    "direct_vs_surface_relative": 2.7996641941499707e-16,
+    "direct_quadrature_32_vs_48_relative": 3.085246554470039e-16,
+    "surface_quadrature_32_vs_48_relative": 1.9083268962865196e-16,
+    "point_vs_exact_voxel_relative_frobenius": 0.032527724121360665,
+    "exact_K_00_real_imag": [
+      -0.015130214064862781,
+      0.01424105029827817
+    ],
+    "point_K_00_real_imag": [
+      -0.015651717503651796,
+      0.01461349126063677
+    ],
+    "exact_K_01_real_imag": [
+      2.541098841762901e-21,
+      -2.117582368135751e-22
+    ]
+  }
+]

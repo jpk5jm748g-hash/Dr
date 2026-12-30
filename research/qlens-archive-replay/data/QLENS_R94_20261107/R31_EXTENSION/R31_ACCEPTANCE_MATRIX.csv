@@ -1,0 +1,13 @@
+ID,Channel,SourceEvidenceRequired,PreExperimentResult,RealWorldStatus
+B01,28-port complex C,Measured complex optical response and row-by-row tolerance,Rank-16 conditional theorem,NOT_CLOSED
+B02,Glauber spatial energy screen,Calibrated Maxwell Mj / leakage epsilon / full flux reference,Screen rank<=16 and exact bound,NOT_CLOSED
+B03,Bidirectional field,Two-plane complex E data and angle band,Uniform stable inversion within source-free region,NOT_CLOSED
+B04,Arbitrary 3D interior,Additional independent internal observations or finite-rank source basis,Exact non-identifiability counterexample,NOT_CLOSED
+B05,Cold atom+RF+optical,Physical multi-sensor shared in-situ density and measured complex responses,Stationary Drude frequency segregation,NOT_CLOSED
+B06,Plasma optical focus,Measured focus and density/collision profiles,16.4km lower bound baseline,NOT_CLOSED
+B07,Unrestricted g2,PNR or cutoff plus authenticated moments tail,Conditional g2 confidence envelope,NOT_CLOSED
+B08,Astronomy,Calibrated astronomical complex visibility and tail bound,Seven-cell inverse and Fourier tail bound,NOT_CLOSED
+B09,Magnetic vector map,Measured signed full-rank sensor matrix K,Full-rank inverse theorem,NOT_CLOSED
+B10,Atomic gravity,Phase branch plus platform acceleration and time/position calibration,Exact 0.0039 m/s2 branch spacing,NOT_CLOSED
+B11,Integrated 30fps apparatus,Actual sensor streams/latency/loss/timestamp qualification,6.0459GBps 2ms baseline necessary condition,NOT_CLOSED
+B12,World-first device,Dated actual built device and feature-matched prior-art/claim review,Several earlier component precedents verified,NOT_CLOSED

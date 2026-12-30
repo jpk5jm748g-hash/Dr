@@ -1,0 +1,42 @@
+{
+  "data": "R64_TE0_HIGH_ORDER_SOLUTION.npz",
+  "source_npz_sha256": "ded3c66c3eb6aee77306858a79a50fc1ff9e99f119b69f26c3ba55ba4ec87e88",
+  "status": "CERTIFIED STRICT LOWER BOUND; R65 LIFT CANNOT PASS 1e-5 V/m TARGET",
+  "mode": "m=0 toroidal (full-wave residual >= this retained-mode residual)",
+  "tested_cells": {
+    "radial_index_0_based": 3,
+    "axial_indices_0_based": [
+      6,
+      7
+    ]
+  },
+  "exact_dyadic_p_j": {
+    "re": "Fraction(91808304064741, 2251799813685248)",
+    "im": "Fraction(2284804732366417, 576460752303423488)"
+  },
+  "exact_dyadic_p_jplus1": {
+    "re": "Fraction(8252996171019775, 288230376151711744)",
+    "im": "Fraction(1029680049698473, 36028797018963968)"
+  },
+  "jump_sq_exact_gt_0p44_squared": true,
+  "jump_numerical_magnitude_in_V_per_m": 0.44829432119180096,
+  "p_sharp_sup_norm_strict_lt_V_per_m": 0.25,
+  "maxwell_smooth_part_z_lipschitz_upper_expr": 89886.400882,
+  "maxwell_smooth_part_z_lipschitz_strict_lt": 100000,
+  "tested_radial_interval_m": [
+    0.0076,
+    0.0099
+  ],
+  "tested_axial_halfwidth_m": 1e-06,
+  "exact_proof_eta_sq_lower_gt": "Fraction(22571073, 488281250000000)",
+  "numerical_eta_lower_from_exact_rational": 0.00021500129651702104,
+  "certified_eta_strict_gt_V_per_m": 0.0002,
+  "target_V_per_m": 1e-05,
+  "all_80_stored_cell_coefficients_exactly_checked_for_Psharp_sup_bound": true,
+  "physical_assumptions": [
+    "original finite curved-cylinder geometry and chi(r)",
+    "Psharp/chi exactly constant on each source cell",
+    "outgoing free-space Helmholtz Green scalar on divergence-free m0 sector"
+  ],
+  "scope": "R65 axis-admissible lift of existing R64 numeric coefficients only, not arbitrary smooth discretization or exact continuum solution"
+}

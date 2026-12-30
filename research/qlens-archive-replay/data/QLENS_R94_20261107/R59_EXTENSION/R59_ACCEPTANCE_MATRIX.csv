@@ -1,0 +1,10 @@
+ID,Scope,Statement,Status,Exact_evidence
+R59-01,Q20 voxel data,All 3792 component differences <1e-11,PROVED,Exact Fraction checks on archived binary64 arrays
+R59-02,Q20 voxel material,L2 outgoing Maxwell operator norm and weighted constitutive change <8e-8 V/m,PROVED,Exact rational geometric and coefficient bounds
+R59-03,Q20 voxel polarization,Weighted continuous Maxwell residual of executed R58 field >0.00266982 V/m,REJECTED/CLOSED,R54 interval enclosure plus R59 exact transfer
+R59-04,Q20 artificial interface,Tangential field discontinuity implies sup continuum residual >0.728 V/m,REJECTED/CLOSED,Exact rational jump at z face of cells 1109/1110
+R59-05,Physical curved cylinder,Certified executed numerical field with eta_w<1e-5 V/m,NOT CLOSED,No outward-rounded continuous residual on true graded cylinder
+R59-06,Continuum exact-operator polynomial,R58 exact-operator Chebyshev degree certificate retained,THEOREM RETAINED,Not a numerically executed continuum field
+R59-07,780 nm and integrated cryogenic optics,Actual optical plasma solution and detector performance,NOT CLOSED,Experimental and full-wave certification absent
+R59-08,Quantum optical monitor,Actual Glauber energy camera at 30fps,NOT CLOSED,No integrated experimental measurements
+R59-09,New physics,Extra forces dimensions and dark matter direct detection,NOT CLOSED,No established sensor coupling or direct evidence

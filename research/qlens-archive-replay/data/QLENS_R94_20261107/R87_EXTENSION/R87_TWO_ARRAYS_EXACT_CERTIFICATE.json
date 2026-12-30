@@ -1,0 +1,82 @@
+{
+  "version": "R87",
+  "date_kst": "2026-11-06",
+  "source": "Original R86 stored arrays + explicit R87 frozen binary64 cardinal splines",
+  "basis_sha256": "a6daf4dd32362880e891ee8534ab42ebf6b2fa12f0b7728531ab060a396b9782",
+  "physical_model": {
+    "a_m": "1/40",
+    "L_m": "1/100",
+    "beta": "1/2",
+    "delta": "3/100",
+    "frequency_Hz": 30000000000,
+    "c_m_s": 299792458
+  },
+  "test": "U_phi=(r/a)(1-r^2/a^2)^2 (1-(2z/L)^2)^2 T_p(2r^2/a^2-1) T_q(2z/L)(1+i*2z/L), with (p,q)=(0,1) and (3,0)",
+  "identity": "Use the weak cylindrical m=0 phi-component of original outgoing Maxwell integral equation and exact weighted Cauchy-Schwarz: eta_w >= |N|/sqrt(D), all integrals exact dyadic piecewise polynomial except k^2 bounded by rigorous rational Machin-pi enclosure",
+  "certificates": [
+    {
+      "file": "R86_EXECUTED_26MODE_FULL_VECTOR_SCATTERING.npz",
+      "file_sha256": "b184e5e696af04f68a3baf1783e5bf76cbbac33b8b7044f36928920444f1965c",
+      "test_indices": [
+        0,
+        1
+      ],
+      "N_re_interval": [
+        "27.82589522570095894751073204",
+        "27.82589522570095894751073204"
+      ],
+      "N_im_interval": [
+        "-4.813548908047132376812707905",
+        "-4.813548908047132376812707905"
+      ],
+      "D_interval": [
+        "5734799025.690050790782506996",
+        "5734799025.690050790782506996"
+      ],
+      "strict_global_lower_bound_V_m": "0.00037",
+      "approx_lower": 0.00037290037484456935,
+      "public_exact_rational_witness": {
+        "abs_N_Re_gt": "1391/50",
+        "abs_N_Im_gt": "481/100",
+        "D_lt": "5735000000",
+        "squared_margin": "11967/1000"
+      },
+      "target_V_m": "13/1000000",
+      "strict_target_miss_certified": true,
+      "basis": "frozen dyadic SciPy not-a-knot piecewise cubic in radial and axial"
+    },
+    {
+      "file": "R86_26MODE_WEIGHTED_LEAST_SQUARES_NUMERIC.npz",
+      "file_sha256": "abcb57af836786dfc847c866201693bc0b6d762e7b26d20153518b3ff9db95ca",
+      "test_indices": [
+        3,
+        0
+      ],
+      "N_re_interval": [
+        "7.139935522757615702181573843",
+        "7.139935522757615702181573843"
+      ],
+      "N_im_interval": [
+        "6.422247607454325263268688253",
+        "6.422247607454325263268688253"
+      ],
+      "D_interval": [
+        "6934227006.011933235836321471",
+        "6934227006.011933235836321471"
+      ],
+      "strict_global_lower_bound_V_m": "0.000115",
+      "approx_lower": 0.00011532482840185392,
+      "public_exact_rational_witness": {
+        "abs_N_Re_gt": "713/100",
+        "abs_N_Im_gt": "321/50",
+        "D_lt": "6935000000",
+        "squared_margin": "13517/40000"
+      },
+      "target_V_m": "13/1000000",
+      "strict_target_miss_certified": true,
+      "basis": "frozen dyadic SciPy not-a-knot piecewise cubic in radial and axial"
+    }
+  ],
+  "scope": "Certified LOWER bounds for TWO frozen 26-mode R86-derived spline field lifts; not an upper bound; no false claim of 26-mode accurate continuous numerical solution",
+  "elapsed_seconds": 0.122
+}

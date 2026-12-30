@@ -1,0 +1,2 @@
+R102_R95_5500_DISCRETE_CHEB_26MODE_20x16_RECREATED.npz ||Q||/sqrt C <= 0.031042740461
+PASS exact whole-domain norm upper for new arrays 0.8928285799999571

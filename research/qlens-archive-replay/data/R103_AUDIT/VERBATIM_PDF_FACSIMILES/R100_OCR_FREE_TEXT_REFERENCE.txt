@@ -1,0 +1,158 @@
+===== PDF page 1 =====
+ Q-LENS R100: Two Executed 26-Mode Maxwell Fields,
+Exact Weak-Residual Certificates and Independent Holdout
+                         Testing
+     A constructive numerical-field audit with rigorous full-domain rejection decisions
+
+
+                               Han Jae Jun
+                      Chungnam National University (CNU)
+
+                               15 November 2026 (KST)
+
+
+
+                                             Abstract
+
+       Two new full-vector 26-mode arrays are actually constructed and written to binary64 NPZ files for the
+      inherited finite-cylinder 30 GHz outgoing Maxwell problem. The first is a three-witness-per-mode weak Galerkin
+      projection of the R98 field; exact rational replay verifies the cancellation of all 30 signed weak-test numerators to
+       less than 10−7. Independent polynomial tests nonetheless rigorously prove that its true full-domain weighted                    √
+     Maxwell residual is greater than  294 × 10−6 V/m, exceeding the required 13 × 10−6 V/m. The second array uses
+     an independently evaluated outgoing-Maxwell, seven-field reduced-basis least-squares combination. Its 45-point
+      held-out numerical residual decreases from 7.873866×10−3 to 4.143958×10−3 V/m; this improvement is explicitly
+      not an interval bound. An exact-rational independent certificate nevertheless proves its full-domain residual
+      exceeds 3/4000 = 7.5 × 10−4 V/m. Both are genuine new stored numerical fields; neither meets the original
+      acceptance specification. No simulation-only diagnostic is promoted to a rigorous upper bound.
+
+
+1  Unchanged physical equation and target
+
+The finite material domain and constitutive coefficients are the same as in R84–R99:
+
+                                                 1           1          60 000 000 000π
+      D = {(r, ϕ, z) : 0 ≤r < a, |z| < L/2},  a =   m,  L =    m,  k =             m−1,        (1)
+                                                 40         100           299 792 458
+
+                                     (r/a)2              50             Z
+                        χ(r) = −               w(r) =    (r/a)2,   C =  w dV.                        (2)                                 2(1 + 0.03i),            3             D
+For the exact three-dimensional outgoing Maxwell polarization operator VP = (k2I + ∇∇·)(Gk ∗1DP), Gk(x) =
+eik|x|/(4π|x|), define
+                                            ∥√w ρ(E)∥L2(D)
+                        ρ(E) = Einc + V(χE) −E,    ηw(E) =    √             .                          (3)
+                                               C
+The exact acceptance test is ηw(E) < 13 × 10−6 V/m. Angular modes are S = {−12, −11, . . . , +13}; each stored
+26-mode field is reconstructed using its originally frozen 20 × 16 not-a-knot tensor cubic splines. For 1 ≤m ≤12 the
+stored negative-mode coefficients obey Er,−m = −Er,m, Eϕ,−m = Eϕ,m, Ez,−m = −Ez,m, exactly.
+
+
+2  First executed field: weak-Galerkin correction
+
+For s = 2, . . . , 6 take the inherited nonzero compact polynomial Ps(x, y), with x = (r/a)2, y = 2z/L, containing the
+factor (1 −x)3(1 −y2)3 as defined in the archived R90 source. Define three independent polynomial tests
+
+                                      Ps,0 = Ps,     Ps,1 = xPs,     Ps,2 = ∂yPs.                                  (4)
+
+Each generates the divergence-free Maxwell witness Us,j = a∇× [(r/a)sPs,j(x, y)eisϕez]. The boundary vanishing
+required for the R99 weak identity holds for all three. Write Ns,j(E) for its explicit exact Maxwell weak-test numerator
+as printed in R99; it is a complex linear function of the frozen field coefficients, including the nonconjugated χ and
+correct k2 coefficient. For each s, the new field minimizes a positive definite numerical quadratic correction norm
+subject to these three complex linear equations. If Hs is the 3 × 640 weak-functional matrix and M is the frozen
+weighted spline Gram matrix with the stated 10−7I stabilizer, the applied floating correction is
+
+                              ∆es = −M −1H∗s HsM −1H∗s −1Hses.                                     (5)
+
+The stored coefficient arrays, rather than the unrounded result of Eq. (5), are the authoritative input to the
+subsequent exact replay.
+
+
+                                                 507
+
+===== PDF page 2 =====
+Theorem 1 (Exact cancellation bounds and independent strict failure). The actually saved weak-Galerkin 26-mode
+NPZ satisfies
+                         |Nm,j(EWG)| < 10−7,   m = ±2, . . . , ±6,   j = 0, 1, 2.                           (6)
+
+Nevertheless its entire-cylinder physical residual satisfies
+
+                 ηw(EWG)2 > 294 × 10−12 V2/m2  =⇒  ηw(EWG) > 17 × 10−6 V/m.                    (7)
+
+In particular the original acceptance threshold is not met by this array.
+
+Proof. The exact verification code lifts every stored binary64 complex coefficient and every frozen spline polynomial
+coefficient to a dyadic fraction, evaluates all polynomial moments by exact rational integration, and encloses π by a
+Machin-arctangent rational interval. The 15 positive-mode numerators obey Eq. (6); the reflected modes give the
+remaining 15 by exact parity. Crucially, the independent test Ps,3 = x2Ps is not used in Eq. (5). The exact rational
+Cauchy–Schwarz lower inequalities from the inherited R99 weak identity give individual positive-mode bounds in
+µV/m of > 11, > 5, > 1, > 0, > 0 for s = 2, 3, 4, 5, 6, respectively. The negative counterparts have equal contributions.
+Their orthogonality implies 1012η2w > 2(112 + 52 + 12) = 294 > 132 = 169, which proves the theorem. All displayed
+strict comparisons were replayed with Python Fraction, not floating tests.
+
+
+3  Second executed field: reduced-basis full-Maxwell residual fit
+
+Seven archived, independently executed 20 × 16 complex full-vector fields from R93–R98 were evaluated through the
+same numerical outgoing Maxwell kernel: 6-point Gauss volume quadrature per source cell, 128-point angular Fourier
+integration, and 12-point/192-point surface integration. At 100 spatial points selected by a fixed pseudo-random seed,
+55 were reserved for modal coefficient fitting and 45 were held out. The field is a separately saved complex linear
+combination of the seven genuine arrays, with per-mode truncated Tikhonov-regularized singular-value inversion
+(regularization 0.06σmax). All 26 signed modes are preserved. A direct reapplication of the numerical kernel at
+
+
+Table 1: Executed Maxwell quadrature diagnostics (V/m). No number in this table is a rigorous continuum upper
+bound.
+                                             Frozen R98 array  New reduced-basis array
+
+                          55 fitting points       8.540764 · 10−3            3.232383 · 10−3
+                          45 held-out points     7.873866 · 10−3            4.143958 · 10−3
+
+eight independent held-out points agrees with the complex linear-combination calculation to 2.45 × 10−15 V/m. The
+numerical held-out reduction is 47.37%, but no exact quadrature remainder was enclosed.
+
+Theorem 2 (Full-domain exact rejection of the reduced-basis numerical field). For the independent, actually saved
+26-mode reduced-basis field ERB,
+
+                                           3
+                            ηw(ERB) >    V/m = 7.50 × 10−4 V/m.                                  (8)
+                                          4000
+
+Proof. Independently of the 100-point numerical quadrature, the exact R93–R99 divergence-free weak verifier is
+applied to the new stored binary64 field, with the same frozen cardinal splines.  It gives the following rational
+strict per-mode microvolt lower thresholds for the five ±s pairs: 54, 151, 367, 303, 173. Using the exact angular
+orthogonality,
+
+               1012ηw(ERB)2 > 2(542 + 1512 + 3672 + 3032 + 1732) = 564288 > 562500 = 7502.
+
+This is the exact integer certificate for Eq. (8). The associated original unreduced rational inequalities, basis SHA-256
+and candidate field SHA-256 are regenerated by the portable independent verifier.
+
+
+4  Conclusive status and standard-physics interface
+
+The two NPZ files are genuinely new stored 26-mode numerical arrays, not notations for the continuous 5,500-degree
+operator polynomial. Their coefficient generation, 100-point independent numerical diagnostics and whole-cylinder
+lower certificates have executable evidence. Neither the first array’s moment cancellation nor the second array’s
+sampled improvement establishes a full-cylinder upper acceptance bound; in fact Eqs. (7) and (8) strictly exclude
+both candidates. The source-tail and exact-continuum existence certificates inherited from R84–R97 concern different,
+exact operator-defined fields, and do not transfer an acceptance claim to these numerical arrays.
+
+
+                                                 508
+
+===== PDF page 3 =====
+Verification ledger. CLOSED: execution and storage of two new arrays, 30 exact trained weak conditions, five
+independent exact weak tests, and the exact five-pair rejection of the reduced-basis array. NOT CLOSED: an
+actually executed and saved 26-mode numerical Maxwell field with the original 13 × 10−6 V/m entire-domain upper
+bound. The specific missing interface is a proven L2(D) enclosure for the complete complex outgoing Maxwell
+operator action and the candidate’s retained residual, rather than an empirical quadrature difference.
+
+
+Reproducible records.  The release retains the original R99 model, the two candidate NPZ arrays, independent
+binary64-rational test certificates, numerical holdout audit, Python coefficient-generation scripts, exact verification
+scripts, and SHA-256 file manifest. Every reported exact decision is made by finite rational inequalities.
+
+
+
+
+
+                                                 509

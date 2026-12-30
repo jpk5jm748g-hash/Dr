@@ -1,0 +1,680 @@
+[
+  {
+    "tag": "FULL_3COMPONENT_DISCRETE_DDA_NOT_CONTINUOUS_MAXWELL_CERTIFICATE",
+    "model": "3D discrete dipoles; exact exterior outgoing dyadic between dipoles; spherical self cell approximation; single oblique plane-wave source",
+    "self_model": "cube",
+    "self_coefficient": [
+      -0.09466567591962813,
+      0.1856439605198138
+    ],
+    "h_m": 0.0025,
+    "cells_xyz": [
+      20,
+      20,
+      4
+    ],
+    "included_material_cells": 1264,
+    "approx_relative_linear_residual": 9.308486411617947e-08,
+    "gmres_info": 0,
+    "gmres_iterations": 27,
+    "gmres_last_preconditioned_residual": 9.308486412028626e-08,
+    "wall_seconds": 0.06092269400051009,
+    "first_born_far_forward_xyz_V": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        -0.15976238177875565,
+        0.015282103828597859
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "multi_scattered_far_forward_xyz_V": [
+      [
+        -5.139841712258949e-19,
+        1.2141836719729283e-19
+      ],
+      [
+        -0.1271204661063235,
+        0.07676764650233582
+      ],
+      [
+        1.6164054390335668e-19,
+        -3.8184309969737236e-20
+      ]
+    ],
+    "full_multiscattering_minus_first_born_far_norm_V": 0.0696129773580345,
+    "scattered_E_at_detector_xyz_Vperm": [
+      [
+        -6.071532165918825e-18,
+        -8.239936510889834e-18
+      ],
+      [
+        0.07607826506900761,
+        -1.3026704428494564
+      ],
+      [
+        -4.119968255444917e-18,
+        -2.5587171270657905e-17
+      ]
+    ],
+    "detector_location_m": [
+      0.012,
+      0.0,
+      0.025
+    ],
+    "limit": "No exact cubical self-term, no voxel quadrature enclosure, no continuum residual or certified angular mode decomposition. This is a coarse full-vector finite DDA benchmark, not all 29 independent outgoing solutions.",
+    "29_discrete_vector_modal_handoffs": {
+      "n_modal_solutions": 29,
+      "modal_output": [
+        {
+          "m": -14,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 5.8863722761931204e-08,
+          "forward_far_y_real": -9.116354099792484e-09,
+          "forward_far_y_imag": 4.0722692389784534e-09,
+          "far_amplitude_vector_norm_V": 1.321760264298031e-08
+        },
+        {
+          "m": -13,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 5.820878206259496e-08,
+          "forward_far_y_real": -4.133159868786951e-08,
+          "forward_far_y_imag": 2.5762716989371304e-08,
+          "far_amplitude_vector_norm_V": 6.43315393493148e-08
+        },
+        {
+          "m": -12,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 6.859936875677321e-08,
+          "forward_far_y_real": 1.552547625080941e-09,
+          "forward_far_y_imag": 2.672145960978867e-08,
+          "far_amplitude_vector_norm_V": 3.185810190565747e-08
+        },
+        {
+          "m": -11,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 6.221393488632572e-08,
+          "forward_far_y_real": 1.3757826200183283e-07,
+          "forward_far_y_imag": -7.741912491756379e-08,
+          "far_amplitude_vector_norm_V": 2.0316402843672227e-07
+        },
+        {
+          "m": -10,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 7.971689659777412e-08,
+          "forward_far_y_real": -1.6336264404732448e-06,
+          "forward_far_y_imag": 1.3719212736309315e-06,
+          "far_amplitude_vector_norm_V": 2.507981133504165e-06
+        },
+        {
+          "m": -9,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 7.11280959802642e-08,
+          "forward_far_y_real": 1.2021176877394933e-05,
+          "forward_far_y_imag": -1.0148780910029797e-05,
+          "far_amplitude_vector_norm_V": 2.3371948163599274e-05
+        },
+        {
+          "m": -8,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 5.740432293958547e-08,
+          "forward_far_y_real": -4.696323388856515e-05,
+          "forward_far_y_imag": 3.3843261403128636e-05,
+          "far_amplitude_vector_norm_V": 8.587929225735037e-05
+        },
+        {
+          "m": -7,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 5.8801672760968895e-08,
+          "forward_far_y_real": -0.00021449594691576817,
+          "forward_far_y_imag": 0.00012218112471656728,
+          "far_amplitude_vector_norm_V": 0.0003199945210516281
+        },
+        {
+          "m": -6,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 9.204875095931252e-08,
+          "forward_far_y_real": -0.0011317082280888433,
+          "forward_far_y_imag": 0.0006500826715666057,
+          "far_amplitude_vector_norm_V": 0.0016780712167092707
+        },
+        {
+          "m": -5,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 5.754411598929018e-08,
+          "forward_far_y_real": -0.0048682092856151635,
+          "forward_far_y_imag": 0.003229011567853904,
+          "far_amplitude_vector_norm_V": 0.007631758791312924
+        },
+        {
+          "m": -4,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 9.764742955594746e-08,
+          "forward_far_y_real": -0.010482588945914296,
+          "forward_far_y_imag": 0.006746862456584312,
+          "far_amplitude_vector_norm_V": 0.015576735906626435
+        },
+        {
+          "m": -3,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 6.530240021380291e-08,
+          "forward_far_y_real": -0.013540542404670487,
+          "forward_far_y_imag": 0.008320738487700305,
+          "far_amplitude_vector_norm_V": 0.01655154433939669
+        },
+        {
+          "m": -2,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 6.058133241429757e-08,
+          "forward_far_y_real": -0.013174126664675392,
+          "forward_far_y_imag": 0.007745970403810052,
+          "far_amplitude_vector_norm_V": 0.016385893532111305
+        },
+        {
+          "m": -1,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 6.610125435728841e-08,
+          "forward_far_y_real": -0.015598852723665508,
+          "forward_far_y_imag": 0.009963618064764953,
+          "far_amplitude_vector_norm_V": 0.01855471509176202
+        },
+        {
+          "m": 0,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 6.401553060382522e-08,
+          "forward_far_y_real": -0.009026444522311895,
+          "forward_far_y_imag": 0.003160626233885876,
+          "far_amplitude_vector_norm_V": 0.009563799396929131
+        },
+        {
+          "m": 1,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 6.610125436145142e-08,
+          "forward_far_y_real": -0.015598852723665492,
+          "forward_far_y_imag": 0.009963618064764944,
+          "far_amplitude_vector_norm_V": 0.018554715091762004
+        },
+        {
+          "m": 2,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 6.058133240794162e-08,
+          "forward_far_y_real": -0.013174126664675394,
+          "forward_far_y_imag": 0.00774597040381007,
+          "far_amplitude_vector_norm_V": 0.016385893532111315
+        },
+        {
+          "m": 3,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 6.530240021496806e-08,
+          "forward_far_y_real": -0.013540542404670494,
+          "forward_far_y_imag": 0.008320738487700308,
+          "far_amplitude_vector_norm_V": 0.016551544339396693
+        },
+        {
+          "m": 4,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 9.764742954645431e-08,
+          "forward_far_y_real": -0.0104825889459143,
+          "forward_far_y_imag": 0.006746862456584305,
+          "far_amplitude_vector_norm_V": 0.015576735906626438
+        },
+        {
+          "m": 5,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 5.7544115993879485e-08,
+          "forward_far_y_real": -0.004868209285615168,
+          "forward_far_y_imag": 0.0032290115678539045,
+          "far_amplitude_vector_norm_V": 0.007631758791312929
+        },
+        {
+          "m": 6,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 9.204875095684844e-08,
+          "forward_far_y_real": -0.0011317082280888416,
+          "forward_far_y_imag": 0.0006500826715666062,
+          "far_amplitude_vector_norm_V": 0.00167807121670927
+        },
+        {
+          "m": 7,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 5.8801672747295e-08,
+          "forward_far_y_real": -0.00021449594691576762,
+          "forward_far_y_imag": 0.00012218112471656698,
+          "far_amplitude_vector_norm_V": 0.0003199945210516271
+        },
+        {
+          "m": 8,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 5.7404322929062396e-08,
+          "forward_far_y_real": -4.6963233888565156e-05,
+          "forward_far_y_imag": 3.384326140312866e-05,
+          "far_amplitude_vector_norm_V": 8.587929225735037e-05
+        },
+        {
+          "m": 9,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 7.112809597800742e-08,
+          "forward_far_y_real": 1.2021176877394908e-05,
+          "forward_far_y_imag": -1.0148780910029798e-05,
+          "far_amplitude_vector_norm_V": 2.337194816359926e-05
+        },
+        {
+          "m": 10,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 7.971689660019653e-08,
+          "forward_far_y_real": -1.6336264404732402e-06,
+          "forward_far_y_imag": 1.3719212736309304e-06,
+          "far_amplitude_vector_norm_V": 2.5079811335041646e-06
+        },
+        {
+          "m": 11,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 6.221393488081007e-08,
+          "forward_far_y_real": 1.3757826200183305e-07,
+          "forward_far_y_imag": -7.741912491756344e-08,
+          "far_amplitude_vector_norm_V": 2.0316402843672227e-07
+        },
+        {
+          "m": 12,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 6.859936874891662e-08,
+          "forward_far_y_real": 1.5525476250807445e-09,
+          "forward_far_y_imag": 2.672145960978862e-08,
+          "far_amplitude_vector_norm_V": 3.185810190565747e-08
+        },
+        {
+          "m": 13,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 5.820878206665578e-08,
+          "forward_far_y_real": -4.1331598687869554e-08,
+          "forward_far_y_imag": 2.5762716989371377e-08,
+          "far_amplitude_vector_norm_V": 6.433153934931483e-08
+        },
+        {
+          "m": 14,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 5.8863722762122805e-08,
+          "forward_far_y_real": -9.116354099792486e-09,
+          "forward_far_y_imag": 4.0722692389784675e-09,
+          "far_amplitude_vector_norm_V": 1.3217602642980305e-08
+        }
+      ],
+      "sum_far_reconstructed_xyz_V": [
+        [
+          7.071840853498589e-18,
+          1.8922931108620333e-18
+        ],
+        [
+          -0.1271204669225924,
+          0.07676764686605458
+        ],
+        [
+          -1.800637363088095e-18,
+          -1.1558004447662569e-18
+        ]
+      ],
+      "full_plane_wave_far_xyz_V": [
+        [
+          -5.139841712258949e-19,
+          1.2141836719729283e-19
+        ],
+        [
+          -0.1271204661063235,
+          0.07676764650233582
+        ],
+        [
+          1.6164054390335668e-19,
+          -3.8184309969737236e-20
+        ]
+      ],
+      "angular_truncation_plus_solver_discrete_far_difference_V": 8.93636547005588e-10,
+      "maximum_modal_relative_algebraic_residual": 9.764742955594746e-08,
+      "continuum_certification": "NOT CLOSED: all 29 DISCRETE vector dipole responses obtained; no exact self-cell dyadic integral and no continuum VIE residual interval bounds"
+    },
+    "wall_seconds_with_modal_solutions": 1.3594379450005363
+  },
+  {
+    "tag": "FULL_3COMPONENT_DISCRETE_DDA_NOT_CONTINUOUS_MAXWELL_CERTIFICATE",
+    "model": "3D discrete dipoles; exact exterior outgoing dyadic between dipoles; spherical self cell approximation; single oblique plane-wave source",
+    "self_model": "cube",
+    "self_coefficient": [
+      -0.26012753765436003,
+      0.02509907241446788
+    ],
+    "h_m": 0.00125,
+    "cells_xyz": [
+      40,
+      40,
+      8
+    ],
+    "included_material_cells": 10112,
+    "approx_relative_linear_residual": 8.080279545667021e-08,
+    "gmres_info": 0,
+    "gmres_iterations": 25,
+    "gmres_last_preconditioned_residual": 8.080279545392461e-08,
+    "wall_seconds": 0.5143320750003113,
+    "first_born_far_forward_xyz_V": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        -0.17103717632460064,
+        0.007250367620779967
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "multi_scattered_far_forward_xyz_V": [
+      [
+        -1.8182689222012443e-19,
+        9.06564760761908e-20
+      ],
+      [
+        -0.1282239519494028,
+        0.07547934205801594
+      ],
+      [
+        5.718191220678812e-20,
+        -2.85101427663944e-20
+      ]
+    ],
+    "full_multiscattering_minus_first_born_far_norm_V": 0.08054914732111094,
+    "scattered_E_at_detector_xyz_Vperm": [
+      [
+        1.599198204416119e-18,
+        -4.241940999849536e-18
+      ],
+      [
+        0.10040284919895134,
+        -1.2651344227104304
+      ],
+      [
+        9.0801931945661e-19,
+        -2.0125502826762176e-18
+      ]
+    ],
+    "detector_location_m": [
+      0.012,
+      0.0,
+      0.025
+    ],
+    "limit": "No exact cubical self-term, no voxel quadrature enclosure, no continuum residual or certified angular mode decomposition. This is a coarse full-vector finite DDA benchmark, not all 29 independent outgoing solutions.",
+    "29_discrete_vector_modal_handoffs": {
+      "n_modal_solutions": 29,
+      "modal_output": [
+        {
+          "m": -14,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 9.7994920954291e-08,
+          "forward_far_y_real": 2.355288220867731e-09,
+          "forward_far_y_imag": -1.2305900119464141e-09,
+          "far_amplitude_vector_norm_V": 3.4584801915663435e-09
+        },
+        {
+          "m": -13,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 7.7196138919443e-08,
+          "forward_far_y_real": -8.500329068586892e-09,
+          "forward_far_y_imag": 4.823474639131246e-09,
+          "far_amplitude_vector_norm_V": 1.2938170919572137e-08
+        },
+        {
+          "m": -12,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 8.020160250905746e-08,
+          "forward_far_y_real": 1.4560151679069227e-08,
+          "forward_far_y_imag": -9.76875535494238e-09,
+          "far_amplitude_vector_norm_V": 3.220142900095986e-08
+        },
+        {
+          "m": -11,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 8.691191782693249e-08,
+          "forward_far_y_real": -6.01713262512848e-08,
+          "forward_far_y_imag": 7.326154905129309e-08,
+          "far_amplitude_vector_norm_V": 1.1303287676052679e-07
+        },
+        {
+          "m": -10,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 7.233417751279099e-08,
+          "forward_far_y_real": 2.372723043659102e-07,
+          "forward_far_y_imag": -2.683848613205705e-07,
+          "far_amplitude_vector_norm_V": 7.83574906062652e-07
+        },
+        {
+          "m": -9,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 7.36405045928974e-08,
+          "forward_far_y_real": -1.3334215012935244e-06,
+          "forward_far_y_imag": 6.73972152496414e-07,
+          "far_amplitude_vector_norm_V": 1.799694669236376e-06
+        },
+        {
+          "m": -8,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 8.795480798942661e-08,
+          "forward_far_y_real": -1.9710222360872993e-05,
+          "forward_far_y_imag": 7.218095214963146e-06,
+          "far_amplitude_vector_norm_V": 2.832905576223716e-05
+        },
+        {
+          "m": -7,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 5.2129685856568506e-08,
+          "forward_far_y_real": -0.00021019942929487295,
+          "forward_far_y_imag": 0.0001107129750731112,
+          "far_amplitude_vector_norm_V": 0.0003150943108664629
+        },
+        {
+          "m": -6,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 8.264488953604683e-08,
+          "forward_far_y_real": -0.0012550222816938598,
+          "forward_far_y_imag": 0.0007335847332617055,
+          "far_amplitude_vector_norm_V": 0.0019184922451826595
+        },
+        {
+          "m": -5,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 8.688414751563594e-08,
+          "forward_far_y_real": -0.004822242215390895,
+          "forward_far_y_imag": 0.003040694210406957,
+          "far_amplitude_vector_norm_V": 0.007430569105319571
+        },
+        {
+          "m": -4,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 7.488317747755358e-08,
+          "forward_far_y_real": -0.010847991182700162,
+          "forward_far_y_imag": 0.00695978073738066,
+          "far_amplitude_vector_norm_V": 0.015873313591970143
+        },
+        {
+          "m": -3,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 5.964816982094498e-08,
+          "forward_far_y_real": -0.013464266727486818,
+          "forward_far_y_imag": 0.008008297797189116,
+          "far_amplitude_vector_norm_V": 0.016315368919547563
+        },
+        {
+          "m": -2,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 4.7915669104907314e-08,
+          "forward_far_y_real": -0.013343967329013173,
+          "forward_far_y_imag": 0.0076098780110004345,
+          "far_amplitude_vector_norm_V": 0.01649908704954453
+        },
+        {
+          "m": -1,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 5.2805650321758664e-08,
+          "forward_far_y_real": -0.01563985432560218,
+          "forward_far_y_imag": 0.00972102666502823,
+          "far_amplitude_vector_norm_V": 0.018452230353747327
+        },
+        {
+          "m": 0,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 8.434476499588805e-08,
+          "forward_far_y_real": -0.009015148701827819,
+          "forward_far_y_imag": 0.00309600960527703,
+          "far_amplitude_vector_norm_V": 0.009531955811481474
+        },
+        {
+          "m": 1,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 5.280565031831373e-08,
+          "forward_far_y_real": -0.015639854325602158,
+          "forward_far_y_imag": 0.009721026665028235,
+          "far_amplitude_vector_norm_V": 0.01845223035374731
+        },
+        {
+          "m": 2,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 4.791566910740909e-08,
+          "forward_far_y_real": -0.013343967329013164,
+          "forward_far_y_imag": 0.007609878011000422,
+          "far_amplitude_vector_norm_V": 0.01649908704954452
+        },
+        {
+          "m": 3,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 5.964816981534076e-08,
+          "forward_far_y_real": -0.013464266727486851,
+          "forward_far_y_imag": 0.008008297797189142,
+          "far_amplitude_vector_norm_V": 0.016315368919547605
+        },
+        {
+          "m": 4,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 7.488317747623047e-08,
+          "forward_far_y_real": -0.010847991182700151,
+          "forward_far_y_imag": 0.006959780737380661,
+          "far_amplitude_vector_norm_V": 0.015873313591970143
+        },
+        {
+          "m": 5,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 8.688414751790763e-08,
+          "forward_far_y_real": -0.0048222422153908935,
+          "forward_far_y_imag": 0.0030406942104069553,
+          "far_amplitude_vector_norm_V": 0.007430569105319571
+        },
+        {
+          "m": 6,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 8.264488953439853e-08,
+          "forward_far_y_real": -0.00125502228169386,
+          "forward_far_y_imag": 0.0007335847332617042,
+          "far_amplitude_vector_norm_V": 0.0019184922451826582
+        },
+        {
+          "m": 7,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 5.212968585545159e-08,
+          "forward_far_y_real": -0.0002101994292948732,
+          "forward_far_y_imag": 0.00011071297507311109,
+          "far_amplitude_vector_norm_V": 0.0003150943108664628
+        },
+        {
+          "m": 8,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 8.79548079941337e-08,
+          "forward_far_y_real": -1.9710222360872953e-05,
+          "forward_far_y_imag": 7.218095214963031e-06,
+          "far_amplitude_vector_norm_V": 2.832905576223711e-05
+        },
+        {
+          "m": 9,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 7.364050459431841e-08,
+          "forward_far_y_real": -1.3334215012934772e-06,
+          "forward_far_y_imag": 6.739721524963631e-07,
+          "far_amplitude_vector_norm_V": 1.799694669236333e-06
+        },
+        {
+          "m": 10,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 7.233417751134643e-08,
+          "forward_far_y_real": 2.3727230436591614e-07,
+          "forward_far_y_imag": -2.683848613205753e-07,
+          "far_amplitude_vector_norm_V": 7.83574906062651e-07
+        },
+        {
+          "m": 11,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 8.691191782476159e-08,
+          "forward_far_y_real": -6.017132625127916e-08,
+          "forward_far_y_imag": 7.32615490512946e-08,
+          "far_amplitude_vector_norm_V": 1.1303287676052342e-07
+        },
+        {
+          "m": 12,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 8.020160250654196e-08,
+          "forward_far_y_real": 1.4560151679069463e-08,
+          "forward_far_y_imag": -9.76875535494308e-09,
+          "far_amplitude_vector_norm_V": 3.220142900096003e-08
+        },
+        {
+          "m": 13,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 7.719613892191869e-08,
+          "forward_far_y_real": -8.500329068586813e-09,
+          "forward_far_y_imag": 4.823474639131291e-09,
+          "far_amplitude_vector_norm_V": 1.2938170919572104e-08
+        },
+        {
+          "m": 14,
+          "iterative_info": 0,
+          "relative_algebraic_residual": 9.799492095444996e-08,
+          "forward_far_y_real": 2.35528822086773e-09,
+          "forward_far_y_imag": -1.2305900119464195e-09,
+          "far_amplitude_vector_norm_V": 3.458480191566351e-09
+        }
+      ],
+      "sum_far_reconstructed_xyz_V": [
+        [
+          3.918838669117189e-18,
+          1.765455469120806e-17
+        ],
+        [
+          -0.1282239519397382,
+          0.07547934140032637
+        ],
+        [
+          -1.907682340869488e-18,
+          -4.4458590120221804e-18
+        ]
+      ],
+      "full_plane_wave_far_xyz_V": [
+        [
+          -1.8182689222012443e-19,
+          9.06564760761908e-20
+        ],
+        [
+          -0.1282239519494028,
+          0.07547934205801594
+        ],
+        [
+          5.718191220678812e-20,
+          -2.85101427663944e-20
+        ]
+      ],
+      "angular_truncation_plus_solver_discrete_far_difference_V": 6.577605752345924e-10,
+      "maximum_modal_relative_algebraic_residual": 9.799492095444996e-08,
+      "continuum_certification": "NOT CLOSED: all 29 DISCRETE vector dipole responses obtained; no exact self-cell dyadic integral and no continuum VIE residual interval bounds"
+    },
+    "wall_seconds_with_modal_solutions": 9.948001476000172
+  }
+]

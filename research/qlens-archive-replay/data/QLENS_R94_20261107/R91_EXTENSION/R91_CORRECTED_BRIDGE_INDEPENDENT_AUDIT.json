@@ -1,0 +1,12 @@
+{
+  "version": "R91",
+  "independent_exact_fraction_bridge": "PASS",
+  "frozen_cardinal_sha256_verified": true,
+  "executed_new_spatial_npz_sha256_verified": true,
+  "exact_correction_polynomial_index": 6860,
+  "projected_initial_defect_bound_rational": "14082727878919/500000000",
+  "upper_eta_less_than_1p2220e_minus5_exact": true,
+  "saved_numeric_field_alone_certified": false,
+  "corrected_continuum_operator_field_certified": true,
+  "numeric_correction_actually_executed": false
+}

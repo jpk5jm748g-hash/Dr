@@ -1,0 +1,65 @@
+{
+  "sources": [
+    {
+      "path": "QLENS_R94_20261107/R93_REFINED_26MODE_20x16_SPATIAL_CANDIDATE.npz",
+      "sha256": "9fe29711b89e99001d30aac744472640fe1ff931da5ff1c7f6e962b384b154ce"
+    },
+    {
+      "path": "QLENS_R94_20261107/R93_EXECUTED_26MODE_GRID_DEFECT_CORRECTION.npz",
+      "sha256": "b39e2284bbc2a85065d996aa5880097bc3f65c4ad46f6e1c8f195b23d338d220"
+    },
+    {
+      "path": "QLENS_R94_20261107/QLENS_R94_EXECUTED_26MODE_WEAK_DEFLECTION.npz",
+      "sha256": "8f1a991f4ad18f1fa96bf86c9c407a38251e188ba88a33be187090a00674f203"
+    },
+    {
+      "path": "QLENS_R94_20261107/QLENS_R94_EXECUTED_TWO_WITNESS_26MODE_ARRAY.npz",
+      "sha256": "4a516dcae6dbf7e5cee3032c9d74982cbd0bf6aa40d2309c3684c8a63628905e"
+    },
+    {
+      "path": "R103_AUDIT/R95_METHOD_MATCH/R103_R95_5500_Q4_PHI96_26MODE_20x16_RECREATED.npz",
+      "sha256": "d7a34aea64971e38f8926979236b62136bdc454b8e4ead85f58ba4192d0d101a"
+    },
+    {
+      "path": "R104_REPLAY/results/R104_R98_RAW_s6_128_physical_midpoint_volume.npz",
+      "sha256": "2a08d2bc995204283a67df4ad75115f0df13e187757d339524e71e0be8560324"
+    },
+    {
+      "path": "R104_REPLAY/results/R104_R98_FINAL_26MODE.npz",
+      "sha256": "33d546a8f5da5e10a3f43b785f94b61d5e8232cf2078213eeb32fe030fd67b4b"
+    }
+  ],
+  "seed": 20261225,
+  "original_source_ids_and_seed_unavailable": true,
+  "volume": [
+    6,
+    128
+  ],
+  "surface": [
+    12,
+    192
+  ],
+  "regularization": 0.06,
+  "scores": [
+    [
+      0.038680088636405256,
+      0.008148793440675582
+    ],
+    [
+      0.033934831643644914,
+      0.011881738464273957
+    ]
+  ],
+  "published_scores": [
+    [
+      0.008540764,
+      0.007873866
+    ],
+    [
+      0.003232383,
+      0.004143958
+    ]
+  ],
+  "independent_direct_max_difference": 5.495323605393213e-16,
+  "global_upper_certified": false
+}

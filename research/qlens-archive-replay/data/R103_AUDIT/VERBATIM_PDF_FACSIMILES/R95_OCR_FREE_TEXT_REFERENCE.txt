@@ -1,0 +1,199 @@
+===== PDF page 1 =====
+   Numerically Executed 26-Mode Chebyshev Maxwell
+                      Corrections
+      Exact-Rational Continuous Weak Certificates and Operator-Consistency Separation
+
+                              Han Jae Jun
+                     Chungnam National University (CNU)
+
+                                9 November 2026 (KST)
+
+
+
+                                             Abstract
+
+       The already established continuous outgoing Maxwell Chebyshev polynomial Q5500 has certified weighted
+       residual below 1.1364924 × 10−5 V/m, but numerical execution of the continuous Green operator has not been
+       established. We numerically evaluate, for each of the 26 asymmetric cylindrical Fourier orders m = −12, . . . , 13,
+      the 5500th Chebyshev correction of an explicitly assembled finite-dimensional Maxwell collocation operator.
+    Two executable arrays are released: a 12 × 8 diagnostic grid and a 20 × 16 grid using the actual frozen R94
+      source coefficients without interpolation. The 14 independent nonnegative Fourier blocks are evaluated through
+      Hermitian eigendecomposition and checked against direct solves. Their sampled residuals are not passed off as
+     continuum bounds. Independent exact-rational divergence-free Maxwell weak certificates prove that the released
+      spline lifts have original continuous residual strictly above 637/500000 and 327/200000 V/m, respectively. A
+       strict reverse-triangle theorem proves that the native 20 × 16 numerical Chebyshev field differs from the true
+      continuous Q5500 by more than 2.75167 × 10−6 V/m in the normalized Hilbert norm, at least 1000 times
+      the previously specified implementation tolerance. The calculation closes the finite-dimensional polynomial
+      execution and isolates, without conflation, the missing Green-operator consistency estimate.
+
+1  Fixed physical Maxwell problem
+
+The cylinder, constitutive profile, and incoming wave are unchanged from the preserved Q-LENS continuous model:
+
+            D = {(r, ϕ, z) : 0 < r < a, |z| < L/2},  a = 1/40 m,  L = 1/100 m,
+                                      (r/a)2            50             Z
+                         χ(r) = −           w =    (r/a)2,   C =  w dx,                                  2(1 + 0.03i),         3             D
+                             2π(30 · 109)                √
+                        k =                    ,     Einc = ey exp ik(0.3X +  0.91 z) .
+                             299792458
+
+The exact outgoing Green operator V is the dyadic Maxwell volume operator with the distributional self-term,
+volume charge and all side/end-face contributions. The original weighted Hilbert formulation is
+
+                                                                                        ∥c −BQ∥L2(D)  B = −i (δ−1 + i)I + √w V√w  ,   c = i√w Einc,   δ = 0.03, Q = χE/√w,    ηw(E) =   √            .
+                                                              C
+
+From the inherited exact analysis, ∥B∥< M = 295027/500 = 590.054. The preceding R94 construction defined
+Q5500 using the continuous B and B∗and gave ηw(Q5500) < U := 11364924/1012 V/m. Here the notation ηw(Q5500)
+abbreviates the residual of its associated polarization field √wQ5500.
+
+2  Implemented finite-dimensional Chebyshev action
+For the midpoint cylindrical tensor grid h = (Nr, Nz), let vj = 2πrj∆rj∆zj, Sh = diag(√vj), and let Th =
+diag(χ(rj)/p w(rj)). Three vector components are stacked at each grid node. The original explicit 30 GHz
+outgoing Maxwell charge quadrature with 4 × 4 Gauss nodes per source cell and 96 azimuthal nodes defines Vh,m
+on each Fourier block. This matrix maps an electric field to the scattered electric field; it is not the certified
+continuous operator. Define
+                    Bh,m = i Sh √wh (I −Vh,m) (ShTh)−1,     ch,m = iSh √whEinc,m.                      (1)
+Thus the discrete polarization variable is qh,m = ShThEm. Formula (1) follows identically from (δ−1 + i)χ/√w =
+−√w; no continuum equality Bh = B is claimed. Hermitian conjugation of Bh,m is taken in these explicitly
+
+
+                                                 1
+
+===== PDF page 2 =====
+midpoint-weighted coefficient coordinates. The full array uses m = 0, . . . , 13 and the verified reflection parities
+Er,−m = −Er,m, Eϕ,−m = Eϕ,m, Ez,−m = −Ez,m for 1 ≤m ≤12.
+
+Lemma 1 (Exact algebraic Chebyshev identity). Let A be any invertible complex square matrix with H = AA∗
+and spectrum in [α, β], where 0 < α < β. Define
+
+                     Tn (β + α −2t)/(β −α)
+                 pn(t) =                                          ,     qn = q0 + A∗H−1(I −pn(H))(d −Aq0).
+                       Tn (β + α)/(β −α)
+
+Then d −Aqn = pn(H)(d −Aq0) and
+
+                                                β + α
+                             ∥d −Aqn∥≤sech n arcosh       ∥d −Aq0∥.
+                                                β −α
+
+Proof. Multiply the definition of qn by A and use AA∗= H, so AA∗H−1 = I. The spectral theorem reduces the
+norm bound to |Tn(x)| ≤1 for x ∈[−1, 1] and Tn(y) = cosh(n arcosh y) for y > 1.
+
+   Numerical diagonalization of Hh,m = Bh,mB∗h,m evaluates the polynomial with n = 5500 on both grids, starting
+with the saved R94 26-mode coefficients. The 12 × 8 branch interpolates the R94 source to its grid; the 20 × 16
+branch uses its original coefficient values. Both releases retain the exact executed degree, quadrature, grid, and
+SHA-256 source identity in their NPZ metadata. No verified spectral enclosure is inferred from floating-point
+eigenvalues.
+
+
+Table 1: Actual finite-dimensional numerical execution and independent off-grid sample diagnostics. The last
+column is not a certified global bound.
+
+     Grid     Max. modal discrete residual  Max. relative direct-solve discrepancy   32-point sample RMS (V/m)
+
+     12 × 8                    2.30 × 10−16                            3.06 × 10−15              4.7813023 × 10−3
+     20 × 16                   4.41 × 10−16                            2.30 × 10−14              7.1971965 × 10−3
+
+
+3  Independent original-continuum exact weak certification
+
+A discrete collocation residual cannot certify the physical L2(D) residual. We therefore apply the pre-existing
+divergence-free Maxwell tests
+
+                              Um,j = ∇× (r/a)meimϕPm,j((r/a)2, 2z/L) ez  ,
+
+where the fixed compactly supported polynomials Pm,j are the original R90 witnesses. Their rational polynomial
+factors vanish to third order at the radial and axial boundaries, allowing Maxwell integration by parts with no
+spurious surface contribution. The original free incident field satisfies the homogeneous Maxwell equation. Each
+resulting weak numerator Nm,j is linear in the candidate electric spline coefficients, and its positive normalization
+Dm,j yields the exact original-continuum inequality
+
+                                 |Nm,j(E)|2
+                 ηw(E)2 ≥ X                for pairwise orthogonal azimuthal modes J .
+                                Dm,j
+                       m∈J
+
+The released verification evaluates all cardinal cubic-spline monomial integrals as exact rational numbers obtained
+from the frozen binary64 data. Only k2 introduces π2, enclosed by the inherited rational Machin interval. Rational
+comparisons, not float prints, determine every strict lower bound.
+
+Table 2: Certified single-mode strict lower bounds |Nm|/√Dm > ℓm (V/m), including their reflected −m partners.
+
+                    m  12×8 frozen field  20×16 frozen field
+
+                                   2        753 × 10−6         412 × 10−6
+                                   3        385 × 10−6         289 × 10−6
+                                   4        257 × 10−6         711 × 10−6
+                                   5        166 × 10−6         648 × 10−6
+                                   6         64 × 10−6         401 × 10−6
+
+
+
+
+
+                                                 2
+
+===== PDF page 3 =====
+Theorem 1 (Exact continuous-Maxwell lower bounds for executed arrays). For the two specific saved coefficient
+arrays and their specified cubic spline lifts,
+
+                           637                                       327
+           ηw(ER95,12×8) >     = 0.001274 V/m,     ηw(ER95,20×16) >     = 0.001635 V/m.         (2)
+                         500000                                    200000
+
+Proof. Use the strict compact rational witness entries of the independent R95 replay for m = 2, . . . , 6 and the
+coefficientwise exact negative-mode parities. Their orthogonality gives η2w > 2 P6m=2 ℓ2m. Direct exact-fraction
+comparison verifies this last expression exceeds (637/500000)2 for the first frozen field and (327/200000)2 for the
+second. Every relevant numerator interval, denominator interval, strictly positive squared margin, and coefficient
+hash is archived with the code. These are inequalities in the continuous finite cylinder, not estimates based on
+finite off-grid samples.
+
+4  Certified quantitative operator-consistency separation
+
+Theorem 2 (Exact distance between the executed discretizations and the continuous polynomial). For the actual
+stored numerical arrays, expressed as Qh = χEh/√w, and the previously defined continuous Q5500,
+
+                              ∥QR95,12×8 −Q5500∥L2(D)
+                       √        > 2.13986 × 10−6 V/m,
+                            C
+                                                                                                                  (3)
+                             ∥QR95,20×16 −Q5500∥L2(D)
+                      √        > 2.75167 × 10−6 V/m.
+                           C
+
+In particular the native-grid distance strictly exceeds 1000 times the R94 2.7 × 10−9 V/m handoff tolerance.
+
+Proof. By the reverse triangle inequality and boundedness of the original continuous Maxwell operator,
+
+                  ∥Qh −Q5500∥   ∥B(Qh −Q5500)∥
+          M   √    >    √       ≥ηw(Eh) −ηw(Q5500) > Lh −U.
+                   C           C
+
+Here Lh is the corresponding exact rational from (2) and U = 11364924/1012. Thus the left-hand side of (3) is
+strictly larger than
+                                        Lh −U
+                                             295027/500.
+
+The released independent exact-fraction gate verifies the two printed lower bounds, in particular (327/200000 −
+U)/M > 27/107 > 1000(27/1010). This proves the requested quantitative separation for these specific frozen arrays
+only.
+
+5  Precise completion boundary and reproducibility
+
+All 26 modes of each discrete 5500-degree Chebyshev field were numerically evaluated and saved. The independent
+exact-rational weak evaluation was also performed on both saved coefficient arrays.  Consequently the finite-
+dimensional action and its failed continuum handoff are now locally decided. The quadrature operator Bh remains
+a sampled approximation to the outgoing Maxwell B: the numerical code has not evaluated the 5500-degree
+polynomial of B and B∗or enclosed the singular Green integration, self-term, boundary charge, and interpolation
+error over all of D. In particular, the strict continuous-target assertion ηw < 1.3 × 10−5 V/m applies to the
+previously defined exact continuous operator polynomial, not to either executed R95 NPZ. The two computations
+should never be identified. The release contains execution sources, original source hash, arrays, exact cardinal
+bases, compact rational weak witness tables and the separate exact-rational distance gate. All inherited manuscript
+pages are preserved in the cumulative document.
+
+
+
+
+
+                                                 3

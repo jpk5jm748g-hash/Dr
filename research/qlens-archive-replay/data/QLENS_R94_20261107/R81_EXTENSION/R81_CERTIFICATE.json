@@ -1,0 +1,56 @@
+{
+  "version": "R81",
+  "date_KST": "2026-11-06",
+  "handoff_exact_fraction": {
+    "Theta13_squared_exact": "138064041297802043332176940494054195637978950341735518564334305624844174065623064597847664820885839/7980517209294922130098917225331137626363867955200000000000000000000000000000000000000000000000000000000000000",
+    "Theta13_squared_decimal_display": 1.730013703084289e-11,
+    "residual_budget_simple_V_m": "3/250000",
+    "certified_full_eta_upper_V_m": "1271/100000000",
+    "residual_budget_near_limit_V_m": "2463/200000000",
+    "direct_handoff": "if q_h is a continuous 27-mode field and continuous B_h q_h is reconstructed in L2, d=||Pi13 c-B_h q_h||/sqrt(C), e=||(B-B_h)q_h||/sqrt(C), then eta_w^2 <= Theta13^2+(d+e)^2",
+    "necessary_warning": "A collocation or vector-matrix residual alone is not d, and empirical quadrature differences are not e.",
+    "R80_target_n": 3800,
+    "R80_target_eta_lt_V_m": "329/50000000",
+    "R80_required_Q_error_budget_V_m": "1/100000000",
+    "R79_frozen_trials_distance_from_R80_polynomial_gt_V_m": {
+      "14x10": "129/7375675000",
+      "18x12": "243/14751350000"
+    },
+    "frozen_trials_fail_R80_Q_budget": true
+  },
+  "actual_binary64_dual_repair": {
+    "source_original_sha256": "ddf29180f614458ae4bf197cca9fee841d7a4bd17d218e5feb0a3f50bb30d1e7",
+    "new_binary64_sha256": "dc4c583ae5801ccf58e846f0f3e29546753d23c0ad688d9402f37712e9628849",
+    "array_shape": [
+      18,
+      12
+    ],
+    "proposal_method": "minimum Euclidean-norm rank-one correction to the R79 Maxwell PDE-dual functional, then round every complex coefficient to IEEE-754 binary64 and recompute exactly",
+    "exact_dyadic_coefficient_l2_change_squared_lt": "5041/1000000000000",
+    "exact_dyadic_coefficient_l1_change_upper_lt": "1/500",
+    "certified_new_single_PDE_dual_projection_lt_V_m": "1/1000000000000000",
+    "new_dual_N_re_abs_upper_display": "2.9945959771636840597e-13",
+    "new_dual_N_im_abs_upper_display": "1.3504945516982785933e-12",
+    "N_old_numeric_display": [
+      0.9600762461489105,
+      0.9685627520572264
+    ],
+    "N_new_numeric_display": [
+      2.994595977163684e-13,
+      1.3504945516982786e-12
+    ],
+    "D_strict_gt": "6934227006",
+    "independent_fraction_proof": "New N0,N1 formed from exact binary64 coefficient fractions; pi from a Machin rational interval; exact cross-multiplication proves |N|^2 < 1e-30 D_lower",
+    "realized_full_27_mode_Maxwell_residual_lt_target": false,
+    "scope": "one fixed compactly supported PDE test (R79). Neither the entire PDE residual nor outgoing boundary data are certified."
+  },
+  "R81_closed": [
+    "rigorous direct modal residual handoff condition",
+    "quantitative R80 L2 handoff failure for R79 fixed arrays",
+    "single R79 PDE dual projection removed by actual new binary64 18x12 coefficient array"
+  ],
+  "R81_not_closed": [
+    "verified residual d_h and operator error e_h for an actual full 27-mode field",
+    "full 3D weighted Maxwell residual <= 1.3e-5 V/m"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "status": "MODEL CHECKS PASS; NO HARDWARE DATA",
+  "checks": [
+    "screen",
+    "first_vs_second_order",
+    "temporal",
+    "plasma",
+    "photon_tails",
+    "astronomy",
+    "gravimeter",
+    "throughput"
+  ],
+  "screen": {
+    "screen_rank": 13,
+    "synthetic_max_pixel_flux_error_W_m2": 1.5164296102697705e-11,
+    "rigorous_max_pixel_flux_noise_bound_W_m2": 3.721250895265855e-11
+  },
+  "plasma": {
+    "single_phase_SNR": 14.63654097649725,
+    "hypothetical_448independent_SNR": 0.6915115621074678,
+    "Ntotal_needed": 62736799.98248283
+  },
+  "grav_g_period_m_s2": 0.0039000000000000003
+}

@@ -1,0 +1,74 @@
+{
+  "scope": "same 32 locations, original physical Maxwell, q8 phi192; independent but non-certified finite samples",
+  "holdout_locations": 32,
+  "q": 8,
+  "angular_samples": 192,
+  "results": {
+    "R86_collocation": {
+      "file": "R86_EXECUTED_26MODE_FULL_VECTOR_SCATTERING.npz",
+      "sha256": "b184e5e696af04f68a3baf1783e5bf76cbbac33b8b7044f36928920444f1965c",
+      "weighted_sample_rms_per_mode": [
+        0.001695938420101836,
+        0.003106945452343411,
+        0.003023762427389924,
+        0.0025846233418018224,
+        0.0027366783126444093,
+        0.0019599989479267364,
+        0.001042144021809234,
+        0.0004414490378817035,
+        0.00015789409970502928,
+        4.8723233515114574e-05,
+        1.343562244393003e-05,
+        3.3564126150644036e-06,
+        7.625420761393687e-07,
+        1.596248457109829e-07
+      ],
+      "pooled_local_weighted_RMS_V_m_NOT_global_eta": 0.00889427602409459,
+      "rigorous_upper": false
+    },
+    "R86_weighted_LSQ": {
+      "file": "R86_26MODE_WEIGHTED_LEAST_SQUARES_NUMERIC.npz",
+      "sha256": "abcb57af836786dfc847c866201693bc0b6d762e7b26d20153518b3ff9db95ca",
+      "weighted_sample_rms_per_mode": [
+        0.0018494201460531549,
+        0.0031700474377356082,
+        0.0032445813673531465,
+        0.004497620312539769,
+        0.005084738888673993,
+        0.0036807455447094937,
+        0.002006287323963819,
+        0.0008569645247881369,
+        0.00031038692145013484,
+        9.643411015797696e-05,
+        2.6307645448118005e-05,
+        6.561064612290766e-06,
+        1.497219588561183e-06,
+        3.132227799560028e-07
+      ],
+      "pooled_local_weighted_RMS_V_m_NOT_global_eta": 0.013174497051804053,
+      "rigorous_upper": false
+    },
+    "R91_new_16x12": {
+      "file": "R91_NEW_26MODE_EXECUTED_SPATIAL_CANDIDATE.npz",
+      "sha256": "151de41f24fd314cdae7da023f51b990e8fed0ad91e9b64f1e48b88d4bf1703b",
+      "weighted_sample_rms_per_mode": [
+        0.000838481872967532,
+        0.001328981035697236,
+        0.0013627487638087758,
+        0.0011245648553649965,
+        0.0011948237194852195,
+        0.000897802316776101,
+        0.000495567035024386,
+        0.00022044887782889338,
+        8.269002834934083e-05,
+        2.64798204096418e-05,
+        7.597978431859944e-06,
+        1.9710545941162158e-06,
+        4.6237841645548044e-07,
+        9.92921298848338e-08
+      ],
+      "pooled_local_weighted_RMS_V_m_NOT_global_eta": 0.00394331956488436,
+      "rigorous_upper": false
+    }
+  }
+}

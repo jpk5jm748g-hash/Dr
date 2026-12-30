@@ -1,0 +1,109 @@
+{
+  "status": "EXACT_FINITE_CYLINDER_FIRST_BORN_PATTERN_ONLY_NOT_FULL_SCATTERING",
+  "parameters": {
+    "f_Hz": 30000000000.0,
+    "a_m": 0.025,
+    "L_m": 0.01,
+    "beta": 0.5,
+    "delta": 0.03,
+    "k_rad_m": 628.7535065855045,
+    "incident_angle_rad": 0.3046926540153975
+  },
+  "formula": "E_infinity,y^(1)(s)=-(k^2 beta a^2 L)/(8(1+i delta)) [4 J1(z)/z-8 J2(z)/z^2] sinc(q_z L/2), z=a |k_inc,perp-k s_perp| for coplanar s, s_y=0, incident y polarization",
+  "rows": [
+    {
+      "label": "forward",
+      "theta_rad": 0.3046926540153975,
+      "born_exact_closed_form": [
+        -0.15428730238237465,
+        0.004628619071471239
+      ],
+      "mpmath_independent_integral": [
+        -0.15428730238237465,
+        0.00462861907147124
+      ],
+      "abs_difference_V": 8.673617379884035e-19
+    },
+    {
+      "label": "normal",
+      "theta_rad": 0.0,
+      "born_exact_closed_form": [
+        0.04485113078311349,
+        -0.0013455339234934047
+      ],
+      "mpmath_independent_integral": [
+        0.044851130783113494,
+        -0.0013455339234934047
+      ],
+      "abs_difference_V": 6.938893903907228e-18
+    },
+    {
+      "label": "25 deg",
+      "theta_rad": 0.4363323129985824,
+      "born_exact_closed_form": [
+        -0.07380893791957839,
+        0.002214268137587352
+      ],
+      "mpmath_independent_integral": [
+        -0.07380893791957845,
+        0.002214268137587353
+      ],
+      "abs_difference_V": 5.552639573108236e-17
+    },
+    {
+      "label": "45 deg",
+      "theta_rad": 0.7853981633974483,
+      "born_exact_closed_form": [
+        0.007667285495178562,
+        -0.00023001856485535684
+      ],
+      "mpmath_independent_integral": [
+        0.007667285495178525,
+        -0.00023001856485535576
+      ],
+      "abs_difference_V": 3.6445323385245906e-17
+    },
+    {
+      "label": "60 deg",
+      "theta_rad": 1.0471975511965976,
+      "born_exact_closed_form": [
+        -0.011001710117267834,
+        0.000330051303518035
+      ],
+      "mpmath_independent_integral": [
+        -0.011001710117267827,
+        0.0003300513035180348
+      ],
+      "abs_difference_V": 6.942281208919283e-18
+    },
+    {
+      "label": "90 deg",
+      "theta_rad": 1.5707963267948966,
+      "born_exact_closed_form": [
+        0.0005381747878998479,
+        -1.6145243636995438e-05
+      ],
+      "mpmath_independent_integral": [
+        0.0005381747878998472,
+        -1.6145243636995417e-05
+      ],
+      "abs_difference_V": 6.508388633361828e-19
+    },
+    {
+      "label": "backward",
+      "theta_rad": 3.4462853076051907,
+      "born_exact_closed_form": [
+        0.00039560419299094357,
+        -1.1868125789728308e-05
+      ],
+      "mpmath_independent_integral": [
+        0.00039560419299094194,
+        -1.1868125789728259e-05
+      ],
+      "abs_difference_V": 1.6270451256752374e-18
+    }
+  ],
+  "max_double_vs_mp_abs_difference_V": 5.552639573108236e-17,
+  "continuum_29_mode_residual_calculated": false,
+  "physical_multi_scattering_certified": false
+}

@@ -1,0 +1,75 @@
+{
+  "level": "synthetic/pre-experimental mathematical test only",
+  "timestamp_2026KST": "2026-10-31",
+  "rank_crosstalk": {
+    "sigma_optical": 0.14285714285714285,
+    "nominal_auxiliary_min": 0.2,
+    "assumed_crosstalk_operator_norm": 0.01,
+    "lower_bound": 0.13285714285714284,
+    "inverse_gain_upper": 7.526881720430109,
+    "direct_matrix_smin": 0.13285714285714284
+  },
+  "modality_age": {
+    "optical": {
+      "sample_rate_hz": 30.0,
+      "frame_count": 3600,
+      "unique_sample_count": 3600,
+      "reused_frame_count": 0,
+      "max_sample_age_s": 0.0,
+      "average_sample_age_s": 0.0
+    },
+    "rf": {
+      "sample_rate_hz": 10.0,
+      "frame_count": 3600,
+      "unique_sample_count": 1200,
+      "reused_frame_count": 2400,
+      "max_sample_age_s": 0.06666666666667709,
+      "average_sample_age_s": 0.03333333333333333
+    },
+    "magnetic": {
+      "sample_rate_hz": 20.0,
+      "frame_count": 3600,
+      "unique_sample_count": 2400,
+      "reused_frame_count": 1200,
+      "max_sample_age_s": 0.03333333333334565,
+      "average_sample_age_s": 0.016666666666666666
+    },
+    "gravity": {
+      "sample_rate_hz": 0.7,
+      "frame_count": 3600,
+      "unique_sample_count": 84,
+      "reused_frame_count": 3516,
+      "max_sample_age_s": 1.423809523809524,
+      "average_sample_age_s": 0.7119047619047583
+    }
+  },
+  "schedule_sufficient_condition": {
+    "frame_period_ms": 33.333333333333336,
+    "assumed_WCET_components_ms": {
+      "optical_decode": 7,
+      "SPAD_histogram_update": 4,
+      "RF_and_magnetic_timestamp_fetch": 2,
+      "graphics": 9,
+      "output_and_metadata": 2
+    },
+    "total_assumed_WCET_ms": 24.0,
+    "margin_ms": 9.333333333333332,
+    "is_hardware_measured": false
+  },
+  "nullspace_counterexample": {
+    "observed_four_mode_occupation": 4.0,
+    "unobserved_fifth_mode_occupation_change": 100.0,
+    "outputs_identical": true
+  },
+  "outside_gravity_degeneracy": {
+    "mass_kg": 1000.0,
+    "radius_distribution_1_m": 0.5,
+    "radius_distribution_2_m": 1.5,
+    "outside_potentials_at_r2_r4_r10_m2_s2": [
+      -3.3371499999999995e-08,
+      -1.6685749999999998e-08,
+      -6.674299999999999e-09
+    ],
+    "exactly_same": true
+  }
+}

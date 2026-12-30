@@ -1,0 +1,314 @@
+{
+  "version": "R94",
+  "input_sha256": "4a516dcae6dbf7e5cee3032c9d74982cbd0bf6aa40d2309c3684c8a63628905e",
+  "basis_sha256": "99ac8612cdfe0db9f3949757e54b36b46fec61940002d9e268fa46f9cc4eb81a",
+  "targeted_10_tests_1e_minus9_single_mode_all_pass": true,
+  "all_mode_plus_minus_mirror_exact": true,
+  "nondeflated_1_independent_test_pair": [
+    {
+      "modes": [
+        2,
+        -2
+      ],
+      "witness_name": "R86_EXECUTED_26MODE_FULL_VECTOR_SCATTERING.npz",
+      "tests": [
+        {
+          "test": "targeted",
+          "N_Re_interval": [
+            "1.112327886834600782267980925e-9",
+            "1.112327886834600782267980925e-9"
+          ],
+          "N_Im_interval": [
+            "6.239130385534447467632632450e-10",
+            "6.239130385534447467632632450e-10"
+          ],
+          "D_interval": [
+            "1359328029.071725974906623874",
+            "1359328029.071725974906623874"
+          ],
+          "exact_abs_N_upper_squared_lt_1e-18_Dlow": true,
+          "exact_eta_single_mode_lt_1e_minus_9": true,
+          "strict_eta_single_mode_gt_rational_V_m": "0",
+          "lowerpass": true,
+          "diagnostic_interval_eta_single_mode": [
+            3.459157573978912e-14,
+            3.459157573978912e-14
+          ]
+        },
+        {
+          "test": "targeted_radial",
+          "N_Re_interval": [
+            "1.648436643275714526054716990e-11",
+            "1.648436643275714526054716990e-11"
+          ],
+          "N_Im_interval": [
+            "-5.827717455195206317998639448e-10",
+            "-5.827717455195206317998639448e-10"
+          ],
+          "D_interval": [
+            "2478420293.425286505526118506",
+            "2478420293.425286505526118506"
+          ],
+          "exact_abs_N_upper_squared_lt_1e-18_Dlow": true,
+          "exact_eta_single_mode_lt_1e_minus_9": true,
+          "strict_eta_single_mode_gt_rational_V_m": "0",
+          "lowerpass": true,
+          "diagnostic_interval_eta_single_mode": [
+            1.171074921975888e-14,
+            1.171074921975888e-14
+          ]
+        }
+      ]
+    },
+    {
+      "modes": [
+        3,
+        -3
+      ],
+      "witness_name": "R86_EXECUTED_26MODE_FULL_VECTOR_SCATTERING.npz",
+      "tests": [
+        {
+          "test": "targeted",
+          "N_Re_interval": [
+            "8.083839494814323562049999652e-10",
+            "8.083839494814323562049999652e-10"
+          ],
+          "N_Im_interval": [
+            "-1.976146057545213482938980599e-10",
+            "-1.976146057545213482938980599e-10"
+          ],
+          "D_interval": [
+            "1034420749.795886955432087655",
+            "1034420749.795886955432087655"
+          ],
+          "exact_abs_N_upper_squared_lt_1e-18_Dlow": true,
+          "exact_eta_single_mode_lt_1e_minus_9": true,
+          "strict_eta_single_mode_gt_rational_V_m": "0",
+          "lowerpass": true,
+          "diagnostic_interval_eta_single_mode": [
+            2.5874538347501343e-14,
+            2.5874538347501343e-14
+          ]
+        },
+        {
+          "test": "targeted_radial",
+          "N_Re_interval": [
+            "-1.160951120410038276930629787e-10",
+            "-1.160951120410038276930629787e-10"
+          ],
+          "N_Im_interval": [
+            "2.566672709437669270945486669e-10",
+            "2.566672709437669270945486669e-10"
+          ],
+          "D_interval": [
+            "1978779441.127987044216976760",
+            "1978779441.127987044216976760"
+          ],
+          "exact_abs_N_upper_squared_lt_1e-18_Dlow": true,
+          "exact_eta_single_mode_lt_1e_minus_9": true,
+          "strict_eta_single_mode_gt_rational_V_m": "0",
+          "lowerpass": true,
+          "diagnostic_interval_eta_single_mode": [
+            6.332739677453215e-15,
+            6.332739677453215e-15
+          ]
+        },
+        {
+          "test": "heldout_1_plus_y_half",
+          "N_Re_interval": [
+            "-0.1469174045599841300453858529",
+            "-0.1469174045599841300453858529"
+          ],
+          "N_Im_interval": [
+            "-0.5676711908992600734773037498",
+            "-0.5676711908992600734773037498"
+          ],
+          "D_interval": [
+            "1076729960.666952903969787491",
+            "1076729960.666952903969787491"
+          ],
+          "exact_abs_N_upper_squared_lt_1e-18_Dlow": false,
+          "exact_eta_single_mode_lt_1e_minus_9": false,
+          "strict_eta_single_mode_gt_rational_V_m": "1/62500",
+          "lowerpass": true,
+          "diagnostic_interval_eta_single_mode": [
+            1.786988818113461e-05,
+            1.786988818113461e-05
+          ]
+        }
+      ]
+    },
+    {
+      "modes": [
+        4,
+        -4
+      ],
+      "witness_name": "R86_26MODE_WEIGHTED_LEAST_SQUARES_NUMERIC.npz",
+      "tests": [
+        {
+          "test": "targeted",
+          "N_Re_interval": [
+            "-6.883452458928142481543679365e-10",
+            "-6.883452458928142481543679365e-10"
+          ],
+          "N_Im_interval": [
+            "-6.873149152708810613749031190e-11",
+            "-6.873149152708810613749031190e-11"
+          ],
+          "D_interval": [
+            "447739012.7326485357732897410",
+            "447739012.7326485357732897410"
+          ],
+          "exact_abs_N_upper_squared_lt_1e-18_Dlow": true,
+          "exact_eta_single_mode_lt_1e_minus_9": true,
+          "strict_eta_single_mode_gt_rational_V_m": "0",
+          "lowerpass": true,
+          "diagnostic_interval_eta_single_mode": [
+            3.269249785985299e-14,
+            3.269249785985299e-14
+          ]
+        },
+        {
+          "test": "targeted_radial",
+          "N_Re_interval": [
+            "-2.465787221511093174916093211e-10",
+            "-2.465787221511093174916093211e-10"
+          ],
+          "N_Im_interval": [
+            "-3.864421187054398550585094368e-11",
+            "-3.864421187054398550585094368e-11"
+          ],
+          "D_interval": [
+            "903648595.7577019978487676917",
+            "903648595.7577019978487676917"
+          ],
+          "exact_abs_N_upper_squared_lt_1e-18_Dlow": true,
+          "exact_eta_single_mode_lt_1e_minus_9": true,
+          "strict_eta_single_mode_gt_rational_V_m": "0",
+          "lowerpass": true,
+          "diagnostic_interval_eta_single_mode": [
+            8.302805391021557e-15,
+            8.302805391021557e-15
+          ]
+        }
+      ]
+    },
+    {
+      "modes": [
+        5,
+        -5
+      ],
+      "witness_name": "R86_26MODE_WEIGHTED_LEAST_SQUARES_NUMERIC.npz",
+      "tests": [
+        {
+          "test": "targeted",
+          "N_Re_interval": [
+            "-2.453090036645405877912164752e-11",
+            "-2.453090036645405877912164752e-11"
+          ],
+          "N_Im_interval": [
+            "7.246013216010647711665986473e-10",
+            "7.246013216010647711665986473e-10"
+          ],
+          "D_interval": [
+            "397846696.2250781226384006830",
+            "397846696.2250781226384006830"
+          ],
+          "exact_abs_N_upper_squared_lt_1e-18_Dlow": true,
+          "exact_eta_single_mode_lt_1e_minus_9": true,
+          "strict_eta_single_mode_gt_rational_V_m": "0",
+          "lowerpass": true,
+          "diagnostic_interval_eta_single_mode": [
+            3.634879158574774e-14,
+            3.634879158574774e-14
+          ]
+        },
+        {
+          "test": "targeted_radial",
+          "N_Re_interval": [
+            "4.103622076679572887313891339e-10",
+            "4.103622076679572887313891339e-10"
+          ],
+          "N_Im_interval": [
+            "7.187849192128987603260052969e-10",
+            "7.187849192128987603260052969e-10"
+          ],
+          "D_interval": [
+            "818438340.0115964184559595086",
+            "818438340.0115964184559595086"
+          ],
+          "exact_abs_N_upper_squared_lt_1e-18_Dlow": true,
+          "exact_eta_single_mode_lt_1e_minus_9": true,
+          "strict_eta_single_mode_gt_rational_V_m": "0",
+          "lowerpass": true,
+          "diagnostic_interval_eta_single_mode": [
+            2.893129037638068e-14,
+            2.893129037638068e-14
+          ]
+        }
+      ]
+    },
+    {
+      "modes": [
+        6,
+        -6
+      ],
+      "witness_name": "R86_26MODE_WEIGHTED_LEAST_SQUARES_NUMERIC.npz",
+      "tests": [
+        {
+          "test": "targeted",
+          "N_Re_interval": [
+            "7.320078346716908511176365663e-11",
+            "7.320078346716908511176365663e-11"
+          ],
+          "N_Im_interval": [
+            "-6.861665346092127966251026893e-11",
+            "-6.861665346092127966251026893e-11"
+          ],
+          "D_interval": [
+            "365009895.5697334862031742565",
+            "365009895.5697334862031742565"
+          ],
+          "exact_abs_N_upper_squared_lt_1e-18_Dlow": true,
+          "exact_eta_single_mode_lt_1e_minus_9": true,
+          "strict_eta_single_mode_gt_rational_V_m": "0",
+          "lowerpass": true,
+          "diagnostic_interval_eta_single_mode": [
+            5.251569086508281e-15,
+            5.251569086508281e-15
+          ]
+        },
+        {
+          "test": "targeted_radial",
+          "N_Re_interval": [
+            "-1.898817842021505126378437930e-10",
+            "-1.898817842021505126378437930e-10"
+          ],
+          "N_Im_interval": [
+            "9.190018363709522904884259455e-12",
+            "9.190018363709522904884259455e-12"
+          ],
+          "D_interval": [
+            "758602796.6769785085549192936",
+            "758602796.6769785085549192936"
+          ],
+          "exact_abs_N_upper_squared_lt_1e-18_Dlow": true,
+          "exact_eta_single_mode_lt_1e_minus_9": true,
+          "strict_eta_single_mode_gt_rational_V_m": "0",
+          "lowerpass": true,
+          "diagnostic_interval_eta_single_mode": [
+            6.9021459900513315e-15,
+            6.9021459900513315e-15
+          ]
+        }
+      ]
+    }
+  ],
+  "single_heldout_mode_pair_global_eta_strict_lower_V_m": "21/1000000",
+  "heldout_global_exceeds_13e_minus_6": true,
+  "heldout_squared_lower_exact": "1/1953125000",
+  "target_13e_minus6": "13/1000000",
+  "continuum_upper_certified": false,
+  "full_4659_order_polynomial_executed": false,
+  "seconds": 32.3306
+}

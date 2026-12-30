@@ -1,0 +1,17 @@
+{
+  "claim": "One exact R72 optical-dual obstruction eliminated by explicit scalar normalization of m=0 azimuthal field ONLY; full Maxwell residual remains unverified",
+  "normalization_lambda_rational": "62489774564543/62500000000000",
+  "lambda_display": 0.999836393032688,
+  "old_optical_dual_central_abs": 1.5908642064917333e-11,
+  "new_optical_dual_central_abs_upper_dec": 2.940321096813764e-23,
+  "new_optical_dual_total_abs_upper_strict_rational": "8715691/12500000000000000000000000",
+  "new_optical_dual_total_abs_upper_display": 6.972552799263357e-19,
+  "new_one_functional_normalized_projection_upper_display": 5.739665633043457e-13,
+  "new_one_functional_normalized_projection_upper_strict": "573967/1000000000000000000",
+  "old_test_lower_1_30e_5_not_applicable": true,
+  "full_27_mode_physical_residual_upper_enclosed": false,
+  "discrete_matrix_basis_unchanged": true,
+  "array_file_sha256": "e57fc8152f349b3c6417e12944349df9f616484197841fc590140f447e30bcf0",
+  "derivation": "J(lambda)=-lambda Im<P,Einc>-lambda^2[D+Im<P,V P>], lambda=-cross/(D+emission); ratio rounded to 15 decimal places; independent original certified 6.98e-19 error propagated with lambda<=1",
+  "elapsed_s": 24.676
+}

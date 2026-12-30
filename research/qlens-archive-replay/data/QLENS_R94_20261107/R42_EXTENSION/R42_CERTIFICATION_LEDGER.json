@@ -1,0 +1,69 @@
+{
+  "revision": "R42",
+  "date_KST": "2026-11-01",
+  "modal_residual_gluing": {
+    "modality": "correct weighted vector azimuthal Fourier Parseval",
+    "source_citation": "R38 passive bound + R41 modal envelope",
+    "m_min": -14,
+    "m_max": 14,
+    "number_of_blocks": 29,
+    "prior_global_normalized_residual_threshold_V_per_m": 1e-05,
+    "per_mode_uniform_sufficient_threshold_V_per_m": 1.856953381770519e-06,
+    "per_mode_threshold_if_incorrectly_set_to_global_V_per_m": 1e-05,
+    "weighted_global_residual_if_each_block_is_1e_minus5_V_per_m": 5.385164807134504e-05,
+    "robust_near_bound_if_each_block_is_1e_minus5_V_per_m": 0.04959073287156053,
+    "robust_near_bound_if_weighted_global_residual_is_1e_minus5_V_per_m": 0.009865654538389253,
+    "maximum_allowed_global_eta_for_strict_near_target": 1.014830102669974e-05,
+    "fixed_near_goal_V_per_m": 0.01,
+    "quantifier": "conditional on actual continuum weighted residual of EACH outgoing full-vector solution; no such residual is computed"
+  },
+  "rf_neutral_hydrogen_illustration": {
+    "condition": "hypothetically producing the entire radial electron population by ionizing ground-state neutral atomic hydrogen once; not a universal plasma energy lower bound",
+    "n_critical_m_minus3": 1.1163983470232185e+19,
+    "total_electron_count": 54801075710748.94,
+    "hydrogen_first_ionization_eV": 13.598434599702,
+    "source_energy_J_for_one_full_ionization": 0.00011939561973805504,
+    "conditional_steady_source_power_if_full_replenishment_every_1ms_W": 0.11939561973805504,
+    "plasma_rf_absorption_previous_R41_upper_at_E0_1Vpm_W": 0.0001641268,
+    "not_known": "energy dissipated in cryostat; gas type; plasma lifetime; replenishment; electron temperature; radiation"
+  },
+  "optical_neutral_hydrogen_illustration": {
+    "edge_electron_density_m_minus3": 1e+23,
+    "electron_inventory": 392699081698724.1,
+    "conditional_one_full_ionization_J": 0.0008555771875256772,
+    "optical_critical_density_m_minus3": 1.832436255242057e+27,
+    "edge_fraction_of_optical_critical": 5.457215753832071e-05,
+    "nonoverlapping_30GHz_RF_and_780nm_plasma_paths": true
+  },
+  "direct_780nm_cartesian_grid_resource_diagnostic": {
+    "samples_per_free_space_wavelength": 10,
+    "grid_spacing_m": 7.800000000000001e-08,
+    "transverse_sample_count_per_axis": 12821,
+    "longitudinal_sample_count": 128206,
+    "total_cells_bounding_box": 21074251124446,
+    "minimal_3_complex128_E_field_bytes": 1011564053973408,
+    "note": "resource lower estimate for this PARTICULAR uniform direct grid, not a lower bound for adapted Fourier-Bessel, envelope, high-order, or boundary-integral algorithms"
+  },
+  "timing": {
+    "gate_count": 555555,
+    "gate_interval_s": 6e-08,
+    "g2_window_s": 0.033333299999999996,
+    "fps_display_target": 30,
+    "frame_duration_s": 0.03333333333333333,
+    "nominal_unused_interval_s": 3.333333333660482e-08,
+    "illustrative_compute_s": 0.024,
+    "serial_nonpipelined_max_fps": 17.441870605738725,
+    "pipelined_steady_state_max_fps_if_parallel_devices": 30.000030000030005,
+    "pipeline_minimum_acquire_plus_compute_latency_s": 0.0573333,
+    "caution": "24ms is an illustrative assumed runtime, not benchmarked hardware WCET"
+  },
+  "r42_not_completed": [
+    "29 full-vector outgoing Maxwell scattering solutions",
+    "29 full-vector continuous residual bounds",
+    "780 nm finite-cylinder vector Maxwell field and actual transfer matrix",
+    "cryogenic/plasma/optical actual hardware calibration",
+    "real astronomical, magnetic, gravity images",
+    "real 30fps acquisition",
+    "hidden-sector experimental coupling"
+  ]
+}

@@ -1,0 +1,15 @@
+ID,Physical/Mathematical interface,R45 finding,Status,Exact local evidence or missing edge
+A01,finite cylinder full-angle first-Born pattern,exact Bessel Fourier transform proved,CLOSED,Theorem 1 and high precision independent radial integration
+A02,R39 forward first Born constant,exact match,CLOSED,-0.154287302382+0.004628619071i V
+A03,passive full Maxwell angular radiation envelope,5.1475386984839595 m times input field,CLOSED,weighted optical theorem and closed C_D integral
+A04,passive Maxwell scattering uniqueness,absorption energy excludes nonzero homogeneous outgoing solution,CLOSED,Im chi positive almost everywhere in D
+A05,finite-sample to continuous residual implication,explicit infinite dimensional kernel counterexample,CLOSED (obstruction),Theorem 3; no unrestricted sampling-based certificate
+A06,29 modes on all four R44 grids,only 2.5 and 1.25mm modal records,NOT CLOSED,R44_CORRECTED_VECTOR_DDA.json
+A07,R44 physical cut-cell polarization reconstruction,per-voxel complex 3-vector data not archived,NOT CLOSED,R44 solver returns only far-field summaries
+A08,exact complete Green cell-to-cell transfer,R44 uses point tensor for far offsets,NOT CLOSED,r44_corrected_dda.py other_kernel center point dyadic approximate
+A09,R38 weighted continuum VIE residual,interval-enclosed eta_eff <= 1e-5 V/m absent,NOT CLOSED,no interval residual numeric entry
+A10,780nm real finite plasma vector Maxwell,not computed as required,NOT CLOSED,frequency-specific lens boundary solution missing
+A11,cryo-plasma-optics hardware throughput,measured integrated physical transfer absent,NOT CLOSED,calibrated material and component interfaces missing
+A12,astronomy magnetic gravity actual field images,observations absent,NOT CLOSED,sensor synchronized observations required
+A13,hardware full 30fps,actual worst-case hardware timing absent,NOT CLOSED,synthetic 30fps not hardware test
+A14,extra dimension new-force dark-matter claim,validated independent response operator absent,NOT CLOSED,no source-backed coupling or detection

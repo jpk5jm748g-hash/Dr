@@ -1,0 +1,13 @@
+independent 100-point Maxwell operator q4 phi96; 55 train, 45 holdout
+row 20 of 100 quadrature 4 96
+row 40 of 100 quadrature 4 96
+row 60 of 100 quadrature 4 96
+row 80 of 100 quadrature 4 96
+row 100 of 100 quadrature 4 96
+mode 0 train ||r|| 0.010789917927962332 hold ||r|| 0.007859268753046928
+mode 2 train ||r|| 0.026259308155224717 hold ||r|| 0.026092510402582286
+mode 5 train ||r|| 0.05608161841127186 hold ||r|| 0.05318993894643567
+mode 8 train ||r|| 0.004316856729384124 hold ||r|| 0.003698014380008172
+mode 12 train ||r|| 1.6228930533019695e-05 hold ||r|| 1.389682712684466e-05
+mode 13 train ||r|| 3.1359126808668664e-06 hold ||r|| 2.7062398071239058e-06
+PASS {'training': 0.03483491959398134, 'holdout': 0.03526692577459266} independent reapplication diff 5.578801654593729e-16 sec 14.946551560999978

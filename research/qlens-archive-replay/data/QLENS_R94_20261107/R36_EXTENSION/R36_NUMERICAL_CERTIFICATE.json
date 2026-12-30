@@ -1,0 +1,341 @@
+{
+  "metadata": {
+    "date_KST": "2026-11-01",
+    "claim": "finite-box TM and TE m=0 benchmarks; no 3D full-vector device solution"
+  },
+  "angular": {
+    "k0a": "15.718837664637613590979547173662569",
+    "M_bounds": {
+      "30": {
+        "scalar_uniform_bound": "1.2701186158908889e-5",
+        "vector_uniform_bound": "0.00011359100989674008",
+        "direct_sum_check": "0.00011104338987119144"
+      },
+      "40": {
+        "scalar_uniform_bound": "1.6455652647751857e-12",
+        "vector_uniform_bound": "1.8488262287949747e-11",
+        "direct_sum_check": "1.8315343075569167e-11"
+      },
+      "45": {
+        "scalar_uniform_bound": "2.5041995902526264e-16",
+        "vector_uniform_bound": "3.1106744282803274e-15",
+        "direct_sum_check": "3.0903670923132803e-15"
+      },
+      "50": {
+        "scalar_uniform_bound": "2.3033394550374886e-20",
+        "vector_uniform_bound": "3.1383064445127376e-19",
+        "direct_sum_check": "3.1234565857680267e-19"
+      },
+      "55": {
+        "scalar_uniform_bound": "1.3369085249000781e-24",
+        "vector_uniform_bound": "1.9840265205011691e-23",
+        "direct_sum_check": "1.9770098355374146e-23"
+      },
+      "60": {
+        "scalar_uniform_bound": "5.0803911683316212e-29",
+        "vector_uniform_bound": "8.1616506761345537e-28",
+        "direct_sum_check": "8.139521542004655e-28"
+      }
+    },
+    "basis": "unit-amplitude transverse Cartesian plane wave; absolute Cartesian-field components",
+    "bound": "4*sum_{m=M+1}^infty (b_{m-1}(xmax)+b_{m+1}(xmax)), b_n=(x/2)^n exp[x^2/(4(n+1))]/n!"
+  },
+  "vacuum": {
+    "r_points_m": [
+      0.003,
+      0.01,
+      0.021
+    ],
+    "vacuum_TE_and_TM_radial_ODE_absolute_residual": [
+      "7.4184123013748427715e-67",
+      "1.7804189523299622652e-66",
+      "1.8546030753437106929e-67"
+    ],
+    "units": "input J1 amplitude normalized; numerical mp eval"
+  },
+  "runs": [
+    {
+      "polarization": "TE",
+      "mesh_target_m": 0.002,
+      "dr": 0.002,
+      "dz": 0.002,
+      "n_unknowns": 1836,
+      "relative_amplitude": 1.0022323287451174,
+      "relative_phase_rad": -0.13619435235785035,
+      "background_discrete_residual": 2.4608989379934147e-14,
+      "plasma_discrete_residual": 2.390133451518809e-14,
+      "wall": "finite-box Dirichlet with artificial lossy sponge (NOT exact open radiation)",
+      "geometry_m": {
+        "radius": 0.025,
+        "length": 0.01,
+        "box_r": 0.07,
+        "box_half_z": 0.05
+      },
+      "elapsed_s": 0.2718336582183838
+    },
+    {
+      "polarization": "TM",
+      "mesh_target_m": 0.002,
+      "dr": 0.002,
+      "dz": 0.002,
+      "n_unknowns": 1836,
+      "relative_amplitude": 0.9631781788107573,
+      "relative_phase_rad": -0.14541325862305224,
+      "background_discrete_residual": 1.3900284080371273e-14,
+      "plasma_discrete_residual": 2.0305166015236457e-14,
+      "wall": "finite-box Dirichlet with artificial lossy sponge (NOT exact open radiation)",
+      "geometry_m": {
+        "radius": 0.025,
+        "length": 0.01,
+        "box_r": 0.07,
+        "box_half_z": 0.05
+      },
+      "elapsed_s": 0.22520899772644043
+    },
+    {
+      "polarization": "TE",
+      "mesh_target_m": 0.00125,
+      "dr": 0.00125,
+      "dz": 0.00125,
+      "n_unknowns": 4617,
+      "relative_amplitude": 1.0532733397662435,
+      "relative_phase_rad": -0.13052572428138975,
+      "background_discrete_residual": 8.835685915474874e-15,
+      "plasma_discrete_residual": 1.520610041170594e-14,
+      "wall": "finite-box Dirichlet with artificial lossy sponge (NOT exact open radiation)",
+      "geometry_m": {
+        "radius": 0.025,
+        "length": 0.01,
+        "box_r": 0.07,
+        "box_half_z": 0.05
+      },
+      "elapsed_s": 0.821190357208252
+    },
+    {
+      "polarization": "TM",
+      "mesh_target_m": 0.00125,
+      "dr": 0.00125,
+      "dz": 0.00125,
+      "n_unknowns": 4617,
+      "relative_amplitude": 1.0296217580419396,
+      "relative_phase_rad": -0.13449301610235376,
+      "background_discrete_residual": 1.8507645385931836e-14,
+      "plasma_discrete_residual": 8.36755463508012e-15,
+      "wall": "finite-box Dirichlet with artificial lossy sponge (NOT exact open radiation)",
+      "geometry_m": {
+        "radius": 0.025,
+        "length": 0.01,
+        "box_r": 0.07,
+        "box_half_z": 0.05
+      },
+      "elapsed_s": 0.9401810169219971
+    },
+    {
+      "polarization": "TE",
+      "mesh_target_m": 0.001,
+      "dr": 0.001,
+      "dz": 0.001,
+      "n_unknowns": 7171,
+      "relative_amplitude": 1.0712686091274095,
+      "relative_phase_rad": -0.1317248642203791,
+      "background_discrete_residual": 1.3541554893647187e-14,
+      "plasma_discrete_residual": 1.6678437255616926e-14,
+      "wall": "finite-box Dirichlet with artificial lossy sponge (NOT exact open radiation)",
+      "geometry_m": {
+        "radius": 0.025,
+        "length": 0.01,
+        "box_r": 0.07,
+        "box_half_z": 0.05
+      },
+      "elapsed_s": 1.3865768909454346
+    },
+    {
+      "polarization": "TM",
+      "mesh_target_m": 0.001,
+      "dr": 0.001,
+      "dz": 0.001,
+      "n_unknowns": 7171,
+      "relative_amplitude": 1.0464935263060875,
+      "relative_phase_rad": -0.1383822299186528,
+      "background_discrete_residual": 1.6874535493216297e-14,
+      "plasma_discrete_residual": 2.0206865431097635e-14,
+      "wall": "finite-box Dirichlet with artificial lossy sponge (NOT exact open radiation)",
+      "geometry_m": {
+        "radius": 0.025,
+        "length": 0.01,
+        "box_r": 0.07,
+        "box_half_z": 0.05
+      },
+      "elapsed_s": 1.7621431350708008
+    },
+    {
+      "polarization": "TE",
+      "mesh_target_m": 0.00075,
+      "dr": 0.0007526881720430109,
+      "dz": 0.0007518796992481203,
+      "n_unknowns": 12596,
+      "relative_amplitude": 1.0845273664267094,
+      "relative_phase_rad": -0.13592254698752312,
+      "background_discrete_residual": 1.020421085839725e-14,
+      "plasma_discrete_residual": 1.6746996272028913e-14,
+      "wall": "finite-box Dirichlet with artificial lossy sponge (NOT exact open radiation)",
+      "geometry_m": {
+        "radius": 0.025,
+        "length": 0.01,
+        "box_r": 0.07,
+        "box_half_z": 0.05
+      },
+      "elapsed_s": 3.075326681137085
+    },
+    {
+      "polarization": "TM",
+      "mesh_target_m": 0.00075,
+      "dr": 0.0007526881720430109,
+      "dz": 0.0007518796992481203,
+      "n_unknowns": 12596,
+      "relative_amplitude": 1.0587116237786414,
+      "relative_phase_rad": -0.1432820864076413,
+      "background_discrete_residual": 1.6141872282696584e-14,
+      "plasma_discrete_residual": 1.7344406360986376e-14,
+      "wall": "finite-box Dirichlet with artificial lossy sponge (NOT exact open radiation)",
+      "geometry_m": {
+        "radius": 0.025,
+        "length": 0.01,
+        "box_r": 0.07,
+        "box_half_z": 0.05
+      },
+      "elapsed_s": 2.6249735355377197
+    },
+    {
+      "polarization": "TE",
+      "mesh_target_m": 0.0005,
+      "dr": 0.0005,
+      "dz": 0.0005,
+      "n_unknowns": 28341,
+      "relative_amplitude": 1.1007711632013482,
+      "relative_phase_rad": -0.13626837993063795,
+      "background_discrete_residual": 5.036432531505571e-14,
+      "plasma_discrete_residual": 2.9701354460175936e-14,
+      "wall": "finite-box Dirichlet with artificial lossy sponge (NOT exact open radiation)",
+      "geometry_m": {
+        "radius": 0.025,
+        "length": 0.01,
+        "box_r": 0.07,
+        "box_half_z": 0.05
+      },
+      "elapsed_s": 5.10384464263916
+    },
+    {
+      "polarization": "TM",
+      "mesh_target_m": 0.0005,
+      "dr": 0.0005,
+      "dz": 0.0005,
+      "n_unknowns": 28341,
+      "relative_amplitude": 1.0741113069758919,
+      "relative_phase_rad": -0.14783292196000042,
+      "background_discrete_residual": 4.5936078241130504e-14,
+      "plasma_discrete_residual": 2.6995415143119144e-14,
+      "wall": "finite-box Dirichlet with artificial lossy sponge (NOT exact open radiation)",
+      "geometry_m": {
+        "radius": 0.025,
+        "length": 0.01,
+        "box_r": 0.07,
+        "box_half_z": 0.05
+      },
+      "elapsed_s": 4.900575160980225
+    }
+  ],
+  "zero_contrast_controls": [
+    {
+      "polarization": "TE",
+      "mesh_target_m": 0.001,
+      "dr": 0.001,
+      "dz": 0.001,
+      "n_unknowns": 7171,
+      "relative_amplitude": 1.0,
+      "relative_phase_rad": 0.0,
+      "background_discrete_residual": 1.3541554893647187e-14,
+      "plasma_discrete_residual": 1.3541554893647187e-14,
+      "wall": "finite-box Dirichlet with artificial lossy sponge (NOT exact open radiation)",
+      "geometry_m": {
+        "radius": 0.025,
+        "length": 0.01,
+        "box_r": 0.07,
+        "box_half_z": 0.05
+      },
+      "elapsed_s": 0.802509069442749
+    },
+    {
+      "polarization": "TM",
+      "mesh_target_m": 0.001,
+      "dr": 0.001,
+      "dz": 0.001,
+      "n_unknowns": 7171,
+      "relative_amplitude": 1.0,
+      "relative_phase_rad": 0.0,
+      "background_discrete_residual": 1.6874535493216297e-14,
+      "plasma_discrete_residual": 1.6874535493216297e-14,
+      "wall": "finite-box Dirichlet with artificial lossy sponge (NOT exact open radiation)",
+      "geometry_m": {
+        "radius": 0.025,
+        "length": 0.01,
+        "box_r": 0.07,
+        "box_half_z": 0.05
+      },
+      "elapsed_s": 0.9168696403503418
+    }
+  ],
+  "collisionless_controls": [
+    {
+      "polarization": "TE",
+      "mesh_target_m": 0.001,
+      "dr": 0.001,
+      "dz": 0.001,
+      "n_unknowns": 7171,
+      "relative_amplitude": 1.0760035070535439,
+      "relative_phase_rad": -0.12971465777183366,
+      "background_discrete_residual": 1.3541554893647187e-14,
+      "plasma_discrete_residual": 1.6197778365251572e-14,
+      "wall": "finite-box Dirichlet with artificial lossy sponge (NOT exact open radiation)",
+      "geometry_m": {
+        "radius": 0.025,
+        "length": 0.01,
+        "box_r": 0.07,
+        "box_half_z": 0.05
+      },
+      "elapsed_s": 0.8887691497802734
+    },
+    {
+      "polarization": "TM",
+      "mesh_target_m": 0.001,
+      "dr": 0.001,
+      "dz": 0.001,
+      "n_unknowns": 7171,
+      "relative_amplitude": 1.0506735953560211,
+      "relative_phase_rad": -0.1375029257129207,
+      "background_discrete_residual": 1.6874535493216297e-14,
+      "plasma_discrete_residual": 1.8817695637533848e-14,
+      "wall": "finite-box Dirichlet with artificial lossy sponge (NOT exact open radiation)",
+      "geometry_m": {
+        "radius": 0.025,
+        "length": 0.01,
+        "box_r": 0.07,
+        "box_half_z": 0.05
+      },
+      "elapsed_s": 0.9152414798736572
+    }
+  ],
+  "optical_bruteforce_memory_lower_bound": {
+    "wavelength_m": 7.8e-07,
+    "nominal_cells_per_wavelength": 10,
+    "cell_side_m": 7.800000000000001e-08,
+    "radius_nodes_2D": 6412,
+    "length_nodes": 128207,
+    "cross_section_nodes_3D": 12822,
+    "meridional_nodes": 822063284,
+    "full_3D_nodes": 21077703114588,
+    "meridional_3_complex_E_only_bytes": 39459037632,
+    "full_3D_3_complex_E_only_bytes": 1011729749500224,
+    "warning": "nominal sampling design, not proven accuracy criterion; excludes H, matrices and solver overhead"
+  }
+}

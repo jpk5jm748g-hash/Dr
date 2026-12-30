@@ -1,0 +1,11 @@
+{
+  "date_KST": "2026-11-01",
+  "parent_R35_sha256": "f0bad737f404de3cfd0717b94dfdb1a95b3a6f7d779884cd3bb2a1a1d67cadf4",
+  "R36_pdf_sha256": "eaeee982bb01c1b57f9a5d27ea1e38ab6ffc4b431bfca9a8dddcb9fbc2e63c2c",
+  "parent_pages": 272,
+  "append_pages": 7,
+  "total_pages": 279,
+  "integrity_preserved_pages": 272,
+  "addendum_claim": "m0 TM finite-box benchmark, exact angular vector harmonics and input bound",
+  "experiment": "none"
+}

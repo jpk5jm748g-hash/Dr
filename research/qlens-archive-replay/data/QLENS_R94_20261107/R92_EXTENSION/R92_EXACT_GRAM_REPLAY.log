@@ -1,0 +1,8 @@
+Dyadic-rational actual-grid continuous norm Gram certification: PASS
+weighted full-cylinder r^3 Gram value approx exact 0.2659528869166525 upper 0.26595288691665253
+Qh /sqrt C 0.030928457453 previous 47.731997
+initial R0 19.24946003397246 previous 28165.456
+minimal corrected polynomial degree n 4610 robust 4660 previous 6860
+corrected residual upper 1.25435255838118e-05
+margin target 4.56474416188199e-07
+CERTIFICATE /mnt/data/qlens_r91_work/R91_EXTENSION/R92_EXACT_DYADIC_GRAM_CONTINUUM_CORRECTION.json

@@ -1,0 +1,6 @@
+ID,Requested claim,New R36 exact checked result,Unclosed local interface,Current status
+G1,Full finite cylindrical graded Maxwell arbitrary polarization,"Exact all-m vector reduction; m=0 TE/TM weak forms; finite-box simulations; incident cutoff bound","Open-boundary all-m radiation solve; scattering-resolvent bound; continuum error; 780nm branch",NOT CLOSED
+G2,Measured cryogenic plasma optics integration,"Material transmission equations and separation of physical sensor observables retained","Cryo heat loads, vibrations, RF interference and optical measured T missing",NOT CLOSED
+G3,Actual astronomy magnetic gravity observation,"Distinct sensor response forms and model identifiability carried from R35","Measured calibrated time-aligned observations absent",NOT CLOSED
+G4,Direct extra dimension novel force or dark matter detection,"No-ID theorem when unknown has no validated measurement coupling retained","Specified nonstandard interaction and independently distinguishing data absent",NOT CLOSED
+G5,Measured total 30fps all channel system,"Exact .7Hz sampling aliasing counterexample; existing WCET conditional bound","No measured channel rates, latency event loss or clock calibration",NOT CLOSED

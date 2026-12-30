@@ -1,0 +1,6 @@
+action 4 4 96 4 96 sub False local None fields 1 sec 0.08330286199998227
+action 32 8 192 8 192 sub False local None fields 1 sec 0.9897508290000019
+12 8 0.008118029927395217 published 0.0047813023 crosscheck 3.1676639673831405e-16
+action 4 4 96 4 96 sub False local None fields 1 sec 0.14531424699998752
+action 32 8 192 8 192 sub False local None fields 1 sec 2.8894235589999937
+20 16 0.0097127864547382 published 0.0071971965 crosscheck 5.038707323499226e-16

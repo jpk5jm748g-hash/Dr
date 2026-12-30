@@ -1,0 +1,27 @@
+{
+  "symbolic_antiderivative_mixed_second_derivative": true,
+  "geometry_moment_crosscheck_overlap": true,
+  "polynomial_exact_crosschecks": [
+    {
+      "local_coordinates": [
+        "1/3",
+        "-2/5"
+      ],
+      "exact_polynomial_equals_chebyshev": true
+    },
+    {
+      "local_coordinates": [
+        "-3/5",
+        "4/7"
+      ],
+      "exact_polynomial_equals_chebyshev": true
+    },
+    {
+      "local_coordinates": [
+        "0",
+        "0"
+      ],
+      "exact_polynomial_equals_chebyshev": true
+    }
+  ]
+}

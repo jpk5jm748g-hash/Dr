@@ -1,0 +1,269 @@
+===== PDF page 1 =====
+ Full-Vector Numerical Maxwell Fields in a Graded Finite
+                        Cylinder
+A 26-Mode Outgoing Green Action with Exact Newtonian Singularity Subtraction and Split-Sample
+                                           Validation
+
+
+                               Han Jae Jun
+                      Chungnam National University (CNU)
+
+                                12 November 2026 (KST)
+
+
+
+                                              Abstract
+
+      We execute a complete three-component, 26-Fourier-mode spatial numerical electromagnetic field for the same
+       finite graded 30 GHz cylinder used in the cumulative Q-LENS study. The computed representation includes all
+       cylindrical E coefficients, a reconstructed 20 × 64 × 16 three-dimensional complex phasor field, H = (iωµ0)−1∇× E,
+       electric displacement, magnetic induction, polarization and time-averaged Poynting flux. A full outgoing Maxwell
+      volume-source action is evaluated at all 320 modal nodes, retaining the lateral and end-face surface charges. A
+      separate direct-action/matrix replay agrees to 2.50 × 10−16 for the same quadrature. We prove an exact one-angle
+      formula for the Newtonian potential of the original cylinder and use it to remove the constant-source singular
+      contributions of both G0 and ∇G0 from the original complex Maxwell integral. The 16-point quadrature sensitivity
+      drops from 4.1793 × 10−4 to 6.8430 × 10−6 V/m after analytic subtraction and nearby-cell refinement. A separately
+      constructed high-order numerical field is evaluated against 40 training and 40 independent validation points. All
+      reported numbers from Maxwell source quadrature are numerical diagnostics: they do not constitute an outward
+       interval enclosure of the full-domain continuous Maxwell residual.
+
+
+1  Immutable full-vector Maxwell problem
+
+The physical domain, constitutive parameters, illumination and 26-mode support are
+
+               D = {0 < r < a, −L/2 < z < L/2},  a = 0.025 m,  L = 0.010 m,                    (1)
+                                      0.5     r  2       2π(30 · 109)
+                       χ(r) = −                        ,  k =          m−1,  ω = ck,                             (2)
+                              1 + 0.03i  a          299792458
+                          √
+                     Einc(x) = ey exph ik 0.3x +  0.91z i ,    S = {−12, . . . , 13}.                              (3)
+
+For a polarization P = χE in D, the outgoing Green function is Gk(x −y) = eik|x−y|/(4π|x −y|). The physical
+volume potential is
+                  E = Einc + VP,   VP =  k2I + ∇∇·  Gk ∗(1DP)  .                            (4)
+
+For each Fourier mode m the interior polarization charge is exactly
+
+                                          1          im
+                            ρm(r, z) =  ∂r +    (χEr,m) +   χEϕ,m + ∂z(χEz,m).                            (5)
+                                               r              r
+
+The derivative of the extension by zero satisfies ∇· (1DP) = 1D∇· P −(P · n)δ∂D. Thus the equivalent physical
+charge formulation is
+
+                  Z                  Z                    Z
+         VP(x) = k2   Gk(x −y)P(y) dy +   ∇xGk(x −y)ρ(y) dy −    ∇xGk(x −y)(P · n)(y) dSy.         (6)
+                D               D                   ∂D
+
+The radial side and both axial end faces are explicitly evaluated, rather than replaced by periodic boundary conditions
+or omitted. The m = 0, 1, . . . , 13 blocks are computed independently; the remaining 12 blocks follow the exact
+azimuthal reflection symmetry of the fixed y-polarized illumination and cylindrical material.
+
+
+2  Actual execution and a direct-action crosscheck
+
+Let Eh denote the frozen R95 20-by-16 modal coefficient array. The tensor cardinal splines give Eh(r, z), ∂rEh and
+∂zEh for the four numerical source fields Pr, Pϕ, Pz, ρ. We evaluate the physical operator in Eq. (6) directly on the
+existing field instead of constructing a new 960 × 960 matrix for every mode. In particular, the outgoing Green kernel,
+
+
+                                                  1
+
+===== PDF page 2 =====
+source volume, axial/radial derivatives, cylindrical polar-basis rotations, and both types of surface-charge term are
+evaluated explicitly.
+
+At four test nodes, the same 4-point-per-cell and 96-angle quadrature in the independently existing R67 matrix engine
+and the direct field-action engine yields
+
+                  max |Vm,directEh(x) −Vm,matrixEh(x)| = 2.498965354837 · 10−16.
+                             m,j,x
+
+This is an exact reproducibility comparison between two floating implementations using the same discrete quadrature,
+not a bound on the continuous integral. The R98 calculation then increases the quadrature resolution to 6 radial/axial
+points per source cell and 128 angular samples at all 320 nodes. Its complex field has three vector components for
+each m ∈S.
+
+The first two numerical source actions, a nodewise Picard update and one complex modal residual-minimizing affine
+combination reduce the midpoint weighted sample defects as follows (units V/m):
+
+
+                           Field and tested quadrature              Weighted midpoint residual
+
+                        Input R95 field, 6-by-6/128-angle sources             7.5034474 · 10−3
+                            First updated field, identical sources                  3.7918522 · 10−3
+                         Residual-minimizing R98 modal field                 3.1804086 · 10−3
+
+The affine source-action identity is independently re-evaluated at eight nodes and agrees to 6.22 · 10−16, so the
+resulting complex modal array was actually created rather than inferred only from abstract spectral coefficients. A
+separate off-grid 80-point, 8-by-8/160-angle check reduces the corresponding sampled defect from 9.6081 · 10−3 to
+5.5508 · 10−3 V/m.
+
+
+3  Exact uniform-cylinder Newtonian potential
+
+Let G0(x) = 1/(4π|x|) and set U0(x) = R D G0(x −y)dy for any point x = (r, 0, z) strictly inside the original finite
+cylinder. Define
+                     q
+                           dψ = −r cos ψ +   a2 −r2 sin2 ψ,    h± = L/2 ∓z,
+
+                                F(d, h) = d2 arsinh(h/d) + h p d2 + h2 −h2.
+
+Theorem 1 (Exact geometric removal of the Laplace singular kernel). For 0 ≤r < a and |z| < L/2 one has the
+exact one-angle formula
+                                        1 Z 2π
+                                  U0(r, z) =        F(dψ, h+) + F(dψ, h−) dψ.                                 (7)
+                                     8π  0
+
+Differentiating the same one-angle expression gives the exact static field ∇U0 = (∂rU0, 0, ∂zU0), with
+
+                                 1 Z 2π             h+       h−
+                         ∂rU0 =        dψ(∂rdψ)  arsinh  + arsinh     dψ,                              (8)
+                               4π  0                 dψ         dψ
+                                 1 Z 2π hq       q             i                         ∂zU0 =            d2ψ + h2−−h−−   d2ψ + h2+ + h+ dψ.                           (9)
+                               4π  0
+
+Proof. Center spherical rays at x. Along a ray with polar cosine µ and azimuth ψ, the side exit distance is dψ/p 1 −µ2,
+while the upper or lower cap exit is h±/|µ|. The first exit is their minimum. The radial Green integral satisfies
+R  R(µ,ψ) G0(t)t2dt = R(µ, ψ)2/(8π). For each signed hemisphere, the switching point is exactly µc = h/ q d2ψ + h2. 0
+Hence the remaining polar integral is
+
+                        Z µc   d2ψ      Z 1 h2
+                                dµ +     dµ
+                                   0  1 −µ2        µc µ2
+                    = d2ψ arsinh(h/dψ) + h qd2ψ + h2 −h2 = F(dψ, h).
+
+Summing          the two hemispheres proves Eq. (7). The two elementary identities ∂dF = 2d arsinh(h/d) and ∂hF = √
+2(  d2 + h2 −h) establish Eq. (9). On every compact interior region differentiation is justified by the smoothness and
+positive ray-exit distance; the axis follows by continuous symmetry.
+
+
+
+
+
+                                                  2
+
+===== PDF page 3 =====
+4  Exact source subtraction and adaptive local integration
+
+At every strictly interior observation point x, let Px = P(x) and ρx = (∇· P)(x). The following is an algebraic
+identity, not a field approximation:
+
+                         Z                 Z
+                           k2   Gk(x −y)P(y)dy +   ∇Gk(x −y)ρ(y)dy                                   (10)
+                      D               D
+                         Z
+                 =    k2[Gk(x −y)P(y) −G0(x −y)Px]
+                      D
+                           + ∇Gk(x −y)ρ(y) −∇G0(x −y)ρx dy
+                     + k2U0(x)Px + ∇U0(x)ρx.
+
+The vector polarizations Px here are held constant in Cartesian coordinates in the subtracted integrands; this preserves
+the exact cylindrical Fourier projection. Near y = x, the first square bracket is bounded, and the charge bracket is at
+worst O(|x −y|−1) when the interpolant is locally differentiable. The surface term in Eq. (6) remains present and
+unchanged.
+Numerically the exact U0, ∇U0 formula is evaluated by a periodic one-angle rule. An independent surface-elliptic
+evaluation of ∇U0 at four representative interior points agrees to less than 2.6 · 10−17 in the computed spatial length
+units. This agreement is a floating crosscheck of the analytic formula, not an interval certificate.
+Only the 3 × 3 source cells around a target are upgraded to higher tensor Gaussian and angular quadrature. The
+contribution of those cells is replaced as Ihigh −Ilow after performing the exact static subtraction; all distant cells retain
+the global rule. On 16 independently selected points, the maximum change between two global source integration
+rules is:
+
+                 Green integral evaluator                       Tested rules  Max. change (V/m)
+
+              Raw outgoing quadrature                 8/160 vs. 10/192      4.1793233 · 10−4
+                 Exact static constant subtraction               same pair      5.9927756 · 10−5
+                     Static subtraction + 3-by-3 local q24/384        same pair      6.8429510 · 10−6
+
+The additional local q24 versus q32 comparison differs by 1.39263 · 10−5 V/m on the same 16-point sample. Therefore
+the two-rule consistency comparison is not interpreted as a verified upper bound on continuous integration error. This
+distinction is essential to the final Maxwell acceptance decision.
+
+
+5  Spatial electrodynamics and independent validation
+
+The saved 26-mode coefficients produce the full cylindrical numerical phasor E(r, ϕ, z) = P13m=−12 eimϕEm(r, z). From
+the derivative of the same frozen spline field, the reconstructed magnetic phasor is
+
+                                  im
+            ∇× E = X eimϕ     Ez,m −∂zEϕ,m  er + (∂zEr,m −∂rEz,m)eϕ                    (11)
+                                             r
+                     m
+
+                           +  ∂rEϕ,m +                                                  Eϕ,m −im Er,m  ez   ,                           (12)
+                                                              r      r
+                               1
+               H =   ∇× E, D = ε0(1 + χ)E,   Pphys = ε0χE,                             (13)
+                               iωµ0
+                 B = µ0H,   ⟨S⟩= 12 Re(E × H∗).                                               (14)
+The three-dimensional arrays contain complex Cartesian E, H, D, B, P and real ⟨S⟩on 20 radial, 64 azimuthal and
+16 axial sample nodes. No synthetic laboratory measurements are implied. We also evaluate the complete outgoing
+source integral at two strictly exterior radial shells, r = 1.15a and 1.35a, using all 26 modes, 64 azimuthal samples
+and 16 axial positions. The release stores complex exterior scattered, incident and total Cartesian electric phasors on
+this 2 × 64 × 16 grid. Two independently chosen source rules, volume q8/160 with surface q16/256 versus volume
+q10/192 with surface q20/320, yield maximum modal complex action difference 4.107 · 10−9 V/m; this is a numerical
+consistency check, not an enclosure for the exact exterior field.
+For the refined high-order field, an independent 80-point off-grid evaluation uses a different 10/192 global source
+quadrature, near-cell q24/384, and an explicit 40/40 training–validation split. The values of the split-sample diagnostic
+are:
+
+                Field                              Training sample (V/m)   Independent validation (V/m)
+
+                  Initial executed R98 field                   8.121342 · 10−3                 6.818671 · 10−3
+            One high-order Picard field             —                 4.903742 · 10−3
+               Final complex modal combination          3.639879 · 10−3                 4.043340 · 10−3
+
+
+                                                  3
+
+===== PDF page 4 =====
+Figure 1: Numerically reconstructed |E| in a fixed-z radial–azimuthal section of the computed 26-mode field; amplitudes
+are physical V/m phasor magnitudes.
+
+
+
+
+
+Figure 2: Modal contributions to the numerical 80-point outgoing Maxwell source-action residual on a grid independent
+of the initial collocation. These are sampled quadrature diagnostics, not continuous L2 enclosures.
+
+
+
+
+
+                                                  4
+
+===== PDF page 5 =====
+The field combination coefficient for each nonnegative mode was fitted only on the 40 training points and then held
+fixed at the 40 validation points. The full outgoing high-order operator action, independently evaluated on eight
+heldout points, agrees with its linear action reconstruction to maximum discrepancy 2.823925 · 10−15 V/m. The
+320-node residual for the previous field against the singular-subtracted high-order action is 9.148385 · 10−3 V/m.
+Neither the training nor the validation sample is asserted to equal a whole-cylinder integral.
+
+
+6  Exact certification boundary and reproducibility
+
+The original acceptance criterion is
+
+                               1 Z                                   1/2
+                   ηw(E) =       w(r) |Einc + V(χE) −E|2 dV   < 1.3 · 10−5 V/m.                    (15)
+                     C D
+
+The exact local handoff that remains is the continuous upper enclosure of the entire complex operator in Eq. (15).
+The positive far-field quadratic component, an exact static-kernel identity, a small discrete algebraic residual, or
+a finite off-grid sample is not interchangeable with that enclosure. In particular, the measured numerical source
+differences in the preceding tables are not per-point rigorous interval errors and cannot be inserted as ε in the R97
+one-action acceptance theorem.
+The release contains all underlying complex modal coefficients, all 320-point evaluated source actions, the three-
+dimensional E, H, D, B, P, S fields, 80-point heldout actions and residual arrays, high-order near-cell comparisons,
+independent interior Maxwell/Gauss diagnostic arrays, the executable numerical algorithms, their logs, and SHA-256
+checksums. It retains the entire prior cumulative manuscript without replacing any earlier physical assumptions or
+altering its main numerical claims.
+
+
+
+
+
+                                                  5

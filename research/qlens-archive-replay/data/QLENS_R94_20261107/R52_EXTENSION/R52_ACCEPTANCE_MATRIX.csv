@@ -1,0 +1,20 @@
+ID,Target,Specific value or hypothesis,Verification evidence,R52 status
+O01,R51 original 347 pages,preserve unchanged,verify PDF page contents,PRESERVED
+O02,Free-space outgoing Green operator,distributional outgoing radiation theorem,Maxwell vacuum Green identity,CLOSED
+O03,Transverse far-field operator,I-ssT projection,exact algebraic projection,CLOSED
+O04,Re-radiate archived R51 polarization,1264 cells; full-vector dyadic,four exterior points plus far field,NUMERIC PASS
+O05,Periodic versus outgoing radiation,0.388 to 0.584 V/m outside,Gauss quadrature 4-to-5 comparison,NUMERIC DIFFERENCE
+O06,Outgoing full-cell intercell integrals,all distinct offsets included,Gauss orders 6/9/12/16/20,NUMERIC PASS
+O07,Distributional cubical self operator,-I/3+2k^2 int(g)/3,R43 identity maintained,CLOSED
+O08,Outgoing discrete 1264-cell solve,37 GMRES; rel 1.178e-11,order-20 reinsertion,DISCRETE CLOSED
+O09,Cross-order Green quadrature,Q12 rel 1.8895e-10 under Q20,independent source and operator,NUMERIC PASS
+O10,R51 periodic source open material defect,relative 0.7976973; max field 1.97588 V/m,open discrete operator,FAIL CONFIRMED
+O11,1.25mm 10112-cell mesh solve,38 GMRES; rel 1.181e-11,separate physical parameter sampling,DISCRETE CLOSED
+O12,Mesh-to-continuum Maxwell error,forward far-field grids differ by 0.009974 V,no error enclosure,NOT CLOSED
+O13,Full curved-cylinder continuous boundary,voxel-boundary staircasing,analytic quadrature not yet certified,NOT CLOSED
+O14,780nm high-density optical plasma lens,not same RF transport operator,requires independent Maxwell study,NOT CLOSED
+O15,Gaussian T3 Möbius Solid Torus optical calibration,retained prior R50 results,does not change RF outgoing boundary,INHERITED CONDITIONAL
+O16,Measured cryogenic optical integrated sensor,no actual instrument readings,cannot certify without data,NOT CLOSED
+O17,Measured astronomy gravity magnetic imaging,no actual detector data,cannot certify without data,NOT CLOSED
+O18,Physical end-to-end 30 fps,no calibrated hardware time log,cannot certify without data,NOT CLOSED
+O19,Additional dimensions forces dark matter,no validated detector coupling,no direct observation,NOT CLOSED

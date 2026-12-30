@@ -1,0 +1,29 @@
+{
+  "version": "R86",
+  "date_KST": "2026-11-06",
+  "scope": "26 Fourier modes {-12..+13} and 27 Fourier modes {-13..+13}; original Maxwell B with rotational equivariance",
+  "definition": "d=||Pi_S c - B_h Q_h||_L2 /sqrt(C), e=||(B-B_h)Q_h||_L2 /sqrt(C)",
+  "identity": "eta_w(Q_h)^2 = tau(S)^2 + ||Pi_S c-B Q_h||_2^2 / C, assuming Q_h and B_h Q_h supported in S",
+  "theta26_squared_upper_numerator": "880917218872014412670062268510961570110996268744564447241282919043180169601386820597016847100965220012618170500813",
+  "theta26_squared_upper_denominator": "6581364109460648094477630357125929159993811638681600000000000000000000000000000000000000000000000000000000000000000000000000",
+  "theta27_squared_upper_numerator": "2900164542579628816785301497833726334872077412963473180649870353251710402100918860848594073714296771614490006539837",
+  "theta27_squared_upper_denominator": "322486841363571756629403887499170528839696770295398400000000000000000000000000000000000000000000000000000000000000000000000000",
+  "target_squared_numerator": "169",
+  "target_squared_denominator": "1000000000000",
+  "26mode_certified_robust_handoff_condition_V_m": "d+e <= 5.90e-6",
+  "26mode_total_residual_bound_squared_minus_target_squared_numerator": "-2236030976509955127890949111766863868573315050119456758717080956819830398613179402983152899034779987381829499187",
+  "26mode_total_residual_bound_squared_minus_target_squared_denominator": "6581364109460648094477630357125929159993811638681600000000000000000000000000000000000000000000000000000000000000000000000000",
+  "R81_27mode_handoff_condition_V_m": "d+e <= 1.20e-5",
+  "27mode_criterion_with_old_condition": "PASS",
+  "26mode_criterion_with_old_27mode_condition": "FAIL",
+  "26mode_criterion_with_new_condition": "PASS",
+  "26mode_criterion_with_6e_minus6": "FAIL",
+  "upper_bound_26mode_handoff_dplusE_sq": "231333315626835115296657261843320457927957898192625952758717080956819830398613179402983152899034779987381829499187/6581364109460648094477630357125929159993811638681600000000000000000000000000000000000000000000000000000000000000000000000000",
+  "strict_threshold": "sqrt( eps^2-theta26sq ) in (5.92e-6,5.93e-6) V/m",
+  "dependency_sha256": {
+    "R84_EXTENSION/r84_exact_modal_26.py": "3b87a3b68ae5ca1508f711698d7cddf6552140bfcdaef18866337dfc99c33d48",
+    "R85_EXTENSION/r85_optimal_angular_lower.py": "72cfd3afc341e704b99ad94b271ac92905a1033d955efc46cfeef7b8f2cf0101"
+  },
+  "computed_field_handoff_criterion_verified": false,
+  "exact_fraction_proof_passed": true
+}

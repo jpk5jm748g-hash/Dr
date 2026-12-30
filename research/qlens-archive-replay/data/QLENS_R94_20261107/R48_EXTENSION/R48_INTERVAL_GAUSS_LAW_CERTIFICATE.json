@@ -1,0 +1,25 @@
+{
+  "model": "archived R47 Gaussian interpolant of archived R46 complex 1376 cell field",
+  "work_date_KST": "2026-11-01",
+  "center_m": [
+    "0.009",
+    "0.018",
+    "0.002"
+  ],
+  "halfside_m": "0.000005",
+  "enclosure_real_div_epsilon_F_V_m2": [
+    "13.9207154176754566516157621172861417826003003089053451530542",
+    "49.3911084224747107902806661473624479634830375254914419302117"
+  ],
+  "enclosure_imag_div_epsilon_F_V_m2": [
+    "-51.7207487401309795026291855594001378295663760619359064333939",
+    "29.0540473384438633287220318262522824505441361124181087830469"
+  ],
+  "provable_VIE_residual_Linfty_lower_V_m": "0.00002320119236279242775269294",
+  "target_VIE_residual_Linfty_upper_V_m": 1e-05,
+  "certified_failure_of_target": true,
+  "precision_decimal_digits": 55,
+  "artifact_sha256_to_be_recorded_separately": true,
+  "logic": "Divergence identity + interval enclosure over interior cube + volume/surface ratio; no Helmholtz dyadic numerical approximation used",
+  "note": "The certificate rejects the specific inherited Gaussian lift; it does not prove no other candidate could be certified."
+}

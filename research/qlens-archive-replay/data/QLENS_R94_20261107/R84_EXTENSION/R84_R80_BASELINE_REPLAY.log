@@ -1,0 +1,4 @@
+R80 exact-rational proof PASS
+n=3540 upper= 1.29860e-5 V/m
+n=3539 conservative error= 1.3025492733596253e-05 V/m
+output: /mnt/data/qlens_r83_work/QLENS_R83_20261106/R80_EXTENSION/R80_EXACT_27MODE_UPPER_CERTIFICATE.json

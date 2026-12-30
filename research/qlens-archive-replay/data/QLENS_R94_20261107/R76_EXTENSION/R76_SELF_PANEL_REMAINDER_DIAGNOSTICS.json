@@ -1,0 +1,94 @@
+{
+  "scope": "one fixed R75 TE0 self-panel; exact log singular contribution + non-certified static regular and dynamic quadrature values",
+  "records": [
+    {
+      "order": 16,
+      "phi": 128,
+      "regular_static": {
+        "Re": 0.002199979135991938,
+        "Im": 0.004073202179519747
+      },
+      "static_full": {
+        "Re": -0.010660206223184431,
+        "Im": -0.019489138770545093
+      },
+      "dynamic": {
+        "Re": 0.014012622246047398,
+        "Im": 0.008474227397670633
+      },
+      "total_outgoing_self_panel": {
+        "Re": 0.003352416022862967,
+        "Im": -0.01101491137287446
+      },
+      "seconds": 0.03,
+      "certification": "unverified numerical remainder only, singular log part exact separately"
+    },
+    {
+      "order": 32,
+      "phi": 192,
+      "regular_static": {
+        "Re": 0.002199979135998989,
+        "Im": 0.004073202179524766
+      },
+      "static_full": {
+        "Re": -0.01066020622317738,
+        "Im": -0.019489138770540072
+      },
+      "dynamic": {
+        "Re": 0.01401215812163953,
+        "Im": 0.008473374453343568
+      },
+      "total_outgoing_self_panel": {
+        "Re": 0.0033519518984621507,
+        "Im": -0.011015764317196504
+      },
+      "seconds": 0.1,
+      "certification": "unverified numerical remainder only, singular log part exact separately"
+    },
+    {
+      "order": 48,
+      "phi": 256,
+      "regular_static": {
+        "Re": 0.002199979135999017,
+        "Im": 0.004073202179524786
+      },
+      "static_full": {
+        "Re": -0.010660206223177352,
+        "Im": -0.019489138770540055
+      },
+      "dynamic": {
+        "Re": 0.014012078764183637,
+        "Im": 0.0084732284056151
+      },
+      "total_outgoing_self_panel": {
+        "Re": 0.0033518725410062854,
+        "Im": -0.011015910364924955
+      },
+      "seconds": 0.27,
+      "certification": "unverified numerical remainder only, singular log part exact separately"
+    },
+    {
+      "order": 64,
+      "phi": 256,
+      "regular_static": {
+        "Re": 0.002199979135999019,
+        "Im": 0.004073202179524787
+      },
+      "static_full": {
+        "Re": -0.01066020622317735,
+        "Im": -0.01948913877054005
+      },
+      "dynamic": {
+        "Re": 0.014012078764183637,
+        "Im": 0.0084732284056151
+      },
+      "total_outgoing_self_panel": {
+        "Re": 0.003351872541006287,
+        "Im": -0.011015910364924952
+      },
+      "seconds": 0.51,
+      "certification": "unverified numerical remainder only, singular log part exact separately"
+    }
+  ],
+  "conclusion": "Only singular logarithmic panel moment in R76_EXACT_FULL_POLYNOMIAL_LOG_PANEL.json is certified; the remaining values are numerical diagnostics, not interval enclosures."
+}

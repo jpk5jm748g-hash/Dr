@@ -1,0 +1,6 @@
+FAIL all 29 modal discrete solutions for each grid : R44 outputs: [(2.5, 29), (1.25, 29), (0.625, 0), (0.5, 0)]
+FAIL complex 3-vector polarization field serialized on physical cut-cell domain : R44 JSON retains complex far-field summaries and relative algebraic residuals; it does not preserve the per-cell complex vector unknowns
+FAIL all-pairs physically cut-cell dyadic Green evaluation : R44 source explicit other_kernel=center point dyadic approximate
+FAIL continuous VIE residual enclosure with units V/m : R44 JSON has no continuum_residual_interval_V_per_m
+FAIL verified weighted norm <=1e-5 V/m : R44 does not provide any weighted continuous residual enclosure
+GATE NOT_CLOSED

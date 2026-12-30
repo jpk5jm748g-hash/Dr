@@ -1,0 +1,11 @@
+{
+  "script": "r92_independent_gauss_crosscheck.py",
+  "method": "independent scipy PPoly basis evaluation at composite 8 x 8 Gauss nodes, per-cell integration of modulus squared",
+  "radial_nodes": 136,
+  "axial_nodes": 104,
+  "composite_gauss_energy_diagnostic": 0.2659528869166508,
+  "fraction_gram_rounded_energy_decimal": 0.2659528869166525,
+  "relative_discrepancy": 6.261765218061489e-15,
+  "crosscheck_pass": true,
+  "not_an_interval_certificate": true
+}

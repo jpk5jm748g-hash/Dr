@@ -1,0 +1,77 @@
+{
+  "model": "R52 Q20 source as exactly piecewise-constant finite cubic voxel polarization and contrast",
+  "source_name": "R52_OPEN_COLLOCATION_Q20.npz",
+  "frequency_hz": 30000000000.0,
+  "voxel_edge_m": 0.0025,
+  "voxel_count": 1264,
+  "mathematics": {
+    "identity": "Pext-Pabs-Pscat = (omega*epsilon0/2)*Im int_D rho_E.conj dot P dV; rho_E=Einc+Vout[P]-P/chi",
+    "eta_weighted": "sqrt( int_D (abs(chi)^2/Imchi)*abs(rho_E)^2 dV / C )",
+    "C": "int_D (abs(chi)^2/Imchi) dV",
+    "inequality": "eta_weighted >= abs(Pext-Pabs-Pscat) / sqrt( (omega*epsilon0/2)*C*Pabs )"
+  },
+  "values": {
+    "vacuum_impedance_ohm": 376.7303134118051,
+    "omega_epsilon0_over2": 0.8344875421513894,
+    "k_m_inverse": 628.7535065855045,
+    "incident_finite_cell_sinc_factor": 0.900514687106458,
+    "extinction_center_only_W": 1.932021117627677e-06,
+    "extinction_exact_voxel_incident_W": 1.7398133922235567e-06,
+    "absorption_exact_voxel_W": 1.3284821304604072e-07,
+    "radiated_power_quadrature_W": 1.620500986670315e-06,
+    "power_defect_W": -1.3535807492799041e-08,
+    "C_weight_m3": 0.00016547916666666672,
+    "necessary_eta_lower_V_per_m": 0.003160273862456691,
+    "target_V_per_m": 1e-05,
+    "lower_over_target": 316.02738624566905
+  },
+  "certified_angular_quadrature_truncation": {
+    "Taylor_degree": 65,
+    "n_mu": 68,
+    "n_phi": 138,
+    "max_source_radius_upper_m": 0.02725863838431701,
+    "kR": 17.13896446888555,
+    "sum_abs_source_amplitude_m2": 5.084878318724077e-06,
+    "exp_remainder_sup": 5.094575319191285e-12,
+    "power_integral_error_bound_W": 8.697218121425054e-15,
+    "note": "Analytic integral-versus-quadrature bound only. Separate finite-precision rounding enclosure would be required to call the printed numerical energy interval formal interval certification."
+  },
+  "independent_angular_quadratures": [
+    {
+      "n_mu": 28,
+      "n_phi": 56,
+      "radiated_power_W": 1.6205009866701716e-06,
+      "energy_imbalance_W": -1.3535807492655681e-08,
+      "necessary_weighted_residual_lower_V_per_m": 0.00316027386242322
+    },
+    {
+      "n_mu": 42,
+      "n_phi": 84,
+      "radiated_power_W": 1.6205009866703744e-06,
+      "energy_imbalance_W": -1.3535807492858546e-08,
+      "necessary_weighted_residual_lower_V_per_m": 0.003160273862470584
+    },
+    {
+      "n_mu": 56,
+      "n_phi": 112,
+      "radiated_power_W": 1.620500986670391e-06,
+      "energy_imbalance_W": -1.3535807492875063e-08,
+      "necessary_weighted_residual_lower_V_per_m": 0.0031602738624744403
+    },
+    {
+      "n_mu": 68,
+      "n_phi": 138,
+      "radiated_power_W": 1.620500986670315e-06,
+      "energy_imbalance_W": -1.3535807492799041e-08,
+      "necessary_weighted_residual_lower_V_per_m": 0.003160273862456691
+    },
+    {
+      "n_mu": 72,
+      "n_phi": 146,
+      "radiated_power_W": 1.6205009866704208e-06,
+      "energy_imbalance_W": -1.353580749290492e-08,
+      "necessary_weighted_residual_lower_V_per_m": 0.0031602738624814113
+    }
+  ],
+  "final_status": "Archived piecewise-constant voxel candidate excluded from 1e-5 weighted residual target by global optical-power ledger, subject to indicated numerical rounding, even with correct incident voxel integration; DOES NOT exclude a new H(curl)-conforming outgoing Maxwell candidate."
+}

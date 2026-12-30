@@ -1,0 +1,44 @@
+version,metric,PDF_reference_value,independent_replay,status,reason,evidence
+R95,"[12, 8] 32-point RMS",0.0047813023,0.008118029927395217,NOT MATCHED,Original sample coordinates and check quadrature not specified; inherited 32-point R91 protocol used.,R104_R95_32point_replay.json
+R95,"[20, 16] 32-point RMS",0.0071971965,0.0097127864547382,NOT MATCHED,Original sample coordinates and check quadrature not specified; inherited 32-point R91 protocol used.,R104_R95_32point_replay.json
+R95,12x8 max_relative_discrete_residual,2.3e-16,3.622725486096378e-15,NOT MATCHED,"Numerical eigensolver, spectral interval and/or residual normalization differ; exact solution consistency remains demonstrated.",R103_R95_*_AUDIT.json
+R95,12x8 max_direct_relative_difference,3.06e-15,3.5367460737827995e-15,NOT MATCHED,"Numerical eigensolver, spectral interval and/or residual normalization differ; exact solution consistency remains demonstrated.",R103_R95_*_AUDIT.json
+R95,20x16 max_relative_discrete_residual,4.41e-16,4.677726546953084e-14,NOT MATCHED,"Numerical eigensolver, spectral interval and/or residual normalization differ; exact solution consistency remains demonstrated.",R103_R95_*_AUDIT.json
+R95,20x16 max_direct_relative_difference,2.3e-14,5.2443130070642e-14,NOT MATCHED,"Numerical eigensolver, spectral interval and/or residual normalization differ; exact solution consistency remains demonstrated.",R103_R95_*_AUDIT.json
+R95,12x8 five per-mode lower thresholds,"753,385,257,166,64",all pass,CERTIFIED REPRODUCED,Actual regenerated spline coefficients.,R104_R95_12x8_EXACT_WITNESSES.json
+R95,20x16 five per-mode lower thresholds,"412,289,711,648,401",all pass,CERTIFIED REPRODUCED,R103 exact replay retained.,R103_R95_PUBLISHED_THRESHOLD_REPLAY_CERTIFICATE.json
+R95,two global lower & distance inequalities,>1274;>1635 microV/m; >2.13986e-6;>2.75167e-6,all pass,CERTIFIED REPRODUCED,Original rational claims apply to reconstructed arrays.,R104_PUBLIC_PDF_EXACT_ARITHMETIC.json
+R96,26 modal dyadic Gram contractions,original CSV values,1.9218461455158622e-16,NUMERIC MATCH,Maximum relative difference 1.92e-16; exact dyadic bit equality not asserted.,R104_R96_MODAL_GRAM_COMPARISON.csv
+R96,Q norm and initial defect caps,0.030891881744;19.227878391,0.030891881744;19.227878390574176,CERTIFIED REPRODUCED,Independent exact Gram integrals and rational inequalities.,R104_R96_R97_CERTIFICATE.json
+R96,5499 scalar rows & widths,"178,357,356,2","{'t_prev': 178, 't_n': 178, 'alpha': 357, 'beta': 356, 'omega': 2}",CERTIFIED REPRODUCED,Exact integer replay.,R104_R96_SCALAR_EXACT_REPLAY.json
+R96,conditional residual gate,<1.22021e-5,true,CONDITIONAL REPRODUCED,Actual 5500 continuous actions absent.,R104_PUBLIC_PDF_EXACT_ARITHMETIC.json
+R97,radiation q4/u32,2.2132141640963e-06,2.2132141640962627e-06,PRINTED DIGITS MATCH,Independent quadrature on spline knots; no quadrature interval bound.,R104_R96_R97_CERTIFICATE.json
+R97,radiation q5/u48,2.2132141641276e-06,2.2132141641275907e-06,PRINTED DIGITS MATCH,Independent quadrature on spline knots; no quadrature interval bound.,R104_R96_R97_CERTIFICATE.json
+R97,radiation q6/u64,2.2132141641275e-06,2.2132141641274606e-06,PRINTED DIGITS MATCH,Independent quadrature on spline knots; no quadrature interval bound.,R104_R96_R97_CERTIFICATE.json
+R97,radiation q8/u96,2.2132141641274e-06,2.2132141641274365e-06,PRINTED DIGITS MATCH,Independent quadrature on spline knots; no quadrature interval bound.,R104_R96_R97_CERTIFICATE.json
+R97,J5 and W upper,<0.173529790264; <0.00066107,0.1735297902635833;0.000661065563,CERTIFIED REPRODUCED,Exact rational Gram bound.,R104_R96_R97_CERTIFICATE.json
+R97,single-action implication,rho+eps=6.3e-6,true,CONDITIONAL REPRODUCED,Not actual enclosure.,R104_PUBLIC_PDF_EXACT_ARITHMETIC.json
+R98,initial 320 RMS,0.0075034474,0.007508141492296734,CLOSE NOT MATCHED,Relative difference 0.0006255914177173416; first-step surface rule absent.,R104_R98_RAW_REPLAY.json
+R98,Picard 320 RMS,0.0037918522,0.0037942243785663667,CLOSE NOT MATCHED,Relative difference 0.0006255989002859064; first-step surface rule absent.,R104_R98_RAW_REPLAY.json
+R98,affine 320 RMS,0.0031804086,0.003182398203442598,CLOSE NOT MATCHED,Relative difference 0.0006255810786697236; first-step surface rule absent.,R104_R98_RAW_REPLAY.json
+R98,direct/matrix 4 point comparison,2.498965354837e-16,5.038707323499226e-16,REEXECUTED,New point set; same kernel agrees at rounding level.,R104_R95_32point_replay.json
+R98,raw 80 before,0.0096081,0.01132693806995298,NOT MATCHED,New sample coordinates and surface settings.,R104_R98_FIXED_SURFACE_REPLAY.json
+R98,raw 80 after,0.0055508,0.012757898379091566,NOT MATCHED,New sample coordinates and surface settings.,R104_R98_FIXED_SURFACE_REPLAY.json
+R98,raw difference,0.00041793233,0.0005422210396132114,REEXECUTED NOT MATCHED,"New 16 points, fixed surface q20/320.",R104_R98_FIXED_SURFACE_REPLAY.json
+R98,static subtracted difference,5.9927756e-05,9.79686082925681e-05,REEXECUTED NOT MATCHED,"New 16 points, fixed surface q20/320.",R104_R98_FIXED_SURFACE_REPLAY.json
+R98,near 3x3 q24 difference,6.842951e-06,4.269296356797123e-06,REEXECUTED NOT MATCHED,"New 16 points, fixed surface q20/320.",R104_R98_FIXED_SURFACE_REPLAY.json
+R98,static gradient crosscheck,<2.6e-17,8.933825901280557e-17,REEXECUTED NOT MATCHED,Different sample and independent integration; near machine precision.,R104_R98_SINGULAR_DIAGNOSTIC.json
+R98,local q24 vs q32,1.39263e-5,2.3457390534020696e-07,REEXECUTED NOT MATCHED,New 16 points.,R104_R98_SINGULAR_DIAGNOSTIC.json
+R98,320 high order RMS,0.009148385,0.00910694979610632,CLOSE NOT MATCHED,New initial and surface rule.,R104_R98_HIGH_ORDER_REPLAY.json
+R98,initial high-order 80 scores,"[0.008121342, 0.006818671]","[0.009040823329499667, 0.006916913804891352]",NOT MATCHED,New 40/40 coordinates.,R104_R98_HIGH_ORDER_REPLAY.json
+R98,Picard high-order 80 scores,"[None, 0.004903742]","[0.00872458470628177, 0.004485147491417048]",NOT MATCHED,New 40/40 coordinates.,R104_R98_HIGH_ORDER_REPLAY.json
+R98,final high-order 80 scores,"[0.003639879, 0.00404334]","[0.007394128920378004, 0.0044720578589523205]",NOT MATCHED,New 40/40 coordinates.,R104_R98_HIGH_ORDER_REPLAY.json
+R98,Cartesian interior/exterior grid,20x64x16;2x64x16,"[20, 64, 16];[2, 64, 16]",ARRAYS RECREATED,"New final R98 field, same grid and equations.",R104_R98_PHYSICAL_FIELD_REPLAY.json
+R98,exterior two-rule difference,4.107e-09,4.481581020569158e-09,CLOSE NOT MATCHED,New final R98 field.,R104_R98_PHYSICAL_FIELD_REPLAY.json
+R99,published public arithmetic,129274 >358^2,pass,CERTIFIED REPRODUCED,"Public thresholds alone, original field numerators unavailable.",R104_PUBLIC_PDF_EXACT_ARITHMETIC.json
+R99,five published mode bounds and global >358 microV/m,"219,27,67,93,53",535,CERTIFIED REPRODUCED,"All original per-mode lower thresholds verified for new R98 field; original R,I table values not reproduced.",R104_RECONSTRUCTED_FIELDS_EXACT_PAPER_THRESHOLDS.json
+R100,30 weak numerator constraints,<1e-7,all pass,CERTIFIED REPRODUCED,"New R98-based field, exact rational checks.",R104_R99_R100_WEAK_EXACT.json
+R100,independent weak lower,eta^2>294e-12;eta>17e-6,21,CERTIFIED REPRODUCED,All original mode thresholds verified for new field; independent new strict >21 microV/m.,R104_RECONSTRUCTED_FIELDS_EXACT_PAPER_THRESHOLDS.json
+R100,7-source train/holdout,"[[0.008540764, 0.007873866], [0.003232383, 0.004143958]]","[[0.038680088636405256, 0.008148793440675582], [0.033934831643644914, 0.011881738464273957]]",NOT MATCHED,Source list and exact coordinates/seed unavailable.,R104_R100_SEVEN_SOURCE_REPLAY.json
+R100,7-source exact global lower,>750 microV/m,669,NOT MATCHED,New 7-source field only.,R104_RECONSTRUCTED_FIELDS_EXACT_PAPER_THRESHOLDS.json
+R100,final Maxwell acceptance,<13 microV/m,not certified,OPEN PROOF,Need genuinely accurate field and full-domain complex operator-action enclosure.,R104_R99_R100_WEAK_EXACT.json

@@ -1,0 +1,12 @@
+{
+  "new_array": "R102_R95_5500_DISCRETE_CHEB_26MODE_20x16_RECREATED.npz",
+  "sha256": "dc01341b3acc85b366fcf562dc57917b51155965fd9e16a04eedb57d7d2cc26a",
+  "exact_weak_residual_lower": "1669/1000000",
+  "inherited_exact_continuum_Q5500_residual_upper": "2841231/250000000000",
+  "inherited_operator_upper_M": "295027/500",
+  "distance_lower_bound_strict": "2809/1000000000",
+  "verified_exact_rational": true,
+  "derivation": "||B(Qh-Q5500)|| >= eta(Qh)-eta(Q5500); ||B||<M",
+  "original_R95_array_recovered": false,
+  "continuous_Q5500_executed_to_spatial_grid": false
+}

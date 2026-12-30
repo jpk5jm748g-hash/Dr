@@ -1,0 +1,70 @@
+legendre algebraic root brackets certified: 58
+IV progress mu=0 elapsed=8.0s
+IV progress mu=3 elapsed=8.0s
+IV progress mu=2 elapsed=8.2s
+IV progress mu=1 elapsed=8.2s
+IV progress mu=4 elapsed=8.8s
+IV progress mu=6 elapsed=8.6s
+IV progress mu=5 elapsed=8.8s
+IV progress mu=7 elapsed=8.6s
+IV progress mu=8 elapsed=7.6s
+IV progress mu=9 elapsed=7.7s
+IV progress mu=11 elapsed=7.7s
+IV progress mu=10 elapsed=7.8s
+IV progress mu=12 elapsed=8.0s
+IV progress mu=14 elapsed=8.2s
+IV progress mu=15 elapsed=8.2s
+IV progress mu=13 elapsed=8.4s
+IV progress mu=16 elapsed=7.9s
+IV progress mu=17 elapsed=7.8s
+IV progress mu=19 elapsed=7.8s
+IV progress mu=18 elapsed=7.9s
+IV progress mu=20 elapsed=8.0s
+IV progress mu=22 elapsed=8.1s
+IV progress mu=23 elapsed=8.4s
+IV progress mu=21 elapsed=8.9s
+IV progress mu=24 elapsed=8.3s
+IV progress mu=25 elapsed=8.1s
+IV progress mu=26 elapsed=8.9s
+IV progress mu=27 elapsed=9.0s
+IV progress mu=28 elapsed=8.2s
+IV progress mu=29 elapsed=8.1s
+IV progress mu=30 elapsed=7.8s
+IV progress mu=31 elapsed=7.7s
+IV progress mu=32 elapsed=8.3s
+IV progress mu=33 elapsed=8.5s
+IV progress mu=34 elapsed=8.2s
+IV progress mu=35 elapsed=8.3s
+IV progress mu=36 elapsed=8.2s
+IV progress mu=37 elapsed=8.1s
+IV progress mu=38 elapsed=8.2s
+IV progress mu=39 elapsed=8.1s
+IV progress mu=40 elapsed=7.7s
+IV progress mu=41 elapsed=7.7s
+IV progress mu=43 elapsed=7.6s
+IV progress mu=42 elapsed=7.8s
+IV progress mu=44 elapsed=8.2s
+IV progress mu=45 elapsed=8.7s
+IV progress mu=46 elapsed=9.0s
+IV progress mu=47 elapsed=9.1s
+IV progress mu=48 elapsed=8.2s
+IV progress mu=49 elapsed=8.4s
+IV progress mu=51 elapsed=8.3s
+IV progress mu=50 elapsed=8.4s
+IV progress mu=52 elapsed=7.9s
+IV progress mu=53 elapsed=8.4s
+IV progress mu=54 elapsed=8.0s
+IV progress mu=55 elapsed=8.1s
+IV progress mu=56 elapsed=7.7s
+IV progress mu=57 elapsed=7.7s
+DONE {
+  "spherical_cubature_power_W_interval": [
+    "0.000001620500986670277715144128560770619742225",
+    "0.000001620500986670488097659856848083645362335"
+  ],
+  "total_nodes": 6728,
+  "root_bracket_radius": 1e-12,
+  "precision_decimal_digits": 35,
+  "elapsed_seconds": 123.28296613693237,
+  "note": "Mathematical interval of fixed sampled polarization with exact source coordinates and a fixed numerical impedance Z0. Exact angular integral additionally has Taylor quadrature error bound."
+}

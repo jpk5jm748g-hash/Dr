@@ -1,0 +1,13 @@
+id,interface,status,exact_evidence_or_failure
+R48-01,R47 residual d_sigma=-chi rho_sigma identity,CORRECTED/CLOSED,exact algebra; not the archived rho=-Vd identity
+R48-02,R38 divergence identity for internal VIE residual,CLOSED,Maxwell Green distribution identity
+R48-03,R47 Gaussian fixed-lift uniform residual target 1e-5 V/m,REFUTED,certified lower bound 2.320119236e-5 V/m
+R48-04,R47 Gaussian fixed-lift weighted L2 residual eta_eff<=1e-5,NOT CLOSED,local Linfty lower bound does not imply weighted L2 failure
+R48-05,Four-tool phase-only identifiability of static unitary composite transfer,CLOSED,8 T3 sign patterns on Gaussian coherent amplitudes
+R48-06,Actual optical Möbius and solid-torus transfer measured,NOT CLOSED,no physical calibration input/output observations
+R48-07,Lossy composite transfer 8-phase identifiability,NOT CLOSED,current theorem requires U(4)
+R48-08,Physical 29-mode 30GHz outgoing continuum Maxwell solution certified,NOT CLOSED,"existing data coarse finite-dimensional surrogate, Gaussian trial fails uniform threshold"
+R48-09,780nm finite optical lens full Maxwell model certified,NOT CLOSED,frequency-specific field and boundary conditions absent
+R48-10,Cryogenic plasma optical hardware integrated,NOT CLOSED,hardware observations absent
+R48-11,30fps astronomical magnetometer gravity device observed,NOT CLOSED,sensor observations absent
+R48-12,Extra dimensions new interactions dark matter uniquely detected,NOT CLOSED,no established independent coupling and signal

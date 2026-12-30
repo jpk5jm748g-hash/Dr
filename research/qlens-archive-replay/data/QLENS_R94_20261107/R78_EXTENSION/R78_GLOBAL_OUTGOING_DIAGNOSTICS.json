@@ -1,0 +1,81 @@
+{
+  "status": "DIAGNOSTIC ONLY, not an interval proof; exact R77 sine is independent",
+  "source_sha256": "b9546c225c20108adcdee2ab0ff6243c9fd080630f106735324cdbf6362e7c13",
+  "results": [
+    {
+      "cell_rule": 4,
+      "angle_rule": 128,
+      "self_duffy": 16,
+      "static_log_exact": "(-0.012860185359176369-0.02356234095006484j)",
+      "static_regular_self_uncertified_check": "(0.0021999791359919377+0.004073202179519748j)",
+      "difference_self_against_certified": 8.693669289030013e-15,
+      "static_self_full_certified": "(-0.010660206223177348-0.01948913877054005j)",
+      "static_other": "(-0.024067453436083977-0.10245147157115934j)",
+      "static_total": "(-0.03472765965926133-0.1219406103416994j)",
+      "dynamic_cosine": "(0.05461139943036198+0.13802787783867676j)",
+      "dynamic_sine_certified_R77": "(0.07286754526509816-0.03828352850976875j)",
+      "outgoing_total_diagnostic": "(0.09275128503619881-0.022196261012791388j)",
+      "runtime_seconds": 0.04
+    },
+    {
+      "cell_rule": 6,
+      "angle_rule": 192,
+      "self_duffy": 24,
+      "static_log_exact": "(-0.012860185359176369-0.02356234095006484j)",
+      "static_regular_self_uncertified_check": "(0.0021999791359987243+0.004073202179524577j)",
+      "difference_self_against_certified": 3.6439517267505834e-16,
+      "static_self_full_certified": "(-0.010660206223177348-0.01948913877054005j)",
+      "static_other": "(-0.024069991434268256-0.10245626956838046j)",
+      "static_total": "(-0.0347301976574456-0.12194540833892051j)",
+      "dynamic_cosine": "(0.054610266733886116+0.13802577360823867j)",
+      "dynamic_sine_certified_R77": "(0.07286754526509816-0.03828352850976875j)",
+      "outgoing_total_diagnostic": "(0.09274761434153866-0.022203163240450588j)",
+      "runtime_seconds": 0.06
+    },
+    {
+      "cell_rule": 8,
+      "angle_rule": 256,
+      "self_duffy": 32,
+      "static_log_exact": "(-0.012860185359176369-0.02356234095006484j)",
+      "static_regular_self_uncertified_check": "(0.0021999791359989885+0.0040732021795247654j)",
+      "difference_self_against_certified": 4.09409441112991e-17,
+      "static_self_full_certified": "(-0.010660206223177348-0.01948913877054005j)",
+      "static_other": "(-0.02407012714807711-0.10245652403074439j)",
+      "static_total": "(-0.03473033337125446-0.12194566280128444j)",
+      "dynamic_cosine": "(0.05461007915535419+0.13802542686642996j)",
+      "dynamic_sine_certified_R77": "(0.07286754526509816-0.03828352850976875j)",
+      "outgoing_total_diagnostic": "(0.09274729104919788-0.022203764444623228j)",
+      "runtime_seconds": 0.09
+    },
+    {
+      "cell_rule": 10,
+      "angle_rule": 384,
+      "self_duffy": 48,
+      "static_log_exact": "(-0.012860185359176369-0.02356234095006484j)",
+      "static_regular_self_uncertified_check": "(0.002199979135999019+0.004073202179524786j)",
+      "difference_self_against_certified": 3.878959614448864e-18,
+      "static_self_full_certified": "(-0.010660206223177348-0.01948913877054005j)",
+      "static_other": "(-0.024070136213390388-0.1024565409810808j)",
+      "static_total": "(-0.03473034243656774-0.12194567975162085j)",
+      "dynamic_cosine": "(0.054610022760182446+0.13802532279050148j)",
+      "dynamic_sine_certified_R77": "(0.07286754526509816-0.03828352850976875j)",
+      "outgoing_total_diagnostic": "(0.09274722558871287-0.022203885470888127j)",
+      "runtime_seconds": 0.15
+    },
+    {
+      "cell_rule": 12,
+      "angle_rule": 512,
+      "self_duffy": 64,
+      "static_log_exact": "(-0.012860185359176369-0.02356234095006484j)",
+      "static_regular_self_uncertified_check": "(0.00219997913599902+0.004073202179524788j)",
+      "difference_self_against_certified": 0.0,
+      "static_self_full_certified": "(-0.010660206223177348-0.01948913877054005j)",
+      "static_other": "(-0.024070136900143247-0.10245654226333945j)",
+      "static_total": "(-0.034730343123320594-0.1219456810338795j)",
+      "dynamic_cosine": "(0.05461000579152668+0.13802529147576778j)",
+      "dynamic_sine_certified_R77": "(0.07286754526509816-0.03828352850976875j)",
+      "outgoing_total_diagnostic": "(0.09274720793330424-0.022203918067880468j)",
+      "runtime_seconds": 0.23
+    }
+  ]
+}

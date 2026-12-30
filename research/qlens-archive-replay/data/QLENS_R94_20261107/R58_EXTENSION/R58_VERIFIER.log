@@ -1,0 +1,152 @@
+{
+  "chebyshev": {
+    "algorithm": "exact-operator Chebyshev polynomial on H=B B*, B=-i A of R57",
+    "spectrum_H_lower": 1,
+    "spectrum_H_upper": 12960000,
+    "iteration_count_for_2q^n_lt_1e-5": 21971,
+    "exact_integer_certificate": "200000*(3599**21971) < (3601**21971) and 200000*(3599**21970) >= (3601**21970)",
+    "certified_eta_upper_V_per_m": 9.99961221227979e-06,
+    "additional_exact_operator_degree_for_far_field_lt_4p85e-5_V": 22083,
+    "far_field_error_bound_V_at_22083": 4.8407680064948975e-05,
+    "previous_R57_Richardson_iteration_count": 300000000,
+    "ratio_previous_to_new_iteration_count": 13654.362568840745,
+    "continuum_operator_numerically_evaluated": false,
+    "applies_to": "R57 exact 30 GHz passive-cylinder continuum scattering with exact B,B* applications"
+  },
+  "discrete": {
+    "source": "R52 sampled 1264-cell cylindrical plasma, Q20 exact-cube-integral quadrature collocation",
+    "number_complex_field_unknowns": 3792,
+    "GMRES_exit_code": 0,
+    "GMRES_iterations": 44,
+    "GMRES_target_relative_tolerance": 1e-13,
+    "fresh_discrete_algebraic_relative_residual": 8.8436790475448e-14,
+    "original_R52_discrete_algebraic_relative_residual": 1.1778059870754588e-11,
+    "relative_change_R58_to_R52": 1.571555125914571e-11,
+    "physical_radiation_boundary": "outgoing dyadic Green function used in the discretization",
+    "numerical_calculation_seconds": 2.5725905589997637,
+    "continuum_residual_certified": false,
+    "shape_array": [
+      1264,
+      3
+    ]
+  },
+  "power_quad": [
+    {
+      "gauss_mu_nodes": 24,
+      "azimuthal_nodes": 48,
+      "total_radiated_power_W": 1.6205009849234025e-06,
+      "max_differential_power_W_per_sr": 2.0780273960682564e-05
+    },
+    {
+      "gauss_mu_nodes": 40,
+      "azimuthal_nodes": 80,
+      "total_radiated_power_W": 1.6205009866701604e-06,
+      "max_differential_power_W_per_sr": 2.4391101150669564e-05
+    },
+    {
+      "gauss_mu_nodes": 64,
+      "azimuthal_nodes": 128,
+      "total_radiated_power_W": 1.6205009866701159e-06,
+      "max_differential_power_W_per_sr": 2.3665347719313525e-05
+    },
+    {
+      "gauss_mu_nodes": 96,
+      "azimuthal_nodes": 192,
+      "total_radiated_power_W": 1.6205009866700985e-06,
+      "max_differential_power_W_per_sr": 2.440808382972994e-05
+    }
+  ],
+  "key_samples": [
+    {
+      "name": "optical_axis",
+      "electric_farfield_vector_complex_V": [
+        [
+          1.0149844104536136e-19,
+          8.184536534557748e-20
+        ],
+        [
+          0.033024522647718754,
+          -0.02173893051014986
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "dP_dOmega_W_per_sr": 2.0746939391165233e-06
+    },
+    {
+      "name": "incoming_direction",
+      "electric_farfield_vector_complex_V": [
+        [
+          -2.921292970832278e-19,
+          -1.713286717097788e-19
+        ],
+        [
+          -0.11964583304364103,
+          0.06558941965082771
+        ],
+        [
+          9.187041374837407e-20,
+          5.3880374594720316e-20
+        ]
+      ],
+      "dP_dOmega_W_per_sr": 2.4708785929946775e-05
+    },
+    {
+      "name": "25_degree_xz",
+      "electric_farfield_vector_complex_V": [
+        [
+          -1.7557782961112576e-19,
+          -3.6906116770952916e-20
+        ],
+        [
+          -0.059522278568823056,
+          0.03105535296618216
+        ],
+        [
+          8.18732865499014e-20,
+          1.7209604883058055e-20
+        ]
+      ],
+      "dP_dOmega_W_per_sr": 5.982179338126499e-06
+    },
+    {
+      "name": "45_degree_xz",
+      "electric_farfield_vector_complex_V": [
+        [
+          7.075987765616857e-20,
+          1.3398721774523168e-19
+        ],
+        [
+          0.006918598185512052,
+          -0.00403747286962513
+        ],
+        [
+          -7.07598776561687e-20,
+          -1.3398721774523163e-19
+        ]
+      ],
+      "dP_dOmega_W_per_sr": 8.516462007577936e-08
+    },
+    {
+      "name": "60_degree_xz",
+      "electric_farfield_vector_complex_V": [
+        [
+          -1.1856041627254142e-19,
+          -1.142987988867692e-19
+        ],
+        [
+          -0.007701679366570082,
+          0.010177198900583238
+        ],
+        [
+          2.0535266475055763e-19,
+          1.9797132691598146e-19
+        ]
+      ],
+      "dP_dOmega_W_per_sr": 2.1619078254174076e-07
+    }
+  ],
+  "time_seconds": 3.7703097679996063
+}

@@ -1,0 +1,23 @@
+{
+  "claim": "nonzero R74 stored binary64 Chebyshev E_phi at a target/source shared Gauss node, exact dyadic-rational arithmetic",
+  "center_cell_indices_0based": [
+    6,
+    4
+  ],
+  "r_over_a": "13/28",
+  "z_coordinate_m": "-1/2000",
+  "x_cheb_radial": "-223/392",
+  "x_cheb_axial": "-1/10",
+  "E_real_strict_interval": [
+    "0.25747709604",
+    "0.25747709605"
+  ],
+  "E_imag_strict_interval": [
+    "0.51045240712",
+    "0.51045240713"
+  ],
+  "exact_real_num_digits": 60,
+  "exact_imag_num_digits": 60,
+  "exact_center_nonzero": true,
+  "npz_sha256": "b9546c225c20108adcdee2ab0ff6243c9fd080630f106735324cdbf6362e7c13"
+}

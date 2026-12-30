@@ -1,0 +1,115 @@
+{
+  "title": "Q-LENS R53 exact-interface and analytic-first-Born audit",
+  "time_kst": "2026-11-01",
+  "source": "R52_OPEN_COLLOCATION_Q20.npz, R52_OUTGOING_REFINEMENT_H0.001250_Q16.json",
+  "model": {
+    "frequency_GHz": 30,
+    "radius_m": 0.025,
+    "length_m": 0.01,
+    "beta": 0.5,
+    "collision_ratio": 0.03
+  },
+  "face": {
+    "voxel_pair_indices": [
+      1109,
+      1110
+    ],
+    "centres_m": [
+      [
+        0.01625,
+        -0.00125,
+        -0.00125
+      ],
+      [
+        0.01625,
+        -0.00125,
+        0.00125
+      ]
+    ],
+    "face_midpoint_m": [
+      0.01625,
+      -0.00125,
+      0.0
+    ],
+    "normal": "z",
+    "chi_at_face_re_im": [
+      -0.2123089219702268,
+      0.0063692676591068035
+    ],
+    "polarization_tangential_jump_V_per_m": 0.30928609184740713,
+    "electric_tangential_trace_jump_V_per_m": 1.456118773118144,
+    "continuum_integral_residual_Linf_required_lower_V_per_m": 0.7280593865590719,
+    "lower_is_strictly_greater_than_0p7280_exact_binary_rational": true,
+    "upper_is_strictly_less_than_0p7281_exact_binary_rational": true,
+    "note": "This is a necessary lower bound for piecewise-constant extension of archived polarization, not for every smooth interpolant."
+  },
+  "born": {
+    "exact_complex_V": [
+      -0.15428730238237465,
+      0.004628619071471239
+    ],
+    "h2p50mm_discrete_complex_V": [
+      -0.14051272858810718,
+      0.004215381857643215
+    ],
+    "h1p25mm_discrete_complex_V": [
+      -0.15210690145031897,
+      0.004563207043509569
+    ],
+    "h2p50mm_full_complex_V": [
+      -0.11964583304365715,
+      0.06558941965078177
+    ],
+    "h1p25mm_full_complex_V": [
+      -0.12661105672292522,
+      0.07272867725460203
+    ],
+    "h2p50mm_first_born_corrected_V": [
+      -0.13342040683792464,
+      0.06600265686460981
+    ],
+    "h1p25mm_first_born_corrected_V": [
+      -0.1287914576549809,
+      0.0727940892825637
+    ],
+    "intergrid_original_difference_V": 0.009974133548130478,
+    "intergrid_corrected_difference_V": 0.008218924797436132,
+    "reduction_percent": 17.59760627050494,
+    "claim": "First-Born derivative of corrected discrete scattering equals exact continuum derivative at contrast lambda=0. No full-scattering error certificate."
+  },
+  "gaussian_interpolant": {
+    "sigma_m": 0.0025,
+    "interface_field_re_im": [
+      [
+        -0.0016583301857872061,
+        -0.000740891552740948
+      ],
+      [
+        -0.4142711174305161,
+        0.1092992529260733
+      ],
+      [
+        0.00965709627828621,
+        -0.00016178694544789822
+      ]
+    ],
+    "normalized_pointwise_curl_residual_V_per_m": 0.14451226706041306,
+    "normalized_pointwise_curl_residual_re_im": [
+      [
+        0.0012008332653903366,
+        -7.979012845456419e-05
+      ],
+      [
+        0.14156748103245748,
+        -0.02899064463421525
+      ],
+      [
+        -0.000685231815960458,
+        -0.0002612644639368252
+      ]
+    ],
+    "independent_fd_step_m": 2.5e-06,
+    "analytic_vs_fd_normalized_curl_residual_difference_V_per_m": 3.2518216391250444e-08,
+    "note": "Gaussian interpolation exactly removes artificial tangential trace jumps but fails the local Maxwell curl equation at this point."
+  }
+}

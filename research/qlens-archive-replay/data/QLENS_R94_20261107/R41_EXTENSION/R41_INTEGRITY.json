@@ -1,0 +1,11 @@
+{
+  "source": "QLENS_R40_20261101_SLIM_CUMULATIVE.pdf",
+  "target": "QLENS_R41_20261101_SLIM_CUMULATIVE.pdf",
+  "source_300_pages_intact": true,
+  "page_content_stream_matches": 300,
+  "page_text_matches": 300,
+  "page_geometry_matches": 300,
+  "R41_supplement_pages": 6,
+  "total_pages": 306,
+  "inherited_page_data_verified_not_asbuilt": true
+}

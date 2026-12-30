@@ -1,0 +1,156 @@
+{
+  "version": "R82",
+  "data": "repaired R81 binary64 18x12 TE0 array",
+  "sha256": "dc4c583ae5801ccf58e846f0f3e29546753d23c0ad688d9402f37712e9628849",
+  "angular_mode": "m=0 TE phi",
+  "formal_maxwell_dual_identity": "eta_w >= | integral x*conj(W)*H F dx dy | /sqrt(integral |L W|^2 dx dy)",
+  "tests": [
+    {
+      "test_indices": [
+        2,
+        0
+      ],
+      "alpha_T0": "-2/5",
+      "test_function": "W=(1-x)^2(1-y^2)^2*(T_2(2*x-1)+(-2/5)*T_0(2*x-1))*T_0(y)*(1+i*y)",
+      "N_Re_interval": [
+        "1.65398827412986693519433266420",
+        "1.65398827412986693519433266420"
+      ],
+      "N_Im_interval": [
+        "1.36849471211537480101842907757",
+        "1.36849471211537480101842907757"
+      ],
+      "D_interval": [
+        "8646355298.53418456627079381695",
+        "8646355298.53418456627079381695"
+      ],
+      "min_squared_N": "4.60845498804683840619720985565",
+      "strictly_gt_original_target": true,
+      "numerical_lower_bound_display": 2.3086661544143825e-05,
+      "pi_interval_width": "2.55830932419341735409665606749e-142",
+      "rigorous_lower_thresholds_V_m": [
+        "13/1000000",
+        "7/500000",
+        "29/2000000",
+        "147/10000000",
+        "3/200000",
+        "9/500000",
+        "183/10000000",
+        "1839/100000000",
+        "23/1000000",
+        "577/25000000"
+      ],
+      "public_exact_small_rational_witness": {
+        "Re_N_gt": "82699/50000",
+        "Im_N_gt": "136849/100000",
+        "D_lt": "8646360000",
+        "fractional_squared_margin": "654084749/250000000000",
+        "strict_lower_bound_V_m": "2308/100000000"
+      }
+    },
+    {
+      "test_indices": [
+        2,
+        0
+      ],
+      "alpha_T0": "0",
+      "test_function": "W=(1-x)^2(1-y^2)^2*(T_2(2*x-1)+(0)*T_0(2*x-1))*T_0(y)*(1+i*y)",
+      "N_Re_interval": [
+        "1.01204978622464602250489488178",
+        "1.01204978622464602250489488178"
+      ],
+      "N_Im_interval": [
+        "0.867563079532522195839102032147",
+        "0.867563079532522195839102032147"
+      ],
+      "D_interval": [
+        "5252746851.09686592026022448014",
+        "5252746851.09686592026022448014"
+      ],
+      "min_squared_N": "1.77691046676530514705373051782",
+      "strictly_gt_original_target": true,
+      "numerical_lower_bound_display": 1.8392448015872284e-05,
+      "pi_interval_width": "2.55830932419341735409665606749e-142",
+      "rigorous_lower_thresholds_V_m": [
+        "13/1000000",
+        "7/500000",
+        "29/2000000",
+        "147/10000000",
+        "3/200000",
+        "9/500000",
+        "183/10000000",
+        "1839/100000000"
+      ],
+      "public_exact_small_rational_witness": {
+        "Re_N_gt": "1012049/1000000",
+        "Im_N_gt": "867563/1000000",
+        "D_lt": "5252747000",
+        "((Re_floor)^2+(Im_floor)^2) > (1.83e-5)^2*(D_ceiling)": true
+      }
+    },
+    {
+      "test_indices": [
+        0,
+        0
+      ],
+      "alpha_T0": "0",
+      "test_function": "W=(1-x)^2(1-y^2)^2*(T_0(2*x-1)+(0)*T_0(2*x-1))*T_0(y)*(1+i*y)",
+      "N_Re_interval": [
+        "-1.60484621976305228172359445604",
+        "-1.60484621976305228172359445604"
+      ],
+      "N_Im_interval": [
+        "-1.25232908145713151294831761355",
+        "-1.25232908145713151294831761355"
+      ],
+      "D_interval": [
+        "18986986610.4925456157233634588",
+        "18986986610.4925456157233634588"
+      ],
+      "min_squared_N": "4.14385951735102183625149713147",
+      "strictly_gt_original_target": true,
+      "numerical_lower_bound_display": 1.4773197022647138e-05,
+      "pi_interval_width": "2.55830932419341735409665606749e-142",
+      "rigorous_lower_thresholds_V_m": [
+        "13/1000000",
+        "7/500000",
+        "29/2000000",
+        "147/10000000"
+      ]
+    },
+    {
+      "test_indices": [
+        3,
+        0
+      ],
+      "alpha_T0": "0",
+      "test_function": "W=(1-x)^2(1-y^2)^2*(T_3(2*x-1)+(0)*T_0(2*x-1))*T_0(y)*(1+i*y)",
+      "N_Re_interval": [
+        "2.99459597716368405972851106906e-13",
+        "2.99459597716368405972851106906e-13"
+      ],
+      "N_Im_interval": [
+        "1.35049455169827859330656035844e-12",
+        "1.35049455169827859330656035844e-12"
+      ],
+      "D_interval": [
+        "6934227006.01193323583632147088",
+        "6934227006.01193323583632147088"
+      ],
+      "min_squared_N": "1.91351158483118366999401113102e-24",
+      "strictly_gt_original_target": false,
+      "numerical_lower_bound_display": 1.661179337078081e-17,
+      "pi_interval_width": "2.55830932419341735409665606749e-142",
+      "rigorous_lower_thresholds_V_m": []
+    }
+  ],
+  "R81_handoff_incompatibility": {
+    "theta13_squared_exact": "138064041297802043332176940494054195637978950341735518564334305624844174065623064597847664820885839/7980517209294922130098917225331137626363867955200000000000000000000000000000000000000000000000000000000000000",
+    "verified_d_plus_e_must_exceed_V_m": "11351/500000000",
+    "proof": "eta_w>2.308e-5, eta_w^2 <= theta13^2+(d+e)^2, so d+e>2.2702e-5 by exact fraction comparison",
+    "R81_d_plus_e_required_at_most_V_m": "3/250000",
+    "frozen_repaired_R81_array_cannot_meet_R81_gate": true,
+    "scope": "Only this frozen 18x12 TE0 array, or any full 27-mode array sharing its exact m=0 component."
+  },
+  "conclusion": "R81 one-witness correction cannot meet original 1.3e-5 whole-volume Maxwell residual; the independent T2-(2/5)T0 compact-support witness is a certified local obstruction. Entire 27-mode residual cannot be smaller for any field with the same m0 component."
+}

@@ -1,0 +1,13 @@
+{
+  "timestamp_KST": "2026-11-24",
+  "R94_original_file_count_verified": 1018,
+  "R94_original_source_zip_sha256": "8eeb32f111c0be8125d61b3053aef45a7b2909e9ae8201db275a7e908e0503e2",
+  "original_R100_pdf_sha256": "b07ba3db85536ac0b33508f107eb3f89f522c3f70234885b69028611fe0ce078",
+  "original_R100_pdf_pages": 509,
+  "R101_source_pdf_pages": 512,
+  "latest_R102_cumulative_pages": 515,
+  "original_R100_zip_restored_identical_SHA256": false,
+  "historical_missing_artifacts_with_new_replacements": 17,
+  "new_R102_rational_weak_certificates": "R95 native 20x16 >1669e-6; nine source >303e-6",
+  "global_eta_acceptance": false
+}

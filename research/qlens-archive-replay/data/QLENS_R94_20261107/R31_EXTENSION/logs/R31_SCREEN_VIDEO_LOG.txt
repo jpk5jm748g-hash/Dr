@@ -1,0 +1,8 @@
+{
+  "path": "/mnt/data/qlens_r31_work/QLENS_R31_SYNTHETIC_ENERGY_SCREEN_30FPS.mp4",
+  "size_bytes": 120642,
+  "duration_s": 2.0,
+  "source": "synthetic only",
+  "frames": 60,
+  "fps": 30
+}

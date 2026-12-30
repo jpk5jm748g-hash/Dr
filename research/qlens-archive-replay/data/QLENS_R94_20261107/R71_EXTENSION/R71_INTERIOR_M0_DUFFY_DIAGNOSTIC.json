@@ -1,0 +1,58 @@
+{
+  "observer_r_m": 0.0125,
+  "observer_z_m": 0.0,
+  "m": 0,
+  "field_component": "azimuthal",
+  "direct_convergent_Coulomb_diagnostics": [
+    {
+      "duffy_GL_order": 12,
+      "static_m0_azimuthal_real": -0.012180436562488631,
+      "static_m0_azimuthal_imag": -0.13604186695145412,
+      "seconds": 0.0
+    },
+    {
+      "duffy_GL_order": 20,
+      "static_m0_azimuthal_real": -0.0121665197709559,
+      "static_m0_azimuthal_imag": -0.13602139714368355,
+      "seconds": 0.0
+    },
+    {
+      "duffy_GL_order": 32,
+      "static_m0_azimuthal_real": -0.012164774177353474,
+      "static_m0_azimuthal_imag": -0.1360184292158285,
+      "seconds": 0.01
+    },
+    {
+      "duffy_GL_order": 48,
+      "static_m0_azimuthal_real": -0.012164540215199799,
+      "static_m0_azimuthal_imag": -0.1360179694054756,
+      "seconds": 0.01
+    },
+    {
+      "duffy_GL_order": 72,
+      "static_m0_azimuthal_real": -0.012164491735528572,
+      "static_m0_azimuthal_imag": -0.1360178858462979,
+      "seconds": 0.02
+    },
+    {
+      "duffy_GL_order": 96,
+      "static_m0_azimuthal_real": -0.012164482423803118,
+      "static_m0_azimuthal_imag": -0.13601787122508213,
+      "seconds": 0.04
+    },
+    {
+      "duffy_GL_order": 144,
+      "static_m0_azimuthal_real": -0.012164478927728855,
+      "static_m0_azimuthal_imag": -0.13601786583951878,
+      "seconds": 0.09
+    },
+    {
+      "duffy_GL_order": 192,
+      "static_m0_azimuthal_real": -0.012164478454335013,
+      "static_m0_azimuthal_imag": -0.13601786485538783,
+      "seconds": 0.16
+    }
+  ],
+  "T": 1000000000000.0,
+  "T_Coulomb_difference_bound_V_m": "<7.11e-19 based on R70 P bound, diagnostic integration itself not rigorous"
+}

@@ -1,0 +1,54 @@
+{
+  "claim": "full polynomial-weighted logarithmic portion of one R75 TE0 singular panel, exactly certified; not entire static panel, not dynamic full Maxwell residual",
+  "field_npz_sha256": "b9546c225c20108adcdee2ab0ff6243c9fd080630f106735324cdbf6362e7c13",
+  "panel": "(i,j)=(6,4) zero-based, r0/a=13/28, z0=-1/2000 m, radius halfwidth 1/1120 m, axial halfwidth 1/2000 m",
+  "polynomial_degrees": {
+    "r_local": 29,
+    "z_local": 9
+  },
+  "log_reference_ell_m": "1/40",
+  "rigorous_interval_complex_V_m": {
+    "Re": [
+      "-0.0128601853591763684865846994545018137838404303029681018567278165378068",
+      "-0.0128601853591763684865846994545018137838404303029681018312911125402208"
+    ],
+    "Im": [
+      "-0.0235623409500648388081846379363214667232403626227300238222549213257244",
+      "-0.0235623409500648388081846379363214667232403626227300237760491488030134"
+    ]
+  },
+  "constant_P0_singular_part_complex_V_m": {
+    "Re": [
+      "-0.0130141120545373382144332589043520398745413182212834109266986569227895",
+      "-0.0130141120545373382144332589043520398745413182212834109022345686765474"
+    ],
+    "Im": [
+      "-0.0239838107119428712240483439420431038336926812598821641977354934609737",
+      "-0.0239838107119428712240483439420431038336926812598821641526504304709429"
+    ]
+  },
+  "independent_singular_duffy_numerics": {
+    "16": {
+      "Re": -0.01286020781923366,
+      "Im": -0.023562382341856758,
+      "difference_abs_to_interval_center": 4.7092829726866274e-08
+    },
+    "32": {
+      "Re": -0.012860186846643428,
+      "Im": -0.0235623436913296,
+      "difference_abs_to_interval_center": 3.1188284240313583e-09
+    },
+    "64": {
+      "Re": -0.012860185454981451,
+      "Im": -0.023562341126624784,
+      "difference_abs_to_interval_center": 2.0087814114984226e-10
+    },
+    "96": {
+      "Re": -0.012860185378294775,
+      "Im": -0.023562340985298302,
+      "difference_abs_to_interval_center": 4.0086285818178976e-11
+    }
+  },
+  "method": "exact dyadic Chebyshev -> rational power coefficients; divergence theorem for logarithmic moments; 1D rational recurrence j_n; rational enclosed atan, logarithm and pi",
+  "remainder_caveat": "No certified integral of H or outgoing dynamic remainder; no 27-mode global residual upper bound."
+}

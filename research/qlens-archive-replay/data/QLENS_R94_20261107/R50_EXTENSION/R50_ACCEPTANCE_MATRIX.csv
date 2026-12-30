@@ -1,0 +1,13 @@
+ID,claim,status,verification,exact_limit
+R50-01,Original plasma epsilon and contraction constant,CLOSED,analytic kappa=0.4997751517611834,Original finite cylinder frequency 30 GHz
+R50-02,Free-space physical dielectric Gauss projection convergence,CLOSED,Banach contraction in L2 R3,Hminus1 divergence Gauss law only
+R50-03,Dielectric interface normal displacement continuity,CLOSED,global distributional div epsilon E=0,No arbitrary free sheet charge
+R50-04,Archived R46 1376 cell periodic Fourier Gauss demo,DISCRETE CLOSED,28-step residual 1.170230608e-12,Periodic T3 not outgoing R3 Maxwell
+R50-05,Original R28 28port Hermitian 4x4 recovery,CLOSED,rank16 sigma_min1over7,Ideal calibrated optical matrix
+R50-06,Five-pilot invertible lossy Jones transfer identification,CLOSED,120 independent examples max rel error 3.423500421e-15,Noise-free static invertible Jones W
+R50-07,Full finite dielectric Maxwell outgoing existence and uniqueness,STANDARD THEOREM,positive Re epsilon passive Im and transmission Fredholm,Does not specify numeric 29mode field
+R50-08,Full Maxwell abstract Landweber normal equation iteration,CLOSED,positive invertible A* A spectral convergence,No evaluated inverse stability constant
+R50-09,29-mode full outgoing curl residual below 1e-5,NOT CLOSED,R48 residual certificate excludes old candidate,No certified continuum discrete-to-operator transfer
+R50-10,780nm finite plasma optical lens full Maxwell,NOT CLOSED,Not simulated in this pass,Requires separate optical wavelength model
+R50-11,Physical integrated cryogenic RF optical sensor and 30fps,NOT CLOSED,No device measurement,Mathematical model not hardware
+R50-12,New forces extra dimensions dark matter direct detection,NOT CLOSED,No validated physical sensor coupling,Not derivable from Glauber G1 alone

@@ -1,0 +1,5 @@
+STATUS: R33 MODEL THEOREMS VERIFIED; FINITE LENS HARDWARE / QUANTUM ENERGY WORLD-FIRST NOT CLOSED.
+Scope: standard quantum optics, known Maxwell cold-plasma response, independent calibrated grav/mag/astro sensors.
+New proofs: exact 3D azimuthal Maxwell Laguerre modes for unbounded cylindrical plasma; total power conservation; collisional/density tolerance; no-click all-N moment intervals; finite sample confidence; PSD reconstruction; coherent global phase indistinguishability; joint Fisher information identifiability.
+Final delivery: cumulative PDF 259 pages, slim source ZIP with R28--R33 provenance. Merkabah/consciousness/DNA excluded from scientific targets.
+All depicted plasma waveforms are theoretical benchmarks. No apparatus built or measured.

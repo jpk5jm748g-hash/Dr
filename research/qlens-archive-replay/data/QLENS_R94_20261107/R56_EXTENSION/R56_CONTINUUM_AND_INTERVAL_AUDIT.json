@@ -1,0 +1,25 @@
+{
+  "model_geometry": "cylinder radius 0.025 m, length 0.010 m; chi=-0.5(r/a)^2/(1+0.03 i) inside",
+  "epsilon_real_min_lower_bound": 0.5004495953641722,
+  "epsilon_imag_max": 0.014986512139074834,
+  "volume_m3": 1.963495408493621e-05,
+  "weight_wmax": 16.666666666666668,
+  "weight_integral_C_m3": 0.00016362461737446843,
+  "L2_electric_residual_sufficient_threshold_V_sqrt_m": 3.1332853432887506e-08,
+  "R55_fixed_decimal_alpha": [
+    0.998184108049566,
+    -0.0032617312690490508
+  ],
+  "R55_interval_B_W": [
+    1.7512491997172854e-06,
+    1.755449199717496e-06
+  ],
+  "R55_fixed_decimal_alpha_power_mismatch_interval_W": [
+    -2.0924025202570782e-09,
+    2.0924025202577135e-09
+  ],
+  "R55_original_face_half_tangential_jump_V_per_m": 0.728059386559072,
+  "R56_continuous_matched_candidate_identity": "Let E0=Einc+Vout[P0], P1=chi_cyl*E0; then Einc+Vout[P1]-E0=Vout[P1-P0] on D.",
+  "R56_selfconsistent_outgoing_operator": "B=I-Vout Mchi; exact B E=Einc; corrected Landweber E[n+1]=E[n]+tau B*(Einc-B E[n]) converges if B boundedly invertible, 0<tau<2/||B||^2.",
+  "status": "Continuum unique-existence and convergent-iteration theory with standard Maxwell assumptions; actual 1e-5 continuum residual has not been numerically evaluated."
+}

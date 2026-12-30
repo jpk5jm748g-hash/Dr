@@ -1,0 +1,133 @@
+{
+  "metadata": {
+    "date_KST": "2026-11-01",
+    "base_authority": "R38",
+    "hardware_tested": false,
+    "material_measured": false
+  },
+  "material": {
+    "frequency_hz": "30000000000.0",
+    "cylinder_radius_m": "0.025",
+    "cylinder_length_m": "0.01",
+    "beta": "0.5",
+    "delta": "0.03",
+    "k_transverse_over_k0": "0.30"
+  },
+  "coefficients": {
+    "x_ka": "4.71565129939128407729386415209877060312413272824",
+    "C_m3": "0.000163624617374468397836596009545807441885269239551",
+    "farfield_transfer_m": "5.1475386984839597073821196796972020828638255076",
+    "nearfield_transfer": "704.53342885503777897758225102870529867263715938"
+  },
+  "modal_optimization": {
+    "minimum_M_tail_only": 14,
+    "number_modes_tail_only": 29,
+    "minimum_M_with_retained_residual_le_1e_5_Vperm": 15,
+    "number_modes_with_eta_1e_5": 31,
+    "M14": {
+      "M": 14,
+      "number_modes": 29,
+      "incident_tail": "0.0000132241376794817128336996838781274670010718452",
+      "farfield_error_V_for_E0_1": "0.00006807176045921198719653519418223854422898",
+      "nearfield_error_V_per_m_for_E0_1": "0.00931684706297635371639583441875539193676",
+      "allowable_retained_residual_V_per_m": "0.0000009696529774802344160176121079835651897817",
+      "tail_alone_both_goals": true,
+      "meets_goals_with_retained_residual_1e_5": false
+    },
+    "M15": {
+      "M": 15,
+      "number_modes": 31,
+      "incident_tail": "0.00000200295460481237845630259197562674261062139273",
+      "farfield_error_V_for_E0_1": "0.00001031028633957836445768376203196718714103",
+      "nearfield_error_V_per_m_for_E0_1": "0.00141114847556945214734391038332643553255",
+      "allowable_retained_residual_V_per_m": "0.00001219083605214956879341470401048428958023",
+      "tail_alone_both_goals": true,
+      "meets_goals_with_retained_residual_1e_5": true
+    },
+    "M45": {
+      "M": 45,
+      "number_modes": 91,
+      "incident_tail": "2.31057212447778863208941816207366984556230601e-39",
+      "farfield_error_V_for_E0_1": "1.189375942638771383439231778009491340094e-38",
+      "nearfield_error_V_per_m_for_E0_1": "1.627875301475205592306390681197792280845e-36",
+      "allowable_retained_residual_V_per_m": "0.00001419379065696194724971729598611102988028",
+      "tail_alone_both_goals": true,
+      "meets_goals_with_retained_residual_1e_5": true
+    },
+    "M14_full_error_targets_tail_only": true,
+    "scope": "rigorous analytic Bessel majorant + R37/R38 passive Maxwell transfer; NOT a computed retained-field solution"
+  },
+  "born_reference": {
+    "meaning": "exact analytic FIRST-ORDER Born reference for a finite radius, finite length cylinder in 3D; NOT the full multiple-scattering Maxwell solution",
+    "first_Born_forward_y_amplitude_V_per_E0_1Vperm": {
+      "re": -0.15428730238237465,
+      "im": 0.004628619071471239
+    },
+    "partial_wave_comparisons": [
+      {
+        "theta_deg": 17.457603123722095,
+        "phi_deg": 0.0,
+        "analytic_born_amplitude_magnitude_V": 0.1543567160538831,
+        "m45_difference_V": 4.165648664845488e-16,
+        "m14_difference_V": 1.2772760825411476e-15
+      },
+      {
+        "theta_deg": 0.0,
+        "phi_deg": 0.0,
+        "analytic_born_amplitude_magnitude_V": 0.044871309252831275,
+        "m45_difference_V": 9.026424244513146e-17,
+        "m14_difference_V": 9.026424244513146e-17
+      },
+      {
+        "theta_deg": 29.999999999999996,
+        "phi_deg": 45.0,
+        "analytic_born_amplitude_magnitude_V": 0.02823296705903448,
+        "m45_difference_V": 1.1522872255994996e-16,
+        "m14_difference_V": 1.310918442808208e-12
+      },
+      {
+        "theta_deg": 50.0,
+        "phi_deg": 59.99999999999999,
+        "analytic_born_amplitude_magnitude_V": 0.004583799814162009,
+        "m45_difference_V": 1.0392963701560484e-16,
+        "m14_difference_V": 1.933163596115389e-10
+      },
+      {
+        "theta_deg": 70.0,
+        "phi_deg": 119.99999999999999,
+        "analytic_born_amplitude_magnitude_V": 0.001789292516474907,
+        "m45_difference_V": 2.53815162639223e-17,
+        "m14_difference_V": 4.6212698514989696e-10
+      },
+      {
+        "theta_deg": 85.0,
+        "phi_deg": 180.0,
+        "analytic_born_amplitude_magnitude_V": 0.0005999077096699232,
+        "m45_difference_V": 1.9416068423281095e-17,
+        "m14_difference_V": 3.2865659812365615e-10
+      },
+      {
+        "theta_deg": 100.0,
+        "phi_deg": 14.32394487827058,
+        "analytic_born_amplitude_magnitude_V": 0.0012015037492233832,
+        "m45_difference_V": 1.5207187767515052e-17,
+        "m14_difference_V": 2.161537418365497e-10
+      },
+      {
+        "theta_deg": 119.99999999999999,
+        "phi_deg": 65.89014644004466,
+        "analytic_born_amplitude_magnitude_V": 0.000959420001444074,
+        "m45_difference_V": 1.5532092741434617e-17,
+        "m14_difference_V": 5.017116137396595e-12
+      }
+    ],
+    "max_absolute_difference_m45_V": 4.165648664845488e-16,
+    "max_absolute_difference_m14_V": 4.6212698514989696e-10,
+    "independent_radial_quadrature_passed": true
+  },
+  "scope_restrictions": [
+    "No exact retained Maxwell fields or continuum residual computed",
+    "No actual 30fps hardware/optical/cryogenic/gravity/astronomy recordings",
+    "No empirical claim about dark matter or new forces"
+  ]
+}

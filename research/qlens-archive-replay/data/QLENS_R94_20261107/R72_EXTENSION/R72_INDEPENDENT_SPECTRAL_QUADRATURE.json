@@ -1,0 +1,45 @@
+{
+  "kind": "independent diagnostic, not used for certification",
+  "rows": [
+    {
+      "source_GL_order_per_cell": 10,
+      "polar_angle_order": 60,
+      "absorption": -9.02339858412911e-09,
+      "source_imag": -9.722102514806188e-08,
+      "radiated_imag": 8.82135324186713e-08,
+      "dual_imag": -1.5905854738516258e-11,
+      "weighted_global_lower_diagnostic": 1.3090240302289413e-05,
+      "rigorous": false
+    },
+    {
+      "source_GL_order_per_cell": 16,
+      "polar_angle_order": 120,
+      "absorption": -9.023400204643475e-09,
+      "source_imag": -9.722103653464253e-08,
+      "radiated_imag": 8.82135445192375e-08,
+      "dual_imag": -1.5908189238438593e-11,
+      "weighted_global_lower_diagnostic": 1.3092160379289731e-05,
+      "rigorous": false
+    },
+    {
+      "source_GL_order_per_cell": 24,
+      "polar_angle_order": 180,
+      "absorption": -9.023400449415893e-09,
+      "source_imag": -9.722103825686563e-08,
+      "radiated_imag": 8.821354635672012e-08,
+      "dual_imag": -1.5908549270388394e-11,
+      "weighted_global_lower_diagnostic": 1.3092456501686246e-05,
+      "rigorous": false
+    },
+    {
+      "source_GL_order_per_cell": 32,
+      "polar_angle_order": 240,
+      "absorption": -9.02340049185913e-09,
+      "source_imag": -9.722103855563684e-08,
+      "radiated_imag": 8.821354667591917e-08,
+      "dual_imag": -1.590861214144861e-11,
+      "weighted_global_lower_diagnostic": 1.3092508212672501e-05,
+      "rigorous": false
+    }
+  ]
+}

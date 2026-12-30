@@ -1,0 +1,13 @@
+claim,scope,verdict,critical_limitation
+13/12 dynamic Maxwell kernel,all k>0 and r>0,CLOSED,exact analytic inequality
+True-cylinder Coulomb Schur maximum,analytic radius-25mm height-10mm cylinder,CLOSED,exact integral not a finite mesh
+True-cylinder outgoing Maxwell operator norm,continuous 30GHz graded plasma,CLOSED,strict norm upper 49.54
+Passive weighted B norm,continuous 30GHz graded plasma,CLOSED,strict norm upper 860
+Chebyshev exact-operator eta degree 5249,mathematically specified continuum polarization,CLOSED,operator applications not numerically executed
+Chebyshev exact-operator far degree 5275,mathematically specified continuum polarization,CLOSED,operator applications not numerically executed
+True-cylinder first Born failure,analytic continuous source P_B=chi E_inc,CLOSED / REJECTED,eta_w(P_B)>0.0037754 V/m
+Analytic first Born outgoing far field,actual curved-cylinder trial polarization,CLOSED for trial source,not a self-consistent Maxwell scattering field
+361-angle Born far-field samples,analytic curved-cylinder source formula,NUMERICALLY EXECUTED,scipy Bessel floating-point not rigorous interval enclosure
+Self-consistent curved-cylinder Maxwell numerical field,actual graded cylinder,NOT CLOSED,requires computed P_h and rigorous weighted continuum upper residual
+780nm cryogenic integrated optical performance,actual hardware,NOT CLOSED,no real system-level measurement
+New force / extra dimension / dark-matter observation,actual measured physics,NOT CLOSED,no empirical evidence

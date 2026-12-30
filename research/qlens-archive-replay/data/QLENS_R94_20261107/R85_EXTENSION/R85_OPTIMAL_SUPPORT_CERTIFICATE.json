@@ -1,0 +1,105 @@
+{
+  "version": "R85",
+  "claim": "Every field supported on at most 25 distinct integer angular Fourier orders has normalized Maxwell constitutive residual > 1.3944e-5 V/m, for the unchanged R84 physical operator",
+  "scope": "Angular mode support count, not arbitrary rank-25 mixed-order approximation",
+  "proof_method": "exact Fraction annulus Bessel lower bounds, Jacobi-Anger vector energy, missing-order counting, Fourier orthogonality and Maxwell rotation-equivariance",
+  "b_actual_lower": "27090923337342359124931233928536807999801350018216216082314324014076291534062447650451602680313620864/11489790748878895440650310232730849291982174185088377205392681248256491120944391004741191864013671875",
+  "b_actual_upper": "486129381852137009209476633406734469380665422771738576149843720790557911430421631333049641898548224/206176984254492530359527459052697265879129016293755127457983898731865748130599968135356903076171875",
+  "L12_rational_numerator": "172953247421176167756418390492712625356296735944310236423766030211828902382082138473695534810727",
+  "L12_rational_denominator": "889423515829628043264000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "L12_approx": "1.9445544708793817e-10",
+  "L12_half_approx": "9.7227723543969087e-11",
+  "single_order_energy_rational_lower_0_through_12": {
+    "0": [
+      "102860800",
+      "1408786207929"
+    ],
+    "1": [
+      "52480000",
+      "156531800881"
+    ],
+    "2": [
+      "102860800",
+      "1408786207929"
+    ],
+    "3": [
+      "40640512",
+      "12679075871361"
+    ],
+    "4": [
+      "83968",
+      "1408786207929"
+    ],
+    "5": [
+      "121249792",
+      "198110560490015625"
+    ],
+    "6": [
+      "1649646198784",
+      "8558376213168675"
+    ],
+    "7": [
+      "472542969856",
+      "5177289314139075"
+    ],
+    "8": [
+      "6008315140096",
+      "419360434445265075"
+    ],
+    "9": [
+      "919233519616",
+      "693228473266662675"
+    ],
+    "10": [
+      "8066282315776",
+      "94356097750184641875"
+    ],
+    "11": [
+      "426782222811136",
+      "102753790449951075001875"
+    ],
+    "12": [
+      "1217681711104",
+      "7642843917764955991875"
+    ]
+  },
+  "minimum_annulus_lower_0_through_12": "1.593231163956694e-10",
+  "support_set_A": [
+    -13,
+    -12,
+    -11,
+    -10,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "universal_25_order_residual_lower_V_per_m": ">1.3944e-5",
+  "R84_26_mode_exact_operator_construction_exists": true,
+  "optimal_angular_mode_count_for_eps_1p3e_minus5": 26,
+  "independent_numerical_solution_executed": false,
+  "dependency_sha256": {
+    "r84_exact_modal_26.py": "3b87a3b68ae5ca1508f711698d7cddf6552140bfcdaef18866337dfc99c33d48",
+    "QLENS_R84_ASYMMETRIC_MODAL_PROOF_EN.tex": "6f4b7015d0af599d5125188cf37a002c46e39287bf03495a4fdc4a3ca35d4d4e"
+  },
+  "rational_exact_checks_passed": true
+}

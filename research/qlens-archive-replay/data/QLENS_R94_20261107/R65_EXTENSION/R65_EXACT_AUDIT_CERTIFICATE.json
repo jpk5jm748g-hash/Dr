@@ -1,0 +1,31 @@
+{
+  "date_KST": "2026-11-04",
+  "audit_source": "Original R64 ZIP and original saved 80-cell m=0 Nystr\u00f6m array",
+  "saved_npz_sha256": "ded3c66c3eb6aee77306858a79a50fc1ff9e99f119b69f26c3ba55ba4ec87e88",
+  "axis_first_radial_annulus_m": [
+    0,
+    0.0025
+  ],
+  "axis_cells_considered": 8,
+  "all_first_annulus_coefficients_exact_dyadic_nonzero": true,
+  "first_cell_p_real_as_exact_fraction": "-3994037151977061/36893488147419103232",
+  "first_cell_p_imag_as_exact_fraction": "5181099805100809/36893488147419103232",
+  "physical_chi": "-beta*(r/a)^2/(1+i*delta)",
+  "loss_weight": "w=(beta/delta)*(r/a)^2",
+  "axis_integrability_obstruction": "for nonzero p_const: integral w*abs(p_const/chi)^2 *r dr dz = const*integral dr/r = infinity",
+  "original_saved_trial_in_physical_L2_1_over_w": false,
+  "original_saved_trial_weighted_continuum_residual": "infinity (not merely not certified)",
+  "interpretation": "Piecewise-constant interpolation of saved polarization array; does not apply to abstract exact continuum 27-mode field.",
+  "admissible_lift": "p_lift(r,z)=p_ij*(r/r_ij)^2 on each annular cell, e_phi; equals chi(r)*p_ij/chi(r_ij)",
+  "admissible_lift_in_physical_L2_1_over_w": true,
+  "lift_residual_finite": true,
+  "lift_residual_below_goal_certified": false,
+  "theta13_2_exact_lt": "(4160/10^9)^2",
+  "theta13_2_approx_for_display": 1.730013703084289e-11,
+  "retained_mode_residual_threshold_V_m": "169/20000000",
+  "exact_eta_goal_test_passed": true,
+  "exact_farfield_goal_test_passed": true,
+  "eta_with_retained_threshold_upper_approx_V_m": 9.418207739843228e-06,
+  "farfield_with_retained_threshold_upper_approx_V": 4.84806649015461e-05,
+  "numerical_27_mode_residual_executed_and_certified": false
+}

@@ -1,0 +1,12 @@
+{
+  "spherical_cubature_power_W_interval": [
+    "0.000001620500986670277715144128560770619742225",
+    "0.000001620500986670488097659856848083645362335"
+  ],
+  "total_nodes": 6728,
+  "precision_decimal_digits": 35,
+  "elapsed_seconds": 123.28296613693237,
+  "note": "Mathematical interval of fixed sampled polarization with exact source coordinates and a fixed numerical impedance Z0. Exact angular integral additionally has Taylor quadrature error bound.",
+  "root_integration_bracket_radius": 1e-18,
+  "root_sign_test_bracket_radius": 1e-45
+}

@@ -1,0 +1,81 @@
+{
+  "method": "Exact Fraction binary64 spline integral + divergence-free 3D Maxwell weak tests",
+  "source": "Archived R90/R94 weak identity, exact pi interval; no quadrature sampling",
+  "time_seconds": 13.495758646000013,
+  "arrays": [
+    {
+      "file": "R101_REDUCED_BASIS_26MODE_20x16_NONORIGINAL.npz",
+      "file_sha256": "e86bf8f02b15ee9879207ff2e5f355d33f26cafefd9e5f28e3ab4d3e5e482323",
+      "original_R100": false,
+      "frozen_cardinal_sha256": "99ac8612cdfe0db9f3949757e54b36b46fec61940002d9e268fa46f9cc4eb81a",
+      "signed_modes_26_and_parity_exact": true,
+      "independent_positive_m2_through_m6_test_squared_sum_lower_integer_microV2": 44100,
+      "strict_full_domain_eta_lower_from_positive_modes_only_V_m": "209/1000000",
+      "strict_global_failure_of_13_microV_by_positive_modes_only": true,
+      "any_single_mode_failure": true,
+      "original_outgoing_Maxwell_B_was_numerically_executed": false,
+      "global_upper_bound_certified": false,
+      "tests": [
+        {
+          "m": 2,
+          "test": "base_P",
+          "single_mode_lower_V_m": "43/125000",
+          "global_target_fails_by_this_one_mode": true,
+          "integer_microV_lower_certified_by_exact_fraction": true,
+          "sample_decimal_interval_V_m": [
+            0.00034550392821599234,
+            0.00034550392821599234
+          ]
+        },
+        {
+          "m": 2,
+          "test": "heldout_x2P",
+          "single_mode_lower_V_m": "21/100000",
+          "global_target_fails_by_this_one_mode": true,
+          "integer_microV_lower_certified_by_exact_fraction": true,
+          "sample_decimal_interval_V_m": [
+            0.00021128920643644888,
+            0.00021128920643644888
+          ]
+        }
+      ]
+    },
+    {
+      "file": "R100_LIKE_WEAK_26MODE_FROM_R94_NONORIGINAL.npz",
+      "file_sha256": "0cc8a40e1b0434ab8c14d48c820024b73e4d9ffab7eb902452b328b175ce6b22",
+      "original_R100": false,
+      "frozen_cardinal_sha256": "99ac8612cdfe0db9f3949757e54b36b46fec61940002d9e268fa46f9cc4eb81a",
+      "signed_modes_26_and_parity_exact": true,
+      "independent_positive_m2_through_m6_test_squared_sum_lower_integer_microV2": 196,
+      "strict_full_domain_eta_lower_from_positive_modes_only_V_m": "13/1000000",
+      "strict_global_failure_of_13_microV_by_positive_modes_only": true,
+      "any_single_mode_failure": true,
+      "original_outgoing_Maxwell_B_was_numerically_executed": false,
+      "global_upper_bound_certified": false,
+      "tests": [
+        {
+          "m": 2,
+          "test": "base_P",
+          "single_mode_lower_V_m": "0",
+          "global_target_fails_by_this_one_mode": false,
+          "integer_microV_lower_certified_by_exact_fraction": true,
+          "sample_decimal_interval_V_m": [
+            3.459143121766537e-14,
+            3.459143121766537e-14
+          ]
+        },
+        {
+          "m": 2,
+          "test": "heldout_x2P",
+          "single_mode_lower_V_m": "7/500000",
+          "global_target_fails_by_this_one_mode": true,
+          "integer_microV_lower_certified_by_exact_fraction": true,
+          "sample_decimal_interval_V_m": [
+            1.5485041551132376e-05,
+            1.5485041551132376e-05
+          ]
+        }
+      ]
+    }
+  ]
+}

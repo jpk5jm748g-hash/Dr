@@ -1,0 +1,105 @@
+{
+  "description": "Numerically executed outgoing continuous-cylinder Green action on first-Born source at 2 exterior points",
+  "model": "30 GHz actual curved graded cylinder, free-space outgoing, nonperiodic",
+  "strictly_NOT": "self-consistent scattering field or certified quadrature error",
+  "results": [
+    {
+      "observation_m": [
+        0.0,
+        0.0,
+        0.04
+      ],
+      "iterations": [
+        {
+          "gauss_n_each_axis": 24,
+          "V_PBorn_real": [
+            3.393977308969991e-17,
+            -0.8015287929365568,
+            1.3934114175317888e-16
+          ],
+          "V_PBorn_imag": [
+            9.236058010208854e-18,
+            -0.16613967196660898,
+            -1.7067183085375077e-16
+          ]
+        },
+        {
+          "gauss_n_each_axis": 40,
+          "V_PBorn_real": [
+            5.654930043333217e-18,
+            -0.8015287616793352,
+            1.433924252732556e-16
+          ],
+          "V_PBorn_imag": [
+            1.3082557757279629e-17,
+            -0.16613961117316806,
+            2.7644514688898273e-17
+          ]
+        },
+        {
+          "gauss_n_each_axis": 64,
+          "V_PBorn_real": [
+            -1.7755555049086602e-17,
+            -0.8015287616793474,
+            -5.561029984274539e-17
+          ],
+          "V_PBorn_imag": [
+            -9.54739308320842e-18,
+            -0.16613961117316184,
+            -1.844944925457322e-17
+          ]
+        }
+      ],
+      "n40_64_difference_float_diagnostic": 1.3705509335766404e-14
+    },
+    {
+      "observation_m": [
+        0.03,
+        0.0,
+        0.035
+      ],
+      "iterations": [
+        {
+          "gauss_n_each_axis": 24,
+          "V_PBorn_real": [
+            7.068717998532017e-17,
+            0.6911192811153608,
+            7.947271407490202e-17
+          ],
+          "V_PBorn_imag": [
+            -1.0607391116923765e-16,
+            -0.49367848612922066,
+            -1.3135513645545302e-16
+          ]
+        },
+        {
+          "gauss_n_each_axis": 40,
+          "V_PBorn_real": [
+            -5.094366784711588e-17,
+            0.6911192821560724,
+            -9.440244690644456e-17
+          ],
+          "V_PBorn_imag": [
+            -2.037801769992231e-17,
+            -0.4936784805293628,
+            -6.047256834443685e-17
+          ]
+        },
+        {
+          "gauss_n_each_axis": 64,
+          "V_PBorn_real": [
+            -5.941746278354555e-18,
+            0.6911192821560759,
+            2.7464655950240356e-17
+          ],
+          "V_PBorn_imag": [
+            -1.062064369740373e-17,
+            -0.49367848052933655,
+            -3.888819443936095e-17
+          ]
+        }
+      ],
+      "n40_64_difference_float_diagnostic": 2.6481708521726958e-14
+    }
+  ]
+}

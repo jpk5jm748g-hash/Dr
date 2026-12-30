@@ -1,0 +1,16 @@
+{
+  "claim": "R74 saved actual binary64 modified 27-mode field has rigorously small m0 optical-theorem DUAL TEST functional, not full residual",
+  "array_sha256": "e57fc8152f349b3c6417e12944349df9f616484197841fc590140f447e30bcf0",
+  "exact_m0_new_field_gram_D": 9.020448171140977e-09,
+  "source_cross_im": -9.72051326581085e-08,
+  "radiated_im": 8.818468448696755e-08,
+  "optical_dual_test_center": -2.782163189995243e-23,
+  "certified_abs_optical_dual_upper_V_times_m2": 7.042259571144212e-19,
+  "certified_normalized_one_test_projection_upper_V_m": 5.80087279336426e-13,
+  "saved_m0_P_bernstein_bound_upper": "60965846189/125000000000",
+  "saved_m0_coeff_max_scalar_roundoff_bound": "28237/500000000000000000000",
+  "original_analytic_tail_multiplied_by_1p01": true,
+  "certification_scope": "single test, NOT a global Maxwell residual upper bound",
+  "full_residual_interval_enclosure": false,
+  "elapsed_seconds": 25.109
+}

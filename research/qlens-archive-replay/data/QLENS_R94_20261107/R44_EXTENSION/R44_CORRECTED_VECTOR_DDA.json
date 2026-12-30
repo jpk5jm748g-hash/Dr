@@ -1,0 +1,668 @@
+[
+  {
+    "kind": "R44_DISCRETE_FULL_VECTOR_APPROX_NOT_CONTINUUM_CERTIFIED",
+    "h_mm": 2.5,
+    "n_material_voxels_including_partial": 1376,
+    "n_exact_intercell_offsets": 26,
+    "intercell_neighborhood_radius": 1,
+    "shape_mode": "exact analytic cylinder cell-averaged chi; uniform voxel polarization model",
+    "near_kernel": "exact cubical center-collocation dyadic smooth volume quadrature",
+    "other_kernel": "center point dyadic approximate",
+    "self_kernel": "cube exact center self integral, smooth numerical quadrature",
+    "far_kernel": "exact Fourier transform of constant cube polarization",
+    "relative_algebraic_residual": 8.775411221732077e-08,
+    "gmres_info": 0,
+    "full_plane_wave_point_far_y_real_imag": [
+      -0.13161292961888596,
+      0.07340179531533438
+    ],
+    "full_plane_wave_cube_far_y_real_imag": [
+      -0.11851937613491537,
+      0.06609939474144061
+    ],
+    "cube_far_factor": 0.900514687106458,
+    "self_only_no_intercell_y_real_imag": [
+      -0.1577032445600586,
+      0.01412857920640524
+    ],
+    "continuum_exact_first_born_y_real_imag": [
+      -0.15428730238237465,
+      0.004628619071471239
+    ],
+    "wall_seconds": 0.14380570100001933,
+    "29_modal_results": [
+      {
+        "m": -14,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 6.270805493808042e-08,
+        "cube_far_y_real_imag": [
+          -6.944466852758171e-10,
+          5.042137034671411e-10
+        ]
+      },
+      {
+        "m": -13,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 8.585785182950408e-08,
+        "cube_far_y_real_imag": [
+          6.3560192154504545e-09,
+          -1.3098391624095296e-09
+        ]
+      },
+      {
+        "m": -12,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 6.23709571710607e-08,
+        "cube_far_y_real_imag": [
+          5.245179636071289e-08,
+          -9.960204197497453e-09
+        ]
+      },
+      {
+        "m": -11,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 6.921000672365482e-08,
+        "cube_far_y_real_imag": [
+          7.237744352913151e-08,
+          -1.0977526499305688e-08
+        ]
+      },
+      {
+        "m": -10,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 6.453855787084952e-08,
+        "cube_far_y_real_imag": [
+          -8.60584527446338e-07,
+          2.665337367514811e-07
+        ]
+      },
+      {
+        "m": -9,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 5.210962369916092e-08,
+        "cube_far_y_real_imag": [
+          -1.3988388173027435e-07,
+          5.987868317883846e-07
+        ]
+      },
+      {
+        "m": -8,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 7.568804144732077e-08,
+        "cube_far_y_real_imag": [
+          -1.623940381817888e-05,
+          9.592999825048204e-06
+        ]
+      },
+      {
+        "m": -7,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 6.175056344929216e-08,
+        "cube_far_y_real_imag": [
+          -0.0001906253854800089,
+          9.945040148544929e-05
+        ]
+      },
+      {
+        "m": -6,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 5.01651077106223e-08,
+        "cube_far_y_real_imag": [
+          -0.0011570393637178207,
+          0.0006020938667244757
+        ]
+      },
+      {
+        "m": -5,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 8.731828580961082e-08,
+        "cube_far_y_real_imag": [
+          -0.004320389769905299,
+          0.002520991812950117
+        ]
+      },
+      {
+        "m": -4,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 7.715259029300467e-08,
+        "cube_far_y_real_imag": [
+          -0.009942307112912517,
+          0.0059329379237699886
+        ]
+      },
+      {
+        "m": -3,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 6.908520567288278e-08,
+        "cube_far_y_real_imag": [
+          -0.012384711762266768,
+          0.006931657289707829
+        ]
+      },
+      {
+        "m": -2,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 9.23857384261047e-08,
+        "cube_far_y_real_imag": [
+          -0.012453821844738183,
+          0.006844294030684954
+        ]
+      },
+      {
+        "m": -1,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 5.197830713056864e-08,
+        "cube_far_y_real_imag": [
+          -0.014612106427362246,
+          0.008703018474777955
+        ]
+      },
+      {
+        "m": 0,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 8.85887888795379e-08,
+        "cube_far_y_real_imag": [
+          -0.008363153895516241,
+          0.0028096339461347705
+        ]
+      },
+      {
+        "m": 1,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 5.197830711833564e-08,
+        "cube_far_y_real_imag": [
+          -0.014612106427362234,
+          0.008703018474777962
+        ]
+      },
+      {
+        "m": 2,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 9.238573842630167e-08,
+        "cube_far_y_real_imag": [
+          -0.012453821844738188,
+          0.006844294030684954
+        ]
+      },
+      {
+        "m": 3,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 6.908520566275625e-08,
+        "cube_far_y_real_imag": [
+          -0.012384711762266768,
+          0.006931657289707827
+        ]
+      },
+      {
+        "m": 4,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 7.715259028962858e-08,
+        "cube_far_y_real_imag": [
+          -0.009942307112912522,
+          0.005932937923769991
+        ]
+      },
+      {
+        "m": 5,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 8.731828580937428e-08,
+        "cube_far_y_real_imag": [
+          -0.004320389769905296,
+          0.002520991812950117
+        ]
+      },
+      {
+        "m": 6,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 5.016510771193657e-08,
+        "cube_far_y_real_imag": [
+          -0.001157039363717822,
+          0.000602093866724477
+        ]
+      },
+      {
+        "m": 7,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 6.175056343333376e-08,
+        "cube_far_y_real_imag": [
+          -0.0001906253854800091,
+          9.945040148544944e-05
+        ]
+      },
+      {
+        "m": 8,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 7.568804144787931e-08,
+        "cube_far_y_real_imag": [
+          -1.6239403818178872e-05,
+          9.592999825048182e-06
+        ]
+      },
+      {
+        "m": 9,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 5.2109623707610375e-08,
+        "cube_far_y_real_imag": [
+          -1.3988388173027147e-07,
+          5.987868317883892e-07
+        ]
+      },
+      {
+        "m": 10,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 6.453855787904324e-08,
+        "cube_far_y_real_imag": [
+          -8.605845274463412e-07,
+          2.665337367514803e-07
+        ]
+      },
+      {
+        "m": 11,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 6.92100067210339e-08,
+        "cube_far_y_real_imag": [
+          7.237744352913139e-08,
+          -1.0977526499305433e-08
+        ]
+      },
+      {
+        "m": 12,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 6.237095717544924e-08,
+        "cube_far_y_real_imag": [
+          5.2451796360712905e-08,
+          -9.960204197497423e-09
+        ]
+      },
+      {
+        "m": 13,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 8.585785183583298e-08,
+        "cube_far_y_real_imag": [
+          6.35601921545048e-09,
+          -1.309839162409556e-09
+        ]
+      },
+      {
+        "m": 14,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 6.270805494295057e-08,
+        "cube_far_y_real_imag": [
+          -6.944466852758171e-10,
+          5.042137034671456e-10
+        ]
+      }
+    ],
+    "29_modal_sum_far_y_real_imag": [
+      -0.11851937599111179,
+      0.06609939470041117
+    ],
+    "29_modal_sum_minus_plane_wave_far_norm_V": 1.4954225128125575e-10,
+    "wall_seconds_all_modes": 1.2231017429994608
+  },
+  {
+    "kind": "R44_DISCRETE_FULL_VECTOR_APPROX_NOT_CONTINUUM_CERTIFIED",
+    "h_mm": 1.25,
+    "n_material_voxels_including_partial": 10592,
+    "n_exact_intercell_offsets": 26,
+    "intercell_neighborhood_radius": 1,
+    "shape_mode": "exact analytic cylinder cell-averaged chi; uniform voxel polarization model",
+    "near_kernel": "exact cubical center-collocation dyadic smooth volume quadrature",
+    "other_kernel": "center point dyadic approximate",
+    "self_kernel": "cube exact center self integral, smooth numerical quadrature",
+    "far_kernel": "exact Fourier transform of constant cube polarization",
+    "relative_algebraic_residual": 7.169805684889006e-08,
+    "gmres_info": 0,
+    "full_plane_wave_point_far_y_real_imag": [
+      -0.12762681842798893,
+      0.07384953565756024
+    ],
+    "full_plane_wave_cube_far_y_real_imag": [
+      -0.12437000778056921,
+      0.07196502613989761
+    ],
+    "cube_far_factor": 0.9744817688983032,
+    "self_only_no_intercell_y_real_imag": [
+      -0.16824361085506248,
+      0.0070141963980313105
+    ],
+    "continuum_exact_first_born_y_real_imag": [
+      -0.15428730238237465,
+      0.004628619071471239
+    ],
+    "wall_seconds": 0.6104528180003399,
+    "29_modal_results": [
+      {
+        "m": -14,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 6.206813696672912e-08,
+        "cube_far_y_real_imag": [
+          -3.839062096935865e-10,
+          1.2436084693465493e-10
+        ]
+      },
+      {
+        "m": -13,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 9.695479374024737e-08,
+        "cube_far_y_real_imag": [
+          7.827156778847854e-10,
+          2.6519870108256293e-10
+        ]
+      },
+      {
+        "m": -12,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 6.199283956740204e-08,
+        "cube_far_y_real_imag": [
+          9.501934194717013e-09,
+          -2.180280737958418e-09
+        ]
+      },
+      {
+        "m": -11,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 8.571678048922759e-08,
+        "cube_far_y_real_imag": [
+          -1.505341798439982e-08,
+          1.6176570755571076e-08
+        ]
+      },
+      {
+        "m": -10,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 6.101684025171302e-08,
+        "cube_far_y_real_imag": [
+          -2.968933323559721e-07,
+          8.204569743757525e-08
+        ]
+      },
+      {
+        "m": -9,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 9.873941516142891e-08,
+        "cube_far_y_real_imag": [
+          -2.07406611058252e-06,
+          1.1071107478265035e-06
+        ]
+      },
+      {
+        "m": -8,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 9.222819377952418e-08,
+        "cube_far_y_real_imag": [
+          -2.2730298592435815e-05,
+          1.0470095394875723e-05
+        ]
+      },
+      {
+        "m": -7,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 8.084921272928868e-08,
+        "cube_far_y_real_imag": [
+          -0.0002008717268298016,
+          0.00010399695806460715
+        ]
+      },
+      {
+        "m": -6,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 6.414046291746379e-08,
+        "cube_far_y_real_imag": [
+          -0.0011775268126475661,
+          0.0006630947990452821
+        ]
+      },
+      {
+        "m": -5,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 5.906762677903641e-08,
+        "cube_far_y_real_imag": [
+          -0.004573525841842077,
+          0.0027845000517011257
+        ]
+      },
+      {
+        "m": -4,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 9.544773008023667e-08,
+        "cube_far_y_real_imag": [
+          -0.010500379630590313,
+          0.006598199750325215
+        ]
+      },
+      {
+        "m": -3,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 8.357005697576765e-08,
+        "cube_far_y_real_imag": [
+          -0.013058879078330676,
+          0.007625166099181676
+        ]
+      },
+      {
+        "m": -2,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 6.594361814385167e-08,
+        "cube_far_y_real_imag": [
+          -0.012998141210015482,
+          0.007319664428120042
+        ]
+      },
+      {
+        "m": -1,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 6.234322423248268e-08,
+        "cube_far_y_real_imag": [
+          -0.015244658501275135,
+          0.009373690893216638
+        ]
+      },
+      {
+        "m": 0,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 5.090518622867696e-08,
+        "cube_far_y_real_imag": [
+          -0.00881183001170983,
+          0.00300505274052768
+        ]
+      },
+      {
+        "m": 1,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 6.234322423617614e-08,
+        "cube_far_y_real_imag": [
+          -0.015244658501275122,
+          0.009373690893216631
+        ]
+      },
+      {
+        "m": 2,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 6.594361813952668e-08,
+        "cube_far_y_real_imag": [
+          -0.012998141210015473,
+          0.007319664428120015
+        ]
+      },
+      {
+        "m": 3,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 8.357005697358615e-08,
+        "cube_far_y_real_imag": [
+          -0.013058879078330662,
+          0.007625166099181685
+        ]
+      },
+      {
+        "m": 4,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 9.544773008031521e-08,
+        "cube_far_y_real_imag": [
+          -0.010500379630590292,
+          0.006598199750325211
+        ]
+      },
+      {
+        "m": 5,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 5.906762677678065e-08,
+        "cube_far_y_real_imag": [
+          -0.004573525841842074,
+          0.00278450005170113
+        ]
+      },
+      {
+        "m": 6,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 6.414046291660402e-08,
+        "cube_far_y_real_imag": [
+          -0.001177526812647563,
+          0.0006630947990452837
+        ]
+      },
+      {
+        "m": 7,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 8.084921272922465e-08,
+        "cube_far_y_real_imag": [
+          -0.00020087172682980173,
+          0.0001039969580646077
+        ]
+      },
+      {
+        "m": 8,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 9.222819377671927e-08,
+        "cube_far_y_real_imag": [
+          -2.2730298592435978e-05,
+          1.0470095394875892e-05
+        ]
+      },
+      {
+        "m": 9,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 9.873941515942526e-08,
+        "cube_far_y_real_imag": [
+          -2.074066110582532e-06,
+          1.1071107478265084e-06
+        ]
+      },
+      {
+        "m": 10,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 6.101684025304114e-08,
+        "cube_far_y_real_imag": [
+          -2.968933323559675e-07,
+          8.204569743757953e-08
+        ]
+      },
+      {
+        "m": 11,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 8.571678048805547e-08,
+        "cube_far_y_real_imag": [
+          -1.5053417984395833e-08,
+          1.6176570755570576e-08
+        ]
+      },
+      {
+        "m": 12,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 6.199283956697853e-08,
+        "cube_far_y_real_imag": [
+          9.501934194717046e-09,
+          -2.1802807379584316e-09
+        ]
+      },
+      {
+        "m": 13,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 9.695479374368697e-08,
+        "cube_far_y_real_imag": [
+          7.827156778847188e-10,
+          2.6519870108257027e-10
+        ]
+      },
+      {
+        "m": 14,
+        "gmres_info": 0,
+        "relative_algebraic_residual": 6.206813697382242e-08,
+        "cube_far_y_real_imag": [
+          -3.8390620969358634e-10,
+          1.243608469346544e-10
+        ]
+      }
+    ],
+    "29_modal_sum_far_y_real_imag": [
+      -0.12437000843619124,
+      0.07196502597521623
+    ],
+    "29_modal_sum_minus_plane_wave_far_norm_V": 6.759883146666796e-10,
+    "wall_seconds_all_modes": 9.238359109000157
+  },
+  {
+    "kind": "R44_DISCRETE_FULL_VECTOR_APPROX_NOT_CONTINUUM_CERTIFIED",
+    "h_mm": 0.625,
+    "n_material_voxels_including_partial": 82752,
+    "n_exact_intercell_offsets": 26,
+    "intercell_neighborhood_radius": 1,
+    "shape_mode": "exact analytic cylinder cell-averaged chi; uniform voxel polarization model",
+    "near_kernel": "exact cubical center-collocation dyadic smooth volume quadrature",
+    "other_kernel": "center point dyadic approximate",
+    "self_kernel": "cube exact center self integral, smooth numerical quadrature",
+    "far_kernel": "exact Fourier transform of constant cube polarization",
+    "relative_algebraic_residual": 8.261062169197671e-08,
+    "gmres_info": 0,
+    "full_plane_wave_point_far_y_real_imag": [
+      -0.1271868807229094,
+      0.07359657984150346
+    ],
+    "full_plane_wave_cube_far_y_real_imag": [
+      -0.12637025679474226,
+      0.0731240411033236
+    ],
+    "cube_far_factor": 0.9935793383442885,
+    "self_only_no_intercell_y_real_imag": [
+      -0.17208843491474746,
+      0.005974728665157353
+    ],
+    "continuum_exact_first_born_y_real_imag": [
+      -0.15428730238237465,
+      0.004628619071471239
+    ],
+    "wall_seconds": 5.405370738999409
+  },
+  {
+    "kind": "R44_DISCRETE_FULL_VECTOR_APPROX_NOT_CONTINUUM_CERTIFIED",
+    "h_mm": 0.5,
+    "n_material_voxels_including_partial": 160480,
+    "n_exact_intercell_offsets": 26,
+    "intercell_neighborhood_radius": 1,
+    "shape_mode": "exact analytic cylinder cell-averaged chi; uniform voxel polarization model",
+    "near_kernel": "exact cubical center-collocation dyadic smooth volume quadrature",
+    "other_kernel": "center point dyadic approximate",
+    "self_kernel": "cube exact center self integral, smooth numerical quadrature",
+    "far_kernel": "exact Fourier transform of constant cube polarization",
+    "relative_algebraic_residual": 8.443702373213305e-08,
+    "gmres_info": 0,
+    "full_plane_wave_point_far_y_real_imag": [
+      -0.12720761246522966,
+      0.07361644369371004
+    ],
+    "full_plane_wave_cube_far_y_real_imag": [
+      -0.12668448490669995,
+      0.07331370402498419
+    ],
+    "cube_far_factor": 0.9958876080731985,
+    "self_only_no_intercell_y_real_imag": [
+      -0.1726307142415642,
+      0.005912605841729356
+    ],
+    "continuum_exact_first_born_y_real_imag": [
+      -0.15428730238237465,
+      0.004628619071471239
+    ],
+    "wall_seconds": 11.552532944999257
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "file": "R86_EXECUTED_26MODE_FULL_VECTOR_SCATTERING.npz",
+    "p": 0,
+    "q": 1,
+    "quadrature_N": [
+      27.82589522570028,
+      -4.813548908046958
+    ],
+    "quadrature_D": 5734799025.690104,
+    "difference_N": 7.007637674741795e-13,
+    "difference_D": 5.245208740234375e-05,
+    "agreement": true,
+    "not_an_interval_certificate": true
+  },
+  {
+    "file": "R86_26MODE_WEIGHTED_LEAST_SQUARES_NUMERIC.npz",
+    "p": 3,
+    "q": 0,
+    "quadrature_N": [
+      7.1399355227568435,
+      6.422247607454324
+    ],
+    "quadrature_D": 6934227006.011966,
+    "difference_N": 7.718290908557577e-13,
+    "difference_D": 3.24249267578125e-05,
+    "agreement": true,
+    "not_an_interval_certificate": true
+  }
+]

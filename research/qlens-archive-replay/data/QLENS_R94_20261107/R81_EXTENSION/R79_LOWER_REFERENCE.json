@@ -1,0 +1,110 @@
+{
+  "version": "R79",
+  "scope": "rigorous Maxwell differential/Green residual handoff; no special Green quadrature",
+  "certificates": [
+    {
+      "input_file": "R74_TE0_14x10_SOLUTION.npz",
+      "shape": [
+        14,
+        10
+      ],
+      "sha256": "b9546c225c20108adcdee2ab0ff6243c9fd080630f106735324cdbf6362e7c13",
+      "model": "cylindrical m=0 TE Maxwell with chi=-1/2*x/(1+0.03i), x=r^2/a^2",
+      "test": "W=(1-x)^2(1-y^2)^2 T_3(2x-1) (1+i*y), test vector phi=(r/a)W e_phi, zero value and first normal derivative at cylinder boundary",
+      "normalization": "eta_w >= abs(int_0^1 int_-1^1 x conj(W) Htilde(F) dy dx) / sqrt(int_0^1 int_-1^1 abs(Ltilde(W))^2 dy dx)",
+      "N_re_interval": [
+        "0.9840410965549117278036",
+        "0.9840410965549117278036"
+      ],
+      "N_im_interval": [
+        "1.014717789255310541210",
+        "1.014717789255310541210"
+      ],
+      "norm2_interval": [
+        "6934227006.011933235836",
+        "6934227006.011933235836"
+      ],
+      "simple_rational_witness": {
+        "Re_N_gt": "9840410965549/10000000000000",
+        "Im_N_gt": "10147177892553/10000000000000",
+        "D_lt": "1733556751503/250",
+        "coarse_squared_comparison_positive": true
+      },
+      "nabs2_lower": "1.997989071540177922765",
+      "norm2_upper": "6934227006.011933235836",
+      "strict_target_test_witness_Nabs2_minus_eps2norm2": "0.8261047075241612059083",
+      "strict_target_test_witness_sign": "positive by exact rational comparison",
+      "certified_lower_bound_gt_V_m": "0.0000169",
+      "numeric_lower_diagnostic_V_m": 1.6974520953363344e-05,
+      "pi_interval_width": "2.558309324193417354097e-142",
+      "k2_interval_width": "6.438638126848421984756e-137",
+      "numerator_parts_const_re_im": [
+        "-2666.395156603084558692",
+        "-10408.18174501171879737"
+      ],
+      "numerator_parts_k2_re_im": [
+        "0.006747205218734231937278",
+        "0.02633033381875734073660"
+      ],
+      "denom_d0_d1_d2": [
+        "11980383692.01310153691",
+        "-44627.34556448842163128",
+        "0.08059818968909878000787"
+      ],
+      "method": "exact Fraction polynomial integrals and exact IEEE-754 dyadic coefficients, interval pi from Machin alternating arctan, all final comparisons on unrounded Fractions",
+      "caveat": "lower bound for this fixed m=0 trial only and any full vector 27-mode field sharing the same m=0 coefficient; neither a lower bound for the exact Maxwell solution nor for arbitrary new trials."
+    },
+    {
+      "input_file": "R74_TE0_18x12_SOLUTION.npz",
+      "shape": [
+        18,
+        12
+      ],
+      "sha256": "ddf29180f614458ae4bf197cca9fee841d7a4bd17d218e5feb0a3f50bb30d1e7",
+      "model": "cylindrical m=0 TE Maxwell with chi=-1/2*x/(1+0.03i), x=r^2/a^2",
+      "test": "W=(1-x)^2(1-y^2)^2 T_3(2x-1) (1+i*y), test vector phi=(r/a)W e_phi, zero value and first normal derivative at cylinder boundary",
+      "normalization": "eta_w >= abs(int_0^1 int_-1^1 x conj(W) Htilde(F) dy dx) / sqrt(int_0^1 int_-1^1 abs(Ltilde(W))^2 dy dx)",
+      "N_re_interval": [
+        "0.9600762461489105294501",
+        "0.9600762461489105294501"
+      ],
+      "N_im_interval": [
+        "0.9685627520572264492179",
+        "0.9685627520572264492179"
+      ],
+      "norm2_interval": [
+        "6934227006.011933235836",
+        "6934227006.011933235836"
+      ],
+      "simple_rational_witness": {
+        "Re_N_gt": "9600762461489/10000000000000",
+        "Im_N_gt": "2421406880143/2500000000000",
+        "D_lt": "1733556751503/250",
+        "coarse_squared_comparison_positive": true
+      },
+      "nabs2_lower": "1.859860203092051758517",
+      "norm2_upper": "6934227006.011933235836",
+      "strict_target_test_witness_Nabs2_minus_eps2norm2": "0.6879758390760350416611",
+      "strict_target_test_witness_sign": "positive by exact rational comparison",
+      "certified_lower_bound_gt_V_m": "0.0000163",
+      "numeric_lower_diagnostic_V_m": 1.637725545443801e-05,
+      "pi_interval_width": "2.558309324193417354097e-142",
+      "k2_interval_width": "6.438638126848421984756e-137",
+      "numerator_parts_const_re_im": [
+        "-2666.260971326899389448",
+        "-10408.05297747013890264"
+      ],
+      "numerator_parts_k2_re_im": [
+        "0.006746805173866070832905",
+        "0.02632989134753411792978"
+      ],
+      "denom_d0_d1_d2": [
+        "11980383692.01310153691",
+        "-44627.34556448842163128",
+        "0.08059818968909878000787"
+      ],
+      "method": "exact Fraction polynomial integrals and exact IEEE-754 dyadic coefficients, interval pi from Machin alternating arctan, all final comparisons on unrounded Fractions",
+      "caveat": "lower bound for this fixed m=0 trial only and any full vector 27-mode field sharing the same m=0 coefficient; neither a lower bound for the exact Maxwell solution nor for arbitrary new trials."
+    }
+  ]
+}

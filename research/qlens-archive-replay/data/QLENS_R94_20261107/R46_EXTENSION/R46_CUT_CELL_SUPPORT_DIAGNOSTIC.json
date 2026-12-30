@@ -1,0 +1,62 @@
+{
+  "claim": "Exact lower bound formula for contrast L1 mismatch, computed numbers by scipy.quad and thus non-interval numerical estimates",
+  "status": "CLOSED_AS_IDENTITY_NUMERIC_NOT_RIGOROUS_INTERVAL",
+  "rows": [
+    {
+      "h_mm": 2.5,
+      "n_xy_cells": 400,
+      "n_material_xy": 344,
+      "n_partial_xy": 68,
+      "area_integrated_m2": 0.001963495408493614,
+      "area_disk_expected_m2": 0.001963495408493621,
+      "area_rel_diff": -3.533949646070574e-15,
+      "second_moment_integrated_m4": 6.13592315154257e-07,
+      "second_moment_expected_m4": 6.135923151542566e-07,
+      "second_moment_rel_diff": 6.9022454024815895e-16,
+      "rigorous_L1_contrast_error_lower_bound_from_vacuum_leak_m3": 2.757902817119654e-07,
+      "leakage_fraction_of_true_L1_contrast": 0.05620881174134405
+    },
+    {
+      "h_mm": 1.25,
+      "n_xy_cells": 1600,
+      "n_material_xy": 1324,
+      "n_partial_xy": 148,
+      "area_integrated_m2": 0.001963495408493659,
+      "area_disk_expected_m2": 0.001963495408493621,
+      "area_rel_diff": 1.9436723053388156e-14,
+      "second_moment_integrated_m4": 6.135923151542571e-07,
+      "second_moment_expected_m4": 6.135923151542566e-07,
+      "second_moment_rel_diff": 8.627806753101986e-16,
+      "rigorous_L1_contrast_error_lower_bound_from_vacuum_leak_m3": 1.4589928125985297e-07,
+      "leakage_fraction_of_true_L1_contrast": 0.02973572956460228
+    },
+    {
+      "h_mm": 0.625,
+      "n_xy_cells": 6400,
+      "n_material_xy": 5172,
+      "n_partial_xy": 308,
+      "area_integrated_m2": 0.001963495408493468,
+      "area_disk_expected_m2": 0.001963495408493621,
+      "area_rel_diff": -7.774689221355263e-14,
+      "second_moment_integrated_m4": 6.135923151542586e-07,
+      "second_moment_expected_m4": 6.135923151542566e-07,
+      "second_moment_rel_diff": 3.2785665661787548e-15,
+      "rigorous_L1_contrast_error_lower_bound_from_vacuum_leak_m3": 7.522475807464233e-08,
+      "leakage_fraction_of_true_L1_contrast": 0.015331556422723191
+    },
+    {
+      "h_mm": 0.5,
+      "n_xy_cells": 10000,
+      "n_material_xy": 8024,
+      "n_partial_xy": 380,
+      "area_integrated_m2": 0.0019634954084937917,
+      "area_disk_expected_m2": 0.001963495408493621,
+      "area_rel_diff": 8.702351003448788e-14,
+      "second_moment_integrated_m4": 6.135923151542553e-07,
+      "second_moment_expected_m4": 6.135923151542566e-07,
+      "second_moment_rel_diff": -2.0706736207444768e-15,
+      "rigorous_L1_contrast_error_lower_bound_from_vacuum_leak_m3": 6.0826902862242e-08,
+      "leakage_fraction_of_true_L1_contrast": 0.012397129842898468
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+ID,Item,Exact result,Status,Scope
+R56-01,Original R52 Q20 Maxwell solve,1.1778059870754588e-11 relative residual,REPRODUCED CLOSED,finite-dimensional 3792 complex variables
+R56-02,R55 scalar optical-power correction,0.003733142703827843 relative Maxwell residual,REFUTED as Maxwell improvement,original collocation operator
+R56-03,R56 vector GMRES correction,2.919975946941733e-15 relative Maxwell residual after 41 steps,NUMERICAL CLOSED,same Q20 finite-dimensional operator
+R56-04,R55 power-correction exactness,possible fixed-decimal power imbalance ±2.092402521e-9 W,CORRECTED,interval-B uncertainty
+R56-05,Prescribed polarization Maxwell radiation,E=Einc+Vout[P] solves curlcurl-k² E=k²P,STANDARD CLOSED,distributional full Maxwell with specified source
+R56-06,Original cylinder passive coefficients,Re epsilon >=0.5004495953641722 and Im epsilon>=0,VERIFIED,original analytic cylinder
+R56-07,Artificial voxel tangential correction,P1=chi_true(Einc+Vout[P0]),MATHEMATICAL CLOSED,artificial interfaces away from axis
+R56-08,Continuum fixed point correction,B=I-Vout*Mchi and convergent Landweber under standard invertibility,MATHEMATICAL CLOSED,standard passive Maxwell energy space
+R56-09,Actual analytic cylinder continuous residual <=1e-5 V/m,no interval bound computed,NOT CLOSED,original curved cylinder
+R56-10,780nm full finite plasma lens,no actual whole-vector continuous solution,NOT CLOSED,optical branch
+R56-11,Actual 30fps and sensing,no physical measurements,NOT CLOSED,hardware
+R56-12,New forces extra dimensions dark matter,no standard verified detector coupling,NOT CLOSED,unverified physics

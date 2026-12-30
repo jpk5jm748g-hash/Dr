@@ -1,0 +1,44 @@
+{
+  "version": "R92",
+  "date_KST": "2026-11-06",
+  "preserved_original_cumulative_pages": 481,
+  "r92_new_proof_pages": 3,
+  "new_cumulative_pages": 484,
+  "pixel_checked_inherited_pages": [
+    0,
+    1,
+    50,
+    150,
+    250,
+    350,
+    480
+  ],
+  "deleted_duplicate_pdfs": [
+    "QLENS_R91_20261106_CUMULATIVE.pdf",
+    "R91_EXTENSION/QLENS_R91_EXACT_ADAPTIVE_26MODE_AND_EXECUTED_ARRAY_EN.pdf"
+  ],
+  "new_extension_files": [
+    "QLENS_R92_FROZEN_GRID_EXACT_GRAM_AND_ADAPTIVE_CORRECTION_EN.tex",
+    "QLENS_R92_FROZEN_GRID_EXACT_GRAM_AND_ADAPTIVE_CORRECTION_EN.pdf",
+    "r92_exact_gram_corrected_array.py",
+    "r92_adaptive_frozen_array_correction.py",
+    "r92_independent_rational_newton_cotes.py",
+    "r92_independent_gauss_crosscheck.py",
+    "R92_EXACT_DYADIC_GRAM_CONTINUUM_CORRECTION.json",
+    "R92_ADAPTIVE_FROZEN_ARRAY_CORRECTION.json",
+    "R92_26MODE_FROZEN_ARRAY_CORRECTION_INDEX.csv",
+    "R92_DYADIC_GRAM_MATRICES_2POW64.npz",
+    "R92_INDEPENDENT_GAUSS_CROSSCHECK.json",
+    "R92_INDEPENDENT_EXACT_GRAM_REPLAY.json",
+    "R92_EXACT_GRAM_REPLAY.log",
+    "R92_ADAPTIVE_REPLAY.log",
+    "R92_EXACT_NC_REPLAY.log",
+    "R92_GAUSS_REPLAY.log",
+    "R92_LATEX_BUILD.log"
+  ],
+  "source_R91_zip": "QLENS_R91_20261106_CLEAN_SLIM_CUMULATIVE.zip",
+  "R92_appendix_sha256": "d09914d3fe1027128b29a7a89fe8198400871d35235ebbfda58a89bf482ef630",
+  "R92_cumulative_sha256": "9926bc96631137837b21c2a01c8706af2a0303b566a3d7119c5e1f5ff1e1f2d1",
+  "newly_executed_corrected_spatial_npz": false,
+  "newly_certified_exact_operator_correction": true
+}

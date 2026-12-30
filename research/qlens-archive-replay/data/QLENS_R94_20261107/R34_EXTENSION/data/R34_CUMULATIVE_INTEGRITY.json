@@ -1,0 +1,15 @@
+{
+  "original_pages": 259,
+  "append_pages": 6,
+  "new_pages": 265,
+  "old_text_and_stream_identical": 259,
+  "raster_sample_identical": [
+    1,
+    16,
+    100,
+    186,
+    252,
+    259
+  ],
+  "sha256_pdf": "116d35235e087f2ca77738bb1fcdeaa11c10ce44c6da6a35b029a43871abb847"
+}

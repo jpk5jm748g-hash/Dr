@@ -1,0 +1,18 @@
+{
+  "method": "matrix-free direct outgoing TE0 Maxwell Green integral with tensor Gauss radial/axial and midpoint azimuth; diagnostic, no continuum interval enclosure",
+  "nr": 18,
+  "nz": 12,
+  "n_unknown": 216,
+  "q_obs": 3,
+  "q_src": 8,
+  "phi_N": 256,
+  "num_obs": 1944,
+  "num_src": 13824,
+  "no_exact_gauss_collision": true,
+  "weighted_l2_residual_V_m": 4.782651687030522e-05,
+  "weighted_max_sample_V_m": 1.7456866647694083e-05,
+  "runtime_s": 202.36,
+  "field_sha256": "ddf29180f614458ae4bf197cca9fee841d7a4bd17d218e5feb0a3f50bb30d1e7",
+  "weighted_center_l2_residual": 8.446783681559805e-06,
+  "weighted_center_max_residual": 3.2896349222318482e-06
+}

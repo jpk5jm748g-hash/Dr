@@ -1,0 +1,15 @@
+ID,Physical objective,R34 mathematical result,Remaining exact interface,Preexperimental status
+P01,First-order Glauber energy screen,Rank-16 4-mode analyzer and exact invertible T handoff,Measured T and known N and unobserved-mode leakage,MODEL_CLOSED_DEVICE_OPEN
+P02,General photon g2,Existing R33 moment bounds,Independent detector efficiency and certified moments,CONDITIONAL
+P03,30 GHz plasma lens,Full-vector finite-thickness slab and finite-sphere Maxwell exact results,Finite 3D graded-cylinder density material boundaries and measured focus,PARTIAL_BENCHMARK
+P04,780 nm plasma lens,Diffraction bound and exact same-cell RF incompatibility,Finite 3D graded-cylinder and optical throughput,PARTIAL_BENCHMARK
+P05,Cryogenic integration,Inherited heat-balance inequalities,Actual cooling power heat loads and vibration spectrum,SPECIFIED_NOT_MEASURED
+P06,Astronomical imaging,Inherited seven-cell Fourier inverse,Real calibrated baselines atmosphere photons,SPECIFIED_NOT_MEASURED
+P07,Magnetic imaging,Inherited sensor response inverse,Real measured transfer cross-talk and space sampling,SPECIFIED_NOT_MEASURED
+P08,Gravity imaging,Inherited cold-atom phase response,Actual phase timing phase branches and reference acceleration,SPECIFIED_NOT_MEASURED
+P09,Multi-sensor physical common observable,Rank and calibrated 4-mode transfer theorem,Physically defined common field and measured cross-couplings,UNDEFINED_COMMON_OBSERVABLE
+P10,30 fps screen,Inherited resource budget and visualization demonstration,Worst-case real device freshness latencies throughput,SPECIFIED_NOT_MEASURED
+P11,Arbitrary full 3D unknown field,Nonidentifiability counterexample,No unique inverse within finite four-mode optical observations,IMPOSSIBILITY_WITH_GIVEN_DATA
+P12,Extra dimensions forces dark matter,No standard observable specified,Must supply tested forward interaction model,UNDEFINED
+P13,Unlimited passive energy,Conservation-law obstruction,Explicit external energy source and ledger if work is claimed,CONTRADICTION_IF_PASSIVE
+P14,World first working integrated device,Preexisting multiport and plasma precedent,Real constructed device plus rigorous patent-literature comparison,NO_WORKING_DEVICE

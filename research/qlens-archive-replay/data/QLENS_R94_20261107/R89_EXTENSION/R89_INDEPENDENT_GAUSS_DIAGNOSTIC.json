@@ -1,0 +1,36 @@
+[
+  {
+    "array": "R86_EXECUTED_26MODE_FULL_VECTOR_SCATTERING.npz",
+    "cross_integral_real_imag": [
+      0.8422927832171543,
+      -0.4610681618599009
+    ],
+    "reference_exact_rational_decimal": [
+      0.8422927832171541,
+      -0.46106816185990096
+    ],
+    "absolute_difference_diagnostic": 2.2887833992611187e-16,
+    "independent_quadrature_segments": {
+      "radial": 312,
+      "axial": 264
+    },
+    "proof_status": "NUMERICAL CROSSCHECK ONLY"
+  },
+  {
+    "array": "R86_26MODE_WEIGHTED_LEAST_SQUARES_NUMERIC.npz",
+    "cross_integral_real_imag": [
+      0.8390423215629627,
+      -0.45644763419599177
+    ],
+    "reference_exact_rational_decimal": [
+      0.8390423215629625,
+      -0.4564476341959917
+    ],
+    "absolute_difference_diagnostic": 1.2412670766236366e-16,
+    "independent_quadrature_segments": {
+      "radial": 312,
+      "axial": 264
+    },
+    "proof_status": "NUMERICAL CROSSCHECK ONLY"
+  }
+]

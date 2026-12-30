@@ -1,0 +1,19 @@
+{
+  "method": "Exact Fraction spline Gram + rational matrix rounding",
+  "cardinal_sha256": "99ac8612cdfe0db9f3949757e54b36b46fec61940002d9e268fa46f9cc4eb81a",
+  "stored_rounded_gram_sha256": "b30ac49aa6ed8fa9a123ab6c5ae9cb7f38d5c5afd23159859d5a13bd3a4b9f20",
+  "rounded_gram_verified_from_polynomial_integrals": true,
+  "global_full_maxwell_residual_certified": false,
+  "results": [
+    {
+      "source_file": "R102_R95_5500_DISCRETE_CHEB_26MODE_20x16_RECREATED.npz",
+      "sha256": "dc01341b3acc85b366fcf562dc57917b51155965fd9e16a04eedb57d7d2cc26a",
+      "exact_rounded_gram_20x20_16x16_revalidated": true,
+      "Q_over_sqrt_C_strict_or_equal_upper_fraction": "31042740461/1000000000000",
+      "Q_over_sqrt_C_upper_decimal": 0.031042740461,
+      "Qnorm_upper_squared_exact_bound_satisfied": true,
+      "actual_continuum_maxwell_residual_upper_not_computed": true
+    }
+  ],
+  "seconds": 0.8928285799999571
+}

@@ -1,0 +1,18 @@
+{
+  "W_error_phase_aligned_Frobenius": 1.6214968174367982e-15,
+  "projector_error_operator": 1.482546352639988e-15,
+  "projector_eigenvalues": [
+    -1.1876390390486152e-16,
+    4.521571191189029e-16,
+    9.988744143361438e-16,
+    1.0000000000000009
+  ],
+  "weakest_Walsh_cross_coefficient": 0.08035919734124757,
+  "max_tomography_covariance_error": 1.009920154886172e-15,
+  "random_unitary_32_max_error": 2.5740958375068025e-15,
+  "analyzer_singular_min": 0.14285714285714282,
+  "number_known_probes": 8,
+  "one_probe_state": "fixed four-mode Gaussian amplitudes with all nonzero entries and T^3 phases in {0,pi}^3",
+  "physical_loop_calibration_measured": false,
+  "what_is_identified": "Composite U(4) science-port transfer up to global phase; not J and S separately"
+}

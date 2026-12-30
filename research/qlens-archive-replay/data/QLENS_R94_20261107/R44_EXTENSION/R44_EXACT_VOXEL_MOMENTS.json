@@ -1,0 +1,122 @@
+[
+  {
+    "h_mm": 2.5,
+    "n_xyz": [
+      20,
+      20,
+      4
+    ],
+    "material_xy_cells_center": 316,
+    "material_xy_cells_overlap": 344,
+    "xy_cell_types": {
+      "inside": 276,
+      "outside": 56,
+      "partial": 68
+    },
+    "analytic_i2_m5": 6.135923151542566e-09,
+    "exact_cell_sum_i2_m5": 6.13592315154257e-09,
+    "center_rule_i2_m5": 6.205468750000005e-09,
+    "relative_exact_cell_sum_error": 6.740474025860927e-16,
+    "relative_center_rule_error": 0.011334170383140314,
+    "forward_born_exact_real_imag_V": [
+      -0.15428730238237473,
+      0.004628619071471241
+    ],
+    "forward_born_center_real_imag_V": [
+      -0.1560360209555315,
+      0.0046810806286659455
+    ],
+    "born_center_abs_error_V": 0.0017495053195365786,
+    "full_inside_chi_bias_example_at_edge_magnitude": 0.0008329585862686388
+  },
+  {
+    "h_mm": 1.25,
+    "n_xyz": [
+      40,
+      40,
+      8
+    ],
+    "material_xy_cells_center": 1264,
+    "material_xy_cells_overlap": 1324,
+    "xy_cell_types": {
+      "inside": 1176,
+      "outside": 276,
+      "partial": 148
+    },
+    "analytic_i2_m5": 6.135923151542566e-09,
+    "exact_cell_sum_i2_m5": 6.135923151542573e-09,
+    "center_rule_i2_m5": 6.2076171875000515e-09,
+    "relative_exact_cell_sum_error": 1.2132853246549667e-15,
+    "relative_center_rule_error": 0.011684311257950126,
+    "forward_born_exact_real_imag_V": [
+      -0.1542873023823748,
+      0.0046286190714712435
+    ],
+    "forward_born_center_real_imag_V": [
+      -0.15609004324655973,
+      0.004682701297396791
+    ],
+    "born_center_abs_error_V": 0.0018035519151283772,
+    "full_inside_chi_bias_example_at_edge_magnitude": 0.0002082396465671597
+  },
+  {
+    "h_mm": 0.625,
+    "n_xyz": [
+      80,
+      80,
+      16
+    ],
+    "material_xy_cells_center": 5024,
+    "material_xy_cells_overlap": 5172,
+    "xy_cell_types": {
+      "inside": 4864,
+      "outside": 1228,
+      "partial": 308
+    },
+    "analytic_i2_m5": 6.135923151542566e-09,
+    "exact_cell_sum_i2_m5": 6.135923151542576e-09,
+    "center_rule_i2_m5": 6.129541015625327e-09,
+    "relative_exact_cell_sum_error": 1.6177137662066224e-15,
+    "relative_center_rule_error": -0.0010401264422020078,
+    "forward_born_exact_real_imag_V": [
+      -0.15428730238237487,
+      0.004628619071471244
+    ],
+    "forward_born_center_real_imag_V": [
+      -0.15412682407947068,
+      0.00462380472238412
+    ],
+    "born_center_abs_error_V": 0.00016055050189937975,
+    "full_inside_chi_bias_example_at_edge_magnitude": 5.205991164178993e-05
+  },
+  {
+    "h_mm": 0.5,
+    "n_xyz": [
+      100,
+      100,
+      20
+    ],
+    "material_xy_cells_center": 7860,
+    "material_xy_cells_overlap": 8024,
+    "xy_cell_types": {
+      "inside": 7644,
+      "outside": 1976,
+      "partial": 380
+    },
+    "analytic_i2_m5": 6.135923151542566e-09,
+    "exact_cell_sum_i2_m5": 6.135923151542581e-09,
+    "center_rule_i2_m5": 6.145236250000763e-09,
+    "relative_exact_cell_sum_error": 2.4265706493099335e-15,
+    "relative_center_rule_error": 0.001517799070846588,
+    "forward_born_exact_real_imag_V": [
+      -0.15428730238237498,
+      0.004628619071471249
+    ],
+    "forward_born_center_real_imag_V": [
+      -0.154521479506574,
+      0.004635644385197219
+    ],
+    "born_center_abs_error_V": 0.0002342824802051337,
+    "full_inside_chi_bias_example_at_edge_magnitude": 3.3318343450745554e-05
+  }
+]

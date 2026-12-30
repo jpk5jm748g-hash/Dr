@@ -1,0 +1,38 @@
+{
+  "source_sha256": "b534884c3247e50ea9cc4dad92b3b10ed8d61dd9a99dec11a86b697ad4c89327",
+  "rows": [
+    {
+      "m": 2,
+      "published_microV_threshold": 753,
+      "threshold_pass": true,
+      "actual_lower_diagnostic": 0.0007542863045563919
+    },
+    {
+      "m": 3,
+      "published_microV_threshold": 385,
+      "threshold_pass": true,
+      "actual_lower_diagnostic": 0.00038674407666521385
+    },
+    {
+      "m": 4,
+      "published_microV_threshold": 257,
+      "threshold_pass": true,
+      "actual_lower_diagnostic": 0.0002587769377304503
+    },
+    {
+      "m": 5,
+      "published_microV_threshold": 166,
+      "threshold_pass": true,
+      "actual_lower_diagnostic": 0.0001677501483418136
+    },
+    {
+      "m": 6,
+      "published_microV_threshold": 64,
+      "threshold_pass": true,
+      "actual_lower_diagnostic": 6.534254808182427e-05
+    }
+  ],
+  "all_published_thresholds_pass": true,
+  "sum_of_squared_thresholds_microV2": 1625870,
+  "strict_lower_1274microV_pass": true
+}

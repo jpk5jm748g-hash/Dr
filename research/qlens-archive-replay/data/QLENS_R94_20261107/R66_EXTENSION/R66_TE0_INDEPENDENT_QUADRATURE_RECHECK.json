@@ -1,0 +1,11 @@
+{
+  "diagnostic": true,
+  "target_sample_count": 320,
+  "source_quadrature_nq": 9,
+  "phi_midpoints": 160,
+  "self_duffy_nq": 11,
+  "weighted_residual_diagnostic_V_per_m": 0.00395377729113883,
+  "weighted_sampled_quadrature_change_V_per_m": 8.304956535561816e-06,
+  "elapsed_s": 21.060097850000147,
+  "rigorous_interval_enclosure": false
+}

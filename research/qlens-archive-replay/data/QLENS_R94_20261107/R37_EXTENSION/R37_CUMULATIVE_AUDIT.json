@@ -1,0 +1,17 @@
+{
+  "date_KST": "2026-11-01",
+  "previous_authority_pdf": "QLENS_R36_20261101_SLIM_CUMULATIVE.pdf",
+  "previous_page_count": 279,
+  "R37_supplement_page_count": 6,
+  "cumulative_page_count": 285,
+  "prior_content_streams_identical": 279,
+  "prior_mediabox_identical": 279,
+  "new_supplement_content_streams_identical": 6,
+  "previous_pdf_sha256": "eaeee982bb01c1b57f9a5d27ea1e38ab6ffc4b431bfca9a8dddcb9fbc2e63c2c",
+  "new_cumulative_pdf_sha256": "a014d31e31d875d5775b86851ade6e3d66dfe145fe62c172aef728a462b48d89",
+  "notes": [
+    "No old cumulative PDF or ZIP duplicated inside slim archive",
+    "All unique prior R28-R36 source data, figures, code, logs and reference ledgers retained",
+    "Mathematical certificate only; no measured hardware or nonstandard physics"
+  ]
+}

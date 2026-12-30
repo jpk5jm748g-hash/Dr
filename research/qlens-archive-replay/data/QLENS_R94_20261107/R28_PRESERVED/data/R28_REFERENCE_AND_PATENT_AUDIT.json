@@ -1,0 +1,56 @@
+{
+  "count": 108,
+  "unique_titles": 108,
+  "DOI_recorded_count": 59,
+  "DOI_missing_count": 49,
+  "DOI_syntax_pass": true,
+  "primary_full_text_108_exhaustive_verified": false,
+  "selected_external_prior_art": [
+    {
+      "type": "published paper",
+      "title": "The Quantum Theory of Optical Coherence",
+      "doi": "10.1103/PhysRev.130.2529",
+      "verification": "publisher page"
+    },
+    {
+      "type": "published paper",
+      "title": "Experimental realization of any discrete unitary operator",
+      "doi": "10.1103/PhysRevLett.73.58",
+      "verification": "publisher page"
+    },
+    {
+      "type": "published paper",
+      "title": "Optimal design for universal multiport interferometers",
+      "doi": "10.1364/OPTICA.3.001460",
+      "verification": "publisher page"
+    },
+    {
+      "type": "published paper",
+      "title": "Measuring photon correlation using imperfect detectors",
+      "doi": "10.1103/PhysRevApplied.22.064067",
+      "verification": "publisher page"
+    },
+    {
+      "type": "US patent",
+      "title": "Digital interference holographic microscope and methods",
+      "number": "US7127109",
+      "url": "https://digitalcommons.usf.edu/usf_patents/670/",
+      "verification": "institutional patent inventory"
+    },
+    {
+      "type": "US patent application",
+      "title": "A system and method for detecting correlations between two photons",
+      "number": "US20260118170A1",
+      "url": "https://patents.google.com/patent/US20260118170A1/en",
+      "verification": "public patent record, claims not exhaustively compared"
+    },
+    {
+      "type": "US patent application",
+      "title": "Apparatus, Optical system, and Method for digital holographic and polarization microscopy",
+      "number": "US20240077711A1",
+      "url": "https://patents.google.com/patent/US20240077711A1/en",
+      "verification": "public patent record, claims not exhaustively compared"
+    }
+  ],
+  "world_first_or_freedom_to_operate_certified": false
+}

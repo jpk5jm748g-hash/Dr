@@ -1,0 +1,260 @@
+{
+  "version": "R92",
+  "date_KST": "2026-11-06",
+  "physical_array": "R91_NEW_26MODE_EXECUTED_SPATIAL_CANDIDATE.npz",
+  "physical_array_sha256": "151de41f24fd314cdae7da023f51b990e8fed0ad91e9b64f1e48b88d4bf1703b",
+  "basis": "R91_FROZEN_16x12_CARDINAL_BINARY64.npz",
+  "basis_sha256": "6e6e94af3b7eca7966e439a4345e41f99006cf0d3da10a804280bc632341f10d",
+  "26_frozen_NPZ_dependent_indices": [
+    {
+      "mode": -12,
+      "initial_defect_rational": "484554810417/500000000000000",
+      "initial_defect_approximate": 0.000969109620834,
+      "Qh_norm_rational_upper": "1547071/1000000000000",
+      "incident_source_rational_upper": "56254189/1000000000000",
+      "correction_degree": 2170,
+      "scalar_contribution_approx": 1.5349805706138565e-12
+    },
+    {
+      "mode": -11,
+      "initial_defect_rational": "2252424513463/500000000000000",
+      "initial_defect_approximate": 0.004504849026926,
+      "Qh_norm_rational_upper": "7188869/1000000000000",
+      "incident_source_rational_upper": "131514059/500000000000",
+      "correction_degree": 2624,
+      "scalar_contribution_approx": 1.527899947438093e-12
+    },
+    {
+      "mode": -10,
+      "initial_defect_rational": "1196635526189/62500000000000",
+      "initial_defect_approximate": 0.019146168419024,
+      "Qh_norm_rational_upper": "7640139/250000000000",
+      "incident_source_rational_upper": "1113790109/1000000000000",
+      "correction_degree": 3051,
+      "scalar_contribution_approx": 1.5267443423847866e-12
+    },
+    {
+      "mode": -9,
+      "initial_defect_rational": "7399829690459/100000000000000",
+      "initial_defect_approximate": 0.07399829690459,
+      "Qh_norm_rational_upper": "23651017/200000000000",
+      "incident_source_rational_upper": "211070549/50000000000",
+      "correction_degree": 3449,
+      "scalar_contribution_approx": 1.535653142686401e-12
+    },
+    {
+      "mode": -8,
+      "initial_defect_rational": "6328588732407/25000000000000",
+      "initial_defect_approximate": 0.25314354929628,
+      "Qh_norm_rational_upper": "20255491/50000000000",
+      "incident_source_rational_upper": "7053439783/500000000000",
+      "correction_degree": 3812,
+      "scalar_contribution_approx": 1.5341722533458563e-12
+    },
+    {
+      "mode": -7,
+      "initial_defect_rational": "186341950281893/250000000000000",
+      "initial_defect_approximate": 0.745367801127572,
+      "Qh_norm_rational_upper": "597084709/500000000000",
+      "incident_source_rational_upper": "40743359359/1000000000000",
+      "correction_degree": 4131,
+      "scalar_contribution_approx": 1.5300755651075422e-12
+    },
+    {
+      "mode": -6,
+      "initial_defect_rational": "467293572470551/250000000000000",
+      "initial_defect_approximate": 1.869174289882204,
+      "Qh_norm_rational_upper": "1500066363/500000000000",
+      "incident_source_rational_upper": "158294359/1600000000",
+      "correction_degree": 4402,
+      "scalar_contribution_approx": 1.5325666906368897e-12
+    },
+    {
+      "mode": -5,
+      "initial_defect_rational": "235454602517457/62500000000000",
+      "initial_defect_approximate": 3.767273640279312,
+      "Qh_norm_rational_upper": "756963841/125000000000",
+      "incident_source_rational_upper": "9703865119/50000000000",
+      "correction_degree": 4609,
+      "scalar_contribution_approx": 1.530188218174022e-12
+    },
+    {
+      "mode": -4,
+      "initial_defect_rational": "725438063764773/125000000000000",
+      "initial_defect_approximate": 5.803504510118184,
+      "Qh_norm_rational_upper": "291977253/31250000000",
+      "incident_source_rational_upper": "58093887357/200000000000",
+      "correction_degree": 4736,
+      "scalar_contribution_approx": 1.5352182563516659e-12
+    },
+    {
+      "mode": -3,
+      "initial_defect_rational": "1588005462428057/250000000000000",
+      "initial_defect_approximate": 6.352021849712228,
+      "Qh_norm_rational_upper": "5113148141/500000000000",
+      "incident_source_rational_upper": "317954823333/1000000000000",
+      "correction_degree": 4763,
+      "scalar_contribution_approx": 1.5315199790827471e-12
+    },
+    {
+      "mode": -2,
+      "initial_defect_rational": "151321757618901/25000000000000",
+      "initial_defect_approximate": 6.05287030475604,
+      "Qh_norm_rational_upper": "242505769/25000000000",
+      "incident_source_rational_upper": "65842068779/200000000000",
+      "correction_degree": 4749,
+      "scalar_contribution_approx": 1.5291105156325413e-12
+    },
+    {
+      "mode": -1,
+      "initial_defect_rational": "843082875750833/125000000000000",
+      "initial_defect_approximate": 6.744663006006664,
+      "Qh_norm_rational_upper": "2708917679/250000000000",
+      "incident_source_rational_upper": "87758039337/250000000000",
+      "correction_degree": 4781,
+      "scalar_contribution_approx": 1.5283589390526303e-12
+    },
+    {
+      "mode": 0,
+      "initial_defect_rational": "2322637602068999/500000000000000",
+      "initial_defect_approximate": 4.645275204137998,
+      "Qh_norm_rational_upper": "7433314037/1000000000000",
+      "incident_source_rational_upper": "5184370467/20000000000",
+      "correction_degree": 4671,
+      "scalar_contribution_approx": 1.5281959618156128e-12
+    },
+    {
+      "mode": 1,
+      "initial_defect_rational": "843082875750833/125000000000000",
+      "initial_defect_approximate": 6.744663006006664,
+      "Qh_norm_rational_upper": "2708917679/250000000000",
+      "incident_source_rational_upper": "87758039337/250000000000",
+      "correction_degree": 4781,
+      "scalar_contribution_approx": 1.5283589390526303e-12
+    },
+    {
+      "mode": 2,
+      "initial_defect_rational": "151321757618901/25000000000000",
+      "initial_defect_approximate": 6.05287030475604,
+      "Qh_norm_rational_upper": "242505769/25000000000",
+      "incident_source_rational_upper": "65842068779/200000000000",
+      "correction_degree": 4749,
+      "scalar_contribution_approx": 1.5291105156325413e-12
+    },
+    {
+      "mode": 3,
+      "initial_defect_rational": "1588005462428057/250000000000000",
+      "initial_defect_approximate": 6.352021849712228,
+      "Qh_norm_rational_upper": "5113148141/500000000000",
+      "incident_source_rational_upper": "317954823333/1000000000000",
+      "correction_degree": 4763,
+      "scalar_contribution_approx": 1.5315199790827471e-12
+    },
+    {
+      "mode": 4,
+      "initial_defect_rational": "725438063764773/125000000000000",
+      "initial_defect_approximate": 5.803504510118184,
+      "Qh_norm_rational_upper": "291977253/31250000000",
+      "incident_source_rational_upper": "58093887357/200000000000",
+      "correction_degree": 4736,
+      "scalar_contribution_approx": 1.5352182563516659e-12
+    },
+    {
+      "mode": 5,
+      "initial_defect_rational": "235454602517457/62500000000000",
+      "initial_defect_approximate": 3.767273640279312,
+      "Qh_norm_rational_upper": "756963841/125000000000",
+      "incident_source_rational_upper": "9703865119/50000000000",
+      "correction_degree": 4609,
+      "scalar_contribution_approx": 1.530188218174022e-12
+    },
+    {
+      "mode": 6,
+      "initial_defect_rational": "467293572470551/250000000000000",
+      "initial_defect_approximate": 1.869174289882204,
+      "Qh_norm_rational_upper": "1500066363/500000000000",
+      "incident_source_rational_upper": "158294359/1600000000",
+      "correction_degree": 4402,
+      "scalar_contribution_approx": 1.5325666906368897e-12
+    },
+    {
+      "mode": 7,
+      "initial_defect_rational": "186341950281893/250000000000000",
+      "initial_defect_approximate": 0.745367801127572,
+      "Qh_norm_rational_upper": "597084709/500000000000",
+      "incident_source_rational_upper": "40743359359/1000000000000",
+      "correction_degree": 4131,
+      "scalar_contribution_approx": 1.5300755651075422e-12
+    },
+    {
+      "mode": 8,
+      "initial_defect_rational": "6328588732407/25000000000000",
+      "initial_defect_approximate": 0.25314354929628,
+      "Qh_norm_rational_upper": "20255491/50000000000",
+      "incident_source_rational_upper": "7053439783/500000000000",
+      "correction_degree": 3812,
+      "scalar_contribution_approx": 1.5341722533458563e-12
+    },
+    {
+      "mode": 9,
+      "initial_defect_rational": "7399829690459/100000000000000",
+      "initial_defect_approximate": 0.07399829690459,
+      "Qh_norm_rational_upper": "23651017/200000000000",
+      "incident_source_rational_upper": "211070549/50000000000",
+      "correction_degree": 3449,
+      "scalar_contribution_approx": 1.535653142686401e-12
+    },
+    {
+      "mode": 10,
+      "initial_defect_rational": "1196635526189/62500000000000",
+      "initial_defect_approximate": 0.019146168419024,
+      "Qh_norm_rational_upper": "7640139/250000000000",
+      "incident_source_rational_upper": "1113790109/1000000000000",
+      "correction_degree": 3051,
+      "scalar_contribution_approx": 1.5267443423847866e-12
+    },
+    {
+      "mode": 11,
+      "initial_defect_rational": "2252424513463/500000000000000",
+      "initial_defect_approximate": 0.004504849026926,
+      "Qh_norm_rational_upper": "7188869/1000000000000",
+      "incident_source_rational_upper": "131514059/500000000000",
+      "correction_degree": 2624,
+      "scalar_contribution_approx": 1.527899947438093e-12
+    },
+    {
+      "mode": 12,
+      "initial_defect_rational": "484554810417/500000000000000",
+      "initial_defect_approximate": 0.000969109620834,
+      "Qh_norm_rational_upper": "1547071/1000000000000",
+      "incident_source_rational_upper": "56254189/1000000000000",
+      "correction_degree": 2170,
+      "scalar_contribution_approx": 1.5349805706138565e-12
+    },
+    {
+      "mode": 13,
+      "initial_defect_rational": "3001870291/15625000000000",
+      "initial_defect_approximate": 0.000192119698624,
+      "Qh_norm_rational_upper": "76739/250000000000",
+      "incident_source_rational_upper": "10999083/1000000000000",
+      "correction_degree": 1693,
+      "scalar_contribution_approx": 1.53051597505407e-12
+    }
+  ],
+  "index_sum": 100918,
+  "maximum_index": 4781,
+  "uniform_robust_index_4660_sum": 121160,
+  "uniform_R91_index_6860_sum": 178360,
+  "r91_from_zero_adaptive_modal_index_sum": 80718,
+  "per_mode_budget_rational": "2262113770843064532728624071483873414043824290734897767753191033495189683370321169809127026880769011719027157495401745972194989599615155752252067841484812535534828610520389119366552177459565093846934034777442305734132103135251770221405724794096031294663843557131718728343199100585619014219399593961649129385557305985347567889437097330242260639277101114425420031321915353377470942414175634318932018193245447337528566974009284622324686460072897505421233108562028689036625878526182186061132058208583627359285241726732150496515882752569898854984759623001177357882413125248338579029571851076676339247650392835450889828629851755205432813400981615549855636902106971267623632303064677250408802174821518559003323659514588192114560632646141274151085721724196332758906963949692006580639335100177711194102543601890279006180255968756295429229314119012435775118592951308360131821136488318300567573785465970500224315764033063014803660249341046512589091012679377733692230667780579380213313351304868763368563286224825400710363752077552621444225367738281117965562214278872646758326813561686395431700809113/5891306522377417037407702683597323361894417842622687822630070723149349298260082676885461216339753573692867164143824418101214966196583767708159783300056281068588193051189985723355237824610519554004675666040379539946749148750216529006971821210193596590139945389994697889356439476231269642880221340411426439453990155925566796213388442993164062500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "unretained_angular_tail_squared_rounded_up_1e19": "258133223/2000000000000000000",
+  "residual_squared_total_upper_rounded_up_1e19": "1688783003/10000000000000000000",
+  "residual_upper_decimal_diagnostic": 1.2995318398238796e-05,
+  "exact_fraction_strict_goal_pass": true,
+  "corrected_field_definition": "Qcorr_m = Qh_m + B* q_(n_m-1)(BB*) (P_m c - B Qh_m), sum over modes -12..13; for n_m=0, q_-1=0",
+  "exact_operator_polynomials_defined": true,
+  "correction_actions_numerically_executed": 0,
+  "uncorrected_saved_spatial_npz_continuum_residual_certified": false,
+  "corrected_operator_valued_field_continuum_residual_certified": true,
+  "proof": "All modal Qh norms are exact-frozen spline Gram integrals with dyadic outward rounded Gram enclosure and per-mode exact coefficient squares; incident norms bounded by R91 rational Bessel source energies. Each initial modal defect <= sqrt(u_m)+M||Qh_m||/sqrt(C), and Chebyshev transfer ||p_n(H)|| <=2 gamma^n. Orthogonality of each angular mode gives eta^2 <= tail + sum 4 r_m^2 gamma^(2 n_m). Exact Fraction comparison."
+}

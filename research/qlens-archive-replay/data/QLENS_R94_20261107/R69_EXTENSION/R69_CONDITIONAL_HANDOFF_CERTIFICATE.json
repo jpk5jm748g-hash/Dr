@@ -1,0 +1,12 @@
+{
+  "scope": "conditional transfer for R68 stored m=0 u; sampled norm only",
+  "source_sha256": "4c9063bacb632bc6440ae5dcb20251719d111681b0a7160dd67e4c40a32be9f3",
+  "squared_norm_strict_less_than": "49/4",
+  "exact_norm_squared_numerator": "20506728359162274442278038925448414473458138183822339777070357041415075",
+  "exact_norm_squared_denominator": "1725436586697640946858688965569256363112777243042596638790631055949824",
+  "R68_external_discrete_lower_bound_gt": "1/2000 V/m",
+  "if_operator_2norm_error_strict_less_than": "14/100000",
+  "then_continuum_sample_residual_strict_greater_than": "1/100000 V/m",
+  "outward_interval_operator_error_certified": false,
+  "weighted_continuum_L2_certified": false
+}

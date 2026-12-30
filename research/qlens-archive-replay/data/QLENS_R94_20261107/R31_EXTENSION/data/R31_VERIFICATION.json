@@ -1,0 +1,95 @@
+{
+  "version": "R31",
+  "date_kst": "2026-10-31",
+  "status": "MODEL CHECKS PASS; NO HARDWARE DATA",
+  "seed": 20261031,
+  "checks": {
+    "screen": {
+      "C_isometry_op_error": 2.224868832026837e-16,
+      "A_rank": 16,
+      "A_min_singular": 0.14285714285714282,
+      "computed_screen_pixels": 448,
+      "port_fanout_detector_pixels_from_R28": 448,
+      "do_not_conflate_these_two_counts": true,
+      "screen_rank": 13,
+      "screen_forward_map_max_error": 6.5580186289120266e-24,
+      "synthetic_camera_photons": 1200000,
+      "synthetic_estimated_G_parameter_error": 0.005153438443849521,
+      "synthetic_max_pixel_flux_error_W_m2": 1.5164296102697705e-11,
+      "rigorous_max_pixel_flux_noise_bound_W_m2": 3.721250895265855e-11,
+      "linear_pixel_formula": "S_hat=B A^+ y; 448 displayed numbers depend on at most 16 independent real modal parameters"
+    },
+    "first_vs_second_order": {
+      "G_identical": "diag(1,0,0,0)",
+      "one_photon_fock_g2": 0,
+      "mean_one_coherent_g2": 1,
+      "proof": "mean n=1 both; factorial moment 0 vs 1; every 28-port first-order expectation is identical"
+    },
+    "temporal": {
+      "fps": 30.0,
+      "frame_period_s": 0.03333333333333333,
+      "r28_exposure_s": 0.004,
+      "nyquist_for_frame_sampled_changes_Hz": 15.0,
+      "identical_frame_mean_example": [
+        "S1(t)=1",
+        "S2(t)=1+0.15 cos(2 pi t/0.004)"
+      ],
+      "alias_frequency_Hz": 250.0,
+      "difference_at_time_zero": 0.15,
+      "max_numerical_frame_mean_difference": 7.882583474838611e-15,
+      "proof": "integral over any full 4ms cosine period is 0 regardless of 30fps start time",
+      "physical_scope": "exposure-averaged optical energy flow, not instantaneous optical carrier oscillations"
+    },
+    "plasma": {
+      "ncrit_30GHz_m3": 1.1163983477797409e+19,
+      "ne_0p9_ncrit_m3": 1.004758513001767e+19,
+      "phase_780nm_single_pass_rad": 0.0002208452689465283,
+      "100_pass_99pct_optical_power_t": 0.99,
+      "coherent_input_photons": 1200000,
+      "single_phase_parameter_ideal_snr": 14.63654097649725,
+      "rms_phase_shot_noise_rad": 0.0015088624375195784,
+      "max_independent_phase_reference_rms_for_5sigma_rad": 0.0041511910665576746,
+      "hypothetical_independent_spatial_bins": 448,
+      "equal_split_SNR_per_independent_bin": 0.6915115621074678,
+      "photons_needed_for_5sigma_each_independent_bin": 62736799.98248283,
+      "not_applicable_to": "R28 physical 448 pixel port fanout does NOT constitute 448 independent spatial phase bins",
+      "linear_time_invariant_plasma": "No 30GHz to 780nm frequency conversion in time-invariant linear Drude permittivity; both respond separately to shared ne"
+    },
+    "photon_tails": {
+      "moment_partial_mu": 0.42,
+      "moment_partial_q": 0.28,
+      "certified_missing_first_moment_upper_hypothetical": 0.035,
+      "certified_missing_second_factorial_moment_upper_hypothetical": 0.07,
+      "g2_interval_given_independent_tail_certificates": [
+        1.3524936601859683,
+        1.9841269841269846
+      ],
+      "no_hard_cutoff_required": true,
+      "not_measured": true
+    },
+    "astronomy": {
+      "four_aperture_max_lag": 3,
+      "indistinguishable_positive_skies": "p+(theta)=(1+.5*cos(4theta))/(2pi); p-(theta)=(1-.5*cos(4theta))/(2pi)",
+      "strict_smoothness_tail_certificate": "if I=sum c_k exp(ik theta) and sum_{|k|>3}|c_k|<=epsilon, then sup|I-I_{<=3}|<=epsilon",
+      "arbitrary_sky_unidentified": true
+    },
+    "gravimeter": {
+      "counterpropagating_raman_k_eff_rad_m": 16110731.556870732,
+      "interrogation_T_s": 0.01,
+      "single_phase_branch_period_g_m_s2": 0.0039000000000000003,
+      "fringe_period_formula": "2pi/(k_eff*T^2)=lambda/(2*T^2)",
+      "inertial_gauge": "g and platform acceleration enter as g-a_platform, requiring independent reference",
+      "two_position_gradient": "delta phase cancels common platform acceleration only when geometries and timing matched",
+      "actual_hardware_present": false
+    },
+    "throughput": {
+      "fps": 30.0,
+      "old_declared_12SPAD_plus_camera_bytes_per_sec": 362754986.6666667,
+      "old_declared_bytes_per_frame": 12091832.88888889,
+      "2ms_burst_payload_bytes_per_sec": 6045916444.444445,
+      "additional_sensor_bytes_per_sec_nonnegative_unknown": true,
+      "sufficient_condition": "Measured worst-case stage durations and bounded queue service <= frame period; all sensors need aligned timestamps and branch-specific photons",
+      "actual_hardware_30fps_proven": false
+    }
+  }
+}

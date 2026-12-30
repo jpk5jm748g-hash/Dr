@@ -1,0 +1,29 @@
+{
+  "original_published_positive_mode_microV_per_m": {
+    "2": 412,
+    "3": 289,
+    "4": 711,
+    "5": 648,
+    "6": 401
+  },
+  "new_r103_exact_fraction_replay_microV_per_m": {
+    "2": 412,
+    "3": 289,
+    "4": 711,
+    "5": 648,
+    "6": 401
+  },
+  "source_npz_sha256": "d7a34aea64971e38f8926979236b62136bdc454b8e4ead85f58ba4192d0d101a",
+  "source_npz_original_R95_bytes": false,
+  "R95_nominal_quadrature_gauss_per_axis": 4,
+  "R95_nominal_phi_nodes": 96,
+  "R95_original_test_thresholds_all_reproduced": true,
+  "negative_mode_field_parity_exact_checked": true,
+  "reflection_residual_symmetry": "inherited exact reflection symmetry of the finite-cylinder Maxwell model and incident field",
+  "orthogonal_signed_mode_squared_bound_microV2_per_m2": 2678982,
+  "integer_comparison": "2678982 > 2673225",
+  "strict_global_eta_lower_V_per_m": "1635/1000000",
+  "original_binary_recovery": false,
+  "original_sampled_RMS_reproduction": false,
+  "continuum_upper_under_13e-6_certified": false
+}

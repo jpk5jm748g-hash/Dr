@@ -1,0 +1,12 @@
+ID,Scope,Statement,Status,Evidence
+R60-01,Kernel,Exact pointwise outgoing dynamic kernel bound without k cubed term,CLOSED,R60 Lemma 1 and elementary integral identity
+R60-02,Real physical cylinder,Strict norm V below 84.048 and B below 1435,CLOSED,Exact rational geometry and Machin bounds
+R60-03,Exact continuum operator,Chebyshev sufficient order 8758 for weighted target,CLOSED,Exact integer power inequalities; continuum not executed
+R60-04,Exact continuum operator,Far-field error target at polynomial order 8801,CLOSED,Exact integer-rational bound; continuum not executed
+R60-05,Archived voxel data,Bound eta change below 7e-10 V/m,CLOSED,3792 exact binary64-rational component differences
+R60-06,Archived voxel data,eta(P58) greater than 0.00266997547 V/m,CLOSED CONDITIONAL ON R54,Retained directed-interval R54 premise and R60 exact transfer
+R60-07,Cumulative authority,382 prior PDF pages plus 4 new pages preserved,CLOSED,All prior text pages and sampled rendered pages compared
+R60-08,Physical curved cylinder,An executed field with rigorous continuous residual below 1e-5 V/m,NOT CLOSED,Only exactly specified polynomial
+R60-09,780nm optical plasma,Finite full-vector Maxwell field and calibrated optical transfer,NOT CLOSED,No executed original graded optical cylinder solution
+R60-10,Hardware,Integrated cryogenic sensor and physical 30fps observation,NOT CLOSED,No laboratory measurements
+R60-11,New physics,Direct evidence for extra dimension new force or dark matter,NOT CLOSED,No measured coupling evidence

@@ -1,0 +1,15 @@
+{
+  "original_domain_cylinder_integrals": {
+    "vol_dr_dz_r": 3.125000000000009e-06,
+    "exact_vol_dr_dz_r": 3.1250000000000006e-06,
+    "side_a_dz": 0.00025,
+    "exact_side_a_dz": 0.00025,
+    "end_r_dr_both_disks": 0.000625,
+    "exact_end_r_dr_both_disks": 0.0006250000000000001
+  },
+  "volume_jacobian_includes_r": true,
+  "m0_R66_saved_E_coeff_relative_difference": 0.0009917357260203936,
+  "m0_R66_elliptic_Duffy_vs_R67_coulomb_kernel_row_max_difference": 7.946214006198684e-06,
+  "negative_mode_four_direct_solve_max_rel_discrepancy": 3.2022857171800276e-15,
+  "smoke_tests_pass": true
+}

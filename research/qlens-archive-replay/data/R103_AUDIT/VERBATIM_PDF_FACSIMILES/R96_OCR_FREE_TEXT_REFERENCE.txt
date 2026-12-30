@@ -1,0 +1,210 @@
+===== PDF page 1 =====
+ Q-LENS R96: Exact Norm of the Executed R95 Maxwell
+ Field and a Source-Specific Inexact Chebyshev Certificate
+ A 5,500-step rational propagation bound without equating collocation and continuum operators
+
+
+                               Han Jae Jun
+                      Chungnam National University (CNU)
+
+                                11 November 2026 (KST)
+
+
+                                              Abstract
+         For the unchanged outgoing, obliquely illuminated 30 GHz finite-cylinder Maxwell problem, we independently
+       certify the whole-cylinder Hilbert norm of the actually saved R95 26-mode, 20 × 16, full-vector binary64 spline                                                           √
+        field. Exact dyadic contractions with two independently evaluated rational Gram formulas establish ∥Qh∥/ C <
+      0.030891881744 V/m and the projected initial defect bound R0 < 19.227878391 V/m. We then prove a finite-
+      dimensional-data-dependent, but genuinely continuous-operator, perturbation theorem for 5,500-step Chebyshev
+      semi-iteration. In particular, certified per-step true-Maxwell-action defects below 5 · 10−12 V/m, update defects
+      below 10−18 V/m and a final adjoint-field lift error below 10−9 V/m suffice to guarantee the entire-cylinder residual
+    < 1.22021 · 10−5 V/m, strictly below the established 1.3 · 10−5 V/m target. All scalar comparisons and 5,499
+       step-coefficient interval rows have independent integer/rational replays. The continuous Green actions and the
+       final lift have not been numerically enclosed within these limits; accordingly this result is a quantitative conditional
+      handoff, not an executed numerical-field acceptance certificate.
+
+
+1  Unchanged Maxwell space and byte-frozen R95 field
+
+Let D = {(r, ϕ, z) : 0 ≤r < a, |z| < L/2} with a = 1/40 m and L = 1/100 m, δ = 3/100, and
+                          χ(r) = −(r/a)2      w(r) = 50 (r/a)2,   C = Z w dV.                                   2(1 + iδ),            3             D
+                        √
+The incident field is Einc = ey exp{ik[3X/10+  91 z/10]} V/m, k = 2π(30·109)/299792458. Retain the same complete
+outgoing distributional free-space Maxwell volume operator V from R57–R95, including all volume, surface and self
+terms, and set
+
+                                                                             ∥c −BQ∥L2(D)          B = −i (δ−1 + i)I + √w V√w  ,   c = i√w Einc,  ηw(√wQ) =   √            .
+                                                       C
+
+Previously verified operator interfaces are Re⟨Q, BQ⟩≥∥Q∥2, ∥B∥< M := 295027/500. The identical facts hold for
+B∗; consequently H = BB∗satisfies I ≤H ≤M 2I. Both B and B∗commute with every angular Fourier projection
+PS, where S = {−12, −11, . . . , 13}.
+The source array for this appendix is QLENS_R95_EXECUTED_DISCRETE_CHEBYSHEV_26MODE_20x16.npz, SHA-256
+
+                      b91efd84d20997283d99bbd7e5624c2ea4a0e0b22f174197d0a2e7263524b94a
+
+Its 26 × 3 × 20 × 16 complex coefficients are interpreted exactly as binary64 dyadic rational numbers in the explicit
+frozen R93 cardinal spline lift on the same nodes. Define Eh by this lift and Qh = χEh/√w. This is a well-defined
+element of L2(D), independent of any further Maxwell integration, and is not identified with the exact continuous
+polynomial field Q5500.
+
+2  An exact whole-cylinder norm for the executed R95 data
+
+Write Eh,m,ℓ(r, z) = P20i=1 P16k=1 emℓikRi(r)Zk(z). Define positive Gram matrices
+                             1 Z a                         1 Z L/2
+                       Rij =       r3Ri(r)Rj(r) dr,    Zkh =        Zk(z)Zh(z) dz.
+                              a4  0                   L  −L/2
+
+Cylindrical angular orthogonality and the original χ, w give the exact identity
+
+                            ∥Qh∥2     4δ2
+                       =       J(Eh),                                                         (1)
+                       C     1 + δ2
+                            J(Eh) = X X X emℓik RijZkh emℓjh.                                (2)
+                                 m∈S ℓ∈{r,ϕ,z} i,j,k,h
+
+
+                                                  1
+
+===== PDF page 2 =====
+The binary64 cubic coefficients and knots are integrated as exact rationals. Method A uses primitive polynomial
+moments on every physical spline cell, while Method B uses independent 10-node (radial degree 9) and 7-node (axial
+degree 6) rational Newton–Cotes formulas, exact for each piecewise-polynomial integrand. Both matrices agree
+entrywise and match the preserved, outward-error-controlled 2−64 Gram tables. Each Gram entry is rounded within
+2−65; the tensor-product discrepancy is bounded by the explicit spectral-row-sum perturbation formula checked in the
+release code.
+
+Theorem 1 (Executed R95 field: full-cylinder dyadic Gram certificate). The frozen R95 array obeys the strict rational
+bounds
+
+                                 ∥Qh∥    1930742609
+                       √  <        = 0.030891881744 V/m,
+                            C    62500000000
+
+                     ∥PSc −BQh∥         600871199705443
+                √    < R0 :=           < 19.227878391 V/m.
+                    C              31250000000000
+
+Proof. The exact dyadic coefficient contractions in Eq. (1) give the certified Jupper in R96 exact-certificate JSON.
+Exact integer square-root enclosure verifies [1930742609/62500000000]2 > (4δ2/(1 + δ2))Jupper. Since ∥PSc∥≤∥c∥=√                        √         √
+  C, the triangle inequality yields ∥PSc −BQh∥/ C ≤1 + M∥Qh∥/ C < R0, where R0 is the explicit rational upper
+bound in the theorem. The independently recomputed tables test every one of the 26 Fourier modes and all three
+vector components. No sampled Green integral is present in this proof.
+
+
+3 A positive true-operator inexact semi-iteration theorem
+
+Set a0 = 1, b0 = M 2, σ = (b0 −a0)/2, d = (a0 + b0)/(b0 −a0) > 1, and
+
+                          M −1                 γ−j + γj
+              Z = dI −H/σ,  ∥Z∥≤1,    γ =          Dj = Tj(d) =                .                          M + 1,                    2
+
+For j ≥2 define positive/negative rational scalars
+
+                             αj = 2dDj−1 ,     βj = −Dj−2 ,     ωj = 2 Dj−1 .
+                               Dj            Dj          σ Dj
+
+They obey αj +βj = 1 and 0 < ωj < 2/σ = 4/(M 2−1). Let r0 = PSc−BQh. Define computed iterates xj ∈PSL2(D)3
+by
+
+                                       2
+                     x0 = 0,    x1 =        2 (r0 + f0) + g1,                                    1 + M
+                       xj = αjxj−1 + βjxj−2 + ωj r0 −Hxj−1 + fj−1 + gj,   j = 2, . . . , N.
+
+Here fj is the true continuous H-residual action error and gj includes vector-update and scalar-coefficient rounding.
+They are measured error vectors, not assumptions about the norm of B −Bh. Write ˜Q = Qh + ˜tN for the spatial
+output with final adjoint-lift discrepancy elift := ˜tN −B∗xN. Require ˜tN ∈PSL2.
+
+Theorem 2 (Exact positive residual certificate from finite action defects). Suppose the completed numerical execution
+is accompanied by valid, full-cylinder error enclosures
+
+                    ∥fj∥                        ∥gj∥                                ∥elift∥
+            √  ≤εF   (0 ≤j < N),   √  ≤εG  (1 ≤j ≤N),   √  ≤∆.
+               C                  C                  C
+
+For the R95 initial field, at every integer N ≥1, its actual saved output field satisfies
+
+                                                                    2                              2
+                                          + εG + M∆    ,                      (3)                 ηw(√w ˜Q)2 ≤Θ2 + 2γNR0 + 2M       4εF2                                                       (1 −γ)2 M −1
+
+where Θ2 is the exact-rational R91 upper envelope of the original unretained 26-mode incident source. No approximation
+Bh ≃B in full operator norm is invoked.
+
+Proof. Define the true projected residual sj = r0 −Hxj. The recurrence gives s1 = (Z/d)r0 + e1 and for j ≥2,
+
+                         2Dj−1
+                            sj =                               Zsj−1 −Dj−2 sj−2 + ej,     ej = −ωjHfj−1 −Hgj,
+                         Dj         Dj
+
+
+
+                                                  2
+
+===== PDF page 3 =====
+                                                           √
+with the same error formula at j = 1 after substituting ω1 = 2/(1 + M 2). Thus ∥ej∥≤M 2[4εF /(M 2 −1) + εG]  C.
+Multiplication by Dj reduces the homogeneous part to a second-kind Chebyshev recurrence. The exact variation-of-
+constants formula is
+                                          N
+                                 TN(Z)      1
+                              sN =        r0 +  X DjUN−j(Z)ej.
+                           DN     DN                                                         j=1
+The spectral theorem gives ∥TN(Z)∥≤1 and ∥Uk(Z)∥≤k + 1. Moreover 1/DN ≤2γN and Dj/DN ≤2γN−j.
+Consequently,
+
+                                       N−1                               2          ∥sN∥                                   4εF                                                2M      4εF
+                                                      + εG  .       √  ≤2γNR0 + 2M 2                          + εG X (k + 1)γk ≤2γNR0 +                                            2                                                                                                    2         C         M −1                                 (1 −γ)2 M −1                                               k=0
+                                                       √
+Since B commutes with PS, the retained residual is sN −Belift; its normalized norm is at most ∥sN∥/ C + M∆.
+The unretained residual is exactly (I −PS)c, independent of the computed field. Orthogonal angular Parseval
+decomposition then yields Eq. (3). Every step uses the original continuous Maxwell B and B∗.
+
+4  R96 exact acceptance numbers for 5,500 actions
+
+The R91 Bessel table and R94 source-tail checker independently give Θ < 1.1360750·10−5 V/m. Insert the R95-specific
+rational R0 above and the prospective action-enclosure caps
+            N = 5500,  εF = 5 · 10−12 V/m,  εG = 10−18 V/m, ∆= 10−9 V/m.
+
+   Component in the retained-modal residual allowance                               Outward diagnostic (V/m)
+   Ideal 2γ5500R0 contribution                                                                        3.08091 · 10−7
+   Accumulated fj contribution from all exact Maxwell actions                                          3.49346 · 10−6
+   Accumulated gj update errors                                                                      6.08146 · 10−8
+   Final B∗spatial lift, M∆                                                                          5.90054 · 10−7
+
+   Total retained-modal bound                                                                        4.45242 · 10−6
+
+The distributed verifier compares exact Fraction values (not these rounded display decimals) and proves
+
+                      h        2M 2     4εF                i2    122021  2     13   2              Θ2 + 2γ5500R0 +               2   + εG + M∆  <       <               .                                    (1 −γ)2 M −1                      1010         106
+
+Therefore any output spatial field for which all three indicated full-cylinder action, update, and lift error bounds have
+actually been established is accepted by the exact global target. These numerical caps are sufficient, not necessary.
+The theorem does not convert the old R95 collocation NPZ into such a certified field.
+
+5  Explicit coefficient execution and exact independent replay
+
+The full semi-iteration scalar stream is now actually constructed and stored, with an outward dyadic interval for
+every αj, βj, ωj, j = 2, . . . , 5500. The generator uses t1 = 1/d, tj = 1/(2d −tj−1), and 112 bits after the binary
+point. The independently supplied verifier does not reuse the interval recurrence: with d = p/q it constructs exact
+integers A0 = 1, A1 = p, Aj = 2pAj−1 −q2Aj−2, and cross-multiplies each CSV interval against the exact scalars
+tj = qAj−1/Aj, αj = 2pAj−1/Aj, βj = −q2Aj−2/Aj, ωj = 2qAj−1/(σAj). All 5,499 rows pass. Maximum widths in
+units of 2−112 are: t 178, α 357, β 356, and ω 2.
+
+
+Exact local status. CLOSED: the R95 spatial data’s exact full-volume norm and its 26 modal contractions;
+both independent Gram integrations; the source-specific inexact continuous recurrence identity; the full rational
+1.22021 · 10−5 V/m conditional acceptance test; the integer-replayed scalar coefficients for all 5,500 steps. NOT                     √                                   √
+CLOSED: any certified enclosures ∥fj∥/ C ≤5 · 10−12 for the actual outgoing continuous BB∗actions, ∥gj∥/ C ≤                                  √
+10−18 for their real floating implementation, and ∥˜tN −B∗xN∥/ C ≤10−9 for the final actual spatial output. The
+required singular Green, surface-charge, distributional self-term and interpolation errors therefore cannot yet be
+replaced by the previous R95 discrete-matrix accuracy. In particular the R95 original NPZ retains its independently
+certified lower bound ηw > 1.635 · 10−3 V/m and is not relabeled as accepted.
+
+
+Data/reproducibility.  The certificate is R96 exact-certificate JSON; the modal Gram table, complete scalar
+coefficient CSV, generator, and a separate direct-integer verifier are bundled. Running both checks after extracting
+the release ZIP reproduces the exact rational inequalities and identifies the immutable R95 input by SHA-256. The
+493-page predecessor is retained intact when this appendix is merged.
+
+
+                                                  3

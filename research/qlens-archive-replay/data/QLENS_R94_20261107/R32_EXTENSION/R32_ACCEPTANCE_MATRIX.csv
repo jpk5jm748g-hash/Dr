@@ -1,0 +1,15 @@
+ID,requirement,pre_experiment_result,model_status,physical_or_logical_outstanding
+P01,ordinary Glauber energy screen,"4-mode rank=16, calibrated Maxwell M_j",CLOSED conditional model,actual analyzer and independent leakage calibration
+P02,first/second order statistics,"Fock/coherent distinguishability, fixed histogram",CLOSED conditional model,actual PNR/click detector response and tails
+P03,RF plasma lens,"radial cold Drude, local slab and Fresnel",CLOSED approximate model,"generated plasma, full-vector focusing, absorption"
+P04,optical plasma lens,"radial n_e=1e23, paraxial focus 0.455m",CLOSED approximate model,"stable dense discharge, phase, wavefront, losses"
+P05,supercooling,atom/detector thermal load interface,SPECIFIED,"cryogenic performance, cycle time"
+P06,astronomy first,"4 apertures, seven Fourier sky cells",CLOSED discrete model,sky photons and actual fringe calibration
+P07,magnetic visualization,full-rank signed vector sensor,CLOSED conditional model,sensor data and calibration
+P08,gravitational visualization,atom phase sensitivity + branch criterion,CLOSED conditional model,platform reference and real fringes
+P09,integrated sensors,block singular value and bounded cross talk,CLOSED conditional model,each physical block and cross-talk measured
+P10,real time 30fps,fixed-rate screen and age-correct multirate,SPECIFIED,measured bandwidth deadline & refresh
+P11,general 3D source,bounded finite source / two-plane; unrestricted no-go,NOT CLOSED unrestricted,extra independent source observables
+P12,extra dims/new forces/dark matter,no independent standard-physics coupling supplied,NOT CLOSED,explicit falsifiable interacting physics and tests
+P13,unlimited energy,passive-energy conservation,NOT CLOSED,external source and bounded conservation ledger
+P14,world-first actual hardware,feature-specific prior-art investigation incomplete,NOT CLOSED,working dated physical instrument and priority review

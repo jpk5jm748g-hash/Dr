@@ -1,0 +1,7 @@
+{
+  "source_file": "R36_EXTENSION/r36_vector_verifier.py",
+  "numerically_solves": "m=0, TE and TM finite-box reference models at specified meshes",
+  "does_not_numerically_solve": "91 channels m=-45,..,45; exact open-domain radiating Maxwell scattering",
+  "angular_certificate": "analytical Bessel tail bounds at M=30,40,45,50,55,60 only",
+  "verified_by_AST_and_source_search": true
+}

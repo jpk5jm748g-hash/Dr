@@ -1,0 +1,171 @@
+{
+  "grid": [
+    20,
+    16
+  ],
+  "signed_modes": 26,
+  "independent_modes": 14,
+  "polynomial_degree": 5500,
+  "R94_source_sha256": "4a516dcae6dbf7e5cee3032c9d74982cbd0bf6aa40d2309c3684c8a63628905e",
+  "output_sha256": "d7a34aea64971e38f8926979236b62136bdc454b8e4ead85f58ba4192d0d101a",
+  "max_relative_discrete_residual": 4.677726546953084e-14,
+  "max_direct_relative_difference": 5.2443130070642e-14,
+  "exact_original_R95_recovered": false,
+  "continuum_residual_upper_certified": false,
+  "mode_audit": [
+    {
+      "m": 0,
+      "relative_discrete_residual": 6.852565122878598e-16,
+      "relative_direct_solve_difference": 5.512780869157062e-16,
+      "float_spectral_interval": [
+        211.91742693226325,
+        4077.1942797735287
+      ],
+      "min_float_eigen": 264.89678366532905,
+      "max_float_eigen": 3397.661899811274
+    },
+    {
+      "m": 1,
+      "relative_discrete_residual": 1.4891444490767905e-15,
+      "relative_direct_solve_difference": 1.1983744832818824e-15,
+      "float_spectral_interval": [
+        219.06121349002143,
+        4145.954194544227
+      ],
+      "min_float_eigen": 273.8265168625268,
+      "max_float_eigen": 3454.961828786856
+    },
+    {
+      "m": 2,
+      "relative_discrete_residual": 4.356058168001482e-15,
+      "relative_direct_solve_difference": 4.127168352700568e-15,
+      "float_spectral_interval": [
+        210.87613495308466,
+        4161.970474203499
+      ],
+      "min_float_eigen": 263.5951686913558,
+      "max_float_eigen": 3468.3087285029164
+    },
+    {
+      "m": 3,
+      "relative_discrete_residual": 3.031822929072459e-15,
+      "relative_direct_solve_difference": 2.742967837222622e-15,
+      "float_spectral_interval": [
+        214.2780862359056,
+        4440.036497174793
+      ],
+      "min_float_eigen": 267.847607794882,
+      "max_float_eigen": 3700.0304143123276
+    },
+    {
+      "m": 4,
+      "relative_discrete_residual": 3.955222543055966e-15,
+      "relative_direct_solve_difference": 3.608324403295129e-15,
+      "float_spectral_interval": [
+        207.09337564399166,
+        4444.610189823189
+      ],
+      "min_float_eigen": 258.8667195549896,
+      "max_float_eigen": 3703.8418248526577
+    },
+    {
+      "m": 5,
+      "relative_discrete_residual": 4.783557625356929e-15,
+      "relative_direct_solve_difference": 4.5014889888341045e-15,
+      "float_spectral_interval": [
+        198.0151051352578,
+        4965.408722585246
+      ],
+      "min_float_eigen": 247.51888141907224,
+      "max_float_eigen": 4137.840602154372
+    },
+    {
+      "m": 6,
+      "relative_discrete_residual": 5.24389965856224e-15,
+      "relative_direct_solve_difference": 5.125702301988533e-15,
+      "float_spectral_interval": [
+        185.99113308310191,
+        5064.083344732829
+      ],
+      "min_float_eigen": 232.48891635387739,
+      "max_float_eigen": 4220.069453944024
+    },
+    {
+      "m": 7,
+      "relative_discrete_residual": 5.4056750468356375e-15,
+      "relative_direct_solve_difference": 5.497683397917634e-15,
+      "float_spectral_interval": [
+        171.32472652679022,
+        5539.001697654238
+      ],
+      "min_float_eigen": 214.15590815848776,
+      "max_float_eigen": 4615.8347480451985
+    },
+    {
+      "m": 8,
+      "relative_discrete_residual": 1.2062360602281904e-14,
+      "relative_direct_solve_difference": 1.2636685513082804e-14,
+      "float_spectral_interval": [
+        137.18251970076324,
+        6056.5911789552565
+      ],
+      "min_float_eigen": 171.47814962595405,
+      "max_float_eigen": 5047.159315796047
+    },
+    {
+      "m": 9,
+      "relative_discrete_residual": 1.0544413374671838e-14,
+      "relative_direct_solve_difference": 1.1460049407835205e-14,
+      "float_spectral_interval": [
+        163.64989848314008,
+        6294.531177467242
+      ],
+      "min_float_eigen": 204.5623731039251,
+      "max_float_eigen": 5245.442647889368
+    },
+    {
+      "m": 10,
+      "relative_discrete_residual": 6.814679050450253e-15,
+      "relative_direct_solve_difference": 7.624228942398187e-15,
+      "float_spectral_interval": [
+        227.8171094997379,
+        6841.538033613248
+      ],
+      "min_float_eigen": 284.7713868746724,
+      "max_float_eigen": 5701.2816946777075
+    },
+    {
+      "m": 11,
+      "relative_discrete_residual": 7.448754608804665e-15,
+      "relative_direct_solve_difference": 8.379778245195112e-15,
+      "float_spectral_interval": [
+        263.17249637338153,
+        7361.490562352287
+      ],
+      "min_float_eigen": 328.9656204667269,
+      "max_float_eigen": 6134.5754686269065
+    },
+    {
+      "m": 12,
+      "relative_discrete_residual": 4.677726546953084e-14,
+      "relative_direct_solve_difference": 5.2443130070642e-14,
+      "float_spectral_interval": [
+        269.17559219821703,
+        7327.094852942096
+      ],
+      "min_float_eigen": 336.46949024777126,
+      "max_float_eigen": 6105.912377451747
+    },
+    {
+      "m": 13,
+      "relative_discrete_residual": 1.597146033860296e-14,
+      "relative_direct_solve_difference": 1.7592291088815497e-14,
+      "float_spectral_interval": [
+        270.1019715785923,
+        6987.135254164658
+      ],
+      "min_float_eigen": 337.62746447324037,
+      "max_float_eigen": 5822.612711803882
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+kernel 80 / 320 sec 1.76
+kernel 160 / 320 sec 3.49
+kernel 240 / 320 sec 5.33
+kernel 320 / 320 sec 7.16
+FIT 10 8 unknown 80 N 320 mode spectral eta 8.250714760042465e-05 rank 80 sec 7.160646200180054
+kernel 180 / 720 sec 2.34
+kernel 360 / 720 sec 4.44
+kernel 540 / 720 sec 6.71
+kernel 720 / 720 sec 8.97
+HOLDOUT 10 8 unknown 80 N 720 eta 0.0016683987888781737 sec 16.131354808807373

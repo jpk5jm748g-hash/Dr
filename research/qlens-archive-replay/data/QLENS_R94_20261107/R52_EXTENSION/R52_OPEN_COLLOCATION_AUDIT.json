@@ -1,0 +1,158 @@
+{
+  "description": "Exact cubical voxel integral point-collocation free-space outgoing Maxwell dyadic. Quadrature approximate; continuum solution not certified.",
+  "material_source": "R51 sampled 1264 voxel graded plasma chi and incident field",
+  "results": [
+    {
+      "quadrature_order": 9,
+      "GMRES_status": 0,
+      "GMRES_iter": 37,
+      "relative_discrete_linear_residual": 1.1778071922701253e-11,
+      "absolute_discrete_linear_residual_norm": 1.2145664869816943e-10,
+      "relative_R51_periodic_polarization_discrete_outgoing_residual": 0.7976973038617898,
+      "relative_polarization_difference_R51_periodic_to_open_collocation": 0.7955153204576352,
+      "open_far_y_V": [
+        -0.11964583146414227,
+        0.06558941697646112
+      ],
+      "periodic_source_far_y_V": [
+        -0.10763025571942418,
+        0.004260068074472774
+      ],
+      "open_far_vector_V_real_imag": [
+        [
+          -3.273187252427837e-19,
+          -0.11964583146414227,
+          1.029369769341474e-19
+        ],
+        [
+          -2.15192922359759e-19,
+          0.06558941697646112,
+          6.767504324388366e-20
+        ]
+      ],
+      "relative_far_field_difference_R51_source": 0.5801938161833058,
+      "max_polarization_abs": 0.5837427401630673,
+      "time_s": 0.6989622116088867,
+      "sampled_voxels": 1264,
+      "fft_convolution_shape": [
+        40,
+        40,
+        8
+      ]
+    },
+    {
+      "quadrature_order": 12,
+      "GMRES_status": 0,
+      "GMRES_iter": 37,
+      "relative_discrete_linear_residual": 1.1778066279195746e-11,
+      "absolute_discrete_linear_residual_norm": 1.2145659050177952e-10,
+      "relative_R51_periodic_polarization_discrete_outgoing_residual": 0.797697312132991,
+      "relative_polarization_difference_R51_periodic_to_open_collocation": 0.7955153371760376,
+      "open_far_y_V": [
+        -0.11964583305158094,
+        0.0655894196641696
+      ],
+      "periodic_source_far_y_V": [
+        -0.10763025571942418,
+        0.004260068074472774
+      ],
+      "open_far_vector_V_real_imag": [
+        [
+          -2.531878309509605e-20,
+          -0.11964583305158094,
+          7.962388920852154e-21
+        ],
+        [
+          5.730295183381397e-20,
+          0.0655894196641696,
+          -1.802094465203811e-20
+        ]
+      ],
+      "relative_far_field_difference_R51_source": 0.5801938435034035,
+      "max_polarization_abs": 0.5837427461569199,
+      "time_s": 1.0518107414245605,
+      "sampled_voxels": 1264,
+      "fft_convolution_shape": [
+        40,
+        40,
+        8
+      ]
+    },
+    {
+      "quadrature_order": 16,
+      "GMRES_status": 0,
+      "GMRES_iter": 37,
+      "relative_discrete_linear_residual": 1.1778066255469924e-11,
+      "absolute_discrete_linear_residual_norm": 1.214565902571165e-10,
+      "relative_R51_periodic_polarization_discrete_outgoing_residual": 0.7976973120916353,
+      "relative_polarization_difference_R51_periodic_to_open_collocation": 0.7955153370928532,
+      "open_far_y_V": [
+        -0.11964583304366384,
+        0.06558941965079343
+      ],
+      "periodic_source_far_y_V": [
+        -0.10763025571942418,
+        0.004260068074472774
+      ],
+      "open_far_vector_V_real_imag": [
+        [
+          -1.993435131296359e-19,
+          -0.11964583304366384,
+          6.269063463380219e-20
+        ],
+        [
+          -1.4458039477445148e-19,
+          0.06558941965079343,
+          4.546843065879785e-20
+        ]
+      ],
+      "relative_far_field_difference_R51_source": 0.5801938433674072,
+      "max_polarization_abs": 0.5837427461272024,
+      "time_s": 1.917034387588501,
+      "sampled_voxels": 1264,
+      "fft_convolution_shape": [
+        40,
+        40,
+        8
+      ]
+    },
+    {
+      "quadrature_order": 20,
+      "GMRES_status": 0,
+      "GMRES_iter": 37,
+      "relative_discrete_linear_residual": 1.1778059870754588e-11,
+      "absolute_discrete_linear_residual_norm": 1.2145652441729716e-10,
+      "relative_R51_periodic_polarization_discrete_outgoing_residual": 0.7976973120915988,
+      "relative_polarization_difference_R51_periodic_to_open_collocation": 0.7955153370927804,
+      "open_far_y_V": [
+        -0.11964583304365715,
+        0.06558941965078177
+      ],
+      "periodic_source_far_y_V": [
+        -0.10763025571942418,
+        0.004260068074472774
+      ],
+      "open_far_vector_V_real_imag": [
+        [
+          -5.218985478798512e-19,
+          -0.11964583304365715,
+          1.641295002148908e-19
+        ],
+        [
+          -1.2690701180002575e-19,
+          0.06558941965078177,
+          3.991040884309694e-20
+        ]
+      ],
+      "relative_far_field_difference_R51_source": 0.580193843367289,
+      "max_polarization_abs": 0.5837427461271765,
+      "time_s": 3.281726360321045,
+      "sampled_voxels": 1264,
+      "fft_convolution_shape": [
+        40,
+        40,
+        8
+      ]
+    }
+  ]
+}

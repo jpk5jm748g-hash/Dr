@@ -1,0 +1,34 @@
+{
+  "scope": "actual R74 frozen TE0 polynomial on one specific R75 self panel, r0=13/1120, z0=-1/2000, hr=1/1120, hz=1/2000 m",
+  "operator_term": "Outgoing dynamic sine (imaginary-kernel) part only: i*k^2/(4pi) int_Q s P(s,t) int_0^(2pi) cos(phi)*sin(kR)/R dphi ds dt",
+  "coefficient_npz_sha256": "b9546c225c20108adcdee2ab0ff6243c9fd080630f106735324cdbf6362e7c13",
+  "jmax": 45,
+  "analytical_identity": "(1/(2pi)) integral cos(phi) R^(2j) dphi = -j! sum_{p>=0,2p+1<=j} (r0*s)^(2p+1)*(r0^2+s^2+v^2)^(j-2p-1)/(p!(p+1)!(j-2p-1)!)",
+  "panel_moment_method": "exact Fraction polynomial coefficients (degree r=29 z=9), moment recurrences R[p+1,i]=r0*R[p,i]+h*R[p,i+1], explicit axial even moments, finite binomial convolution; no spatial/angle quadrature",
+  "tail_bound_exact_rational_lt": "2e-34 V/m",
+  "tail_bound_exact_rational": "3654897668598059898709252300421825052365558274239250071417737566984751428087460244329458657380159814624799675930892526754684392016500479566469761773215272924941/27381533909595987925254163170363544700485348268865945041636580466122629343639819404634433287659190008206186685071639303762808246512930902916830412038660501645165216766361600000000000000000000000",
+  "pi_lower_upper_outward_1e_minus_60": [
+    "98174770424681038701957605727484465131161543730472056905467/31250000000000000000000000000000000000000000000000000000000",
+    "628318530717958647692528676655900576839433879875021164194989/200000000000000000000000000000000000000000000000000000000000"
+  ],
+  "certified_interval_V_m": {
+    "Re": [
+      "0.007234524759906821807846181364",
+      "0.007234524759906821807846181365"
+    ],
+    "Im": [
+      "-0.003952343143524247355691121093",
+      "-0.003952343143524247355691121092"
+    ]
+  },
+  "rigorous_interval_widths_V_m": {
+    "Re": "2.66960769e-34",
+    "Im": "2.66960769e-34"
+  },
+  "central_diagnostic_V_m": {
+    "Re": 0.0072345247599068215,
+    "Im": -0.003952343143524248
+  },
+  "other_terms_status": "NO certification of dynamic cosine kernel ((cos(kR)-1)/R), static H regular term, remaining source cells, other 26 modes, or global Maxwell residual",
+  "seconds_elapsed": 2.85
+}

@@ -1,0 +1,40 @@
+{
+  "scope": "Coulomb singular scalar benchmark at cylinder-axis center ONLY; not the full R67 Maxwell field or its continuum residual",
+  "geometry": "a=1/40 m; half-height b=1/200 m; frozen R67 q6 source nodes, all treated as exact dyadic rationals",
+  "quadrature_rule": "Q_p = 2*pi*sum_j (binary64-measure_j)*(binary64-r_j/a)^p/sqrt(binary64-r_j^2+binary64-z_j^2)",
+  "exact_reference": "J0=2*pi*(b*sqrt(a^2+b^2)+a^2*asinh(b/a)-b^2); J2=pi*a^2*asinh(b/a)+pi*b/a^2*((a^2+b^2)^(3/2)/3-b^2*sqrt(a^2+b^2)+2*b^3/3)",
+  "scale": "1e-24",
+  "source_sha256": "1ad5f1d0c29dc2dfabc84514965d5acbf175fd53d2568636cf3bb3d86963b8b5",
+  "term_count": 2880,
+  "arithmetic": "integer square-root outward bounds + rational alternating arctan/atanh series",
+  "bounds": {
+    "p0": {
+      "J_integral_integer_bracket_1e-24": [
+        1424126718308867710385,
+        1424126718308867710386
+      ],
+      "Q6_integer_bracket_1e-24": [
+        1424142624192200248828,
+        1424142624192200249010
+      ],
+      "Q_minus_J_integer_bracket_1e-24": [
+        15905883332538443,
+        15905883332538625
+      ]
+    },
+    "p2": {
+      "J_integral_integer_bracket_1e-24": [
+        515034171693394257725,
+        515034171693394257726
+      ],
+      "Q6_integer_bracket_1e-24": [
+        515034172021783829370,
+        515034172021783829552
+      ],
+      "Q_minus_J_integer_bracket_1e-24": [
+        328389571644,
+        328389571826
+      ]
+    }
+  }
+}

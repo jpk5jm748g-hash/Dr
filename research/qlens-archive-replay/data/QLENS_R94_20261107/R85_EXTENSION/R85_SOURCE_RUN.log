@@ -1,0 +1,6 @@
+SOURCE ARRAY CONSTRUCTION: EXECUTED
+max direct incident reconstruction error on 1455 test points: 3.353716992569135e-05
+independent 26-mode incident residual norm 1.1360285839018988e-05
+25-mode symmetric source tail 1.5812522170834817e-05
+retained quadrature energy 0.9999999998709439  vs analytic 0.9999999998709439
+not a Maxwell scattering solution

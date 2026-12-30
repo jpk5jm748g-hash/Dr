@@ -1,0 +1,195 @@
+{
+  "source": "R46 original NPZ with 1376 complex E-scattered coefficient cells",
+  "continuum_exact_theorem": "R^3 Helmholtz projection contraction for chi finite-cylinder; real-space boundary and radiation remain separate",
+  "periodic_discretization": "T3 auxiliary FFT box, not physical free-space far-field solution",
+  "grid_shape": [
+    64,
+    64,
+    24
+  ],
+  "grid_step_m": 0.0025,
+  "box_lengths_m": [
+    0.16,
+    0.16,
+    0.06
+  ],
+  "number_original_cells": 1376,
+  "physical_epsilon_min_real": 0.5004495953641722,
+  "physical_chi_max": 0.4997751517611834,
+  "norm_Pb_sample_units": 7.035419702273052,
+  "iterations": [
+    {
+      "iteration": 1,
+      "relative_displacement_divergence_residual": 1.0,
+      "theoretical_residual_ratio_bound": 1.0,
+      "theoretical_field_error_ratio_bound": 0.9991010113167781
+    },
+    {
+      "iteration": 2,
+      "relative_displacement_divergence_residual": 0.10355245169245576,
+      "theoretical_residual_ratio_bound": 0.4997751517611834,
+      "theoretical_field_error_ratio_bound": 0.4993258595555946
+    },
+    {
+      "iteration": 3,
+      "relative_displacement_divergence_residual": 0.027506206980620104,
+      "theoretical_residual_ratio_bound": 0.24977520231791392,
+      "theoretical_field_error_ratio_bound": 0.24955065723768066
+    },
+    {
+      "iteration": 4,
+      "relative_displacement_divergence_residual": 0.008567362396676817,
+      "theoretical_residual_ratio_bound": 0.12483143964461572,
+      "theoretical_field_error_ratio_bound": 0.12471921759306492
+    },
+    {
+      "iteration": 5,
+      "relative_displacement_divergence_residual": 0.002872626671844303,
+      "theoretical_residual_ratio_bound": 0.062387651692954835,
+      "theoretical_field_error_ratio_bound": 0.062331565900110075
+    },
+    {
+      "iteration": 6,
+      "relative_displacement_divergence_residual": 0.0010090572502091672,
+      "theoretical_residual_ratio_bound": 0.031179798092870352,
+      "theoretical_field_error_ratio_bound": 0.031151767807239716
+    },
+    {
+      "iteration": 7,
+      "relative_displacement_divergence_residual": 0.0003671157042420518,
+      "theoretical_residual_ratio_bound": 0.015582888323747338,
+      "theoretical_field_error_ratio_bound": 0.015568879483492379
+    },
+    {
+      "iteration": 8,
+      "relative_displacement_divergence_residual": 0.00013740199278840167,
+      "theoretical_residual_ratio_bound": 0.007787940376878399,
+      "theoretical_field_error_ratio_bound": 0.007780939106613978
+    },
+    {
+      "iteration": 9,
+      "relative_displacement_divergence_residual": 5.263271882357371e-05,
+      "theoretical_residual_ratio_bound": 0.0038922190837614497,
+      "theoretical_field_error_ratio_bound": 0.003888720022852528
+    },
+    {
+      "iteration": 10,
+      "relative_displacement_divergence_residual": 2.0546254161020673e-05,
+      "theoretical_residual_ratio_bound": 0.001945234383274653,
+      "theoretical_field_error_ratio_bound": 0.0019434856395778748
+    },
+    {
+      "iteration": 11,
+      "relative_displacement_divergence_residual": 8.144258575625194e-06,
+      "theoretical_residual_ratio_bound": 0.0009721798091121617,
+      "theoretical_field_error_ratio_bound": 0.000971305830465713
+    },
+    {
+      "iteration": 12,
+      "relative_displacement_divergence_residual": 3.268164994090658e-06,
+      "theoretical_residual_ratio_bound": 0.00048587131163818897,
+      "theoretical_field_error_ratio_bound": 0.000485434518827524
+    },
+    {
+      "iteration": 13,
+      "relative_displacement_divergence_residual": 1.3244173333583962e-06,
+      "theoretical_residual_ratio_bound": 0.00024282640851038112,
+      "theoretical_field_error_ratio_bound": 0.00024260811031714288
+    },
+    {
+      "iteration": 14,
+      "relative_displacement_divergence_residual": 5.409585837990613e-07,
+      "theoretical_residual_ratio_bound": 0.00012135860516489885,
+      "theoretical_field_error_ratio_bound": 0.00012124950515224401
+    },
+    {
+      "iteration": 15,
+      "relative_displacement_divergence_residual": 2.2235766111915308e-07,
+      "theoretical_residual_ratio_bound": 6.065201531381286e-05,
+      "theoretical_field_error_ratio_bound": 6.059748983843114e-05
+    },
+    {
+      "iteration": 16,
+      "relative_displacement_divergence_residual": 9.186843324999835e-08,
+      "theoretical_residual_ratio_bound": 3.0312370158082443e-05,
+      "theoretical_field_error_ratio_bound": 3.0285119680348692e-05
+    },
+    {
+      "iteration": 17,
+      "relative_displacement_divergence_residual": 3.811531972511568e-08,
+      "theoretical_residual_ratio_bound": 1.514936939599682e-05,
+      "theoretical_field_error_ratio_bound": 1.513575028435187e-05
+    },
+    {
+      "iteration": 18,
+      "relative_displacement_divergence_residual": 1.58684519523191e-08,
+      "theoretical_residual_ratio_bound": 7.571278388970539e-06,
+      "theoretical_field_error_ratio_bound": 7.564471895381331e-06
+    },
+    {
+      "iteration": 19,
+      "relative_displacement_divergence_residual": 6.625565636508568e-09,
+      "theoretical_residual_ratio_bound": 3.7839368058739194e-06,
+      "theoretical_field_error_ratio_bound": 3.7805350895074115e-06
+    },
+    {
+      "iteration": 20,
+      "relative_displacement_divergence_residual": 2.773123368447188e-09,
+      "theoretical_residual_ratio_bound": 1.8911175914103656e-06,
+      "theoretical_field_error_ratio_bound": 1.8894174980970459e-06
+    },
+    {
+      "iteration": 21,
+      "relative_displacement_divergence_residual": 1.1631025543012288e-09,
+      "theoretical_residual_ratio_bound": 9.451335812453592e-07,
+      "theoretical_field_error_ratio_bound": 9.442839168516867e-07
+    },
+    {
+      "iteration": 22,
+      "relative_displacement_divergence_residual": 4.887030967279215e-10,
+      "theoretical_residual_ratio_bound": 4.7235427900149017e-07,
+      "theoretical_field_error_ratio_bound": 4.719296378501964e-07
+    },
+    {
+      "iteration": 23,
+      "relative_displacement_divergence_residual": 2.0566003990871975e-10,
+      "theoretical_residual_ratio_bound": 2.3607093147301413e-07,
+      "theoretical_field_error_ratio_bound": 2.3585870637718222e-07
+    },
+    {
+      "iteration": 24,
+      "relative_displacement_divergence_residual": 8.666632987906172e-11,
+      "theoretical_residual_ratio_bound": 1.1798238560332956e-07,
+      "theoretical_field_error_ratio_bound": 1.1787632077385263e-07
+    },
+    {
+      "iteration": 25,
+      "relative_displacement_divergence_residual": 3.6566120355193396e-11,
+      "theoretical_residual_ratio_bound": 5.896466467005049e-08,
+      "theoretical_field_error_ratio_bound": 5.891165610380215e-08
+    },
+    {
+      "iteration": 26,
+      "relative_displacement_divergence_residual": 1.5444683020992192e-11,
+      "theoretical_residual_ratio_bound": 2.9469074234021778e-08,
+      "theoretical_field_error_ratio_bound": 2.9442581869780364e-08
+    },
+    {
+      "iteration": 27,
+      "relative_displacement_divergence_residual": 6.52985440404702e-12,
+      "theoretical_residual_ratio_bound": 1.4727911047569813e-08,
+      "theoretical_field_error_ratio_bound": 1.471467082221055e-08
+    },
+    {
+      "iteration": 28,
+      "relative_displacement_divergence_residual": 2.7631985247629103e-12,
+      "theoretical_residual_ratio_bound": 7.360643978924414e-09,
+      "theoretical_field_error_ratio_bound": 7.354026843286134e-09
+    }
+  ],
+  "final_relative_Hminus1_Gauss_residual": 1.1702306084670958e-12,
+  "continuum_field_error_bound_at_N20_relative": 1.8894174980970459e-06,
+  "continuum_Hminus1_residual_at_N20_relative": 9.451335812453592e-07,
+  "measured_hardware": false,
+  "full_curl_Maxwell_certified": false
+}

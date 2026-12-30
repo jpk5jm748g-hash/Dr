@@ -1,0 +1,13 @@
+{
+  "rows": 5499,
+  "all_intervals_exact_cross_multiplication_pass": true,
+  "max_widths_2pow_minus112": {
+    "t_prev": 178,
+    "t_n": 178,
+    "alpha": 357,
+    "beta": 356,
+    "omega": 2
+  },
+  "input_sha256": "ce1b58cbaf5bbb9e661dc125f5872d42d15ebada51dcb7a8bbca863d5ca131a8",
+  "continuous_actions_executed": false
+}

@@ -1,0 +1,16 @@
+name: qlens-archive-replay
+on:
+  push:
+    branches: [qlens-m9-certificate]
+    paths: ['research/qlens-archive-replay/replay.py','.github/workflows/qlens-archive-replay.yml']
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: {fail-fast: false, matrix: {shard: [0,1,2,3,4,5,6,7,8,9]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q numpy scipy mpmath sympy matplotlib
+      - run: python -u research/qlens-archive-replay/replay.py ${{ matrix.shard }} 10

@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "synthetic": true,
+    "hardware_tested": false,
+    "seed": 20261101,
+    "simulated_frames": 300
+  },
+  "analyzer": {
+    "isometry_norm": 2.2980768771498407e-16,
+    "measurement_rank": 16,
+    "singular_min": 0.14285714285714282,
+    "max_coherence_error": 0.0070277131520294946,
+    "mean_coherence_error": 0.004227945623415338
+  },
+  "timing": {
+    "virtual_rate_fps": 30,
+    "virtual_display_duration_s": 10,
+    "actual_script_elapsed_s_not_device_WCET": 0.014403153000102975,
+    "gravity_example_rate_hz": 0.7,
+    "gravity_new_meas_count": 7,
+    "gravity_reused_frame_count": 293,
+    "max_gravity_sample_age_s": 1.423809524,
+    "mag_example_rate_hz": 10,
+    "mag_new_meas_count": 100,
+    "mag_reused_frame_count": 200
+  },
+  "matrix_handoff_counterexample": {
+    "correct_normal_covariance_Poynting_z_W_per_m2": 0.0,
+    "wrong_G_direct_Poynting_z_W_per_m2": 0.0026544187279849926,
+    "requires": "Cij=<a_j^dagger a_i> = (G_ij=<a_i^dagger a_j>)^T"
+  },
+  "scope": "28 real analyzer rows from R28, seeded synthetic frames; code execution is not Q-LENS hardware measurement or gravity freshness certification"
+}

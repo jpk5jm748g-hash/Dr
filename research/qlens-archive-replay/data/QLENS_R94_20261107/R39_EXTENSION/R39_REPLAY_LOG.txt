@@ -1,0 +1,7 @@
+PASS: R38 pre-existing proof-constant and algebra checks replayed.
+PASS: R39 85-digit 30GHz angular cutoff and simultaneous residual thresholds.
+PASS: R39 finite-cylinder 3D first Born analytic formula compared to 91 partial-wave numerical quadrature at eight directions.
+PASS: R39 exact R28 G to R38 C transpose counterexample with nonzero false flux.
+PASS: 300 optical frames synthetic R28 analyzer rank and coherence inversion.
+PASS: 300-frame synthetic gravity/magnetic timestamp age ledger.
+SCOPE: all results pre-experimental math/synthetic only; no real Maxwell 29/31-mode residual, detector readout, integrated 30fps or novel interaction observations.

@@ -1,0 +1,11 @@
+R103_R95_5500_Q4_PHI96_26MODE_20x16_RECREATED.npz m 2 base_P rigorous > 412 µV/m
+R103_R95_5500_Q4_PHI96_26MODE_20x16_RECREATED.npz m 2 independent_x2P rigorous > 190 µV/m
+R103_R95_5500_Q4_PHI96_26MODE_20x16_RECREATED.npz m 3 base_P rigorous > 289 µV/m
+R103_R95_5500_Q4_PHI96_26MODE_20x16_RECREATED.npz m 3 independent_x2P rigorous > 297 µV/m
+R103_R95_5500_Q4_PHI96_26MODE_20x16_RECREATED.npz m 4 base_P rigorous > 711 µV/m
+R103_R95_5500_Q4_PHI96_26MODE_20x16_RECREATED.npz m 4 independent_x2P rigorous > 716 µV/m
+R103_R95_5500_Q4_PHI96_26MODE_20x16_RECREATED.npz m 5 base_P rigorous > 648 µV/m
+R103_R95_5500_Q4_PHI96_26MODE_20x16_RECREATED.npz m 5 independent_x2P rigorous > 608 µV/m
+R103_R95_5500_Q4_PHI96_26MODE_20x16_RECREATED.npz m 6 base_P rigorous > 401 µV/m
+R103_R95_5500_Q4_PHI96_26MODE_20x16_RECREATED.npz m 6 independent_x2P rigorous > 362 µV/m
+PASS multi-modal exact 1 fields

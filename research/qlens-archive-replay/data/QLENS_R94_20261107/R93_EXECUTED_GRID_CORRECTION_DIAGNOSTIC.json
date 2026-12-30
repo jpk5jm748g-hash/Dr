@@ -1,0 +1,36 @@
+{
+  "version": "R93",
+  "R91_source_sha256": "151de41f24fd314cdae7da023f51b990e8fed0ad91e9b64f1e48b88d4bf1703b",
+  "R93_refined_sha256": "9fe29711b89e99001d30aac744472640fe1ff931da5ff1c7f6e962b384b154ce",
+  "R93_correction_sha256": "b39e2284bbc2a85065d996aa5880097bc3f65c4ad46f6e1c8f195b23d338d220",
+  "mode_count": 26,
+  "grid": [
+    20,
+    16
+  ],
+  "correction_stats": {
+    "E_r": {
+      "rms_old_grid": 0.14523450059016843,
+      "rms_correction": 0.0005252563536483584,
+      "rms_new_grid": 0.14515102475243774,
+      "max_abs_delta": 0.005699019906362503
+    },
+    "E_phi": {
+      "rms_old_grid": 0.14341599692429657,
+      "rms_correction": 0.00014549179269761952,
+      "rms_new_grid": 0.14343898750974982,
+      "max_abs_delta": 0.000997773171564315
+    },
+    "E_z": {
+      "rms_old_grid": 0.016204138165819053,
+      "rms_correction": 0.0001766735639156525,
+      "rms_new_grid": 0.016191989037865114,
+      "max_abs_delta": 0.0016703595533788433
+    }
+  },
+  "max_binary64_addition_deviation": 5.421010862427522e-20,
+  "actual_executed_NPZ_correction": true,
+  "meaning": "Finite collocation-grid defect correction to R91 field after solving refined 20x16 Maxwell system.",
+  "NOT_equivalent_to_exact_R92_4660_chebyshev_continuum": true,
+  "continuous_original_maxwell_residual_upper_certified": false
+}

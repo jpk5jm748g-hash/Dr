@@ -1,0 +1,64 @@
+{
+  "cross_quadrature": [
+    {
+      "stored_quadrature_order": 6,
+      "tested_using_kernel_quadrature_order": 20,
+      "relative_outgoing_equation_residual": 7.455103055616555e-06,
+      "max_outgoing_equation_residual_V_per_m": 8.006126058701639e-06,
+      "far_y_V": [
+        -0.11964614895716323,
+        0.06558995811908985
+      ],
+      "polarization_difference_q20_norm": 7.652430157030805e-05
+    },
+    {
+      "stored_quadrature_order": 9,
+      "tested_using_kernel_quadrature_order": 20,
+      "relative_outgoing_equation_residual": 3.7556253686164305e-08,
+      "max_outgoing_equation_residual_V_per_m": 4.048696051359168e-08,
+      "far_y_V": [
+        -0.11964583146414227,
+        0.06558941697646112
+      ],
+      "polarization_difference_q20_norm": 3.855723081565789e-07
+    },
+    {
+      "stored_quadrature_order": 12,
+      "tested_using_kernel_quadrature_order": 20,
+      "relative_outgoing_equation_residual": 1.8895057098967175e-10,
+      "max_outgoing_equation_residual_V_per_m": 2.041944940571835e-10,
+      "far_y_V": [
+        -0.11964583305158094,
+        0.0655894196641696
+      ],
+      "polarization_difference_q20_norm": 1.939547120963134e-09
+    },
+    {
+      "stored_quadrature_order": 16,
+      "tested_using_kernel_quadrature_order": 20,
+      "relative_outgoing_equation_residual": 1.1774761529066205e-11,
+      "max_outgoing_equation_residual_V_per_m": 1.1325682696048087e-11,
+      "far_y_V": [
+        -0.11964583304366384,
+        0.06558941965079343
+      ],
+      "polarization_difference_q20_norm": 1.6823495475771294e-12
+    },
+    {
+      "stored_quadrature_order": 20,
+      "tested_using_kernel_quadrature_order": 20,
+      "relative_outgoing_equation_residual": 1.1778059870754588e-11,
+      "max_outgoing_equation_residual_V_per_m": 1.1328874928410122e-11,
+      "far_y_V": [
+        -0.11964583304365715,
+        0.06558941965078177
+      ],
+      "polarization_difference_q20_norm": 0.0
+    }
+  ],
+  "R51_periodic_field_pointwise_outgoing_residual": {
+    "max_V_per_m": 1.975883858769531,
+    "RMS_V_per_m": 0.7418508129592407
+  },
+  "open_collocation_material_self_consistency_max_V_per_m": 1.1328883182434658e-11
+}

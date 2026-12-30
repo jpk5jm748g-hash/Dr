@@ -1,0 +1,132 @@
+building overdetermined Maxwell least squares matrix 320 points
+row 80 of 320 quadrature 6 192
+row 160 of 320 quadrature 6 192
+row 240 of 320 quadrature 6 192
+row 320 of 320 quadrature 6 192
+m 0 initial 0.003929913518835183 optimized 0.0011755693576496395
+m 1 initial 0.004054439901572955 optimized 0.0012189158293025174
+m 2 initial 0.003973303240119573 optimized 0.0012321595330672258
+m 3 initial 0.0031620081353274034 optimized 0.0010025330341962046
+m 4 initial 0.003355088855687488 optimized 0.0010429780050928768
+m 5 initial 0.0027840408139745776 optimized 0.0008377863785914737
+m 6 initial 0.001602112590646842 optimized 0.00047677951382293535
+m 7 initial 0.0008303135007611245 optimized 0.00024066024651911514
+m 8 initial 0.0003506585162076442 optimized 9.994921038200187e-05
+m 9 initial 0.00012705401246190088 optimized 3.5836856104641375e-05
+m 10 initial 4.148040295337291e-05 optimized 1.1569174615860903e-05
+m 11 initial 1.1885045981652345e-05 optimized 3.2832206173095083e-06
+m 12 initial 3.035691432163061e-06 optimized 8.318556907137963e-07
+m 13 initial 7.033985221383724e-07 optimized 1.9133083350402122e-07
+{
+  "method": "loss weighted 2D 3-component outgoing Maxwell residual least squares at Gauss points on original cylinder",
+  "modes_0_to_13": true,
+  "negative_13_by_exact_reflection": true,
+  "points_fit": 320,
+  "source_quad": 6,
+  "azimuth_trapezoid": 192,
+  "unknowns_per_mode": 240,
+  "per_mode": [
+    {
+      "mode": 0,
+      "initial_sample_l2": 0.003929913518835183,
+      "optimized_sample_l2": 0.0011755693576496395,
+      "coeff_l2": 3.447455650555042,
+      "numerical_rank": 240
+    },
+    {
+      "mode": 1,
+      "initial_sample_l2": 0.004054439901572955,
+      "optimized_sample_l2": 0.0012189158293025174,
+      "coeff_l2": 4.139722373843187,
+      "numerical_rank": 240
+    },
+    {
+      "mode": 2,
+      "initial_sample_l2": 0.003973303240119573,
+      "optimized_sample_l2": 0.0012321595330672258,
+      "coeff_l2": 3.013120525986896,
+      "numerical_rank": 240
+    },
+    {
+      "mode": 3,
+      "initial_sample_l2": 0.0031620081353274034,
+      "optimized_sample_l2": 0.0010025330341962046,
+      "coeff_l2": 2.4898967355886015,
+      "numerical_rank": 240
+    },
+    {
+      "mode": 4,
+      "initial_sample_l2": 0.003355088855687488,
+      "optimized_sample_l2": 0.0010429780050928768,
+      "coeff_l2": 1.8863531468280668,
+      "numerical_rank": 240
+    },
+    {
+      "mode": 5,
+      "initial_sample_l2": 0.0027840408139745776,
+      "optimized_sample_l2": 0.0008377863785914737,
+      "coeff_l2": 1.1123846914217337,
+      "numerical_rank": 240
+    },
+    {
+      "mode": 6,
+      "initial_sample_l2": 0.001602112590646842,
+      "optimized_sample_l2": 0.00047677951382293535,
+      "coeff_l2": 0.5174996343196884,
+      "numerical_rank": 240
+    },
+    {
+      "mode": 7,
+      "initial_sample_l2": 0.0008303135007611245,
+      "optimized_sample_l2": 0.00024066024651911514,
+      "coeff_l2": 0.19643323360729706,
+      "numerical_rank": 240
+    },
+    {
+      "mode": 8,
+      "initial_sample_l2": 0.0003506585162076442,
+      "optimized_sample_l2": 9.994921038200187e-05,
+      "coeff_l2": 0.06380399267261605,
+      "numerical_rank": 240
+    },
+    {
+      "mode": 9,
+      "initial_sample_l2": 0.00012705401246190088,
+      "optimized_sample_l2": 3.5836856104641375e-05,
+      "coeff_l2": 0.01781715095571907,
+      "numerical_rank": 240
+    },
+    {
+      "mode": 10,
+      "initial_sample_l2": 4.148040295337291e-05,
+      "optimized_sample_l2": 1.1569174615860903e-05,
+      "coeff_l2": 0.004432073157702732,
+      "numerical_rank": 240
+    },
+    {
+      "mode": 11,
+      "initial_sample_l2": 1.1885045981652345e-05,
+      "optimized_sample_l2": 3.2832206173095083e-06,
+      "coeff_l2": 0.001010796630625818,
+      "numerical_rank": 240
+    },
+    {
+      "mode": 12,
+      "initial_sample_l2": 3.035691432163061e-06,
+      "optimized_sample_l2": 8.318556907137963e-07,
+      "coeff_l2": 0.0002121192630188359,
+      "numerical_rank": 240
+    },
+    {
+      "mode": 13,
+      "initial_sample_l2": 7.033985221383724e-07,
+      "optimized_sample_l2": 1.9133083350402122e-07,
+      "coeff_l2": 4.128811124288041e-05,
+      "numerical_rank": 240
+    }
+  ],
+  "full_27_mode_initial_sample_weighted_l2": 0.01202918888250997,
+  "full_27_mode_optimized_sample_weighted_l2": 0.0036841204456391705,
+  "continuum_interval_verified": false,
+  "runtime_s": 21.801687717437744
+}

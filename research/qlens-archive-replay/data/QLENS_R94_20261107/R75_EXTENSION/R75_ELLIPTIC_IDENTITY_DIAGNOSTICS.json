@@ -1,0 +1,38 @@
+{
+  "identity_algebraic_exact": true,
+  "numerical_checks": [
+    {
+      "r": 0.011,
+      "s": 0.008,
+      "h": 0.002,
+      "elliptic_formula": 236.62259834160741,
+      "direct_quad": 236.62259834160787,
+      "absolute_difference": 4.547473508864641e-13
+    },
+    {
+      "r": 0.001,
+      "s": 0.01,
+      "h": 0,
+      "elliptic_formula": 31.53447798275102,
+      "direct_quad": 31.534477982750612,
+      "absolute_difference": 4.085620730620576e-13
+    },
+    {
+      "r": 0.01,
+      "s": 0.01,
+      "h": 0.001,
+      "elliptic_formula": 477.92260722761415,
+      "direct_quad": 477.9226072276124,
+      "absolute_difference": 1.7621459846850485e-12
+    },
+    {
+      "r": 0.02,
+      "s": 0.004,
+      "h": 0.003,
+      "elliptic_formula": 30.789189001470884,
+      "direct_quad": 30.789189001471158,
+      "absolute_difference": 2.7355895326763857e-13
+    }
+  ],
+  "no_continuum_residual_certification": true
+}

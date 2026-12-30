@@ -1,0 +1,45 @@
+R93 ASSEMBLY START 20x16 q=6 phi=128
+row 40 of 320 quadrature 6 128
+row 80 of 320 quadrature 6 128
+row 120 of 320 quadrature 6 128
+row 160 of 320 quadrature 6 128
+row 200 of 320 quadrature 6 128
+row 240 of 320 quadrature 6 128
+row 280 of 320 quadrature 6 128
+row 320 of 320 quadrature 6 128
+R93 ASSEMBLY FINISHED 107.16
+mode 0 relative solved residual 5.74500861124679e-16
+mode 1 relative solved residual 8.443439394589198e-16
+mode 2 relative solved residual 9.30783168239722e-16
+mode 3 relative solved residual 1.014473587169136e-15
+mode 4 relative solved residual 9.778233672914528e-16
+mode 5 relative solved residual 8.527808403510171e-16
+mode 6 relative solved residual 8.096406534800933e-16
+mode 7 relative solved residual 7.664282038453566e-16
+mode 8 relative solved residual 7.935647613565141e-16
+mode 9 relative solved residual 8.310607415763642e-16
+mode 10 relative solved residual 6.65253188011627e-16
+mode 11 relative solved residual 6.348903295519414e-16
+mode 12 relative solved residual 7.454424813503631e-16
+mode 13 relative solved residual 5.886173176384685e-16
+SAVED /mnt/data/qlens_r93_work/QLENS_R92_20261106/R93_REFINED_26MODE_20x16_SPATIAL_CANDIDATE.npz sha256 9fe29711b89e99001d30aac744472640fe1ff931da5ff1c7f6e962b384b154ce
+START INDEPENDENT HOLDOUT q8 phi192 at SAME 32 R91 positions
+row 8 of 32 quadrature 8 192
+row 16 of 32 quadrature 8 192
+row 24 of 32 quadrature 8 192
+row 32 of 32 quadrature 8 192
+independent mode 0 diagnostic 0.0007662055060984625
+independent mode 1 diagnostic 0.0012834689922238168
+independent mode 2 diagnostic 0.0012981398738183367
+independent mode 3 diagnostic 0.0012838165527924077
+independent mode 4 diagnostic 0.0014422412911956832
+independent mode 5 diagnostic 0.0010721411286980739
+independent mode 6 diagnostic 0.0005965024404295842
+independent mode 7 diagnostic 0.00025996368671772586
+independent mode 8 diagnostic 9.656824318893047e-05
+independent mode 9 diagnostic 3.060322757596845e-05
+independent mode 10 diagnostic 8.55357779409775e-06
+independent mode 11 diagnostic 2.1832140350762676e-06
+independent mode 12 diagnostic 5.068040280976529e-07
+independent mode 13 diagnostic 1.0743235698721547e-07
+PASS numerical completion, pooled diagnostic 0.004227874918585749 seconds 133.18826816299998

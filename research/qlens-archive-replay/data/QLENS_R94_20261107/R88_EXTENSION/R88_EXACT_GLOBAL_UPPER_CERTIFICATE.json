@@ -1,0 +1,59 @@
+{
+  "version": "R88",
+  "date_KST": "2026-11-06",
+  "basis_file_sha256": "a6daf4dd32362880e891ee8534ab42ebf6b2fa12f0b7728531ab060a396b9782",
+  "basis": "R87 exact binary64 saved not-a-knot radial and axial cubic-cardinal basis",
+  "norm_definition": "M=2*sum_m,c int_{x=0}^1 int_{y=-1}^1 x^3 |E_{m,c}(a*x, L*y/2)|^2 dy dx",
+  "integer_gram_fraction_bits": 60,
+  "integer_coefficient_fraction_bits": 48,
+  "entrywise_gram_abs_perturbation_max": "1/2305843009213693952",
+  "entrywise_coeff_abs_perturbation_max": "1/562949953421312",
+  "per_term_M_abs_error": "23948165829304196495718422857262701559904378730577921/842498333348457493583344221469363458551160763204392890034487820288",
+  "total_terms_with_real_imag_and_outer_prefactor": 2246400,
+  "total_M_abs_error_bound": "210145155152144324249929160572480206188160923360821256775/3291009114642412084309938365114701009965471731267159726697218048",
+  "Gram_matrices_exact_rational_verified": true,
+  "tensor_quadratic_integer_arithmetic": true,
+  "model": {
+    "radius_m": "1/40",
+    "height_m": "1/100",
+    "susceptibility": "-(1/2)(r/a)^2/(1+(3/100)i)",
+    "weight": "((1/2)/(3/100))(r/a)^2",
+    "w_integral": "pi*a^2*L*(1/2)/(2*(3/100))"
+  },
+  "operator_norm_certificate": "R62 exact continuum max norm B<590.054, reused (not recomputed)",
+  "bound_formula": "eta<=1+(295027/500)*(3/100)/sqrt(1+(3/100)^2)*sqrt(M)",
+  "results": [
+    {
+      "array": "R86_EXECUTED_26MODE_FULL_VECTOR_SCATTERING.npz",
+      "array_sha256": "b184e5e696af04f68a3baf1783e5bf76cbbac33b8b7044f36928920444f1965c",
+      "Mhat_binary_rational": "56416334896756986073749672300341535700103898381365635896345064981/52656145834278593348959013841835216159447547700274555627155488768",
+      "Mhat_decimal_diagnostic": "1.071410259959257",
+      "M_lower_strict": "1.071410196104935",
+      "M_upper_strict": "1.071410323813579",
+      "total_M_abs_error_bound": "210145155152144324249929160572480206188160923360821256775/3291009114642412084309938365114701009965471731267159726697218048",
+      "strict_global_residual_upper_V_per_m": "3863/200",
+      "upper_decimal": 19.315,
+      "estimated_analytic_operator_bound_V_per_m": 19.31452120236421,
+      "rational_gap": "2308169499967331238517435510852222020476483084805034303481373692107258059/131640364585696483372397534604588040398618869250686389067888721920000000000",
+      "R87_certified_global_residual_lower_V_per_m": "0.000370",
+      "bounds_proven_for": "full outgoing Maxwell residual of this exact frozen two-dimensional tensor-product bicubic cardinal lift, all 26 angular modes, whole D"
+    },
+    {
+      "array": "R86_26MODE_WEIGHTED_LEAST_SQUARES_NUMERIC.npz",
+      "array_sha256": "abcb57af836786dfc847c866201693bc0b6d762e7b26d20153518b3ff9db95ca",
+      "Mhat_binary_rational": "55634499174560680977296823450057757293376216519220045132594690969/52656145834278593348959013841835216159447547700274555627155488768",
+      "Mhat_decimal_diagnostic": "1.056562311826917",
+      "M_lower_strict": "1.056562247972595",
+      "M_upper_strict": "1.056562375681239",
+      "total_M_abs_error_bound": "210145155152144324249929160572480206188160923360821256775/3291009114642412084309938365114701009965471731267159726697218048",
+      "strict_global_residual_upper_V_per_m": "4797/250",
+      "upper_decimal": 19.188,
+      "estimated_analytic_operator_bound_V_per_m": 19.18717419518135,
+      "rational_gap": "3955242759866336087392881631310620352238070973959935947220325533443180423/131640364585696483372397534604588040398618869250686389067888721920000000000",
+      "R87_certified_global_residual_lower_V_per_m": "0.000115",
+      "bounds_proven_for": "full outgoing Maxwell residual of this exact frozen two-dimensional tensor-product bicubic cardinal lift, all 26 angular modes, whole D"
+    }
+  ],
+  "limitations": "No sharp upper from evaluated full Maxwell Green residual. These rigorous upper bounds are much larger than 1.3e-5 V/m; R87 lower bounds remain in force. Not a close numerical acceptance certificate.",
+  "elapsed_seconds_diagnostic": 0.6437962055206299
+}

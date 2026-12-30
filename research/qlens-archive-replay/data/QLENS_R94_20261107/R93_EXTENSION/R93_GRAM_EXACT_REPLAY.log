@@ -1,0 +1,2 @@
+PASS R93 independent exact 20x20 and 16x16 Gram entries
+PASS exact R93 full-cylinder Qh norm upper 0.030882237001 Cheb necessary index 4609 robust 4659 continuous expression bound 1.2547977880711536e-05

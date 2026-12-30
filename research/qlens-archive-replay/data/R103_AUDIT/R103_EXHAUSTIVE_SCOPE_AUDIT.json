@@ -1,0 +1,78 @@
+{
+  "date_KST": "2026-11-24",
+  "audit_R102_base_entries": 1145,
+  "R94_original_verified_count": 1018,
+  "R100_original_pdf_pages": 509,
+  "R101_pdf_pages": 512,
+  "R102_pdf_pages": 515,
+  "full_509_page_text_prefix_identical_in_515_page_R102": true,
+  "all_R102_pages_A4_portrait": true,
+  "R95_R100_original_pdf_appendix_pages_verified": 19,
+  "R95_R100_six_pdf_facsimile_latex_compilation_pass": true,
+  "R95_R100_original_editable_TEX_recovered": false,
+  "R96_original_CSV_exact_sha256_preserved": {
+    "QLENS_R96_26MODE_R95_EXACT_GRAM_TABLE.csv": {
+      "sha256": "2a49232c86020673c5cf86d9b7d777c081ffbea825a3d0192711c07c5af5e618",
+      "byte_match": true,
+      "size_bytes": 5578
+    },
+    "QLENS_R96_5500_STEP_CERTIFIED_SCALAR_INTERVALS.csv": {
+      "sha256": "ce1b58cbaf5bbb9e661dc125f5872d42d15ebada51dcb7a8bbca863d5ca131a8",
+      "byte_match": true,
+      "size_bytes": 1923737
+    }
+  },
+  "historical_named_core_artifacts_count": 17,
+  "historical_original_bytes_preserved": 2,
+  "historical_original_bytes_missing": 15,
+  "remaining_original_r100_total_file_manifest_available": false,
+  "simulations_recomputed_only_not_original_bytes": true,
+  "nine_source_five_mode_exact_lower_V_per_m": "719/1000000",
+  "R102_NPZ_batch_checked": 9,
+  "R102_raw_proxy_issues": [
+    {
+      "R": 95,
+      "original_path": "R95_R100_RECOVERED/R95_PDF_TRANSCRIPTION/R95_PDF_SOURCE_PROXY.tex",
+      "is_original_editable_tex": false,
+      "same_dir_source_PDF_exists": true,
+      "contains_backslash_n_literal_in_comment": true
+    },
+    {
+      "R": 96,
+      "original_path": "R95_R100_RECOVERED/R96_PDF_TRANSCRIPTION/R96_PDF_SOURCE_PROXY.tex",
+      "is_original_editable_tex": false,
+      "same_dir_source_PDF_exists": true,
+      "contains_backslash_n_literal_in_comment": true
+    },
+    {
+      "R": 97,
+      "original_path": "R95_R100_RECOVERED/R97_PDF_TRANSCRIPTION/R97_PDF_SOURCE_PROXY.tex",
+      "is_original_editable_tex": false,
+      "same_dir_source_PDF_exists": true,
+      "contains_backslash_n_literal_in_comment": true
+    },
+    {
+      "R": 98,
+      "original_path": "R95_R100_RECOVERED/R98_PDF_TRANSCRIPTION/R98_PDF_SOURCE_PROXY.tex",
+      "is_original_editable_tex": false,
+      "same_dir_source_PDF_exists": true,
+      "contains_backslash_n_literal_in_comment": true
+    },
+    {
+      "R": 99,
+      "original_path": "R95_R100_RECOVERED/R99_PDF_TRANSCRIPTION/R99_PDF_SOURCE_PROXY.tex",
+      "is_original_editable_tex": false,
+      "same_dir_source_PDF_exists": true,
+      "contains_backslash_n_literal_in_comment": true
+    },
+    {
+      "R": 100,
+      "original_path": "R95_R100_RECOVERED/R100_PDF_TRANSCRIPTION/R100_PDF_SOURCE_PROXY.tex",
+      "is_original_editable_tex": false,
+      "same_dir_source_PDF_exists": true,
+      "contains_backslash_n_literal_in_comment": true
+    }
+  ],
+  "whole_volume_maxwell_upper_under_target_certified": false,
+  "experimental_extra_dimensional_instrument_data_present": false
+}

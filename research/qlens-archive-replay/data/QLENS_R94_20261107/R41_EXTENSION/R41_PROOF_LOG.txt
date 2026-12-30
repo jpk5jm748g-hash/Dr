@@ -1,0 +1,13 @@
+k0_m_inv: 628.7535065855059
+xmax: 4.810435890509059
+Cmax_m3: 0.00019667970805645462
+Knear_max: 905.8970433343809
+Kfar_max_m: 6.187433313351222
+weighted_T14_upper: 8.90481e-07
+weighted_T13_lower: 3e-06
+M14_29_modes_near_upper_Vperm: 0.009865654538389251
+M14_29_modes_far_upper_V: 6.738412493781853e-05
+M13_27_modes_near_lower_on_CERTIFICATE_Vperm: 0.011776661563346951
+nominal_M13_near_R40_upper: 0.00996080493343435
+nominal_M13_margin_percent: 0.39349296394799327
+PASS: pi rational interval; M14 robust upper; M13 worst-corner full allowance non-certification; timing fixtures distinct

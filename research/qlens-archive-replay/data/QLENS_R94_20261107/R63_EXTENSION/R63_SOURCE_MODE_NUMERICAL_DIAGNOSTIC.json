@@ -1,0 +1,14 @@
+{
+  "saved_numpy_array": "R63_EXECUTED_INCIDENT_SOURCE_33_MODES.npz",
+  "mode_indices": [
+    -16,
+    16
+  ],
+  "N_modes": 33,
+  "radial_nodes": 64,
+  "axial_nodes": 40,
+  "reconstruction_max_complex_vector_error_at_257_angles": 3.2659081947946816e-08,
+  "max_parseval_deficiency_on_64_r_nodes": 1.4432899320127035e-15,
+  "weighted_source_tail_numerical_diagnostic": 1.0740485026077206e-08,
+  "note": "All evaluated arrays are incident-source modes c=i sqrt(w) E_inc, NOT Maxwell scattering solution."
+}

@@ -1,0 +1,44 @@
+{
+  "seed": 20261125,
+  "source": "R104_R98_RAW_s6_128_physical_midpoint_volume.npz",
+  "volume_q": 10,
+  "azimuth": 192,
+  "surface_q": 20,
+  "surface_phi": 320,
+  "local_q": 24,
+  "local_phi": 384,
+  "320_RMS": 0.00910694979610632,
+  "80point_train_holdout_RMS": [
+    [
+      0.009040823329499667,
+      0.006916913804891352
+    ],
+    [
+      0.00872458470628177,
+      0.004485147491417048
+    ],
+    [
+      0.007394128920378004,
+      0.0044720578589523205
+    ]
+  ],
+  "independent_action_max_difference": 1.146409435607475e-15,
+  "published_320_RMS": 0.009148385,
+  "published_train_holdout_RMS": [
+    [
+      0.008121342,
+      0.006818671
+    ],
+    [
+      null,
+      0.004903742
+    ],
+    [
+      0.003639879,
+      0.00404334
+    ]
+  ],
+  "not_exact_original_points": true,
+  "not_global_upper": true,
+  "elapsed_seconds": 98.92029355400001
+}

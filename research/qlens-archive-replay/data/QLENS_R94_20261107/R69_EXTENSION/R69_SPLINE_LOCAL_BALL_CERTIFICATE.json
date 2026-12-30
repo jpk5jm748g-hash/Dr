@@ -1,0 +1,25 @@
+{
+  "scope": "R67 saved m=0 Ephi exact frozen dyadic bicubic spline; local omitted k\u00b2G ball ONLY",
+  "mathematical_field": "piecewise tensor bicubic of frozen IEEE-754 cardinal coefficients and frozen nodal E_phi values (interpreted exactly)",
+  "source_sha256": "b275890df89de4494c4979ce90f8a18c155d2d0a15d840776ded214db0583c93",
+  "number_r_pieces": 11,
+  "number_z_pieces": 9,
+  "number_bicubic_pieces": 99,
+  "method": "exact Fraction power-to-Bernstein conversion and convex-hull norm bound",
+  "certified_global_spline_bound_rational": {
+    "num": "76820780982867714211957789814784961951819967334743346511136981850937770177112673508028956914025749759",
+    "den": "78741026092188429277410080176234369152714099512155647711327741830758307971177533236046474372829937664"
+  },
+  "certified_global_spline_bound_upper": "0.975613156132",
+  "chi_abs_upper": "1/2",
+  "k_upper_m_inverse": "630 (pi<22/7)",
+  "ball_radius_m": "1/1000000",
+  "rigorous_local_ball_upper_rational": {
+    "num": "33877964413444661967473385308320168220752605594621815811411408996263556648106689017040769999085355643719",
+    "den": "349960115965281907899600356338819418456507108942913989828123297025592479871900147715762108323688611840000000000"
+  },
+  "rigorous_local_ball_upper_V_m": "0.000000096806",
+  "assumptions": "3D Euclidean ball radius delta completely inside original cylinder; source is exact frozen m=0 azimuthal polarization",
+  "exterior_quadrature_rigorously_enclosed": false,
+  "full_27_modes_rigorously_enclosed": false
+}

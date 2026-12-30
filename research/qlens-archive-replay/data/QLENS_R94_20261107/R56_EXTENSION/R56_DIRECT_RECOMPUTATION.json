@@ -1,0 +1,16 @@
+{
+  "P_R52_original_relative_algebraic_residual": 1.1778059870754588e-11,
+  "P_R55_alpha_relative_algebraic_residual": 0.003733142703827843,
+  "P_R56_repaired_relative_algebraic_residual": 1.177806039069306e-11,
+  "alpha_51_complex": [
+    0.998184108049566,
+    -0.0032617312690490508
+  ],
+  "abs_alpha_minus_one": 0.0037331427038278632,
+  "predicted_alpha_relative_residual_from_identity": [
+    0.0037331426920711283,
+    0.003733142715584598
+  ],
+  "face_baseline_half_tangential_jump_V_per_m": 0.728059386559072,
+  "face_alpha_half_tangential_jump_V_per_m": 0.7267411892869166
+}

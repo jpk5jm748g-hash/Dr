@@ -1,0 +1,39 @@
+{
+  "classification": "strict local proof audit; empirical acceptance not performed",
+  "date_kst": "2026-10-31",
+  "status": {
+    "four_mode_inverse": "CLOSED mathematical model",
+    "four_mode_maxwell_screen": "CLOSED model; not measured",
+    "unobserved_mode_bound": "CLOSED given independent epsilon and bounded observable; no epsilon measurement",
+    "bidirectional_propagation": "CLOSED homogeneous source-free two-plane cone up to 60 degrees",
+    "arbitrary_3d_interior": "NOT CLOSED: constructive Maxwell compact-source no-go",
+    "plasma_cross_band": "CLOSED collisionless dispersion; shared cell unbuilt",
+    "plasma_RF_boundary_transmission": "CLOSED lossless slab model T_RF=0.371461 at x=.9",
+    "plasma_optical_focusing": "CLOSED lens lower bound f>=16.4km for a=1mm; compact focusing under baseline fails",
+    "ultracold_plasma_optical_integration": "NOT CLOSED (hardware)",
+    "finite_n_g2": "CLOSED for n<=3 with known ON/OFF efficiencies and cutoff",
+    "unlimited_n_g2_from_three_clicks": "NOT CLOSED: exact positive distribution indistinguishability",
+    "PNR_bounded_n_g2": "CLOSED concentration theorem given ideal PNR and bounded n",
+    "astronomy_seven_grid": "CLOSED prior R29 known fixed 1D grid",
+    "arbitrary_angular_sky": "NOT CLOSED: exact cos4 null difference",
+    "vector_magnetic": "CLOSED given calibrated full-rank vector sensor",
+    "gravity_gradient": "CLOSED matched phase/inertial assumptions only",
+    "unobserved_new_forces_extra_dimensions_dark_matter": "NOT CLOSED, absent identifying measured coupling",
+    "actual_30fps_hardware": "NOT CLOSED, payload and WCRT acceptance missing",
+    "world_first_device": "NOT CLOSED, actual apparatus/novelty proof missing"
+  },
+  "acceptance_ids": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "A09",
+    "A10",
+    "A11",
+    "A12"
+  ]
+}

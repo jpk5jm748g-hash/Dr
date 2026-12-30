@@ -1,0 +1,78 @@
+[
+  {
+    "file": "R86_EXECUTED_26MODE_FULL_VECTOR_SCATTERING.npz",
+    "m": 2,
+    "gauss_N": [
+      28.247726025426033,
+      -0.0023806533182550993
+    ],
+    "certified_N": [
+      28.247726025436876,
+      -0.002380653301115509
+    ],
+    "absolute_complex_difference": 2.02813619333992e-11,
+    "gauss_D": 1359328029.0717487,
+    "certified_D": 1359328029.071726,
+    "relative_D_difference": 1.6662471846560667e-14,
+    "noncertifying_quadrature_ratio": 0.0007661633227058013,
+    "comparison_passed": true,
+    "not_used_in_proof": true
+  },
+  {
+    "file": "R86_EXECUTED_26MODE_FULL_VECTOR_SCATTERING.npz",
+    "m": -2,
+    "gauss_N": [
+      28.247726025426033,
+      -0.0023806533182550993
+    ],
+    "certified_N": [
+      28.247726025436876,
+      -0.002380653301115509
+    ],
+    "absolute_complex_difference": 2.02813619333992e-11,
+    "gauss_D": 1359328029.0717487,
+    "certified_D": 1359328029.071726,
+    "relative_D_difference": 1.6662471846560667e-14,
+    "noncertifying_quadrature_ratio": 0.0007661633227058013,
+    "comparison_passed": true,
+    "not_used_in_proof": true
+  },
+  {
+    "file": "R86_26MODE_WEIGHTED_LEAST_SQUARES_NUMERIC.npz",
+    "m": 4,
+    "gauss_N": [
+      16.824654213612902,
+      0.00026246658290540736
+    ],
+    "certified_N": [
+      16.82465421360674,
+      0.00026246658501264655
+    ],
+    "absolute_complex_difference": 6.514202797689913e-12,
+    "gauss_D": 447739012.7326452,
+    "certified_D": 447739012.73264855,
+    "relative_D_difference": 7.454923543629108e-15,
+    "noncertifying_quadrature_ratio": 0.0007951218326948315,
+    "comparison_passed": true,
+    "not_used_in_proof": true
+  },
+  {
+    "file": "R86_26MODE_WEIGHTED_LEAST_SQUARES_NUMERIC.npz",
+    "m": -4,
+    "gauss_N": [
+      16.824654213612902,
+      0.00026246658290540736
+    ],
+    "certified_N": [
+      16.82465421360674,
+      0.00026246658501264655
+    ],
+    "absolute_complex_difference": 6.514202797689913e-12,
+    "gauss_D": 447739012.7326452,
+    "certified_D": 447739012.73264855,
+    "relative_D_difference": 7.454923543629108e-15,
+    "noncertifying_quadrature_ratio": 0.0007951218326948315,
+    "comparison_passed": true,
+    "not_used_in_proof": true
+  }
+]

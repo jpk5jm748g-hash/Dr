@@ -1,0 +1,23 @@
+{
+  "omitted_historical_cumulative_PDFs": [
+    {
+      "path": "MANUSCRIPT/QLENS_R101_20261123_CUMULATIVE.pdf",
+      "sha256": "c12dedf43196d6a9e2222bd33f770f70545f474e5ee0bcfe8ee50b1be5f0b0e6",
+      "reason": "Duplicate historical cumulative PDF pages are preserved in R104 521-page cumulative PDF; standalone old PDF bytes omitted from slim package."
+    },
+    {
+      "path": "MANUSCRIPT/QLENS_R102_20261124_CUMULATIVE.pdf",
+      "sha256": "09bab4c9119f8761d2fcd7ddd4987676a2056d2b6461b7c788a63d15a76364fc",
+      "reason": "Duplicate historical cumulative PDF pages are preserved in R104 521-page cumulative PDF; standalone old PDF bytes omitted from slim package."
+    },
+    {
+      "path": "R103_AUDIT/QLENS_R103_20261124_CUMULATIVE.pdf",
+      "sha256": "b35d7647395fba0bf50053865285d8e5692e466f070b80fab62f1c3b18851b99",
+      "reason": "Duplicate historical cumulative PDF pages are preserved in R104 521-page cumulative PDF; standalone old PDF bytes omitted from slim package."
+    }
+  ],
+  "all_prior_non_omitted_files_unchanged": true,
+  "R94_original_files_preserved": true,
+  "older_historical_manifest_verifiers_expect_their_omitted_PDFs": true,
+  "use_current_verifier": "R104_REPLAY/verify_r104_release.py"
+}

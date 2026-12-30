@@ -1,0 +1,18 @@
+{
+  "h_m": 0.00125,
+  "Gauss_order": 12,
+  "grid_shape": [
+    40,
+    40,
+    8
+  ],
+  "material_cell_count": 10112,
+  "GMRES_status": 0,
+  "GMRES_iter": 38,
+  "discrete_linear_relative_residual": 1.1808807597086989e-11,
+  "far_y_V": [
+    -0.12661105672503017,
+    0.07272867725853756
+  ],
+  "elapsed_s": 7.231025695800781
+}

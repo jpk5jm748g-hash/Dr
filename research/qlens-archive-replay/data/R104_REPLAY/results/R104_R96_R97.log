@@ -1,0 +1,21 @@
+radiation 4 32 2.2132141640962627e-06
+radiation 5 48 2.2132141641275907e-06
+radiation 6 64 2.2132141641274606e-06
+radiation 8 96 2.2132141641274365e-06
+{
+  "source_sha256": "d7a34aea64971e38f8926979236b62136bdc454b8e4ead85f58ba4192d0d101a",
+  "exact_original_binary": false,
+  "both_gram_methods_exactly_equal": true,
+  "max_relative_modal_J_difference": 1.9218461455158622e-16,
+  "Q_norm_upper": "1930742609/62500000000",
+  "Q_norm_upper_decimal": 0.030891881744,
+  "published_Q_upper": 0.030891881744,
+  "original_Q_upper_holds": true,
+  "R0_upper": 19.227878390574176,
+  "J5_upper": 0.1735297902635833,
+  "W_exact_upper": "661065563/1000000000000",
+  "W_exact_upper_decimal": 0.000661065563,
+  "published_W_upper_holds": true,
+  "published_J5_upper_holds": true,
+  "global_Maxwell_upper_certified": false
+}

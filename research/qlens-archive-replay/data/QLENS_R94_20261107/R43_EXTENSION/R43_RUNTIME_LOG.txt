@@ -1,0 +1,18 @@
+Q-LENS R43 runtime and verification ledger | 2026-11-01 KST
+Python: 3.13.5
+numpy: 2.3.5
+scipy: 1.17.0
+R42 original self approximation and corrected cubical self comparison
+All far field numbers are finite-DDA outputs with E0=1 V/m, NOT continuum Maxwell certificates.
+h_mm | cube cells | corrected relative algebraic residual | difference in far forward amplitude V
+2.500 | 1264 | 9.30848641e-08 | 0.012695968
+1.250 | 10112 | 8.08027955e-08 | 0.0037579078315
+0.625 | 80384 | 6.05391434e-08 | 0.00095533613149
+0.500 | 157200 | 6.43223516e-08 | 0.00061633652374
+Recomputed 29 vector input modes (each finite linear system, both h values):
+h=2.500mm, cells=1264, max modal relative GMRES residual=9.76474296e-08, superposition discrepancy=8.9363654701e-10 V
+h=1.250mm, cells=10112, max modal relative GMRES residual=9.7994921e-08, superposition discrepancy=6.5776057523e-10 V
+Exact self correction mathematical proof: R43 English appendix Theorem 2.1 / Corollary 2.3.
+Numerical smooth face and Taylor integration: NOT an outward-rounded interval enclosure.
+Continuum Maxwell weighted residual eta_m not computed; optical finite lens and all hardware observational claims NOT CLOSED.
+Original R42 pages exact: 312/312 content streams and text matches.

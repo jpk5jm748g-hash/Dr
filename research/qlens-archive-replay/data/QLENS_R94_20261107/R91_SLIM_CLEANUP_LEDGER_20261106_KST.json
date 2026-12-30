@@ -1,0 +1,19 @@
+{
+  "date_KST": "2026-11-06",
+  "removed_only_pdf_duplicates": [
+    {
+      "file": "QLENS_R90_20261106_CUMULATIVE.pdf",
+      "sha256": "dfb527680ec14b84bdba3f48d8120a60071f724b7ff598f8647682252bc620f6",
+      "bytes": 44368180
+    },
+    {
+      "file": "R90_EXTENSION/QLENS_R90_DIVERGENCE_FREE_EXACT_WEAK_CERTIFICATES_EN.pdf",
+      "sha256": "762352b37f15ece30661afb66a30e7656450ea5cc5e754b38cf1c1bb252b56fc",
+      "bytes": 393234
+    }
+  ],
+  "previous_archive_kept": false,
+  "prior_authority_pages_preserved": 477,
+  "new_pages": 4,
+  "note": "R90 cumulative and standalone appendix PDFs duplicate R91 cumulative content; other R90 data and sources unchanged."
+}

@@ -1,0 +1,23 @@
+{
+  "version": "R38",
+  "date_KST": "2026-11-01",
+  "source": "QLENS_R37_20261101_SLIM_CUMULATIVE.zip",
+  "old_full_authority_pages": 285,
+  "new_supplement_pages": 5,
+  "cumulative_pages": 290,
+  "original_page_text_identical": 285,
+  "original_page_content_stream_identical": 285,
+  "original_page_rect_identical": 285,
+  "pixel_equal_sample_pages_1_based": [
+    1,
+    141,
+    279,
+    285
+  ],
+  "appendix_5_pages_text_identical": true,
+  "old_unique_nonredundant_files_identical_count": 197,
+  "old_cumulative_pdf_redundant_removed_from_slim_zip": true,
+  "original_285_pages_retained_as_first_285_pages": true,
+  "new_results": "VIE continuum residual a posteriori errors and normal-ordering correction",
+  "not_certified": "retained 91-mode actual Maxwell field; actual hardware 30fps; optical device, new-force observables"
+}

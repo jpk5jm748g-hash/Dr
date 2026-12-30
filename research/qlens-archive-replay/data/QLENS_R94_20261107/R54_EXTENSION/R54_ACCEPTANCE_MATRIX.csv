@@ -1,0 +1,14 @@
+ID,Claim,Status,Precise scope,Source
+R54-01,Maxwell optical-power defect identity,CLOSED,Any compact polarization in passive scalar contrast,R54 theorem 1
+R54-02,Weighted continuum residual necessary lower bound,CLOSED,Exact Cauchy-Schwarz argument,R54 theorem 1
+R54-03,Incident finite-cube exact sinc correction,CLOSED,Full cubes of archived R52 surrogate,R54 equation finite cube
+R54-04,58x116 Gauss Legendre roots interval isolation,CLOSED,58 disjoint sign-certified polynomial roots,R54_POWER_INTERVAL.json
+R54-05,58x116 radiated power directed interval,CLOSED,Fixed archived binary64 source and SI epsilon0 convention,R54_POWER_INTERVAL.json
+R54-06,Exact rational angular truncation <2.1e-9 W,CLOSED,Real-exponential Taylor degree 55 and source radius bound,R54_VALIDATED_INTERVAL_CERTIFICATE.json
+R54-07,Loss-weighted eta >0.0026699 V/m,CLOSED,Original R52 piecewise-constant voxel surrogate only,R54_VALIDATED_INTERVAL_CERTIFICATE.json
+R54-08,Old R52 voxel source qualifies at eta <=1e-5 V/m,REFUTED,Power identity and interval lower bound,R54 certificate
+R54-09,Analytic physical graded-cylinder Maxwell continuum eta <=1e-5 V/m,NOT CLOSED,New physically conforming outgoing candidate with true curved boundary required,R53 and R54
+R54-10,780nm finite plasma lens full vector Maxwell solution,NOT CLOSED,Distinct optical-frequency boundary value problem,R53 inherited
+R54-11,Cryogenic RF optical actual integration,NOT CLOSED,No real instrument readouts,R53 inherited
+R54-12,Actual 30fps astronomy magnetic gravity imaging,NOT CLOSED,No hardware acquisition evidence,R53 inherited
+R54-13,Extra dimension new force dark matter identification,NOT CLOSED,No verified standard-physics sensor coupling,R53 inherited

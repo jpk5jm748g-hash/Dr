@@ -1,0 +1,8 @@
+{
+  "exact_same_tensor_product_kernels": true,
+  "test_nobs_per_cell": 1,
+  "source_gauss_per_cell": 2,
+  "phi": 32,
+  "max_absolute_difference_V_m": 1.1491151892306093e-15,
+  "acceptance_bound": 1e-11
+}

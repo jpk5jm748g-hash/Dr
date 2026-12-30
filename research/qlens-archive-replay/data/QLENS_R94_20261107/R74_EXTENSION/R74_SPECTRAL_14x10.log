@@ -1,0 +1,10 @@
+kernel 140 / 560 sec 1.29
+kernel 280 / 560 sec 2.59
+kernel 420 / 560 sec 3.83
+kernel 560 / 560 sec 5.14
+FIT 14 10 unknown 140 N 560 mode spectral eta 3.902970315348718e-06 rank 140 sec 5.151360034942627
+kernel 315 / 1260 sec 6.62
+kernel 630 / 1260 sec 13.1
+kernel 945 / 1260 sec 20.0
+kernel 1260 / 1260 sec 26.84
+HOLDOUT 14 10 unknown 140 N 1260 eta 0.0006886491108660192 sec 31.99691915512085

@@ -1,0 +1,22 @@
+[
+  {
+    "m": -1,
+    "direct_minus_reflection_relative_l2": 3.4240642678900837e-16,
+    "reflected_field_relative_linear_residual": 5.271040624181862e-16
+  },
+  {
+    "m": -4,
+    "direct_minus_reflection_relative_l2": 1.1980557193857215e-15,
+    "reflected_field_relative_linear_residual": 1.1223091810132177e-15
+  },
+  {
+    "m": -8,
+    "direct_minus_reflection_relative_l2": 3.2022857171800276e-15,
+    "reflected_field_relative_linear_residual": 1.91204291024222e-15
+  },
+  {
+    "m": -13,
+    "direct_minus_reflection_relative_l2": 1.0775928914021554e-15,
+    "reflected_field_relative_linear_residual": 1.0775813451186948e-15
+  }
+]

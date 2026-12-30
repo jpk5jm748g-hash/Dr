@@ -1,0 +1,14 @@
+R29 ALL MODEL CHECKS PASS. Output: /mnt/data/qlens_r29_work/data/R29_VERIFICATION.json
+energy PASS
+two_plane PASS
+plasma PASS
+plasma_multipass PASS
+g2_finite_cutoff PASS
+astronomy_7cells PASS
+magnetometer PASS
+gravimeter PASS
+poynting_demo PASS
+no_go PASS
+PLASMA max phase rad 0.0002453836311691145 1-frame 5 sigma N 415191860.5742604
+Astronomy max abs 4.163336342344337e-17 g2 real 1.2499999999999998 g2 99 pct interval [0.24332598149018425, 6.469107811303235]
+Maxwell display E/B vs G M abs map err 1.734723475976807e-18

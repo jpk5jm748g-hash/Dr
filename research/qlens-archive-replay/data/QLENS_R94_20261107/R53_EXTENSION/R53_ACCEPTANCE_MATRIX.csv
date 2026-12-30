@@ -1,0 +1,15 @@
+id,target,status,local_evidence,scope
+R53-A01,R52 archived free-space collocation algebraic residual,VERIFIED,R52_OPEN_COLLOCATION_AUDIT.json,finite-dimensional
+R53-A02,Piecewise-constant reconstruction uniform continuum defect under 1e-5,REFUTED,Exact rational trace inequality lower bound greater than 0.7280 V/m,only piecewise-constant extension
+R53-A03,Physically supported Gaussian interface-smooth candidate,CLOSED,Normalized Gaussian analytic field and physical chi support,field construction not Maxwell equation
+R53-A04,Gaussian candidate full curl Maxwell PDE at interior face,REFUTED,Analytic local normalized curl residual 0.144512267 V/m,one specified interior point
+R53-A05,Independent local curl numerical derivative check,PASSED,Finite difference discrepancy 3.25e-8 V/m,local diagnostic
+R53-A06,Exact continuous first Born forward coefficient,CLOSED,Analytic cylinder integral,lambda derivative at zero
+R53-A07,Born-corrected discrete scattering first-order consistency,CLOSED,Derivative identity,not nonlinear error certificate
+R53-A08,Born correction two-grid forward amplitude,COMPUTED,0.00997413 to 0.00821892 V,not rigorous continuum bound
+R53-A09,Full outgoing Maxwell continuum uniform error <=1e-5,NOT CLOSED,Requires new certified continuous outgoing solution,not inherited from R52
+R53-A10,780nm finite plasma optical lens Maxwell,NOT CLOSED,No continuous full vector lens certificate,preexperiment
+R53-A11,4-tool ideal optical calibration,INHERITED CLOSED,R50 previous 5-phase ideal full-rank theorem,not physical calibration
+R53-A12,Cryo-plasma-optical measured integration,NOT CLOSED,No apparatus measurement provided,physical
+R53-A13,Astronomy magnetic gravity 30fps measured outputs,NOT CLOSED,No hardware measurements,physical
+R53-A14,Extra dimensions new forces dark matter detection,NOT CLOSED,No verified transfer operator,physics interface

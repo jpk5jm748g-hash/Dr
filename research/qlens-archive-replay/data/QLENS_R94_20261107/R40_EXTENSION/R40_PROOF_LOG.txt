@@ -1,0 +1,11 @@
+pi machIn exact enclosure: True
+x_upper: 4.715651299391294
+K_near_upper: 704.5334288550404
+M13 weighted exact rational upper: 4.138158e-06
+M13 residual upper: 1e-05
+M13 nearfield combined upper V/m: 0.00996080493343432
+M13 farfield combined upper V: 7.277671543028089e-05
+M12 weighted exact rational lower: 1.424e-05
+M12 nearfield CERTIFICATE lower: 0.01003255602689572
+M12 direct diagnostic: 0.0000158125221708348128985629888293
+M13 direct diagnostic: 0.00000284188868277561438329185295464

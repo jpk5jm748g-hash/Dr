@@ -1,0 +1,13 @@
+ID,Target,R57_state,Exact_grounding
+R57-01,Original finite cylindrical Maxwell transmission problem continuous unique solvability,CLOSED,Loss-weighted coercivity plus Lax-Milgram
+R57-02,Full outgoing Green operator L2 norm bound,CLOSED,Exact static-dynamic decomposition and volume rearrangement
+R57-03,Strong accretivity lower bound equal 1,CLOSED,Outgoing Maxwell optical positivity
+R57-04,Explicit continuum iteration norm bound M<3600,CLOSED,Exact rational parameters
+R57-05,Explicit finite-index weighted residual target <1e-5 V/m,CLOSED_THEORETICAL,300000000 exact continuum iterations mathematically defined; rational exponential certificate
+R57-06,Far-field error bound for exact iterate,CLOSED_THEORETICAL,Weighted coercivity and outgoing far-field formula
+R57-07,Actual numerical execution of 300 million continuum steps,NOT_CLOSED,Not performed
+R57-08,Computer-validated curved boundary grid continuum residual <=1e-5 V/m,NOT_CLOSED,No rounded-error enclosure for a computed finite mesh field
+R57-09,Uniform L-infinity residual <=1e-5 V/m,NOT_CLOSED,Only weighted L2 criterion certified
+R57-10,780nm optical plasma fully integrated Maxwell result,NOT_CLOSED,Separate frequency/material profile
+R57-11,Cryogenic and all sensors integrated laboratory observations,NOT_CLOSED,No real measurement
+R57-12,30fps real hardware and new physics detection,NOT_CLOSED,No real measurement or established coupling

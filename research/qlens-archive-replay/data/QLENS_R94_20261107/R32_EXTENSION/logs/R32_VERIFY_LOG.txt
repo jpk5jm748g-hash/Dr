@@ -1,0 +1,60 @@
+{
+  "r28_analyzer": {
+    "isometry_error": 2.2980768771498407e-16,
+    "A_rank": 16,
+    "sigma_min": 0.14285714285714282,
+    "row_tolerance": 0.005,
+    "perturbation_sigma_lower": 0.12272485529158962
+  },
+  "plasma_RF_annular": {
+    "frequency_Hz": 30000000000.0,
+    "ncritical_m3": 1.1163983477797409e+19,
+    "radial_density": "0.5*ncrit*(r/25mm)^2",
+    "slab_length_m": 0.01,
+    "aperture_radius_m": 0.025,
+    "local_slab_RF_phase_edge_minus_center_rad": -1.82699311087587,
+    "local_slab_T_edge": 0.8957885802291918,
+    "passivity_error": 1.1102230246251565e-15,
+    "Fresnel_illustration_z_m": 0.05021531100478469,
+    "on_axis_power_relative_to_same_aperture_vacuum": 2.9822955617568856,
+    "on_axis_model_intensity": 10.24136916075856,
+    "vacuum_model_intensity": 3.434055729447995,
+    "quadrature_mesh_difference": 1.5417081602464577e-06,
+    "same_cell_780nm_edge_phase_rad": -0.00012269181111293094,
+    "max_780nm_phase_RF_transparent_1cm_rad": -0.00024538363116911443,
+    "restriction": "RF plasma focusing simulation is scalar thin-screen with locally uniform slab; not a 3D full-vector Maxwell or fabricated device"
+  },
+  "joint_rank_certificate": {
+    "block_D_shape": [
+      44,
+      32
+    ],
+    "block_sigma_min": 0.14285714285714282,
+    "cross_talk_error_norm": 0.009999999999999997,
+    "lower_bound_by_Weyl": 0.1328571428571428,
+    "actual_example_sigma_min": 0.13804528459081106,
+    "sufficiency_requires_independently_calibrated_physical_blocks": true
+  },
+  "events": {
+    "n_channels": 12,
+    "unordered_pairs": 66,
+    "lag_bins_per_pair": 64,
+    "uint64_hist_bins": 4224,
+    "bytes_per_30fps_histogram_frame": 33888,
+    "histogram_B_s": 1016640,
+    "camera_B_s": 7864320,
+    "two_ms_output_payload_link_B_s": 148016000.0,
+    "illustrative_raw_event_B_s_from_R31": 354890666.6666667,
+    "raw_event_reduction_factor": 349.08194313293467,
+    "restriction": "histogram sufficient only for selected bins and prechosen pair counts, not full timestamps, PNR or full g2 distribution",
+    "brute_force_lag_histogram_entries": 2239
+  },
+  "atom": {
+    "Raman_lambda_m": 7.8e-07,
+    "interrogation_T_s": 0.01,
+    "g_branch_spacing_m_s2": 0.0039000000000000003,
+    "ideal_coarse_accel_required_half_spacing_m_s2": 0.0019500000000000001,
+    "illustrative_one_second_atom_cycle_n_interleaved_to_generate_30_new_reads_s": 30,
+    "actual_cold_atom_cycle_unknown": true
+  }
+}

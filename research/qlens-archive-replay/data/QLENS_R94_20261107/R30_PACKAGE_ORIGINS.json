@@ -1,0 +1,11 @@
+{
+  "date_kst": "2026-10-31",
+  "base_source_r29_pdf_sha256": "fe1cd811dd838abc8d784cd1a73b2e4b2d4eed4ce28c6209e1cd95a11572758f",
+  "base_source_r29_zip_sha256": "a4e37a18fac02f08efca58a1fe1e477915fcd66c95c2a6f5d32b5e666464a9c8",
+  "appended_r30_sha256": "5823daf6ce6db461e2cd77d6a55449a4d47e0bdc3af418d49ae27335fd2f8fc8",
+  "new_authority_sha256": "9d46827087ce499436cb6ec43efa90aa6874eed50dfee08c49097b7b2de7f675",
+  "inherited_old_pages": "223/223 text and pixels equal to prior original",
+  "new_pages": 10,
+  "total_pages": 233,
+  "status": "PASS"
+}

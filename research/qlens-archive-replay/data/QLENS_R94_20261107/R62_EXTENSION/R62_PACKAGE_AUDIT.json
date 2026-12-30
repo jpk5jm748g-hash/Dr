@@ -1,0 +1,36 @@
+{
+  "date_KST": "2026-11-02",
+  "R61_old_pdf_pages": 391,
+  "R62_appendix_pages": 4,
+  "R62_authority_pages": 395,
+  "all_R61_pages_exact_text_identity": true,
+  "R61_pages_pixel_identity_at_8_indices": [
+    1,
+    20,
+    57,
+    102,
+    201,
+    301,
+    386,
+    391
+  ],
+  "pixel_sha256": {
+    "1": "e553581dabddbce54d478de705f11532ad43e27f9a9b6a510e3565a4dd9571c9",
+    "20": "29f48c74a978911b9be0018b4eefb5f772f9abb0a30a40aee4e80af3aa641085",
+    "57": "d7b77a5c6e5d35778a007fa8fcb1c47fb53d5ef50418455a85757ae4ac9bbc95",
+    "102": "a864c617d5dbc59c65335e61da33bdeefca00fe10cd8348006e13f0463c1dd74",
+    "201": "c66f38b3c421c5a3181f54a5f5a9c6cc23061ae909239dddfc5b8d5b0b690ec6",
+    "301": "a11dde53cda8bffca8acfc35e40124333c26f63f79db227d128d2497533c1f65",
+    "386": "841162b334817e784782533ed2988431d327a6e8213f414b0da194a19b5f5192",
+    "391": "cd9e968fbfc4c091ca6aa77af7f26075380f2a7cf17b1d4ba13613709c539217"
+  },
+  "R61_original_nonpdf_files_preserved_unchanged": 528,
+  "R62_package_nonmanifest_files_SHA256_verified": 538,
+  "ZIP_entries": 539,
+  "nested_zips": 0,
+  "PDF_count": 1,
+  "ZIP_CRC_all_passed": true,
+  "R62_pdf_sha256": "25ba321b2fb0d7f888a7465fb7191d507d98ce523b94f394818774f0aefc936c",
+  "R62_bytes_pdf": 35599593,
+  "zip_self_hash": "omitted to avoid a self-referential archive hash; see external STATUS_KO.txt"
+}

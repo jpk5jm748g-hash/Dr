@@ -1,0 +1,172 @@
+{
+  "classification": "synthetic model / mathematical proof verification; not hardware evidence",
+  "date_kst": "2026-10-31",
+  "source": "R28 original with independent R29 extensions",
+  "energy": {
+    "wavelength_nm": 780,
+    "photon_energy_joule": 2.546725457883242e-19,
+    "detected_equivalent_photon_count": 1200000,
+    "time_s": 0.004,
+    "count_equivalent_energy_joule": 3.05607054945989e-13,
+    "count_equivalent_power_watt": 7.640176373649725e-11,
+    "limitations": "Requires transmission/efficiency calibration to infer incident energy; vacuum contribution excluded"
+  },
+  "two_plane": {
+    "distance_nm": 195.0,
+    "kz_distance_radians": 1.5707963267948966,
+    "singular_min": 1.4142135623730947,
+    "complex_amplitude_error": 6.206335383118183e-17,
+    "formula": "sigma_min(H)=sqrt(2-2*abs(cos(k_z*d)))",
+    "domain": "known homogeneous, source-free, one transverse Fourier component, kz>0, both complex E planes, known polarization"
+  },
+  "plasma": {
+    "RF_GHz": 30,
+    "optical_nm": 780,
+    "critical_ne_rf_m3": 1.1163983477797409e+19,
+    "critical_ne_optical_m3": 1.832436256483799e+27,
+    "critical_density_ratio": 6.092426646927193e-09,
+    "cell_length_m": 0.01,
+    "max_phase_rad_if_rf_transparent": 0.0002453836311691145,
+    "ne_demo_m3": 1.004758513001767e+19,
+    "unwrapped_rf_phase_rad": -4.299241898227173,
+    "RF_recovered_relative_error": 0.0,
+    "optical_phase_at_demo_rad": -0.0002208452689465283,
+    "single_frame_ideal_coherent_snr_upper_at_max_phase": 0.26880430006770356,
+    "min_ideal_N_for_5sigma_at_max_phase": 415191860.5742604,
+    "single_100pass_phase_at_demo_rad": -0.02208452689465283,
+    "necessary_conditions": "spatially differential probe, known uniform L and unwrapped RF phase, collisionless and no loss for this numerical bound; optical reference required"
+  },
+  "plasma_multipass": {
+    "passes": 100,
+    "per_pass_power_transmission_assumed": 0.99,
+    "test_plasma_density_ne_m3": 1.004758513001767e+19,
+    "phase_per_pass_radians": -0.0002208452689465283,
+    "ideal_coherent_snr_100passes": 14.636540976497251,
+    "min_per_pass_transmission_for_5sigma": 0.9689599475191476,
+    "opt_passes_continuous_at_per_pass_t": 198.99832494684415,
+    "formula": "SNR(M)=M*abs(phi)*sqrt(N_in*t**M), Mopt=-2/log(t), assuming loss and phase additive per pass",
+    "scope": "Conditional loss model benchmark, not a built multipass resonator or guaranteed photon/gate rate."
+  },
+  "g2_finite_cutoff": {
+    "photon_cutoff_nmax": 2,
+    "effective_eta": [
+      0.02,
+      0.25,
+      0.7
+    ],
+    "sum_eta": 0.97,
+    "synthetic_photon_distribution": [
+      0.7,
+      0.2,
+      0.1
+    ],
+    "no_click_z": [
+      0.9920399999999999,
+      0.90625,
+      0.769
+    ],
+    "V_determinant": -0.07037999999999994,
+    "V_inverse_inf_norm": 24.73429951690823,
+    "reconstruction_inf_error": 4.163336342344337e-16,
+    "g2_true": 1.2499999999999998,
+    "g2_reconstructed": 1.2499999999999973,
+    "trials_per_frame": 555555,
+    "union_99pct_no_click_max_abs_bound": 0.0023994254410039453,
+    "uniform_probability_coordinate_error_bound": 0.0593481075262812,
+    "loose_99pct_g2_interval": [
+      0.24332598149018425,
+      6.469107811303235
+    ],
+    "detector_channels_for_four_ROIs": 12,
+    "calculated_rate_if_each_ROI_has_fixture_Mcps": [
+      0.13266666666666796,
+      1.5625000000000002,
+      3.85
+    ],
+    "calculated_12_channels_MBps": 354.89066666666673,
+    "data_2ms_window_GBps": 5.914844444444445,
+    "qualification": "Exact inversion only for independently prepared same photon-number distribution with support n<=2 and known calibrated efficiencies, no dark/afterpulses and reset gates."
+  },
+  "astronomy_7cells": {
+    "number_four_mode_apertures": 4,
+    "resolved_known_sky_cells": 7,
+    "direction_phase_bins_radians": [
+      0.0,
+      0.8975979010256552,
+      1.7951958020513104,
+      2.6927937030769655,
+      3.5903916041026207,
+      4.487989505128276,
+      5.385587406153931
+    ],
+    "input_brightness_weights": [
+      0.05,
+      0.1,
+      0.15,
+      0.12,
+      0.2,
+      0.18,
+      0.2
+    ],
+    "reconstructed_weights": [
+      0.04999999999999996,
+      0.10000000000000003,
+      0.14999999999999997,
+      0.12000000000000004,
+      0.19999999999999998,
+      0.18,
+      0.19999999999999998
+    ],
+    "max_abs_reconstruction_error": 4.163336342344337e-17,
+    "max_imaginary_leak": 4.7580986769649563e-17,
+    "spectral_basis": "first four modes form one-dimensional, equal-spaced array; source direction grid fixed a priori; real source brightness; discrete Fourier orthogonality"
+  },
+  "magnetometer": {
+    "K_shape": [
+      4,
+      3
+    ],
+    "K_rank": 3,
+    "sigma_min": 0.9999999999999998,
+    "test_B_tesla": [
+      2.9999999999999997e-05,
+      -1.4999999999999999e-05,
+      3.9999999999999996e-05
+    ],
+    "test_error_tesla": 1.1364139495455657e-20,
+    "interpretation": "Requires externally calibrated vector-sensitive OPM (or other magnetometer) outputs y=K B, not only a scalar Larmor-frequency instrument."
+  },
+  "gravimeter": {
+    "atom_interferometer_T_s": 0.01,
+    "interrogation_2T_s": 0.02,
+    "k_eff_rad_per_meter": 16110731.556870732,
+    "residual_acceleration_mps2": 0.0005,
+    "phase_rad": 0.8055365778435366,
+    "fringe_contrast": 0.8,
+    "population_phi0": 0.7770897414038398,
+    "population_phi90": 0.21151902106247422,
+    "recovered_a_mps2": 0.0005,
+    "recovery_abs_error_mps2": 0.0,
+    "branch_max_abs_accel_mps2": 0.0019500000000000001,
+    "limits": "Requires phase-stepped independent matched atom clouds or static acceleration across sequential measurements, known inertial reference and contrast, phase-unwrapping; cannot distinguish gravity from inertial acceleration locally."
+  },
+  "poynting_demo": {
+    "grid": [
+      181,
+      181
+    ],
+    "max_abs_direct_vs_G_M_error_Wm2": 1.734723475976807e-18,
+    "S_z_range_Wm2": [
+      0.0003048067743657035,
+      0.0032843198887582093
+    ],
+    "figure": "figures/R29_SYNTHETIC_ENERGY_SCREEN.png",
+    "interpretation": "Monochromatic time-averaged Maxwell Poynting map in a synthetic 4-mode coherent state, no camera or fabricated apparatus."
+  },
+  "no_go": {
+    "extra_mode": "An arbitrary state of an orthogonal fifth mode does not change any 28-port statistics when inputs measure only four modes.",
+    "new_forces": "No unidentified force, dark-matter mode, or extra dimension can be inferred without a calibrated physical coupling to a measured observable.",
+    "scalar_magnetometer": "One scalar Larmor frequency contains magnitude, not an arbitrary 3-component vector.",
+    "single_plane": "At one z plane, A+B same for infinitely many pairs of forward/backward wave amplitudes."
+  }
+}

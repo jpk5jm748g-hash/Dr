@@ -1,0 +1,64 @@
+{
+  "R95_distance": [
+    {
+      "lower_fraction": "637/500000",
+      "distance_strict_lower": "106993/50000000000",
+      "replayed_margin": "53089/14751350000000000"
+    },
+    {
+      "lower_fraction": "327/200000",
+      "distance_strict_lower": "275167/100000000000",
+      "replayed_margin": "59291/29502700000000000"
+    }
+  ],
+  "R96_initial_defect_upper_fraction": "600871199705443/31250000000000",
+  "R96_conditional_12_2021micro_pass": true,
+  "R97_conditional_6_3micro_sum_pass": true,
+  "R99_published_table_rational_margins": [
+    {
+      "m": 2,
+      "R": "803433/100000",
+      "I": "4153/3125",
+      "D": 1360000000,
+      "b": 219,
+      "positive_margin": "2179266461/2000000000"
+    },
+    {
+      "m": 3,
+      "R": "37061/50000",
+      "I": "53251/100000",
+      "D": 1035000000,
+      "b": 27,
+      "positive_margin": "156917977/2000000000"
+    },
+    {
+      "m": 4,
+      "R": "34087/25000",
+      "I": "48507/100000",
+      "D": 448000000,
+      "b": 67,
+      "positive_margin": "832986153/10000000000"
+    },
+    {
+      "m": 5,
+      "R": "14503/20000",
+      "I": "21833/12500",
+      "D": 398000000,
+      "b": 93,
+      "positive_margin": "1342918121/10000000000"
+    },
+    {
+      "m": 6,
+      "R": "96867/100000",
+      "I": "19907/50000",
+      "D": 366000000,
+      "b": 53,
+      "positive_margin": "137486057/2000000000"
+    }
+  ],
+  "R99_published_integer_sum": 129274,
+  "R100_published_weak_integer_sum": 294,
+  "R100_published_reduced_integer_sum": 564288,
+  "lost_R98_R100_array_numerators_verified": false,
+  "global_acceptance_of_any_saved_array": false
+}

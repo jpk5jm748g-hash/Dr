@@ -1,0 +1,62 @@
+[
+  {
+    "field": "R104_R98_FINAL_26MODE.npz",
+    "paper_modal_thresholds_microV": [
+      219,
+      27,
+      67,
+      93,
+      53
+    ],
+    "all_paper_modal_thresholds_reproduced": true,
+    "integer_nanoV_lower_bounds": [
+      235389,
+      100739,
+      193784,
+      167241,
+      111499
+    ],
+    "signed_squared_sum_nanoV2": 287020290360,
+    "strict_global_lower_microV": 535
+  },
+  {
+    "field": "R104_R100_WEAK_26MODE.npz",
+    "paper_modal_thresholds_microV": [
+      11,
+      5,
+      1,
+      0,
+      0
+    ],
+    "all_paper_modal_thresholds_reproduced": true,
+    "integer_nanoV_lower_bounds": [
+      11844,
+      7918,
+      4321,
+      1250,
+      665
+    ],
+    "signed_squared_sum_nanoV2": 447301652,
+    "strict_global_lower_microV": 21
+  },
+  {
+    "field": "R104_R100_SEVEN_SOURCE_26MODE.npz",
+    "paper_modal_thresholds_microV": [
+      54,
+      151,
+      367,
+      303,
+      173
+    ],
+    "all_paper_modal_thresholds_reproduced": false,
+    "integer_nanoV_lower_bounds": [
+      210232,
+      123372,
+      276100,
+      252500,
+      156984
+    ],
+    "signed_squared_sum_nanoV2": 448099160928,
+    "strict_global_lower_microV": 669
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "model": "exact invariant TE m=0 Maxwell scalar, chi(r) graded; outgoing 3D Green",
+  "nr": 18,
+  "nz": 12,
+  "complex_unknowns": 216,
+  "fit": {
+    "samples_per_cell": 2,
+    "source_Gauss_per_cell": 6,
+    "angular_midpoint_N": 256,
+    "residual_V_m": 4.376804559101071e-07,
+    "points": 864,
+    "rank": 216
+  },
+  "check": {
+    "samples_per_cell": 3,
+    "source_Gauss_per_cell": 5,
+    "angular_midpoint_N": 128,
+    "residual_V_m": null,
+    "points": 0
+  },
+  "field_basis": "spectral",
+  "rigorous_continuum_interval_upper_bound": false,
+  "total_time_s": 51.016
+}

@@ -1,0 +1,44 @@
+{
+  "model": {
+    "frequency_hz": "30000000000.0",
+    "radius_m": "0.025",
+    "length_m": "0.01",
+    "beta": "0.5",
+    "loss_delta": "0.03"
+  },
+  "certified_symbolic_constants": {
+    "volume_material_factor_C_m3": "0.00016362461737446839783659600954580744188526924",
+    "k0_m_inverse": "628.753506585504543639181886946502747083217697",
+    "farfield_m_per_residual": "5.147538698483959707382119679697202082864",
+    "nearfield_E_per_residual_at_d_0p01m": "704.5334288550377789775822510287052986726",
+    "nearfield_H_per_residual_at_d_0p01m": "1.583686776387092971698434781689036026407",
+    "full_scattered_power_W_for_Einc_1Vperm_upper": "0.000034135676173938532080723824512263556",
+    "full_scattering_cross_section_m2_upper": "0.025719887984477119237484106733776615",
+    "sufficient_uniform_volume_residual_for_farfield_err_1e-3_V": "0.00019426760216382977605017839958558266",
+    "sufficient_uniform_volume_residual_for_nearfield_err_1e-2_Vperm_at_d_1cm": "0.000014193790656961947249717295986111032"
+  },
+  "scalar_algebra_test": {
+    "external_work": 0.008014832337326513,
+    "absorption": 0.0016582411732399694,
+    "radiation": 0.006356591164086548,
+    "weighted_incident_residual": 2.031575748493023,
+    "satisfies_identity": true,
+    "satisfies_bounds": true
+  },
+  "matrix_algebra_test": {
+    "external_work": 0.46323782607692354,
+    "absorption": 0.08722762470889837,
+    "radiation": 0.37601020136802515,
+    "weighted_incident_residual": 95.05005421137433,
+    "satisfies_identity": true,
+    "satisfies_bounds": true
+  },
+  "glauber_test": {
+    "quantum_vacuum_normal_trace": 0,
+    "quantum_vacuum_antinormal_trace": 4,
+    "spurious_vacuum_forward_flux_w_per_m2_in_electric_normalization": 0.0013272093639924965,
+    "random_psd_covariance_reconstruction_matches": true,
+    "joint_image_error_100_random_tests_passed": true
+  },
+  "scope": "analytic VIE residual-to-observable inequality; finite-dimensional algebra checks. No actual R36 continuous residual computed; not a 91-mode physical field certification."
+}

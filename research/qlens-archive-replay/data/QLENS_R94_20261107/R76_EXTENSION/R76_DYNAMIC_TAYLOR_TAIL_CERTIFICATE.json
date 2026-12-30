@@ -1,0 +1,48 @@
+{
+  "claim": "certified uniform bound of the omitted Taylor tail of outgoing dynamic Green kernel on a single R75 TE0 source panel",
+  "npz_sha256": "b9546c225c20108adcdee2ab0ff6243c9fd080630f106735324cdbf6362e7c13",
+  "coefficient_sum_upper_bound": "9.404845424392722",
+  "physical_fixed_parameters": "a=1/40 m, L=1/100 m, frequency=30 GHz, chi=-0.5(r/a)^2/(1+0.03i)",
+  "spatial_interval": "r0=13/1120 m, |s-r0|<=1/1120 m, |z-t|<=1/2000 m",
+  "exact_enclosures": "R<=27/1120+1/2000<1/40 m, k<630 1/m, exp(kR)<2^24, |P|<=S/16",
+  "inequality": "|kernel remainder after n=1..N| <= k^(N+1)R^N exp(kR)/(N+1)!",
+  "exact_upper_bound_formula": "(630^2/3)*(1/80)*(1/560000)*(S/16)*(630^(N+1)*(1/40)^N*2^24/(N+1)!)",
+  "results": [
+    {
+      "truncated_n_1_to_N": 40,
+      "certified_tail_bound_V_m": "4.269405006890e+05",
+      "bound_LT_1e_minus_20": false,
+      "bound_LT_1e_minus_30": false,
+      "bound_LT_1p05e_minus_33": false
+    },
+    {
+      "truncated_n_1_to_N": 60,
+      "certified_tail_bound_V_m": "2.482577174517e-05",
+      "bound_LT_1e_minus_20": false,
+      "bound_LT_1e_minus_30": false,
+      "bound_LT_1p05e_minus_33": false
+    },
+    {
+      "truncated_n_1_to_N": 80,
+      "certified_tail_bound_V_m": "1.917811257461e-18",
+      "bound_LT_1e_minus_20": false,
+      "bound_LT_1e_minus_30": false,
+      "bound_LT_1p05e_minus_33": false
+    },
+    {
+      "truncated_n_1_to_N": 100,
+      "certified_tail_bound_V_m": "1.040650120809e-33",
+      "bound_LT_1e_minus_20": true,
+      "bound_LT_1e_minus_30": true,
+      "bound_LT_1p05e_minus_33": true
+    },
+    {
+      "truncated_n_1_to_N": 120,
+      "certified_tail_bound_V_m": "1.069206800765e-50",
+      "bound_LT_1e_minus_20": true,
+      "bound_LT_1e_minus_30": true,
+      "bound_LT_1p05e_minus_33": true
+    }
+  ],
+  "caveat": "Only Taylor truncation tail, not finite polynomial sum, not all source cells or 27-mode residual."
+}

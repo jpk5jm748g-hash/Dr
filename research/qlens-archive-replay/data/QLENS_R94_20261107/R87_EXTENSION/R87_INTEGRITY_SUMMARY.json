@@ -1,0 +1,40 @@
+{
+  "release": "R87",
+  "date_kst": "2026-11-06",
+  "previous_release": "R86",
+  "page_preservation": {
+    "previous_pages": 467,
+    "appendix_pages": 3,
+    "cumulative_pages": 470,
+    "prior_text_pagewise_exact": true,
+    "rendered_pixel_identical_pages": [
+      1,
+      5,
+      21,
+      92,
+      181,
+      300,
+      367,
+      445,
+      467
+    ],
+    "prior_R86_pdf_sha256": "53c278bd11ddb6bc2cfe9269ed9d06349055887fdd5fface43b5fb738c387171",
+    "new_R87_pdf_sha256": "210f362430099143c6c54a5a82eb323ec87da067ef6fe08a32ef4b65fecdaa18"
+  },
+  "new_certificates": [
+    {
+      "file": "R86_EXECUTED_26MODE_FULL_VECTOR_SCATTERING.npz",
+      "rigorous_lower_bound_V_m": "0.00037",
+      "passed": true,
+      "input_sha256": "b184e5e696af04f68a3baf1783e5bf76cbbac33b8b7044f36928920444f1965c"
+    },
+    {
+      "file": "R86_26MODE_WEIGHTED_LEAST_SQUARES_NUMERIC.npz",
+      "rigorous_lower_bound_V_m": "0.000115",
+      "passed": true,
+      "input_sha256": "abcb57af836786dfc847c866201693bc0b6d762e7b26d20153518b3ff9db95ca"
+    }
+  ],
+  "dual_certificate_is_upper_bound": false,
+  "numerically_certified_continuum_26mode_goal": false
+}

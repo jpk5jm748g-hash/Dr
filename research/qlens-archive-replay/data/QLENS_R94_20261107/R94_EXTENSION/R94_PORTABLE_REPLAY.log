@@ -1,0 +1,13 @@
+mode 2 targeted eta interval [3.459157573978912e-14, 3.459157573978912e-14] <1e-9 True
+mode 2 targeted_radial eta interval [1.171074921975888e-14, 1.171074921975888e-14] <1e-9 True
+mode 3 targeted eta interval [2.5874538347501343e-14, 2.5874538347501343e-14] <1e-9 True
+mode 3 targeted_radial eta interval [6.332739677453215e-15, 6.332739677453215e-15] <1e-9 True
+mode 3 heldout_1_plus_y_half eta interval [1.786988818113461e-05, 1.786988818113461e-05] <1e-9 False
+mode 4 targeted eta interval [3.269249785985299e-14, 3.269249785985299e-14] <1e-9 True
+mode 4 targeted_radial eta interval [8.302805391021557e-15, 8.302805391021557e-15] <1e-9 True
+mode 5 targeted eta interval [3.634879158574774e-14, 3.634879158574774e-14] <1e-9 True
+mode 5 targeted_radial eta interval [2.893129037638068e-14, 2.893129037638068e-14] <1e-9 True
+mode 6 targeted eta interval [5.251569086508281e-15, 5.251569086508281e-15] <1e-9 True
+mode 6 targeted_radial eta interval [6.9021459900513315e-15, 6.9021459900513315e-15] <1e-9 True
+EXACT REPLAY PASS; heldout all-mode lower > 21/1000000 V/m; target miss True seconds 32.33
+elapsed=33.44

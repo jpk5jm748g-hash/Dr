@@ -1,0 +1,42 @@
+{
+  "source": "original R28 28-port CSV",
+  "n_trials": 120,
+  "min_singular_of_analyzer": 0.14285714285714282,
+  "max_relative_reconstruction_error": 3.4235004210191e-15,
+  "median_relative_reconstruction_error": 1.34484088601081e-15,
+  "probes": [
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      -1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      -1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      -1,
+      1
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      1
+    ]
+  ],
+  "min_singular_input_over_tests": 0.20999999999999974,
+  "assumptions": "noise-free rank-one output, invertible unknown static Jones W, all four input amplitudes nonzero, same W for five probes, calibrated 28-port analyzer",
+  "physical_transfer_measured": false
+}

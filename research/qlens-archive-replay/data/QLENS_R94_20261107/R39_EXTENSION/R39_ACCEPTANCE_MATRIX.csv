@@ -1,0 +1,9 @@
+ID,Scope,Current_verified_result,Final_missing_fact,Status
+A01,Angular Maxwell truncation,29-mode analytic sufficient bound at zero retained residual; 31 with bounded 1e-5 V/m residual,No numeric continuous outgoing residual calculated,PARTIAL_CLOSED
+A02,Full vector finite cylinder,Exact first Born 3D reference with 91 partial-wave numerical cross-check,Multiple scattering full wave retained field and certified outgoing boundary,NOT_CLOSED
+A03,R28-R38 coherence index,G R28 -> C R38 via transpose and exact false-Poynting counterexample,None for mathematical index convention,CLOSED
+A04,Four-mode synthetic imaging,Real original 28x4 transfer recovered rank16 and 300 synthetic frames,Actual camera counts and optical modes calibration,MODEL_CLOSED
+A05,Cryo RF plasma 780nm integration,Loss-controlled RF theoretical heat bound and separate cell physical interface,Cooling margin density wavefront pickup losses vibration measured,NOT_CLOSED
+A06,Astronomy magnet gravity channels,Previous finite model inverse and new synthetic age ledger,Real instrument traceable recordings and uncertainties,NOT_CLOSED
+A07,Additional dimension force dark matter,Exact no-identifiability without a coupled measurement Hamiltonian,Validated interaction and distinct observed response,NOT_CLOSED
+A08,30fps hardware display,300-frame virtual simulation from 28 real transfer coefficients,Measured complete end to end hardware time logs,NOT_CLOSED

@@ -1,0 +1,32 @@
+{
+  "kind": "R44_DISCRETE_FULL_VECTOR_APPROX_NOT_CONTINUUM_CERTIFIED",
+  "h_mm": 2.5,
+  "n_material_voxels_including_partial": 1376,
+  "n_exact_intercell_offsets": 26,
+  "intercell_neighborhood_radius": 1,
+  "shape_mode": "exact analytic cylinder cell-averaged chi; uniform voxel polarization model",
+  "near_kernel": "exact cubical center-collocation dyadic smooth volume quadrature",
+  "other_kernel": "center point dyadic approximate",
+  "self_kernel": "cube exact center self integral, smooth numerical quadrature",
+  "far_kernel": "exact Fourier transform of constant cube polarization",
+  "relative_algebraic_residual": 6.428372886957412e-10,
+  "gmres_info": 0,
+  "full_plane_wave_point_far_y_real_imag": [
+    -0.13161292920919865,
+    0.07340179486208116
+  ],
+  "full_plane_wave_cube_far_y_real_imag": [
+    -0.11851937576598592,
+    0.06609939433327944
+  ],
+  "cube_far_factor": 0.900514687106458,
+  "self_only_no_intercell_y_real_imag": [
+    -0.1577032445600586,
+    0.01412857920640524
+  ],
+  "continuum_exact_first_born_y_real_imag": [
+    -0.15428730238237465,
+    0.004628619071471239
+  ],
+  "wall_seconds": 0.15082900800007337
+}

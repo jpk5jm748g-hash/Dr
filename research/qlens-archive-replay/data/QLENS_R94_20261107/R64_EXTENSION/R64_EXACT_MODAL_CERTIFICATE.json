@@ -1,0 +1,36 @@
+{
+  "date_KST": "2026-11-03",
+  "statement": "Exact rational Bessel-weighted angular-tail upper bounds for original graded cylinder",
+  "source_inequality": "NIST DLMF 10.14.4 (real x): abs(J_n(x)) <= (abs(x)/2)**n/n!",
+  "rational_b": "1887/800",
+  "weighted_relative_tail_bound_squared_formula": "2*t_M/(M+2)+2*t_(M+1)/(M+3)+4*t_(M+2)/((M+4)*(1-b*b/(M+3)^2))",
+  "upper_bounds": {
+    "13": {
+      "modes": 27,
+      "theta_upper_float_display": 4.1593433413031545e-06,
+      "farfield_amplitude_error_upper_display_V": 2.141041441325777e-05
+    },
+    "15": {
+      "modes": 31,
+      "theta_upper_float_display": 1.031795557592575e-07,
+      "farfield_amplitude_error_upper_display_V": 5.311215897578215e-07
+    },
+    "16": {
+      "modes": 33,
+      "theta_upper_float_display": 1.4764655890920958e-08,
+      "farfield_amplitude_error_upper_display_V": 7.600175685297555e-08
+    }
+  },
+  "modes_27_rigorous_eta_upper_V_m": "< 4.160e-6 (exact modal continuum solution)",
+  "modes_31_rigorous_eta_upper_V_m": "< 1.032e-7 (exact modal continuum solution)",
+  "chebyshev_m_13_eta_n": 3635,
+  "chebyshev_m_13_farfield_n": 3657,
+  "chebyshev_m_15_eta_n": 3607,
+  "chebyshev_m_15_farfield_n": 3625,
+  "chebyshev_m_13_eta_upper_float_display_V_m": 9.998781053809704e-06,
+  "chebyshev_m_13_farfield_upper_float_display_V": 4.843562064225254e-05,
+  "prior_degree_fails_this_conservative_scalar_test": true,
+  "m_12_bound_not_sufficient_but_actual_m12_NOT_disproved": true,
+  "maxwell_modal_equations_numerically_solved_by_this_file": false,
+  "fraction_comparisons_all_passed": true
+}

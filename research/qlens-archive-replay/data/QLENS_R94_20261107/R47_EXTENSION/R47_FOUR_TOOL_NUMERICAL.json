@@ -1,0 +1,73 @@
+{
+  "source": "Actual R46 archive R28 28-port CSV, original R27 four-tool definitions, R46 1376-cell NPZ",
+  "models_only": true,
+  "four_tools": {
+    "Gaussian": {
+      "coherent_amplitude_envelope_sigma_modes": 1.1,
+      "pilot_noise_standard_deviation_rad": 0.0005,
+      "physical_analytic_gaussian_interpolant_sigma_m": 0.0025
+    },
+    "T3": {
+      "pilot_phases_rad": [
+        0.2,
+        -0.17,
+        0.31
+      ],
+      "independent_pilot_Jacobian_rank": 3,
+      "simulated_phase_errors_rad": [
+        -0.0010921023833650697,
+        -0.001723683617207518,
+        0.0006335600759123305
+      ]
+    },
+    "Moebius": {
+      "Jones": "ideal polarization swap in each two-mode subspace; reference loop transfer NOT measured",
+      "unitarity_error": 0.0
+    },
+    "Solid_torus": {
+      "ring": "ideal lossless two-spatial-mode rotation angle=0.23rad with common phase 0.13rad, NOT measured",
+      "unitarity_error": 2.3554362978475005e-16
+    }
+  },
+  "analyzer": {
+    "rank": 16,
+    "min_singular": 0.14285714285714282,
+    "combined_rank": 16,
+    "combined_min_singular": 0.1428571428571428,
+    "hermitian_action_orthogonality_error": 4.677579797906248e-16,
+    "G_transpose_convention": "G is E[a_i^dag a_j], equal to transpose of aa^dag"
+  },
+  "simulated_noisy_reconstruction": {
+    "input_photons": 1200000,
+    "actual_Frobenius_error": 0.004115224080314213,
+    "99pct_family_worstcase_error_upper": 0.05896305032322398,
+    "shot_component_upper": 0.055380012999025605,
+    "phase_component_upper": 0.0035830373241983746,
+    "shot_alpha": 0.005,
+    "pilot_alpha": 0.005
+  },
+  "unmeasured_transfer_gauge": {
+    "same_output_difference_Frobenius": 1.6506329144301944e-16,
+    "distinct_input_difference_Frobenius": 0.2868169715038078
+  },
+  "Gaussian_R46_candidate": {
+    "cells": 1376,
+    "grid_h_m": 0.0025,
+    "interpolated_cell_relative_change": 0.5250887583813437,
+    "adjacent_pairs": 3624,
+    "jump_rms_before": 0.35921266105962496,
+    "jump_rms_gaussian_centers_after": 0.1541738089129291,
+    "comparison_3h_truncation": {
+      "relative_change": 0.5159852526425769,
+      "jump_rms": 0.15811007023436924
+    },
+    "continuous_VIE_residual_certified": false,
+    "caveat": "Gaussian smoother changes candidate; exact continuous Maxwell VIE residual must be evaluated using full outgoing operator and certified near-singular quadrature."
+  },
+  "status": {
+    "4tool_design_was_already_in_R27": true,
+    "4tool_conditional_optical_transfer_math_closed": true,
+    "physical_S_and_J_sci_transfer_calibrated": false,
+    "continuous_29mode_Maxwell_residual_1e_minus_5_verified": false
+  }
+}

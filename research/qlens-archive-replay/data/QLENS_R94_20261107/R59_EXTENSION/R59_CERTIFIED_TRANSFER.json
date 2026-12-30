@@ -1,0 +1,31 @@
+{
+  "project": "QLENS R59 exact-local certificate for R58 outgoing Q20 arrays",
+  "file_sha256": {
+    "R58_EXECUTED_OUTGOING_Q20_FIELD.npz": "90f0c627958d54daf1e24bd6fcba366cb19b1e0f3f9ec575a7e752603a2baec5",
+    "R52_OPEN_COLLOCATION_Q20.npz": "95be3ced957a8e55fb6e4e577c84727b630d7c693fc0c846ef6e1160a22994d9",
+    "R54_VALIDATED_INTERVAL_CERTIFICATE.json": "d2de3b26d94d1fa2d19552093ec105c0ae7788a2f2ce947b9a1eb7e1d3cc72c5"
+  },
+  "voxel_model": "exact archived float64 values interpreted as rationals, piecewise constant in 1264 h=2.5mm cubes",
+  "points": 1264,
+  "complex_components": 3792,
+  "exact_component_change_less_than": "1e-11 complex modulus for every component",
+  "observed_max_component_change": 9.999082271626522e-12,
+  "exact_weight_range": "0.08 < w_j < 16.42",
+  "weight_sum_certified_lower": 10590.064,
+  "exact_V_operator_upper": 215.1973758910177,
+  "exact_B_operator_upper": 3567.874245463844,
+  "B_operator_bound_note": "for voxel medium: norm(w/chi) < 103/3 and norm(sqrt(w) V sqrt(w)) < wmax*Vup; no floating Drude equality assumed",
+  "eta_change_upper_rational": "< 8.0e-8 V/m",
+  "eta_change_actual_float_diagnostic": 1.7444916057333664e-09,
+  "antecedent_R54_lower": "eta_w(R52) > 0.0026699 V/m (strict previous interval cert for same voxel surrogate)",
+  "new_R58_eta_strict_lower": "eta_w(R58) > 0.00266982 V/m",
+  "gap_to_original_target_factor_greater_than": 266,
+  "interface_pair_indices": [
+    1109,
+    1110
+  ],
+  "interface_tangential_E_jump_V_per_m": 1.4561187731162548,
+  "interface_residual_Linf_strict_lower": "0.728 V/m",
+  "conclusion": "R58 updated computed Q20 piecewise-constant voxel candidate fails original 1e-5 V/m weighted continuum constitutive residual for the same archived voxel medium; does not rule out smooth corrected fields or exact continuous physical-cylinder solution.",
+  "rigor": "all new threshold comparisons evaluated in Python Fraction on exact binary64 archived inputs; result depends on R54 interval-validated lower bound."
+}

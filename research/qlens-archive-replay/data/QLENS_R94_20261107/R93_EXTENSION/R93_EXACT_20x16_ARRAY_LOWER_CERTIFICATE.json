@@ -1,0 +1,159 @@
+{
+  "version": "R93",
+  "timestamp_KST": "2026-11-07",
+  "frozen_r93_20x16_npz": "R93_REFINED_26MODE_20x16_SPATIAL_CANDIDATE.npz",
+  "npz_sha256": "9fe29711b89e99001d30aac744472640fe1ff931da5ff1c7f6e962b384b154ce",
+  "frozen_20x16_binary64_cardinal": "R93_FROZEN_20x16_CARDINAL_BINARY64.npz",
+  "cardinal_sha256": "99ac8612cdfe0db9f3949757e54b36b46fec61940002d9e268fa46f9cc4eb81a",
+  "physical_model": "unchanged original R90 30GHz outgoing Maxwell finite cylinder",
+  "method": "fixed divergence-free compact polynomial weak tests, exact frozen spline rational moments and exact rational pi bracket",
+  "pi_interval": [
+    "3.1415926535897932384626433832795028841971693993751",
+    "3.1415926535897932384626433832795028841971693993751"
+  ],
+  "verified_exact_negative_mode_parity": true,
+  "proof_5_positive_mode_and_5_negative_mode_certificates": [
+    {
+      "mode_pairs": [
+        2,
+        -2
+      ],
+      "test_from_R90": "R86_EXECUTED_26MODE_FULL_VECTOR_SCATTERING.npz",
+      "per_mode_rational_lower_V_m": "233/1000000",
+      "numerator_real_interval": [
+        "8.42126590828605580600528748851747164",
+        "8.42126590828605580600528748851747164"
+      ],
+      "numerator_imag_interval": [
+        "-1.93738169832032684427126906277948567",
+        "-1.93738169832032684427126906277948567"
+      ],
+      "D_interval": [
+        "1359328029.07172597490662387374432268",
+        "1359328029.07172597490662387374432268"
+      ],
+      "compact_exact_rational_witness": {
+        "abs_re_gt": "421063/50000",
+        "abs_im_gt": "96869/50000",
+        "D_lt": "1360000000",
+        "squared_margin": "209505313/250000000"
+      },
+      "single_mode_bound_diagnostic": 0.0002343766456051012
+    },
+    {
+      "mode_pairs": [
+        3,
+        -3
+      ],
+      "test_from_R90": "R86_EXECUTED_26MODE_FULL_VECTOR_SCATTERING.npz",
+      "per_mode_rational_lower_V_m": "159/1000000",
+      "numerator_real_interval": [
+        "-3.66070649178765519261290526008732826",
+        "-3.66070649178765519261290526008732826"
+      ],
+      "numerator_imag_interval": [
+        "3.64968262579864247610823820943687827",
+        "3.64968262579864247610823820943687827"
+      ],
+      "D_interval": [
+        "1034420749.79588695543208765529175762",
+        "1034420749.79588695543208765529175762"
+      ],
+      "compact_exact_rational_witness": {
+        "abs_re_gt": "36607/10000",
+        "abs_im_gt": "45621/12500",
+        "D_lt": "1035000000",
+        "squared_margin": "1387633981/2500000000"
+      },
+      "single_mode_bound_diagnostic": 0.00016072275876497077
+    },
+    {
+      "mode_pairs": [
+        4,
+        -4
+      ],
+      "test_from_R90": "R86_26MODE_WEIGHTED_LEAST_SQUARES_NUMERIC.npz",
+      "per_mode_rational_lower_V_m": "331/1000000",
+      "numerator_real_interval": [
+        "7.03580122722901222033329069218051812",
+        "7.03580122722901222033329069218051812"
+      ],
+      "numerator_imag_interval": [
+        "-0.130930976476406920196277784960568614",
+        "-0.130930976476406920196277784960568614"
+      ],
+      "D_interval": [
+        "447739012.732648535773289740972984287",
+        "447739012.732648535773289740972984287"
+      ],
+      "compact_exact_rational_witness": {
+        "abs_re_gt": "35179/5000",
+        "abs_im_gt": "13093/100000",
+        "D_lt": "448000000",
+        "squared_margin": "4362963049/10000000000"
+      },
+      "single_mode_bound_diagnostic": 0.00033256479917275844
+    },
+    {
+      "mode_pairs": [
+        5,
+        -5
+      ],
+      "test_from_R90": "R86_26MODE_WEIGHTED_LEAST_SQUARES_NUMERIC.npz",
+      "per_mode_rational_lower_V_m": "59/200000",
+      "numerator_real_interval": [
+        "0.152662916972349410002015683944708869",
+        "0.152662916972349410002015683944708869"
+      ],
+      "numerator_imag_interval": [
+        "5.90920777219933781548468101309584738",
+        "5.90920777219933781548468101309584738"
+      ],
+      "D_interval": [
+        "397846696.225078122638400682957686602",
+        "397846696.225078122638400682957686602"
+      ],
+      "compact_exact_rational_witness": {
+        "abs_re_gt": "7633/50000",
+        "abs_im_gt": "14773/2500",
+        "D_lt": "398000000",
+        "squared_margin": "764999289/2500000000"
+      },
+      "single_mode_bound_diagnostic": 0.00029635773409841435
+    },
+    {
+      "mode_pairs": [
+        6,
+        -6
+      ],
+      "test_from_R90": "R86_26MODE_WEIGHTED_LEAST_SQUARES_NUMERIC.npz",
+      "per_mode_rational_lower_V_m": "177/1000000",
+      "numerator_real_interval": [
+        "-3.39233092511589487524763038673206715",
+        "-3.39233092511589487524763038673206715"
+      ],
+      "numerator_imag_interval": [
+        "0.262568224360479998326685355310590920",
+        "0.262568224360479998326685355310590920"
+      ],
+      "D_interval": [
+        "365009895.569733486203174256510512501",
+        "365009895.569733486203174256510512501"
+      ],
+      "compact_exact_rational_witness": {
+        "abs_re_gt": "339233/100000",
+        "abs_im_gt": "1641/6250",
+        "D_lt": "366000000",
+        "squared_margin": "44170633/400000000"
+      },
+      "single_mode_bound_diagnostic": 0.00017809138276632654
+    }
+  ],
+  "strict_exact_global_lower_bound_V_m": "783/1000000",
+  "global_squared_lower_from_5_pairs_exact_rational": "61497/100000000000",
+  "global_squared_minus_public_global_lower_squared": "1881/1000000000000",
+  "target_1p3e_minus_5_V_m_failed_for_frozen_unmodified_npz": true,
+  "does_not_prove_lower_for_R92_corrected_operator_field": true,
+  "continuum_upper_for_corrected_executed_array_certified": false,
+  "runtime_seconds": 13.851
+}

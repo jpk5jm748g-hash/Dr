@@ -1,0 +1,199 @@
+===== PDF page 1 =====
+ Q-LENS R97: Executed Radiative Maxwell Form and a
+      One-Action Continuum Acceptance Certificate
+ Exact r5 spline energy, singularity-free Fourier-shell reduction, and a rational global residual gate
+
+
+                               Han Jae Jun
+                      Chungnam National University (CNU)
+
+                                11 November 2026 (KST)
+
+
+                                              Abstract
+
+       The original outgoing 30 GHz graded-cylinder Maxwell problem is retained. For the frozen, actually executed
+     R95 full-vector, 26-angular-mode, 20 × 16 spline field we derive an exact, nonsingular far-field representation of
+      the imaginary part of the continuous Maxwell volume-operator quadratic form. Its 26 angular integrals reduce
+      to one real variable; direct integrations with four independent quadrature resolutions give 2.2132141641 · 10−6
+       in the natural V2m units. The sampled values are diagnostics, not outward interval enclosures. Independently,
+      exact binary64-dyadic r5 Gram contractions, verified both by polynomial antiderivatives and rational 12-node
+     Newton–Cotes integration, rigorously give the whole-cylinder estimate 0 ≤Im⟨P, VP⟩< 6.6107 · 10−4 V2m. We
+      prove a separate single-action acceptance theorem: a new saved 26-mode field passes the original 1.3 · 10−5 V/m
+      full-domain target if a certified retained residual of 3.0·10−6 V/m and one true Maxwell-action error of 3.3·10−6 V/m
+      are obtained. The rational comparison is executed; neither small error is claimed for the existing R95 field. The
+      continuous radiative form is only the positive, imaginary quadratic part of the operator, not its full action.
+
+
+1  Fixed physical problem and original operator
+
+The domain, material, weighting and illumination are unchanged from the cumulative R84–R96 analysis:
+
+           D = {(r, ϕ, z) : 0 ≤r < a, −L/2 < z < L/2},  a = 1/40 m,  L = 1/100 m,
+                  χ(r) = −(r/a)2     δ = 3/100,    w(r) = 50 (r/a)2,  C = Z w dV,                           2(1 + iδ),                       3           D
+                       2π(30 · 109)              n     3    √91  o                   k =          m−1,   Einc = ey exp  ik  10X +  10 z   V/m.                        299792458
+
+Let Gk(x) = eik|x|/(4π|x|) and define, as an outgoing distributional operator on compactly supported polarizations,
+           VP = (k2I + ∇∇·)(Gk ∗1DP),  B = −i (δ−1 + i)I + √w V√w  ,   c = i√w Einc.
+For the R95 stored field Eh set Ph = χEh, Qh = Ph/√w and S = {−12, −11, . . . , 13}. The frozen cardinal basis is
+the R93 20 × 16 binary64 spline and the input data SHA-256 is
+
+                            b91efd84d20997283d99bbd7e5624c2ea4a0e0b22f174197d0a2e7263524b94a
+
+The definition is identical to that used in the R96 whole-volume Gram audit.
+
+
+2  An exact, nonsingular outgoing-Maxwell identity
+
+Our inner product is conjugate linear in its first argument. The Fourier-shell representation of the outgoing Green
+kernel is
+                                               k  Z
+                           Im Gk(x −y) =            eikˆs·(x−y) dΩ(ˆs).
+                                               16π2  S2
+The derivatives in (k2I + ∇∇·) give k2(I −ˆsˆsT) inside the spherical integral. With bP(kˆs) := R D P(x)e−ikˆs·xdx, this
+yields the following exact expression.
+
+Theorem 1 (Radiative quadratic form and positivity). For every square-integrable compact polarization P in the
+fixed finite cylinder,
+                                                k3  Z                      2
+               W (P) := Im⟨P, VP⟩=                                                                 (I −ˆsˆsT)bP(kˆs) C3 dΩ≥0.                          (1)                                             16π2  S2
+In particular Re⟨Q, BQ⟩= ∥Q∥22+W (√wQ): the nonnegative radiative form is exactly the positive nonlocal contribution
+to the original passivity interface.
+
+
+                                                  1
+
+===== PDF page 2 =====
+Proof. The identity follows by substituting the exact scalar identity above into the distributional volume operator.
+For a smooth compact source, differentiation under the spherical integral is permitted, and integration against P
+produces the squared modulus of the transverse Fourier transform. Compactly supported L2 sources are also L1, so
+the smooth-source identity extends by density and boundedness of the right-hand-side Fourier trace map. Algebraic
+expansion of B gives the second assertion. Volume, lateral-surface, end-face and self terms are accounted for by the
+distributional convolution; none are dropped or separately approximated in Eq. (1).
+
+
+3  Actual 26-mode Fourier–Bessel evaluation
+
+                                                      √
+Write P = Pm∈S eimϕχ(r)[Er,m(r, z)er + Eϕ,m(r, z)eϕ + Ez,m(r, z)ez]. For u = cos θ ∈[−1, 1], s =  1 −u2 and
+t = krs, let Fx,m, Fy,m, Fz,m be the Fourier transform of the m-th source at the observation azimuth 0. Cylindrical
+angular integration gives
+
+                              Z a Z L/2                      mJm(t)
+                 Fx,m(u) = 2π(−i)m          rχ(r)e−ikuz  iJ′m(t)Er,m +       Eϕ,m dz dr,
+                                            0  −L/2                                      t
+                              Z a Z L/2
+                 Fy,m(u) = 2π(−i)m                                               rχ(r)e−ikuz −mJm(t) Er,m + iJ′m(t)Eϕ,m dz dr,
+                                            0  −L/2                       t
+                              Z a Z L/2
+                 Fz,m(u) = 2π(−i)m         rχ(r)e−ikuzJm(t)Ez,m dz dr.
+                                            0  −L/2
+
+The functions mJm(t)/t are evaluated by [Jm−1(t) + Jm+1(t)]/2, so no division by t = 0 occurs. Rotation covariance
+and orthogonality of the exact phases eimϕ reduce Eq. (1) to the nonnegative, one-dimensional angular integral
+
+                                     k3                                                                            2                                      Z 1 h             X                 W (P) =                                        + |Fy,m|2i du.                             (2)                                             uFx,m −sFz,m
+                                 8π                                 m∈S −1
+
+We evaluated Eq. (2) for the actually saved R95 data by tensor Gauss–Legendre quadrature separately on each frozen
+spline cell. No singular Green kernel is numerically sampled. A direct comparison uses four different radial/axial cell
+orders and angular orders:
+
+                                     Per-cell r, z order  u order  Computed W (Ph) (V2m)
+                                      4            32       2.2132141640963 · 10−6
+                                      5            48       2.2132141641276 · 10−6
+                                      6            64       2.2132141641275 · 10−6
+                                      8            96       2.2132141641274 · 10−6
+
+These are independently resolved floating quadrature values. At five orders m = −5, −2, 0, 3, 12, a separately
+implemented 1,024-node Cartesian azimuthal integration agrees with the cylindrical formula to absolute norm error
+below 10−15 in the Fourier transform. Neither comparison is promoted to an interval enclosure of the exact integral;
+the next theorem supplies a separate certified continuum bound.
+
+
+4  Exact rational whole-cylinder radiation bound
+
+For the same frozen Eh define
+
+                             Z a                        Z L/2
+                         R(5)ij = a−6    r5Ri(r)Rj(r) dr,   Zkl = L−1      Zk(z)Zl(z) dz,
+                                          0                             −L/2
+
+where Ri, Zk are the frozen R93 cardinal splines. With the exact coefficient array emℓik define
+
+                                                13
+                                 J5 = X X X emℓikR(5)ij Zklemℓjl.
+                                 m=−12 ℓ∈{r,ϕ,z} i,j,k,l
+
+Theorem 2 (Executed field: rigorous radiation-form enclosure). The fixed R95 input satisfies
+
+                                             66107
+                                0 ≤W (Ph) <    = 6.6107 · 10−4 V2m.                                   (3)
+                                                 108
+
+All inequalities in this enclosure are rational consequences of the actual frozen binary64 coefficients and the exact
+physical constants.
+
+
+                                                  2
+
+===== PDF page 3 =====
+Proof. The material law yields ∥Ph∥2L2(D) = |D|J5/[2(1 + δ2)] exactly, with |D| = πa2L. Cauchy–Schwarz in the finite
+domain and the transverse projector inequality imply ∥bP(kˆs)∥2 ≤|D|∥P∥22. By Eq. (1),
+
+                                                        π4(30 · 109)3a4L2                            0 ≤W (Ph) ≤k3 |D|∥Ph∥22 =                                                      (4)                                      4π            2997924583(1 + δ2)J5.
+
+Every R(5) and Z entry is independently evaluated in exact rational arithmetic by (i) segmentwise polynomial
+antiderivatives and (ii) 12-node radial and 7-node axial interpolatory Newton–Cotes formulas, respectively exact
+for the relevant degrees 11 and 6. The two matrices agree entrywise. Outward rounding to a common 2−64 dyadic
+denominator with at most 2−65 entry error gives a rational tensor-product row-sum error bound, contracted with the
+exact 2−128-scaled input coefficients. The resulting upper value is J5 < 0.173529790264. The factor π4 is bounded
+above with a Machin arctangent alternating-series certificate, which itself proves π < 3.14159265358980. Exact
+rational comparison in the released verifier yields W (Ph) < 0.00066107.
+
+
+5  An alternative exact one-action acceptance theorem
+
+Let PS be the angular Fourier projector with S = {−12, . . . , 13}. From the immutable R91/R96 rational Bessel
+certificate let Θ2 be the exact upper bound for ∥(I −PS)c∥2/C. This satisfies Θ < 1.1360750 · 10−5 V/m. Suppose a
+completed new S-supported spatial candidate Qnew is supplied together with a represented field Unum ∈PSL2(D)3
+approximating the true continuous BQnew.
+
+Theorem 3 (A single true-Maxwell-action global gate). If two full-cylinder certified enclosures satisfy
+
+                            ∥PSc −Unum∥        ∥Unum −BQnew∥
+                     √      ≤ρ,      √       ≤ε,
+                          C               C
+
+then the actual continuous Maxwell constitutive residual obeys
+                                 ηw(√wQnew)2 ≤Θ2 + (ρ + ε)2.                                         (5)
+
+In particular the explicit exact-rational witness ρ = 3.0 · 10−6 V/m and ε = 3.3 · 10−6 V/m would guarantee
+                                ηw(√wQnew) < 1.3 · 10−5 V/m.
+
+Proof. Because the full outgoing B commutes with PS and Qnew  is supported in S, the residual decomposes
+orthogonally into the fixed source tail and the retained term PSc −BQnew. The latter is bounded by the two
+supplied errors using one triangle inequality, giving Eq. (5). The supplied Fraction verifier checks strictly that
+Θ2 + (63/107)2 < (13/106)2, where 63/107 = 3.0 · 10−6 + 3.3 · 10−6. No repeated BB∗action is needed for verification
+once the candidate and a certified single B action exist.
+
+
+Certification boundary.  The new r5 Gram enclosure and the angular far-field diagnostic are statements about the
+real R95 data and the continuous radiative form. The one-action gate is an exact sufficient theorem for a different,
+genuinely accurate output field, not evidence that such an output has already been numerically saved. The R95 array
+itself remains subject to its independent certified residual lower bound > 1.635 · 10−3 V/m. The missing numerical
+bridge is a globally certified full complex outgoing Maxwell action BQnew, not its positive imaginary quadratic
+component. Thus the R97 operator component is computed and enclosed, while the final complete-field acceptance
+remains unestablished.
+
+
+Reproducibility.  The release includes the frozen input references and hashes; an executable Fourier–Bessel
+quadrature routine; an independent exact-dyadic r5 Gram verifier with 12-node Newton–Cotes replay and Machin π
+certificate; and an exact rational one-action residual-gate verifier. Every statement identified as “certified” is checked
+without floating-point inequalities.
+
+
+
+
+
+                                                  3

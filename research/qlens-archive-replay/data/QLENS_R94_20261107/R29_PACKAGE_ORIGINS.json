@@ -1,0 +1,11 @@
+{
+  "classification": "Theory-and-simulation cumulative R29; no fabricated apparatus",
+  "pdf_pages": 223,
+  "preserved_r28_pages": 214,
+  "appended_r29_pages": 9,
+  "r28_original_zip_sha256": "87574abc60a689ab7d7dfe543c3431239ecd36e74f27b22b25496940d3342094",
+  "r28_original_cumulative_pdf_sha256": "656a7d69b721d3fd4231789eca11f6ad4c9561025b01082303f9c6c4636c17a1",
+  "r29_cumulative_pdf_sha256": "fe1cd811dd838abc8d784cd1a73b2e4b2d4eed4ce28c6209e1cd95a11572758f",
+  "r28_full_original_pdf_is_the_render_identical_prefix": "Pages 1 to 214 of the R29 cumulative PDF",
+  "note": "Old R28 checksum manifest is historical; old PDF intentionally not separately duplicated."
+}

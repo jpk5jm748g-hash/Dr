@@ -1,0 +1,105 @@
+{
+  "revision": "R41",
+  "as_of_KST": "2026-11-01",
+  "mathematical_status": "PASS: robust conditional bounds; retained scattered fields NOT computed",
+  "pi_certificate": {
+    "machin_terms": 30,
+    "rational_enclosure": [
+      "314159265358979/100000000000000",
+      "15707963267949/5000000000000"
+    ]
+  },
+  "material_envelope": {
+    "frequency_Hz": 30000000000,
+    "a_min_m": "99/4000",
+    "a_max_m": "101/4000",
+    "L_min_m": "99/10000",
+    "L_max_m": "101/10000",
+    "beta_min": "19/40",
+    "beta_max": "21/40",
+    "delta_min": "27/1000",
+    "delta_max": "33/1000",
+    "kperp_fraction_min": "297/1000",
+    "kperp_fraction_max": "303/1000",
+    "clearance_min_m": "19/2000",
+    "input_E0_abs_max_Vperm": "1",
+    "continuum_VIE_residual_norm_target_Vperm": "1/100000"
+  },
+  "rational_proof": {
+    "U14_sq_lt_T14max_sq": true,
+    "T14max": "890481/1000000000000",
+    "M14_all_envelope_near_lt_0.01": true,
+    "M14_all_envelope_far_lt_0.001": true,
+    "M13_single_mode_tail_lower_gt_3e-6": true,
+    "M13_passivity_certificate_fails_full_residual_budget_at_admissible_corner": true,
+    "proof_not_physical_error_lower_bound": true
+  },
+  "diagnostics": {
+    "k0_m_inv": 628.7535065855059,
+    "xmax": 4.810435890509059,
+    "Cmax_m3": 0.00019667970805645462,
+    "Knear_max": 905.8970433343809,
+    "Kfar_max_m": 6.187433313351222,
+    "weighted_T14_upper": 8.90481e-07,
+    "weighted_T13_lower": 3e-06,
+    "M14_29_modes_near_upper_Vperm": 0.009865654538389251,
+    "M14_29_modes_far_upper_V": 6.738412493781853e-05,
+    "M13_27_modes_near_lower_on_CERTIFICATE_Vperm": 0.011776661563346951,
+    "nominal_M13_near_R40_upper": 0.00996080493343435,
+    "nominal_M13_margin_percent": 0.39349296394799327,
+    "mode_table": [
+      {
+        "M": 12,
+        "modes": 25,
+        "weighted_tail_upper_diagnostic": 3.0073081011022314e-05,
+        "near_with_eta_upper_diagnostic_Vperm": 0.036302085605184234
+      },
+      {
+        "M": 13,
+        "modes": 27,
+        "weighted_tail_upper_diagnostic": 5.363065238524475e-06,
+        "near_with_eta_upper_diagnostic_Vperm": 0.013917355376132529
+      },
+      {
+        "M": 14,
+        "modes": 29,
+        "weighted_tail_upper_diagnostic": 8.904802302840175e-07,
+        "near_with_eta_upper_diagnostic_Vperm": 0.00986565384110582
+      },
+      {
+        "M": 15,
+        "modes": 31,
+        "weighted_tail_upper_diagnostic": 1.3831469425142657e-07,
+        "near_with_eta_upper_diagnostic_Vperm": 0.009184269305915876
+      },
+      {
+        "M": 16,
+        "modes": 33,
+        "weighted_tail_upper_diagnostic": 2.0181285609206092e-08,
+        "near_with_eta_upper_diagnostic_Vperm": 0.009077252600307877
+      }
+    ]
+  },
+  "temporal_ledger": {
+    "R28_camera_exposure_ms": 4.0,
+    "R28_g2_gate_count": 555555,
+    "gate_period_ns": 60.0,
+    "g2_acquisition_ms": 33.3333,
+    "frame_ms": 33.333333333333336,
+    "G1_and_G2_integration_windows_identical": false,
+    "temporal_identifiability_requires_stationarity_or_timestamped_distinct_estimands": true
+  },
+  "bandwidth_alternatives": {
+    "R28_8_SPAD_MBps": 78.38371096092698,
+    "12_SPAD_if_R28_click_rate_MBps": 117.57556644139046,
+    "R29_12_SPAD_modified_fixture_MBps": 354.8906666666667,
+    "different_fixtures_must_not_be_mixed": true
+  },
+  "not_provided": [
+    "29 outgoing multiple-scattering vector solutions",
+    "actual continuous outgoing VIE residual for any retained solution",
+    "780-nm finite cylinder vector Maxwell solution",
+    "actual hardware specifications/calibration/cooling/observations",
+    "verified beyond-standard-model coupling to new forces/extra dimensions"
+  ]
+}

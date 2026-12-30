@@ -1,0 +1,28 @@
+row 80 of 320 quadrature 7 224
+row 160 of 320 quadrature 7 224
+row 240 of 320 quadrature 7 224
+row 320 of 320 quadrature 7 224
+{
+  "mode": 0,
+  "fixed_grid": "10x8 global cubic in r,z",
+  "weighted_fit_points": 320,
+  "columns": 240,
+  "quadrature_6": [
+    6,
+    192
+  ],
+  "quadrature_7": [
+    7,
+    224
+  ],
+  "minimum_q6_matrix": 0.0011755693576496406,
+  "minimum_q7_matrix": 0.0011761583214058256,
+  "q6_optimized_coefficients_evaluated_q7": 0.001184587926330105,
+  "q7_optimized_coefficients_evaluated_q6": 0.001183987874603998,
+  "matrix_difference_F_norm": 0.03256949241182504,
+  "matrix_diff_2_norm_numerical": 0.014425909977423917,
+  "matrix_q6_2_norm_numerical": 0.6739025835100687,
+  "matrix_q7_min_singular_numerical": 0.0019265647707128986,
+  "only_numerical_no_interval": true,
+  "duration_s": 30.06109857559204
+}

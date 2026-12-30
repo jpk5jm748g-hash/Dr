@@ -1,0 +1,26 @@
+[
+  {
+    "grid": [
+      12,
+      8
+    ],
+    "source": "R103_AUDIT/R95_METHOD_MATCH/R103_R95_5500_Q4_PHI96_26MODE_12x8_RECREATED.npz",
+    "published": 0.0047813023,
+    "recomputed": 0.008118029927395217,
+    "rounded_match": false,
+    "matrix_action_max_diff": 3.1676639673831405e-16,
+    "coordinates": "inherited R91/R93 deterministic 32-point protocol"
+  },
+  {
+    "grid": [
+      20,
+      16
+    ],
+    "source": "R103_AUDIT/R95_METHOD_MATCH/R103_R95_5500_Q4_PHI96_26MODE_20x16_RECREATED.npz",
+    "published": 0.0071971965,
+    "recomputed": 0.0097127864547382,
+    "rounded_match": false,
+    "matrix_action_max_diff": 5.038707323499226e-16,
+    "coordinates": "inherited R91/R93 deterministic 32-point protocol"
+  }
+]

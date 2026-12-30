@@ -1,0 +1,15 @@
+2026-11-04 KST | Q-LENS R65 reproduced existing exact rational checks
+
+R57_EXTENSION/r57_verified_passive_contraction.py : exit=0, all assertions passed.
+R62_EXTENSION/r62_weighted_sharp_certificate.py : exit=0, all assertions passed.
+R63_EXTENSION/r63_angular_mode_certificate.py : exit=0, all assertions passed.
+R64_EXTENSION/r64_exact_modal_certificate.py : exit=0, all assertions passed.
+R65_EXTENSION/r65_axis_and_handoff_exact.py (original R64 archive source): exit=0.
+R65 proves new axis admissibility failure from exact stored coefficients and checks the sufficient numerical residual threshold by exact Fraction comparisons.
+
+Original R64 PDF 403 pages: all 403 extracted text pages equal in R65 combined PDF.
+Appendix source PDF 3 pages: all three extracted text pages equal in combined PDF.
+11 representative pages of the old 403: exact RGBA pixel equality under PyMuPDF rasterization.
+R65 combined PDF 406 pages.
+
+Not executed: full 27-mode numerical Maxwell scattering and validated retained-mode numerical residual enclosure.

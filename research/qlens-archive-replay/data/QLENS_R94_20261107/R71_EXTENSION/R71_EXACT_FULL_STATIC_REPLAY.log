@@ -1,0 +1,10 @@
+l 0 sec 0.14 mom cache CacheInfo(hits=81, misses=81, maxsize=None, currsize=81)
+l 4 sec 1.97 mom cache CacheInfo(hits=729, misses=1809, maxsize=None, currsize=1809)
+l 8 sec 6.53 mom cache CacheInfo(hits=2025, misses=5913, maxsize=None, currsize=5913)
+l 12 sec 14.56 mom cache CacheInfo(hits=3969, misses=12393, maxsize=None, currsize=12393)
+l 16 sec 26.08 mom cache CacheInfo(hits=6561, misses=21249, maxsize=None, currsize=21249)
+independent full-static code reproduces R71 polarization exact
+CLOSED finite-T FULL STATIC at EXTERIOR point, bounds 6.805487454173866e-09 2.914697469880092e-06 7.106635231313625e-19 3.3957767829421953e-138 2.921502957334977e-06
+x 9.88859366163963e-19 -4.1154850864707414e-18 radius 2.921502957334977e-06
+y 0.10340626916334317 -0.08405836232665892 radius 2.921502957334977e-06
+z 3.800060850736056e-18 -2.327562504270932e-19 radius 2.921502957334977e-06

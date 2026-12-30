@@ -1,0 +1,103 @@
+{
+  "method": "Exact finite-spline cardinal moment integration, R90 physical Maxwell weak identity",
+  "cardinal_sha256": "99ac8612cdfe0db9f3949757e54b36b46fec61940002d9e268fa46f9cc4eb81a",
+  "number_new_arrays_checked": 1,
+  "outputs": [
+    {
+      "new_file": "R103_R95_5500_Q4_PHI96_26MODE_20x16_RECREATED.npz",
+      "sha256": "d7a34aea64971e38f8926979236b62136bdc454b8e4ead85f58ba4192d0d101a",
+      "original_R100_arrays": false,
+      "exact_fraction_spline_moments": true,
+      "pi_interval_rational": true,
+      "positive_only_independent_modal_square_sum_microV2": 1137673,
+      "strict_global_eta_lower_V_m": "213/200000",
+      "global_acceptance_target_V_m": "13/1000000",
+      "global_target_ruled_out": true,
+      "all_neg_mode_parities_verified": true,
+      "per_mode_tests": [
+        {
+          "m_positive": 2,
+          "witness": "base_P",
+          "rigorous_lower_microV_per_m": 412,
+          "strict_microV_bound_verified": true,
+          "single_positive_mode_beyond_target": true,
+          "decimal_diagnostic_eta_lower": 0.00041335910695967503
+        },
+        {
+          "m_positive": 2,
+          "witness": "independent_x2P",
+          "rigorous_lower_microV_per_m": 190,
+          "strict_microV_bound_verified": true,
+          "single_positive_mode_beyond_target": true,
+          "decimal_diagnostic_eta_lower": 0.00019132893458114738
+        },
+        {
+          "m_positive": 3,
+          "witness": "base_P",
+          "rigorous_lower_microV_per_m": 289,
+          "strict_microV_bound_verified": true,
+          "single_positive_mode_beyond_target": true,
+          "decimal_diagnostic_eta_lower": 0.0002902259612224759
+        },
+        {
+          "m_positive": 3,
+          "witness": "independent_x2P",
+          "rigorous_lower_microV_per_m": 297,
+          "strict_microV_bound_verified": true,
+          "single_positive_mode_beyond_target": true,
+          "decimal_diagnostic_eta_lower": 0.0002980740037129281
+        },
+        {
+          "m_positive": 4,
+          "witness": "base_P",
+          "rigorous_lower_microV_per_m": 711,
+          "strict_microV_bound_verified": true,
+          "single_positive_mode_beyond_target": true,
+          "decimal_diagnostic_eta_lower": 0.0007128886294679355
+        },
+        {
+          "m_positive": 4,
+          "witness": "independent_x2P",
+          "rigorous_lower_microV_per_m": 716,
+          "strict_microV_bound_verified": true,
+          "single_positive_mode_beyond_target": true,
+          "decimal_diagnostic_eta_lower": 0.0007172811255528745
+        },
+        {
+          "m_positive": 5,
+          "witness": "base_P",
+          "rigorous_lower_microV_per_m": 648,
+          "strict_microV_bound_verified": true,
+          "single_positive_mode_beyond_target": true,
+          "decimal_diagnostic_eta_lower": 0.0006495801076773386
+        },
+        {
+          "m_positive": 5,
+          "witness": "independent_x2P",
+          "rigorous_lower_microV_per_m": 608,
+          "strict_microV_bound_verified": true,
+          "single_positive_mode_beyond_target": true,
+          "decimal_diagnostic_eta_lower": 0.0006096856340931507
+        },
+        {
+          "m_positive": 6,
+          "witness": "base_P",
+          "rigorous_lower_microV_per_m": 401,
+          "strict_microV_bound_verified": true,
+          "single_positive_mode_beyond_target": true,
+          "decimal_diagnostic_eta_lower": 0.00040209119382374735
+        },
+        {
+          "m_positive": 6,
+          "witness": "independent_x2P",
+          "rigorous_lower_microV_per_m": 362,
+          "strict_microV_bound_verified": true,
+          "single_positive_mode_beyond_target": true,
+          "decimal_diagnostic_eta_lower": 0.0003633469185459661
+        }
+      ]
+    }
+  ],
+  "no_finite_sample_global_upper_inference": true,
+  "execution_seconds": 46.65015624199998
+}

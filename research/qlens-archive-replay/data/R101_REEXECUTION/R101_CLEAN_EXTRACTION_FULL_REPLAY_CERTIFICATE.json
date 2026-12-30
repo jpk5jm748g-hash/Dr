@@ -1,0 +1,45 @@
+{
+  "verification_type": "Independent clean extraction and full Python numerical source reexecution, not original R100 recovery",
+  "date_KST": "2026-11-23",
+  "source_release": "R101 frozen archive produced from R94-original and R100-PDF",
+  "subprocesses_reexecuted": [
+    "rebuild_weak_26mode_from_r94.py",
+    "r101_cheb_numeric.py",
+    "r101_reduced_basis.py",
+    "r101_exact_gram.py",
+    "r101_exact_weak.py",
+    "r101_radiation.py",
+    "r101_field_3d.py",
+    "r101_exterior_e.py",
+    "r101_make_figure.py"
+  ],
+  "scopes": [
+    "R95-style discrete Chebyshev n=5500",
+    "R96-style exact polynomial Gram",
+    "R97-style numerical radiation",
+    "R98-style 3D and external Maxwell fields",
+    "R99-style exact weak test",
+    "R100-style 8-field reduced basis"
+  ],
+  "number_new_NPZ_binary_sha256_identical_after_reexecution": 5,
+  "new_NPZ_sha256": {
+    "R101_REEXECUTION/R101_3D_E_H_D_B_POLARIZATION_POYNTING_NONORIGINAL.npz": "6a1714a414d27c3c41320852074a4ba39ebe4ad60f3374b63c54a63712fde615",
+    "R101_REEXECUTION/R101_EXTERIOR_3D_E_NONORIGINAL.npz": "867412475ed1a219e82ce2c6a8a56d78ed46c6b2c3d34e613bcdf9a38144d882",
+    "R101_REEXECUTION/R101_R95_STYLE_CHEB_26MODE_12x8_NONORIGINAL.npz": "b7c606856847320666af4f8942a3e96e56b11bf44a4c8c2aa4372e90f0df4438",
+    "R101_REEXECUTION/R101_REDUCED_BASIS_26MODE_20x16_NONORIGINAL.npz": "e86bf8f02b15ee9879207ff2e5f355d33f26cafefd9e5f28e3ab4d3e5e482323",
+    "REBUILT_NONORIGINAL/R100_LIKE_WEAK_26MODE_FROM_R94_NONORIGINAL.npz": "0cc8a40e1b0434ab8c14d48c820024b73e4d9ffab7eb902452b328b175ce6b22"
+  },
+  "exact_fraction_positive_mode_weak_lower_reproduced": [
+    [
+      "R101_REDUCED_BASIS_26MODE_20x16_NONORIGINAL.npz",
+      "21/100000"
+    ],
+    [
+      "R100_LIKE_WEAK_26MODE_FROM_R94_NONORIGINAL.npz",
+      "7/500000"
+    ]
+  ],
+  "original_R100_1131_entries_fully_recovered": false,
+  "accepted_continuum_Maxwell_eta_upper_found": false,
+  "assertion": "Outputs re-executable from archived R94 1018 file source under this environment; not original post-R94 numeric release"
+}

@@ -1,0 +1,13 @@
+common holdout R86_collocation
+row 16 of 32 quadrature 8 192
+row 32 of 32 quadrature 8 192
+R86_collocation pooled 0.00889427602409459
+common holdout R86_weighted_LSQ
+row 16 of 32 quadrature 8 192
+row 32 of 32 quadrature 8 192
+R86_weighted_LSQ pooled 0.013174497051804053
+common holdout R91_new_16x12
+row 16 of 32 quadrature 8 192
+row 32 of 32 quadrature 8 192
+R91_new_16x12 pooled 0.00394331956488436
+R91 complete; no physical continuum upper from finite samples

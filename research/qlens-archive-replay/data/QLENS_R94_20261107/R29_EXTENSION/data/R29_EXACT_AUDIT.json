@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "vdet": "-3519/50000",
+  "p": [
+    "7/10",
+    "1/5",
+    "1/10"
+  ],
+  "z": [
+    "24801/25000",
+    "29/32",
+    "769/1000"
+  ],
+  "g2": "5/4",
+  "n3_4x4_normalized_det": "24633/100000000",
+  "n4_ambiguous_g2_pair": [
+    "714560000/711235561",
+    "6368960000/6398880049"
+  ],
+  "n4_ambiguous_no_click_same": true,
+  "two_plane_gram": "2*I2",
+  "seven_root_unity": "1+x+...+x^6=0 for nontrivial 7th root"
+}

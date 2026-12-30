@@ -1,0 +1,14 @@
+ID,Item,Exact local certificate,Status
+R58-01,R57 Maxwell coercivity and norm constants,Retained exact rational R57 proof and script,CLOSED
+R58-02,Exact-operator Chebyshev polynomial field,Explicit degree-n polynomial construction,CLOSED
+R58-03,Chebyshev weighted residual below 1e-5,200000*3599^21971 < 3601^21971,CLOSED
+R58-04,Exact-operator far-field error below 4.85e-5 V,Strict rational n=22083 comparison,CLOSED
+R58-05,Executing n=21971 continuum operator steps,No numerical execution,NOT PERFORMED
+R58-06,Re-solved 1264-voxel outgoing Maxwell collocation,44 GMRES iterations and relative residual 8.843679e-14,DISCRETE CLOSED
+R58-07,Complex outgoing field dataset,3792 complex unknowns NPZ plus 8192 direction samples,DISCRETE CLOSED
+R58-08,Angular radiation-energy integral,64x128 and 96x192 quadrature 1.62050098667e-6 W,NUMERICAL CLOSED
+R58-09,Original curved-cylinder weighted continuum residual,No outward-rounded integral enclosure,NOT CLOSED
+R58-10,780nm optical-plasma integrated lens,30GHz numerical field cannot be identified as 780nm result,NOT CLOSED
+R58-11,Observed quantum Glauber-energy image,No experimental photon-correlation data,NOT CLOSED
+R58-12,Full cryogenic and multi-sensor 30fps hardware,No integrated physical timing and measurement data,NOT CLOSED
+R58-13,Extra dimensions new force dark matter direct detection,No verified detector-coupling observation,NOT CLOSED

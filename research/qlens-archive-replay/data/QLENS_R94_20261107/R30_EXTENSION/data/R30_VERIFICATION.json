@@ -1,0 +1,120 @@
+{
+  "status": "PASS",
+  "evidence": "Exact algebra and synthetic numerical calculations only; no Q-LENS hardware tests",
+  "date_kst": "2026-10-31",
+  "checks": {
+    "four_mode": {
+      "isometry_residual": 2.576408467306992e-16,
+      "rank": 16,
+      "sigma_min": 0.1428571428571428,
+      "sigma_min_accepted_row_error_0p005": 0.12272485529158962,
+      "psd_projection_statement": "Metric projection onto convex PSD cone is nonexpansive in Frobenius norm."
+    },
+    "modal_leakage": {
+      "synthetic_trace_N4": 0.6000000000000001,
+      "synthetic_trace_tail": 0.0281,
+      "test_observable_error": 0.1836138369127462,
+      "certified_upper_bound": 0.611434616737581,
+      "domain": "Bounded calibrated aperture-averaged Hermitian observable M; point evaluation not necessarily bounded."
+    },
+    "bidirectional_3d": {
+      "planar_distance_nm": 195.0,
+      "angular_band_deg": 60.0,
+      "band_min_singular": 0.7653668647301799,
+      "exact_lower": 0.7653668647301795,
+      "inverse_noise_amplification_max": 1.306562964876376,
+      "interior_source_nonidentifiability": "Nonzero compactly supported smooth vector potential A yields E=i*omega*A, H=curl(A)/mu, and interior J=curlcurl(A)/mu-omega^2*eps*A, with zero fields at both measurement planes."
+    },
+    "plasma": {
+      "ncrit_RF_m3": 1.1163983477797409e+19,
+      "opt_crit_m3": 1.832436256483799e+27,
+      "phi_780_singlepass_max_rad": 0.0002453836259701707,
+      "x_ne_over_crit": 0.9,
+      "nrf": 0.3162277660168379,
+      "air_plasma_single_interface_power_R": 0.26987386361223836,
+      "lossless_two_interface_RF_slab_power_T": 0.3714610700501579,
+      "f_min_780_for_1mm_aperture_m": 16413.82090305934,
+      "f_min_for_0p1mm_aperture_m": 164.1382090305934,
+      "f_min_for_0p01mm_aperture_m": 1.641382090305934,
+      "f_min_for_1mm_at_100idealpasses_m": 164.1382090305934,
+      "scope": "Cold unmagnetized lossless electron plasma, n_e <= ncritRF, 1cm, 30GHz and 780nm in same cell; lens phase bound assumes paraxial thin-screen, parabolic radial phase, no windows/reflection phase corrections."
+    },
+    "g2": {
+      "finite_efficiencies": [
+        0.02,
+        0.25,
+        0.7
+      ],
+      "normalized_nmax4_null_vector_integer": [
+        441,
+        -2949,
+        6568,
+        -6060,
+        2000
+      ],
+      "two_positive_distributions": [
+        [
+          "1314041/6568000",
+          "1310651/6568000",
+          "201/1000",
+          "65377/328400",
+          "3289/16420"
+        ],
+        [
+          "1313159/6568000",
+          "1316549/6568000",
+          "199/1000",
+          "65983/328400",
+          "3279/16420"
+        ]
+      ],
+      "all_three_no_click_equal_exact": true,
+      "two_different_g2": [
+        "57519864256000/57518226634683",
+        "172549399232000/172554312096049"
+      ],
+      "ideal_PNR_hypothetical_nmax": 3,
+      "ideal_PNR_M_independent_gates": 555555,
+      "ideal_PNR_confidence": 0.99,
+      "ideal_PNR_p": [
+        0.7,
+        0.2,
+        0.08,
+        0.02
+      ],
+      "ideal_PNR_mean_n": 0.42,
+      "ideal_PNR_mean_n_nminus1": 0.28,
+      "ideal_PNR_g2": 1.5873015873015877,
+      "ideal_PNR_99pct_interval": [
+        1.4594992311022905,
+        1.7229685598839606
+      ],
+      "identifiability_note": "Exact PGF on a real open interval inside unit disc uniquely fixes all p_n by the analytic identity theorem, but finite samples do not; no general uniform g2 confidence bound without tails or moments."
+    },
+    "astronomy": {
+      "4_aperture_known_grid_cells": 7,
+      "max_lag": 3,
+      "unrestricted_counterexample": "p_+(theta)=(1+0.5*cos(4theta))/(2pi) and p_-(theta)=(1-0.5*cos(4theta))/(2pi) have identical lag-0..3 Fourier samples yet differ.",
+      "synthetic_null_residual_max": 5.93873657494515e-17
+    },
+    "gravity_magnetic": {
+      "gravimeter_gauge": "Signal a_eff=g-a_platform invariant under (g,a_platform)->(g+Delta,a_platform+Delta).",
+      "scalar_magnetometer": "B and -B have equal scalar |B|.",
+      "exterior_gravity": "Two spherically symmetric compact mass densities with same total mass M have identical external Newtonian g=GM/r^2; gravimetry alone cannot distinguish matter composition.",
+      "gradiometer": "Difference of simultaneous matched dual-atom interferometer readings removes common platform acceleration, but not differential inertial systematics."
+    },
+    "throughput": {
+      "fps": 30.0,
+      "frame_time_ms": 33.333333333333336,
+      "detector_gates_per_frame": 555555,
+      "r28_camera_8tile_MBps": 7.86432,
+      "r29_twelve_spad_tag_MBps": 354.8906666666667,
+      "r29_plus_camera_steady_MBps": 362.7549866666667,
+      "r29_plus_camera_burst_in_2ms_GBps": 6.045916444444445,
+      "r29_burst_payload_MB": 12.09183288888889,
+      "atom_2T_ms": 20.0,
+      "atom_remaining_prep_plus_read_plus_reset_ms": 13.333333333333336,
+      "comment": "These are necessary ideal payload bandwidth/schedule constraints, not realized worst-case execution timing; other sensors require extra budget."
+    }
+  }
+}

@@ -1,0 +1,12 @@
+ID,Mathematical_or_physical_handoff,Result,Exact_missing_input
+M1,passive VIE residual to outgoing far-field and near-field errors,CLOSED theorem,continuous residual required for numerical application
+M2,full wave outgoing harmonic error combining omitted and retained channels,CLOSED conditional formula,eta45 from computed all-retained fields
+M3,91 retained azimuthal modes actual outgoing Maxwell solution,NOT CLOSED,no full vector 91 mode computation in R36 solver
+M4,verified continuous residual and exact dyadic outgoing boundary,NOT CLOSED,R36 only finite-box sponge Dirichlet m0 calculations
+G1,correct normal ordered four-mode covariance,CLOSED correction,K minus identity
+G2,field and coherence measurement error to energy-flow image,CLOSED theorem,needs calibrated E H and C errors for deployment
+G3,actual 780nm Glauber video image,NOT CLOSED,no measured optical calibration or acquisition
+I1,cryo plasma optical hardware integration,NOT CLOSED,lab thermal phase and transfer data absent
+I2,actual astronomy magnetometry gravimetry images,NOT CLOSED,no recorded calibrated data
+I3,extra dimension dark matter or new force identification,NOT CLOSED,no validated coupling and discriminating evidence
+I4,end-to-end 30 frames per second acquisition,NOT CLOSED,no measured acquisition timestamp or worst case timing logs

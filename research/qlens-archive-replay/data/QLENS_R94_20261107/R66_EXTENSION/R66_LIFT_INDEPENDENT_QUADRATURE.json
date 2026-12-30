@@ -1,0 +1,11 @@
+{
+  "scope": "R65 axis lift of stored 80-cell m0 coefficients only",
+  "quadrature_type": "2x2 target weighted Gauss, 5x5 source Gauss, 72 phi midpoint, 7x7 Duffy",
+  "observations": 320,
+  "weighted_2x2_gauss_residual_diagnostic_V_m": 0.06771134721268461,
+  "max_pointwise_sample_residual_V_m": 0.16920663281657197,
+  "min_pointwise_sample_residual_V_m": 0.02249355640690024,
+  "maxwell_equation": "exact toroidal m0 outgoing integral equation; noncertified numerical quadrature",
+  "interval_certified": false,
+  "elapsed_seconds": 3.0921167999999852
+}

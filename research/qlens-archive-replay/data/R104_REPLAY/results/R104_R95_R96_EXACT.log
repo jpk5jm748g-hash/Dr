@@ -1,0 +1,6 @@
+R96 scalar PASS {'t_prev': 178, 't_n': 178, 'alpha': 357, 'beta': 356, 'omega': 2}
+R95 12x8 {'m': 2, 'published_microV_threshold': 753, 'threshold_pass': True, 'actual_lower_diagnostic': 0.0007542863045563919}
+R95 12x8 {'m': 3, 'published_microV_threshold': 385, 'threshold_pass': True, 'actual_lower_diagnostic': 0.00038674407666521385}
+R95 12x8 {'m': 4, 'published_microV_threshold': 257, 'threshold_pass': True, 'actual_lower_diagnostic': 0.0002587769377304503}
+R95 12x8 {'m': 5, 'published_microV_threshold': 166, 'threshold_pass': True, 'actual_lower_diagnostic': 0.0001677501483418136}
+R95 12x8 {'m': 6, 'published_microV_threshold': 64, 'threshold_pass': True, 'actual_lower_diagnostic': 6.534254808182427e-05}

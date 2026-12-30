@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "blocks": [
+    "four_mode",
+    "modal_leakage",
+    "bidirectional_3d",
+    "plasma",
+    "g2",
+    "astronomy",
+    "gravity_magnetic",
+    "throughput"
+  ],
+  "plasma_RF_T": 0.3714610700501579,
+  "plasma_fmin_1mm": 16413.82090305934,
+  "30fps_burst_GBps": 6.045916444444445,
+  "PNR_99pct_g2_interval": [
+    1.4594992311022905,
+    1.7229685598839606
+  ]
+}

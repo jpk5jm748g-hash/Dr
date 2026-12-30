@@ -1,0 +1,40 @@
+{
+  "scope": "All 27 retained harmonic blocks have analytic VACUUM incident solutions; NO plasma multiple-scattering solve",
+  "max_all_648_curl_component_residuals": "6.836808776947055098180734434e-64",
+  "max_angular_fft_coefficient_difference": 2.358774653833942e-16,
+  "sample_curl_residuals": [
+    {
+      "m": 0,
+      "r_m": "0.001",
+      "maximum_curl_residual_normalized": "3.03858167864314e-64"
+    },
+    {
+      "m": 0,
+      "r_m": "0.025",
+      "maximum_curl_residual_normalized": "3.03858167864314e-64"
+    },
+    {
+      "m": 1,
+      "r_m": "0.001",
+      "maximum_curl_residual_normalized": "6.83680877694706e-64"
+    },
+    {
+      "m": 1,
+      "r_m": "0.025",
+      "maximum_curl_residual_normalized": "0.0"
+    },
+    {
+      "m": 13,
+      "r_m": "0.001",
+      "maximum_curl_residual_normalized": "2.12135674097218e-84"
+    },
+    {
+      "m": 13,
+      "r_m": "0.025",
+      "maximum_curl_residual_normalized": "3.70920615068742e-68"
+    }
+  ],
+  "source": "Exact cylindrical Bessel identities for E_y exp[i(kperp*x+kz*z)]",
+  "kperp_a": "4.7156512993912840772938641521",
+  "n_modes": 27
+}

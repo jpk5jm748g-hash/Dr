@@ -1,0 +1,22 @@
+freezing sources
+R70_FROZEN_R67_ALL_MODES.npz a8d08420d5aff5eb34bc51274d81efbd17eadabaa8f596b469be574d774b7625
+R70_FROZEN_R69_CARDINAL_SPLINES.npz b275890df89de4494c4979ce90f8a18c155d2d0a15d840776ded214db0583c93
+computing exact rational spline gram
+gram done
+m 0 integral 5.989213757905728e-11 seconds 0.27
+m 1 integral 1.2691728365301737e-10 seconds 0.46
+m 2 integral 1.0170851790752083e-10 seconds 0.64
+m 3 integral 1.1306025596691161e-10 seconds 0.84
+m 4 integral 9.432479343247953e-11 seconds 1.04
+m 5 integral 3.962678921539619e-11 seconds 1.23
+m 6 integral 9.730136775725708e-12 seconds 1.42
+m 7 integral 1.542852500346398e-12 seconds 1.63
+m 8 integral 1.7773816992218822e-13 seconds 1.82
+m 9 integral 1.516688550679411e-14 seconds 2.02
+m 10 integral 1.0145931656244112e-15 seconds 2.22
+m 11 integral 5.624593536036889e-17 seconds 2.42
+m 12 integral 2.6102095298343406e-18 seconds 2.63
+m 13 integral 1.029896122199804e-19 seconds 2.85
+M= 1.0589197861860462 num_bits 1447 den_bits 1447
+strict validated eta < 19237/1000 float 19.237
+wrote /mnt/data/qlens_r73_work/R73_GLOBAL_UPPER_CERTIFICATE.json

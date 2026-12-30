@@ -1,0 +1,14 @@
+ID,Local statement,Result,Value,Exact applicability
+R51-01,Inherited R50 Gaussian divergence correction,NUMERIC CLOSED,1.170230608467e-12 relative,T3 Fourier projection
+R51-02,R50 Gauss-corrected total Maxwell curl residual,REFUTED,0.3005211670 V/m k0^-2 normalized,Original T3 interpolated field
+R51-03,Full vector 3D Fourier Maxwell GMRES,NUMERIC CLOSED,138 iterations 294912 complex unknowns,Auxiliary periodic grid only
+R51-04,Periodic Green integral residual maximum,NUMERIC CLOSED,2.9393547700e-12 V/m,Periodic operator not outgoing operator
+R51-05,Periodic Green integral residual relative norm,NUMERIC CLOSED,9.1490341250e-13,Periodic operator not outgoing operator
+R51-06,Periodic curl Maxwell differential residual RMS,NUMERIC CLOSED,2.9002016044e-7 V/m^3,Trigonometric collocation
+R51-07,Independent Fourier backend check,NUMERIC CLOSED,8.7114970933e-10 V/m^3 difference,Double curl operator verification
+R51-08,Periodic field as finite-cylinder outgoing radiation,REFUTED,Nonzero periodic field 2.0554673451 V/m at z face,Exact periodic nondecay obstruction
+R51-09,Physical free-space integral Maxwell residual,NOT CLOSED,No outgoing Green and continuum quadrature certificate,R41 target 1e-5 V/m
+R51-10,780nm optical finite plasma lens,NOT CLOSED,No full vector lens field certificate,Separate frequency and optical geometry
+R51-11,Real multi-sensor cryogenic integration,NOT CLOSED,No hardware measurements,Instrumentation interface
+R51-12,Real 30fps sensor performance,NOT CLOSED,No hardware timing measurements,Integrated device
+R51-13,Extra dimensions dark matter new forces,NOT CLOSED,No validated sensor coupling,No direct detection evidence

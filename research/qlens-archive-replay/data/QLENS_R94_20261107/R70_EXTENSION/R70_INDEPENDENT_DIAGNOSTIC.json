@@ -1,0 +1,13 @@
+{
+  "scope": "diagnostic only - no continuum quadrature proof",
+  "max_modal_P_ratio": 0.43385251969638894,
+  "max_modal_divP_ratio": 0.1430856546522251,
+  "m0_sample_divP_max": 3.7747661497521606e-14,
+  "gaussian_tail_L1_numeric": 0.0014792899408284023,
+  "gaussian_tail_L1_exact_float": 0.0014792899408284023,
+  "gaussian_derivative_tail_L1_numeric": 0.08679839746888558,
+  "gaussian_derivative_tail_L1_exact_float": 0.0867983974688856,
+  "bessel_angle_test_error": 5.551115123125783e-17,
+  "cardinal_coefficients_match_original_SciPy": true,
+  "all_checks": "PASS"
+}

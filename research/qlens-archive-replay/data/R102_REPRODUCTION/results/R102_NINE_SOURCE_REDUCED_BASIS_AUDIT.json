@@ -1,0 +1,129 @@
+{
+  "provenance": "New R102 independent NINE-source R94/PDF-based recomputation; not any lost R100 NPZ",
+  "input_sources": [
+    {
+      "name": "R93 original",
+      "source": "QLENS_R94_20261107/R93_REFINED_26MODE_20x16_SPATIAL_CANDIDATE.npz",
+      "original_R100": false,
+      "sha256": "9fe29711b89e99001d30aac744472640fe1ff931da5ff1c7f6e962b384b154ce",
+      "interpolation": false
+    },
+    {
+      "name": "R94 one-witness",
+      "source": "QLENS_R94_20261107/QLENS_R94_EXECUTED_26MODE_WEAK_DEFLECTION.npz",
+      "original_R100": false,
+      "sha256": "8f1a991f4ad18f1fa96bf86c9c407a38251e188ba88a33be187090a00674f203",
+      "interpolation": false
+    },
+    {
+      "name": "R94 two-witness",
+      "source": "QLENS_R94_20261107/QLENS_R94_EXECUTED_TWO_WITNESS_26MODE_ARRAY.npz",
+      "original_R100": false,
+      "sha256": "4a516dcae6dbf7e5cee3032c9d74982cbd0bf6aa40d2309c3684c8a63628905e",
+      "interpolation": false
+    },
+    {
+      "name": "R93 grid correction",
+      "source": "QLENS_R94_20261107/R93_EXECUTED_26MODE_GRID_DEFECT_CORRECTION.npz",
+      "original_R100": false,
+      "sha256": "b39e2284bbc2a85065d996aa5880097bc3f65c4ad46f6e1c8f195b23d338d220",
+      "interpolation": false
+    },
+    {
+      "name": "R91 original",
+      "source": "QLENS_R94_20261107/R91_EXTENSION/R91_NEW_26MODE_EXECUTED_SPATIAL_CANDIDATE.npz",
+      "original_R100": false,
+      "sha256": "151de41f24fd314cdae7da023f51b990e8fed0ad91e9b64f1e48b88d4bf1703b",
+      "interpolation": true
+    },
+    {
+      "name": "R86 colocation",
+      "source": "QLENS_R94_20261107/R86_EXTENSION/R86_EXECUTED_26MODE_FULL_VECTOR_SCATTERING.npz",
+      "original_R100": false,
+      "sha256": "b184e5e696af04f68a3baf1783e5bf76cbbac33b8b7044f36928920444f1965c",
+      "interpolation": true
+    },
+    {
+      "name": "R100-like rebuilt",
+      "source": "REBUILT_NONORIGINAL/R100_LIKE_WEAK_26MODE_FROM_R94_NONORIGINAL.npz",
+      "original_R100": false,
+      "sha256": "0cc8a40e1b0434ab8c14d48c820024b73e4d9ffab7eb902452b328b175ce6b22",
+      "interpolation": false
+    },
+    {
+      "name": "R95-style R101",
+      "source": "R101_REEXECUTION/R101_R95_STYLE_CHEB_26MODE_12x8_NONORIGINAL.npz",
+      "original_R100": false,
+      "sha256": "b7c606856847320666af4f8942a3e96e56b11bf44a4c8c2aa4372e90f0df4438",
+      "interpolation": true
+    },
+    {
+      "name": "R102 R95 regenerated native 20x16",
+      "source": "R102_R95_5500_DISCRETE_CHEB_26MODE_20x16_RECREATED.npz",
+      "original_R100": false,
+      "sha256": "dc01341b3acc85b366fcf562dc57917b51155965fd9e16a04eedb57d7d2cc26a",
+      "interpolation": false
+    }
+  ],
+  "positive_modes": 14,
+  "signed_modes": 26,
+  "train_count": 55,
+  "heldout_count": 45,
+  "random_seed": 20261123,
+  "quad_at_train_and_holdout": [
+    4,
+    96
+  ],
+  "alternative_quad_at_8_independent_points": [
+    5,
+    128
+  ],
+  "original_R100_numerical_values_reproduced": false,
+  "floating_relative_integration_error_certified": false,
+  "whole_domain_eta_upper_certified": false,
+  "observed": {
+    "training": 0.03483491959398134,
+    "holdout": 0.03526692577459266
+  },
+  "source_baselines": {
+    "R93 original": {
+      "training": 0.04399386932130905,
+      "holdout": 0.0408247038858233
+    },
+    "R94 one-witness": {
+      "training": 0.04403482884671233,
+      "holdout": 0.04082529301684528
+    },
+    "R94 two-witness": {
+      "training": 0.044027552037594085,
+      "holdout": 0.040829110424500194
+    },
+    "R93 grid correction": {
+      "training": 0.04399386932130905,
+      "holdout": 0.0408247038858233
+    },
+    "R91 original": {
+      "training": 0.051527287714073375,
+      "holdout": 0.04699038304228461
+    },
+    "R86 colocation": {
+      "training": 0.05151370517640304,
+      "holdout": 0.04656895078137633
+    },
+    "R100-like rebuilt": {
+      "training": 0.044030633135165184,
+      "holdout": 0.04083262386954588
+    },
+    "R95-style R101": {
+      "training": 0.04167128374055818,
+      "holdout": 0.040173750472004985
+    },
+    "R102 R95 regenerated native 20x16": {
+      "training": 0.018025197230910676,
+      "holdout": 0.018416233833947426
+    }
+  },
+  "max_numerical_linearity_error_at_independent_points": 5.578801654593729e-16,
+  "output_sha256": "12765d769b45db5ac34d85867a1b2559422b30209970dc0a363f7cf1a2a89078",
+  "seconds": 14.946551560999978
+}

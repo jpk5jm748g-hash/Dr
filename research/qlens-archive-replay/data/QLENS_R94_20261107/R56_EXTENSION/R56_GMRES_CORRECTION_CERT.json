@@ -1,0 +1,16 @@
+{
+  "dataset": "R52_OPEN_COLLOCATION_Q20.npz, original R55 archived binary64 values",
+  "operator": "original 20-node per dimension open-dyadic-Green cube collocation, 1264 cells * 3 components",
+  "R52_reference_rel_residual": 1.1778059870754588e-11,
+  "R55_scaled_rel_residual": 0.003733142703827843,
+  "R56_maxwell_GMRES_corrected_rel_residual": 2.919975946941733e-15,
+  "R56_correction_GMRES_code": 0,
+  "R56_correction_GMRES_iterations": 41,
+  "R56_correction_relative_error_to_exact_discrete_reference": 1.5727000565238017e-11,
+  "original_alpha_magnitude_difference_from_1": 0.0037331427038278632,
+  "alpha_nearest_power_balance": [
+    0.998184108049566,
+    -0.0032617312690490508
+  ],
+  "note": "Corrects the finite-dimensional Q20 collocation equation only, NOT a certified error for the analytic cylinder or full continuous Maxwell operator."
+}

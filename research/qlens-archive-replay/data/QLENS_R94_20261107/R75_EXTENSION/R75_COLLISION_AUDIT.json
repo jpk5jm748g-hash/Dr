@@ -1,0 +1,94 @@
+{
+  "finding": "qobs=3 and qsrc=5 tensor Gauss share all 140 cell centers; angular m0 Green self quadrature diverges logarithmically for fixed qsrc as Nphi grows",
+  "quadrature_center_equal": true,
+  "source_weight_center_unit_interval": "0.28444444444444444",
+  "num_shared_target_source_radial_axial_pairs": 140,
+  "example_cell_0indexed": [
+    6,
+    4
+  ],
+  "example_r_m": 0.011607142857142858,
+  "example_z_m": -0.0004999999999999996,
+  "example_Ephi_complex": [
+    0.25747709604206176,
+    0.510452407123355
+  ],
+  "example_polarization_complex": [
+    -0.029375107642422744,
+    -0.054135619732364436
+  ],
+  "predicted_logarithmic_slope_complex_V_m": [
+    -0.000267034468613284,
+    -0.0004921199480952939
+  ],
+  "predicted_logarithmic_slope_abs_V_m": 0.0005599012866040707,
+  "all_140_nonzero_P": true,
+  "self_azimuthal_results": [
+    {
+      "Nphi": 96,
+      "self_term_re_V_m": 6.686566960581561e-05,
+      "self_term_im_V_m": -0.0013424693669040388,
+      "self_term_abs_V_m": 0.0013441335569234051,
+      "self_term_over_logN_re": 1.464955494210718e-05,
+      "self_term_over_logN_im": -0.000294120717918393
+    },
+    {
+      "Nphi": 192,
+      "self_term_re_V_m": -0.00011920132358948191,
+      "self_term_im_V_m": -0.0016853737099614275,
+      "self_term_abs_V_m": 0.0016895838238378794,
+      "self_term_over_logN_re": -2.267264451124124e-05,
+      "self_term_over_logN_im": -0.00032056589510822336
+    },
+    {
+      "Nphi": 384,
+      "self_term_re_V_m": -0.00030453787522272493,
+      "self_term_im_V_m": -0.0020269319164489892,
+      "self_term_abs_V_m": 0.00204968200249813,
+      "self_term_over_logN_re": -5.1177309430271866e-05,
+      "self_term_over_logN_im": -0.0003406240416116991
+    },
+    {
+      "Nphi": 768,
+      "self_term_re_V_m": -0.0004896926027532449,
+      "self_term_im_V_m": -0.002368155037850122,
+      "self_term_abs_V_m": 0.0024182549759043524,
+      "self_term_over_logN_re": -7.370681831034409e-05,
+      "self_term_over_logN_im": -0.0003564464158211921
+    },
+    {
+      "Nphi": 1536,
+      "self_term_re_V_m": -0.0006748019231539623,
+      "self_term_im_V_m": -0.0027092944780902515,
+      "self_term_abs_V_m": 0.0027920662965808343,
+      "self_term_over_logN_re": -9.19732486582007e-05,
+      "self_term_over_logN_im": -0.0003692677898086421
+    },
+    {
+      "Nphi": 3072,
+      "self_term_re_V_m": -0.000859899894824549,
+      "self_term_im_V_m": -0.0030504130036652748,
+      "self_term_abs_V_m": 0.0031692976070494664,
+      "self_term_over_logN_re": -0.00010708479322631325,
+      "self_term_over_logN_im": -0.00037987310815871443
+    },
+    {
+      "Nphi": 6144,
+      "self_term_re_V_m": -0.0010449950295028276,
+      "self_term_im_V_m": -0.0033915263009245884,
+      "self_term_abs_V_m": 0.00354886816626778,
+      "self_term_over_logN_re": -0.00011979448859946582,
+      "self_term_over_logN_im": -0.00038879243184936096
+    },
+    {
+      "Nphi": 12288,
+      "self_term_re_V_m": -0.0012300894549462532,
+      "self_term_im_V_m": -0.003732638291129345,
+      "self_term_abs_V_m": 0.003930102884095398,
+      "self_term_over_logN_re": -0.000130632966885743,
+      "self_term_over_logN_im": -0.0003963984995732374
+    }
+  ],
+  "saved_npz_sha256": "b9546c225c20108adcdee2ab0ff6243c9fd080630f106735324cdbf6362e7c13",
+  "interpretation": "R74 q3-target/q5-source holdout sequence is not consistent as Nphi->infty with qsrc fixed. This does not bound true continuum residual or guarantee success with new quadrature."
+}

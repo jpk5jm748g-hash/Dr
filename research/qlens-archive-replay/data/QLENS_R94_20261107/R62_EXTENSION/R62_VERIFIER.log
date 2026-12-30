@@ -1,0 +1,13 @@
+{
+  "global_kernel_factor": "51/50",
+  "interval_tests_passed": 700,
+  "tightest_interval_upper_float": -0.660875003199793,
+  "weighted_dynamic_operator_lt": 540.0364984837635,
+  "B_operator_lt": 590.0531651504301,
+  "chosen_M": 591,
+  "eta_degree": 3607,
+  "far_degree": 3625,
+  "eta_bound_V_per_m": 9.99631284366766e-06,
+  "far_error_bound_V": 4.84156347198905e-05,
+  "computed_self_consistent_continuous_field": false
+}

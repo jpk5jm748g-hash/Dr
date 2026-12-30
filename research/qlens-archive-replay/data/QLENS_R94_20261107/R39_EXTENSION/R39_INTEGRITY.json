@@ -1,0 +1,43 @@
+{
+  "provenance": {
+    "date_KST": "2026-11-01",
+    "prior_version": "R38",
+    "current_version": "R39"
+  },
+  "pdf": {
+    "prior_file": "QLENS_R38_20261101_SLIM_CUMULATIVE.pdf",
+    "prior_sha256": "8eed93ea2045ee61138f136d502a904b8a0ff20e3d04357631a733cf86dbd8c3",
+    "new_file": "QLENS_R39_20261101_SLIM_CUMULATIVE.pdf",
+    "new_sha256": "922860f722cf4490351760a4f8f75272724b0ca9e7872ca94d2fdd01b12f8800",
+    "prior_pages": 290,
+    "new_appendix_pages": 6,
+    "total_pages": 296,
+    "prior_pages_decoded_content_identical": 290,
+    "prior_pages_text_identical": 290,
+    "sampled_pixels_exact_pages_zero_indexed": [
+      0,
+      25,
+      101,
+      174,
+      232,
+      265,
+      278,
+      284,
+      289
+    ]
+  },
+  "prior_archive": {
+    "file": "QLENS_R38_20261101_SLIM_CUMULATIVE.zip",
+    "sha256": "cd85c6dea01be2962da208c641fc7ba5cb39f51b428e3cfbb3906372aae3b4c4",
+    "source_files_total": 214,
+    "source_files_retained_verbatim": 213,
+    "omitted_duplicate_old_cumulative_pdf": true
+  },
+  "r39": {
+    "new_extension_files": 15,
+    "maxwell_full_wave_29_modes_computed": false,
+    "real_hardware_measured": false,
+    "mock_30fps_frames": 300
+  },
+  "notes": "Old SHA256_MANIFEST_R28..R38 are preserved as historical manifests referring to former snapshot names; SHA256_MANIFEST_R39 is the current live manifest."
+}

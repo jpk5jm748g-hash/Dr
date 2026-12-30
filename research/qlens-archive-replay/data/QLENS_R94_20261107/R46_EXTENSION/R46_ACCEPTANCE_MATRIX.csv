@@ -1,0 +1,17 @@
+ID,Exact local issue,Status,Verification basis
+R46-01,R44 forward weak-contrast finite-cell factor identity,CLOSED,Algebraic Taylor expansion and exact voxel moments
+R46-02,Four saved grid form factors,CLOSED,Independent sinc recomputation agrees with original JSON
+R46-03,First Born bias at h 2.5 1.25 0.625 0.5mm,CLOSED,Exact coefficient identity with evaluated parameter values
+R46-04,Sufficient voxel size for 1mV Born error,CLOSED,1 minus sinc inequality
+R46-05,Arbitrary direction Born consistency postprocessing,CLOSED,Exact first derivative correction
+R46-06,Complete physical Maxwell error after first Born correction,NOT CLOSED,Uncontrolled alpha squared and higher response
+R46-07,Artificial vacuum contrast in cut cells,CLOSED,Exact geometric L1 lower bound expression
+R46-08,Rigorous interval enclosures for cut cell leakage numbers,NOT CLOSED,Adaptive numerical quadrature only
+R46-09,Coarse grid R44 vector polarization archive,CLOSED DISCRETE,1376 complex vectors and algebraic residual 6.43e-10
+R46-10,Physically supported lifted polarization and VIE defect identity,CLOSED ALGEBRAIC,Exact outgoing volume equation
+R46-11,Weighted continuum VIE residual <=1e-5 V per m,NOT CLOSED,No rigorous singular integration and stability certificate
+R46-12,780nm finite plasma lens full outgoing Maxwell field,NOT CLOSED,Frequency specific full vector field absent
+R46-13,Cryogenic RF and optical hardware end to end performance,NOT CLOSED,No calibrated full hardware measurements
+R46-14,Actual celestial magnetic gravity imaging,NOT CLOSED,No end to end measured time synchronized signals
+R46-15,Integrated apparatus measured 30fps,NOT CLOSED,No hardware worst case runtime log
+R46-16,Additional dimensions novel forces dark matter direct detection,NOT CLOSED,No validated sensor coupling operator

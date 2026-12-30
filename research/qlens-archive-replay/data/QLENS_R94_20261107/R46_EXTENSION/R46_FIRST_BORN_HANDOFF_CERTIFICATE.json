@@ -1,0 +1,169 @@
+{
+  "status": "EXACT_LOCAL_FIRST_BORN_HANDOFF_FAILURE_CORRECTED_TO_ORDER_ALPHA; FULL_MAXWELL_CONTINUUM_NOT_CLOSED",
+  "base": "R44 saved corrected-vector DDA results (preserved within R45 cumulative)",
+  "proof_scope": "chi_alpha=alpha*chi0, alpha->0; optical forward direction t=(0.3,0,sqrt(.91)); R44 uniform voxel P and exact cube output form factor; source voxel contrast exact average",
+  "theorem": "(d/dalpha) E_inf,h(0,t) = F_h(t) * (d/dalpha) E_inf,continuum(0,t); F_h=product sinc(k*t_j*h/2)",
+  "Born_consistency_correction": "E_inf,h^BC(alpha,s)=E_inf,h(alpha,s)+alpha*(B_cont(s)-B_disc,h(s)); derivative at alpha=0 equals B_cont(s)",
+  "status_of_final_corrected_snapshots": "algebraically corrected existing DDA results only, not a new solution of Maxwell continuum",
+  "frequency_Hz": 30000000000.0,
+  "k_rad_per_m": 628.7535065855045,
+  "cylinder_a_m": 0.025,
+  "cylinder_L_m": 0.01,
+  "contrast_beta": 0.5,
+  "collision_delta": 0.03,
+  "forward_Born_continuum_real_imag_V": [
+    -0.15428730238237465,
+    0.004628619071471239
+  ],
+  "grid": [
+    {
+      "h_mm": 2.5,
+      "stored_voxel_far_factor": 0.900514687106458,
+      "exact_forward_first_born_relative_bias": 0.09948531289354201,
+      "exact_forward_first_born_bias_abs_V": 0.01535622619384018,
+      "exact_voxel_first_born_real_imag_V": [
+        -0.13893798182936357,
+        0.004168139454880907
+      ],
+      "exact_continuum_first_born_real_imag_V": [
+        -0.15428730238237465,
+        0.004628619071471239
+      ],
+      "first_born_bias_correction_real_imag_V": [
+        -0.01534932055301107,
+        0.0004604796165903321
+      ],
+      "original_discrete_multiple_scattering_far_real_imag_V": [
+        -0.11851937613491537,
+        0.06609939474144061
+      ],
+      "born_consistency_corrected_far_real_imag_V": [
+        -0.13386869668792645,
+        0.06655987435803094
+      ],
+      "rigorous_sufficient_bias_upper_V": 0.01589114338516527,
+      "full_continuum_error_certified": false,
+      "intergrid_original_difference_V": 0.00828465583809556,
+      "intergrid_born_corrected_difference_V": 0.007838195183477092
+    },
+    {
+      "h_mm": 1.25,
+      "stored_voxel_far_factor": 0.9744817688983032,
+      "exact_forward_first_born_relative_bias": 0.02551823110169682,
+      "exact_forward_first_born_bias_abs_V": 0.003938910352361985,
+      "exact_voxel_first_born_real_imag_V": [
+        -0.15035016334412382,
+        0.004510504900323715
+      ],
+      "exact_continuum_first_born_real_imag_V": [
+        -0.15428730238237465,
+        0.004628619071471239
+      ],
+      "first_born_bias_correction_real_imag_V": [
+        -0.003937139038250815,
+        0.00011811417114752443
+      ],
+      "original_discrete_multiple_scattering_far_real_imag_V": [
+        -0.12437000778056921,
+        0.07196502613989761
+      ],
+      "born_consistency_corrected_far_real_imag_V": [
+        -0.12830714681882002,
+        0.07208314031104514
+      ],
+      "rigorous_sufficient_bias_upper_V": 0.003972785846291318,
+      "full_continuum_error_certified": false,
+      "intergrid_original_difference_V": 0.002311776763475574,
+      "intergrid_born_corrected_difference_V": 0.0014288599778569445
+    },
+    {
+      "h_mm": 0.625,
+      "stored_voxel_far_factor": 0.9935793383442885,
+      "exact_forward_first_born_relative_bias": 0.006420661655711535,
+      "exact_forward_first_born_bias_abs_V": 0.0009910722480687205,
+      "exact_voxel_first_born_real_imag_V": [
+        -0.15329667581600495,
+        0.004598900274480148
+      ],
+      "exact_continuum_first_born_real_imag_V": [
+        -0.15428730238237465,
+        0.004628619071471239
+      ],
+      "first_born_bias_correction_real_imag_V": [
+        -0.0009906265663696839,
+        2.9718796991090514e-05
+      ],
+      "original_discrete_multiple_scattering_far_real_imag_V": [
+        -0.12637025679474226,
+        0.0731240411033236
+      ],
+      "born_consistency_corrected_far_real_imag_V": [
+        -0.12736088336111195,
+        0.0731537599003147
+      ],
+      "rigorous_sufficient_bias_upper_V": 0.0009931964615728294,
+      "full_continuum_error_certified": false,
+      "intergrid_original_difference_V": 0.00036703042135131903,
+      "intergrid_born_corrected_difference_V": 0.00018381988113790753
+    },
+    {
+      "h_mm": 0.5,
+      "stored_voxel_far_factor": 0.9958876080731985,
+      "exact_forward_first_born_relative_bias": 0.004112391926801462,
+      "exact_forward_first_born_bias_abs_V": 0.0006347753129475745,
+      "exact_voxel_first_born_real_imag_V": [
+        -0.15365281252564938,
+        0.004609584375769481
+      ],
+      "exact_continuum_first_born_real_imag_V": [
+        -0.15428730238237465,
+        0.004628619071471239
+      ],
+      "first_born_bias_correction_real_imag_V": [
+        -0.0006344898567252535,
+        1.9034695701757604e-05
+      ],
+      "original_discrete_multiple_scattering_far_real_imag_V": [
+        -0.12668448490669995,
+        0.07331370402498419
+      ],
+      "born_consistency_corrected_far_real_imag_V": [
+        -0.1273189747634252,
+        0.07333273872068595
+      ],
+      "rigorous_sufficient_bias_upper_V": 0.0006356457354066108,
+      "full_continuum_error_certified": false
+    }
+  ],
+  "thresholds": [
+    {
+      "target_Born_bias_V": 0.01,
+      "exact_positive_root_mm": 2.0051480319412294,
+      "rigorous_sufficient_h_mm": 1.9831813768801378
+    },
+    {
+      "target_Born_bias_V": 0.001,
+      "exact_positive_root_mm": 0.627814810583453,
+      "rigorous_sufficient_h_mm": 0.6271370164170028
+    },
+    {
+      "target_Born_bias_V": 0.0001,
+      "exact_positive_root_mm": 0.19833951995678803,
+      "rigorous_sufficient_h_mm": 0.1983181376880138
+    },
+    {
+      "target_Born_bias_V": 1e-05,
+      "exact_positive_root_mm": 0.06271437764606466,
+      "rigorous_sufficient_h_mm": 0.06271370164170029
+    }
+  ],
+  "independent_code_interface": "R44 voxel moment integration + R45 analytic Born",
+  "original_sha256": "8acf943e96f177947f2c3690baae25dd6c255d0338c9fad2dbdcf26edc8f1062",
+  "missing_certificates": [
+    "physically cut-cell polarization vector field",
+    "all-pairs dyadic Green integral enclosure",
+    "29-mode weighted continuum residual enclosure <=1e-5 V/m",
+    "780nm complete finite optical plasma",
+    "hardware sensor calibration/throughput"
+  ]
+}

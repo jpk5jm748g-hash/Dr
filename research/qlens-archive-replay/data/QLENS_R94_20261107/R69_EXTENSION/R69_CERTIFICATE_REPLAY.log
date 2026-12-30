@@ -1,0 +1,28 @@
+p=0 exact J bracket: 0.001424126718308867710385 0.001424126718308867710386
+p=0 Q6 bracket: 0.001424142624192200248828 0.001424142624192200249010
+p=0 Q6-J bracket: 0.000000015905883332538443 0.000000015905883332538625
+p=2 exact J bracket: 0.000515034171693394257725 0.000515034171693394257726
+p=2 Q6 bracket: 0.000515034172021783829370 0.000515034172021783829552
+p=2 Q6-J bracket: 0.000000000000328389571644 0.000000000000328389571826
+EXACT_RATIONAL_CERTIFICATE_PASS /mnt/data/qlens_r69_work/R69_EXACT_SINGULAR_BENCHMARK_CERTIFICATE.json
+EXACT_BERNSTEIN_PASS: Ephi <= 0.975613156132
+EXACT_LOCAL_BALL_PASS: omitted k2 G volume <= 0.000000096806 V/m
+WARNING: exterior and 27-mode global residual NOT CERTIFIED
+DYADIC_COEFF_NORM_PASS ||u||<3.5
+EXACT_HANDOFF_PASS 5e-4-(3.5)*(1.4e-4)=1e-5; strict prerequisites needed
+    "I_minus_LM_F": 0.0014869847244694183,
+    "L_F": 2061.2308776414948,
+    "M_F": 2.6162774230827157,
+    "y_norm": 0.0011755693576648402,
+    "f_norm": 0.2592287522739175,
+    "real_dual_rhs": -1.3819634550015701e-06,
+    "MqH_yq_norm": 4.342344271382441e-12,
+    "strict_proved_min_discrete_residual_gt_V_per_m": 0.0005,
+    "conservative_derived_analytic_bound_V_per_m": 0.0005931836501725344,
+    "target_V_per_m": 1e-05,
+    "ratio_min_over_target_gt": 50
+  },
+  "scope_exclusion": "not validated singular quadrature or continuum integral, and hence no analytic lower bound on continuum residual",
+  "integer_dot_overflow_precluded": true,
+  "provenance_stored_binary64_quantization_exact": true
+}

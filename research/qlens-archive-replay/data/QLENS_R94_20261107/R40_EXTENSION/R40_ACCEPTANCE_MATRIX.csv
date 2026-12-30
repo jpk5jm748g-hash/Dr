@@ -1,0 +1,9 @@
+ID,Target,R40 verified scope,Final status,Unfilled interface
+M1,m0 versus full oblique incidence,Exact Fourier norm and mandatory VIE residual lower bound,CLOSED,None for mathematical statement
+M2,Weighted outgoing angular cutoff,Exact Bessel square sum and rational 27-mode sufficient certificate,CONDITIONAL CLOSED,Requires retained continuous VIE residual <=1e-5 V/m
+M3,Full vector incident Maxwell harmonics,27 exact incident harmonic blocks and 648 vacuum Maxwell residual checks,CLOSED,None for incident forcing
+M4,Finite cylinder full multiple scattering solution,No retained plasma fields generated,NOT CLOSED,27 outgoing vector fields and certified continuum residual
+M5,Cryogenic RF optical integration,Inherited theory only,NOT CLOSED,Measured temperature and calibration cross-talk
+M6,Astro magnetic gravity images,Inherited inversion theory only,NOT CLOSED,Recorded calibration and measured signals
+M7,Dark matter new forces extra dimensions,No verified coupling and no direct data,NOT CLOSED,Validated interaction and distinct evidence
+M8,Integrated hardware 30fps,No new hardware measurements,NOT CLOSED,Time-stamped end-to-end apparatus tests

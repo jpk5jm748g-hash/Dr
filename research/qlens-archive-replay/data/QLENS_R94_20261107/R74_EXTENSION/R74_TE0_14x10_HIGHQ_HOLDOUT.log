@@ -1,0 +1,5 @@
+kernel 315 / 1260 sec 6.94
+kernel 630 / 1260 sec 13.96
+kernel 945 / 1260 sec 20.98
+kernel 1260 / 1260 sec 27.84
+R74 independent holdout diagnostic 0.00021697500641922204 sec 27.84703016281128

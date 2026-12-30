@@ -1,0 +1,48 @@
+{
+  "version": "R80",
+  "date_KST": "2026-11-06",
+  "physical_system": "unchanged R57 graded passive 30 GHz free-space outgoing Maxwell cylinder",
+  "mathematical_object": "27-mode EXACT CONTINUUM operator polynomial (symbolic, finite index; not numerically evaluated array)",
+  "operator_B_norm_strict_lt": "295027/500",
+  "operator_bound_certificate_from_R62_strict_lt": "590.053166",
+  "modal_tail_rational_b": "1887/800",
+  "modal_tail_theta2_formula": "2t_M/(M+2)+2t_(M+1)/(M+3)+4t_(M+2)/((M+4)*(1-b^2/(M+3)^2)), t_n=b^(2n)/(n!)^2",
+  "chebyshev_ratio": "294527/295527",
+  "target_eps_V_m": "13/1000000",
+  "number_angular_modes": 27,
+  "M_angular": 13,
+  "minimum_n_for_THIS_conservative_scalar_bound": 3540,
+  "exact_U2_gt_eps2_at_nminus1": true,
+  "exact_U2_lt_eps2_at_n": true,
+  "exact_U2_lt_1p29860eminus5_squared": true,
+  "source_tail_theta2_decimal": "1.730013703084289033178e-11",
+  "operator_polynomial_term_4q2n_decimal": "1.513339388472379686038e-10",
+  "global_residual_bound_squared_decimal": "1.686340758780808589356e-10",
+  "certified_strict_upper_from_exact_comparison_V_m": "1.29860e-5",
+  "sqrt_upper_diagnostic_only_V_m": 1.2985918368682318e-05,
+  "sqrt_at_nminus1_diagnostic_only_V_m": 1.3025492733596253e-05,
+  "extra_mode_scalar_tests": {
+    "25_modes_tail_below_target": false,
+    "29_modes_n": 3525,
+    "31_modes_n": 3524
+  },
+  "chebyshev_polynomial_definition": "p_n(lambda) = T_n((M^2+1-2lambda)/(M^2-1))/T_n((M^2+1)/(M^2-1)); q_(n-1)(lambda)=(1-p_n(lambda))/lambda",
+  "exact_continuum_field": "P_n = sqrt(w) B* q_(n-1)(B B*) Pi_13 (i sqrt(w) E_inc)",
+  "exact_global_residual_bound": "eta_w(P_n)^2 <= theta2(13)+4*((M-1)/(M+1))^(2n) < (1.29860e-5 V/m)^2",
+  "not_proven": "no executed Chebyshev continuous-operator applications; no fully numerical 27-mode array; no a posteriori interval-certified residual for an executed array",
+  "robust_a_posteriori_bridge": {
+    "exact_polynomial_degree": 3800,
+    "proof_eta_exact_lt_V_m": "329/50000000",
+    "required_norm_bound_for_executed_array": "||Q_h-Q_3800||_L2 / sqrt(C) <= 1e-8 V/m (NOT CHECKED)",
+    "triangle_operator_norm_bound": "eta(P_h) <= eta(P_3800) + M ||Q_h-Q_3800||/sqrt(C)",
+    "conditional_total_eta_upper_lt_V_m": "624027/50000000000",
+    "minimal_index_for_THIS_combined_scalar_test": 3765,
+    "executed_array_satisfies_required_norm_bound": false
+  },
+  "source_verifier_sha256": {
+    "R62_EXTENSION/r62_weighted_sharp_certificate.py": "0804742d45cec565c78fadd15a0548f9c1e7728bc6df7528dea053d2d1f85be4",
+    "R64_EXTENSION/r64_exact_modal_certificate.py": "d62f1b1edca539104816c8de13602a58a8fed92640c85323329812cb2ee46905",
+    "R79_EXTENSION/r79_certified_pde_dual.py": "7011c8a68b6a2fabf2595d59040c48fd455733a249097ab735fcb912e5031a6f"
+  },
+  "rational_comparisons_pass": true
+}

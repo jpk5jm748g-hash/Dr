@@ -1,0 +1,17 @@
+{
+  "scope": "m=0 toroidal continuous cubic interpolation in E=P/chi, P=chi E",
+  "original_cylinder_and_chi": true,
+  "nonperiodic_outgoing_free_space_kernel": true,
+  "axis_regular_and_intercell_C2_in_E": true,
+  "number_of_complex_spline_unknowns": 80,
+  "actual_self_consistent_matrix_solve_executed": true,
+  "linear_system_relative_residual": 2.685607868956898e-16,
+  "independent_center_quadrature_relative_residual": 5.017253228476611e-05,
+  "independent_off_center_sample_count": 320,
+  "weighted_2x2_cell_Gauss_residual_diagnostic_V_m": 0.003957635377675594,
+  "maximum_sampled_constitutive_residual_V_m": 0.018702999382277128,
+  "target_V_m": 1e-05,
+  "rigorous_continuum_residual_enclosure": false,
+  "remaining": "26 nonzero m vector modes and certified full continuum quadrature/roundoff residual",
+  "runtime_s": 17.943892154999958
+}

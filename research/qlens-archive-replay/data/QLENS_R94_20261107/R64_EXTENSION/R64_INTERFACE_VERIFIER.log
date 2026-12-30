@@ -1,0 +1,14 @@
+{
+  "date_KST": "2026-11-03",
+  "nature": "Exact algebraic pointwise local failure for stored binary64 step-function trial; not L2 lower bound",
+  "trial": "80-cell m0 toroidal Nystr\u00f6m piecewise-constant P_phi on exact annular cylindrical cells",
+  "interface": "r=a/10=0.0025 m, second z-cell interior, between radial cell indices 0 and 1",
+  "continuity_fact": "Einc + k^2 G_k * P is continuous across this internal interface (div P=0 distributionally)",
+  "residual_jump_magnitude_display_V_m": 0.8393844714647213,
+  "max_one_sided_residual_lower_bound_display_V_m": 0.41969223573236064,
+  "proved_exact_rational_inequality": "max(one-sided abs constitutive residual) > 0.4196 V/m",
+  "rational_test": "abs(DeltaP)^2/(4 abs(chi)^2) > (4196/10000)^2",
+  "classification": "CLOSED for this trial and one-sided pointwise norm ONLY",
+  "does_not_prove": "L2 weighted residual > threshold (interface has 3D zero volume); exact solution excluded; all modes certified",
+  "exact_fraction_test_passed": true
+}

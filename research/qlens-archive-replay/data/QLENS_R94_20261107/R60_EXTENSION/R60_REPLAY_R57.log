@@ -1,0 +1,32 @@
+{
+  "model": "Q-LENS R56 original 30GHz finite cylinder, beta=0.5, delta=0.03, radius=0.025m, length=0.010m",
+  "method": "Loss-weighted complex coercivity and exact full-space outgoing Maxwell Green operator (not a periodic or voxel operator)",
+  "physical_parameters": {
+    "radius_m": 0.025,
+    "length_m": 0.01,
+    "beta": 0.5,
+    "delta": 0.03,
+    "freq_Hz": 30000000000
+  },
+  "verified_rational_upper_bounds": {
+    "k0_m^-1_strict_upper": 629.01,
+    "equal_volume_ball_radius_m_strict_upper": 0.01674,
+    "outgoing_Maxwell_V_L2_operator_norm_strict_upper": 213.7746119801965,
+    "passivity_transformed_B_norm_strict_upper": 3597.243533003275,
+    "chosen_M": 3600
+  },
+  "finite_exact_iteration_guarantee": {
+    "N": 300000000,
+    "step_tau": "1/12960000",
+    "ln_bound_argument_N_over_2M2": 11.574074074074074,
+    "exact_rational_exp_series_order": 40,
+    "exp_series_lower_bound": 106305.68823632904,
+    "weighted_eta_upper_V_per_m_from_exact_rational_series": 9.406834352804263e-06,
+    "weighted_eta_goal_V_per_m": 1e-05,
+    "far_field_absolute_error_V_strict_upper": 4.846155845175355e-05,
+    "is_continuum_field_numerically_computed": false,
+    "is_rigorous_finite_step_existence_certificate": true
+  },
+  "limitations": "The N-fold full continuum Maxwell iteration is mathematically defined but not executed. The guarantee concerns exact real-frequency passive-medium continuum operations. Numerical quadrature/discretization errors, optical 780nm device, hardware and measurements are not certified.",
+  "source": "R56 original epsilon/chi; mathematically established radiated-power positivity and exact static-dynamic Green decomposition."
+}

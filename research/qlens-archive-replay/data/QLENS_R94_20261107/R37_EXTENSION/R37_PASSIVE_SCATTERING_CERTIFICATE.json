@@ -1,0 +1,122 @@
+{
+  "metadata": {
+    "date_KST": "2026-11-01",
+    "version": "R37",
+    "scope": "30GHz passive finite cylinder, exact outgoing free-space Maxwell scattering only",
+    "not_verified": "retained |m|<=45 full-vector scattering computation, experimental hardware, 780nm optical lens"
+  },
+  "input": {
+    "R36_file": "R36_NUMERICAL_CERTIFICATE.json",
+    "R36_angular_M45": "0.0000000000000031106744282803274",
+    "radius_m": "0.025",
+    "length_m": "0.01",
+    "frequency_Hz": "30000000000.0",
+    "beta": "0.5",
+    "collision_ratio_nu_over_omega": "0.03",
+    "M": 45,
+    "R36_kperp_over_k0": "0.30",
+    "vacuum_c_m_per_s": "299792458.0",
+    "epsilon0_F_per_m": "0.0000000000088541878128"
+  },
+  "analytic": {
+    "chi": "-beta*(r/a)^2/(1+i*delta)",
+    "epsilon_im": "beta*delta*(r/a)^2/(1+delta^2)",
+    "chi2_over_epsilon_im": "beta*(r/a)^2/delta",
+    "integral_C_expression": "pi*a^2*L*beta/(2*delta)",
+    "passivity_inequality": "A<=B, P_sca<=(omega*epsilon0/8)*B",
+    "farfield": "|E_infty,tail|<=(k0^2/(4*pi))*C*delta_M*|E0|",
+    "nearfield_E": "C*delta_M*(k0^2+2*k0/d+2/d^2)/(4*pi*d)*|E0|",
+    "nearfield_H": "omega*epsilon0*C*delta_M*(k0+1/d)/(4*pi*d)*|E0|"
+  },
+  "computed": {
+    "k0_per_m": "628.7535065855045436391819",
+    "k0a": "15.71883766463761359097955",
+    "delta_M": "3.110674428280327367798874e-15",
+    "delta_direct_series_majorant": "3.09036709231328026502287e-15",
+    "C_m3": "0.000163624617374468397836596",
+    "C_independent_quadrature_m3": "0.000163624617374468397836596",
+    "kperp_a_design": "4.715651299391284077293864",
+    "delta_M_design": "2.310572124477788632089418e-39",
+    "farfield_coefficient_m_times_E0": "1.601231699795745180392477e-14",
+    "farfield_coefficient_design_m_times_E0": "1.189375942638771383439232e-38",
+    "scattered_tail_power_W_for_E0_1Vpm": "3.303068862953452036972625e-34",
+    "scattered_tail_power_design_W_for_E0_1Vpm": "1.822416207395430030797708e-82",
+    "absorbed_tail_power_conservative_W_for_E0_1Vpm": "1.32122754518138081478905e-33",
+    "nearfield_d_0p01m": {
+      "E_bound_Vpm_per_1Vpm": "2.191574121008023339676729e-12",
+      "H_bound_Apm_per_1Vpm": "4.926333957713035081763327e-15"
+    },
+    "nearfield_d_0p1m": {
+      "E_bound_Vpm_per_1Vpm": "1.652975298725690979052624e-13",
+      "H_bound_Apm_per_1Vpm": "4.317938866385741944790351e-16"
+    },
+    "nearfield_d_1m": {
+      "E_bound_Vpm_per_1Vpm": "1.606333153256826940085809e-14",
+      "H_bound_Apm_per_1Vpm": "4.257099357253012631093054e-17"
+    },
+    "angular_table": [
+      {
+        "M": 30,
+        "incident_bound": "0.0001135910098967400755316596",
+        "design_incident_bound": "2.940213558592589907289543e-21",
+        "scattered_farfield_coefficient_m": "0.0005847141192433439947575267",
+        "design_farfield_coefficient_m": "1.513486307466259185727457e-20",
+        "scattered_power_W_E0_1Vpm": "4.404498144813124192832315e-13"
+      },
+      {
+        "M": 35,
+        "incident_bound": "6.257639057003135474246952e-8",
+        "design_incident_bound": "5.296743393102587887056177e-27",
+        "scattered_farfield_coefficient_m": "0.0000003221143920706831292795293",
+        "design_farfield_coefficient_m": "2.726519159193480781517183e-26",
+        "scattered_power_W_E0_1Vpm": "1.336686397240073702346946e-19"
+      },
+      {
+        "M": 40,
+        "incident_bound": "1.848826228794974722094465e-11",
+        "design_incident_bound": "4.752032984899583262214946e-33",
+        "scattered_farfield_coefficient_m": "9.516904559494291690601058e-11",
+        "design_farfield_coefficient_m": "2.44612736862428469791667e-32",
+        "scattered_power_W_E0_1Vpm": "1.166811490824505451161696e-26"
+      },
+      {
+        "M": 45,
+        "incident_bound": "3.110674428280327367798874e-15",
+        "design_incident_bound": "2.310572124477788632089418e-39",
+        "scattered_farfield_coefficient_m": "1.601231699795745180392477e-14",
+        "design_farfield_coefficient_m": "1.189375942638771383439232e-38",
+        "scattered_power_W_E0_1Vpm": "3.303068862953452036972625e-34"
+      },
+      {
+        "M": 50,
+        "incident_bound": "3.13830644451273762278364e-19",
+        "design_incident_bound": "6.506864868514429808705178e-46",
+        "scattered_farfield_coefficient_m": "1.615455387083092053576112e-18",
+        "design_farfield_coefficient_m": "3.349433871648376962945588e-45",
+        "scattered_power_W_E0_1Vpm": "3.362011597546781570689378e-42"
+      },
+      {
+        "M": 55,
+        "incident_bound": "1.984026520501169106133396e-23",
+        "design_incident_bound": "1.119618102107434441775903e-52",
+        "scattered_farfield_coefficient_m": "1.021285329309824722236384e-22",
+        "design_farfield_coefficient_m": "5.763277508121184191615126e-52",
+        "scattered_power_W_E0_1Vpm": "1.343703523892433145291466e-50"
+      }
+    ]
+  },
+  "passed_checks": [
+    "R36_M45_consistency",
+    "C_closed_form_vs_independent_quadrature",
+    "analytic_bessel_series_majorant",
+    "dyadic_eigenvalues_within_nearfield_bound",
+    "R36_Bessel_coefficients_sampling",
+    "sharper_design_kperp_cutoff"
+  ],
+  "limitations": [
+    "Applies only to passive delta=0.03 and specified transverse plane wave (tight) or generic-angle plane wave (conservative)",
+    "Farfield bound for omitted scattering harmonics; retained solver error unverified",
+    "Nearfield bound for scattered wave only; known incident field to be added without truncation",
+    "Does not establish physical measurement, manufacturing stability or nonstandard energy"
+  ]
+}

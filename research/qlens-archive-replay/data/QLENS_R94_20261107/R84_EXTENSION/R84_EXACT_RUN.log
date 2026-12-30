@@ -1,0 +1,8 @@
+R84 EXHAUSTIVE EXACT RATIONAL MODAL CERTIFICATION: PASS
+b interval 2.35782564969564204 2.35782564969564204 squeeze 2357/1000 1887/800
+25 symmetric lower > 1.3944e-5; estimate 1.394472829021556e-05
+26 asymmetric upper < 1.1570e-5; estimate 1.1569366797608678e-05
+27 symmetric upper < 3.000e-6; estimate 2.998853982577425e-06
+26 poly n 3756 upper approx 1.2994059504549286e-05
+27 poly n 3532 upper approx 1.299080018295881e-05
+certificate /mnt/data/qlens_r84_work/R84_EXACT_MODAL_CERTIFICATE.json

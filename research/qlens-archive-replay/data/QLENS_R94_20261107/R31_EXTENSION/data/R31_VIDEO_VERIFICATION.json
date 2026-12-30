@@ -1,0 +1,22 @@
+{
+  "file": "QLENS_R31_SYNTHETIC_ENERGY_SCREEN_30FPS.mp4",
+  "frame_count": 60,
+  "fps": 30,
+  "source": "synthetic model only: independent varying phases, 4 calibrated Maxwell plane waves",
+  "original_hardware_data": false,
+  "screen_video_sha256": "595af9d0f0bd91e1dde90638653ce0ddd564eb8ef9c9764c0f6cb643acd286e4",
+  "first_frame_raw_rgb_sha256": "05630493d6c7efe03ef325e48e9c13901202ff0ce6a22d1b1e0a4c4a5a42f2ab",
+  "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 960,
+        "height": 540,
+        "r_frame_rate": "30/1",
+        "nb_frames": "60"
+      }
+    ]
+  }
+}

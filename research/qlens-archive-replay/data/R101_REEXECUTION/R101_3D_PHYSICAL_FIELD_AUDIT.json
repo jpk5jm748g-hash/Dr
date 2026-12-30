@@ -1,0 +1,20 @@
+{
+  "provenance": "new R101 field, original R98 missing",
+  "source_sha256": "e86bf8f02b15ee9879207ff2e5f355d33f26cafefd9e5f28e3ab4d3e5e482323",
+  "output_sha256": "6a1714a414d27c3c41320852074a4ba39ebe4ad60f3374b63c54a63712fde615",
+  "26mode_3D_grid": [
+    20,
+    64,
+    16
+  ],
+  "max_abs_E_V_per_m": 1.3021684772183362,
+  "max_abs_H_A_per_m": 0.0033055014432773473,
+  "max_abs_B_T": 4.153815622513465e-09,
+  "max_abs_D_C_m2": 1.1094079298567598e-11,
+  "max_abs_S_W_m2": 0.0020473418286901563,
+  "max_constitutive_D_identity_error_C_m2": 2.792808263541285e-27,
+  "max_constitutive_B_identity_error_T": 0.0,
+  "max_definition_of_H_curl_error_V_m2": 1.2710574864626038e-13,
+  "sigma_Maxwell_eta_w_global_upper_certified": false,
+  "time_seconds": 0.2701039230000788
+}

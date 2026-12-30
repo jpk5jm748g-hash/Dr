@@ -1,0 +1,11 @@
+{
+  "exact_Gram_verified": true,
+  "exact_rank": 16,
+  "exact_eigenvalues": {
+    "1/7": 1,
+    "3/49": 3,
+    "1/49": 12
+  },
+  "exact_smallest_singular": "1/7",
+  "note": "Linear map from Frobenius-orthonormal Hermitian coordinates to 28 real output intensities."
+}

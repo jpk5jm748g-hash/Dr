@@ -1,0 +1,282 @@
+[
+  {
+    "tag": "FULL_3COMPONENT_DISCRETE_DDA_NOT_CONTINUOUS_MAXWELL_CERTIFICATE",
+    "model": "3D discrete dipoles; exact exterior outgoing dyadic between dipoles; spherical self cell approximation; single oblique plane-wave source",
+    "self_model": "cube",
+    "self_coefficient": [
+      -0.09466567591962813,
+      0.1856439605198138
+    ],
+    "h_m": 0.0025,
+    "cells_xyz": [
+      20,
+      20,
+      4
+    ],
+    "included_material_cells": 1264,
+    "approx_relative_linear_residual": 9.308486411617947e-08,
+    "gmres_info": 0,
+    "gmres_iterations": 27,
+    "gmres_last_preconditioned_residual": 9.308486412028626e-08,
+    "wall_seconds": 0.05876904100023239,
+    "first_born_far_forward_xyz_V": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        -0.15976238177875565,
+        0.015282103828597859
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "multi_scattered_far_forward_xyz_V": [
+      [
+        -5.139841712258949e-19,
+        1.2141836719729283e-19
+      ],
+      [
+        -0.1271204661063235,
+        0.07676764650233582
+      ],
+      [
+        1.6164054390335668e-19,
+        -3.8184309969737236e-20
+      ]
+    ],
+    "full_multiscattering_minus_first_born_far_norm_V": 0.0696129773580345,
+    "scattered_E_at_detector_xyz_Vperm": [
+      [
+        -6.071532165918825e-18,
+        -8.239936510889834e-18
+      ],
+      [
+        0.07607826506900761,
+        -1.3026704428494564
+      ],
+      [
+        -4.119968255444917e-18,
+        -2.5587171270657905e-17
+      ]
+    ],
+    "detector_location_m": [
+      0.012,
+      0.0,
+      0.025
+    ],
+    "limit": "No exact cubical self-term, no voxel quadrature enclosure, no continuum residual or certified angular mode decomposition. This is a coarse full-vector finite DDA benchmark, not all 29 independent outgoing solutions."
+  },
+  {
+    "tag": "FULL_3COMPONENT_DISCRETE_DDA_NOT_CONTINUOUS_MAXWELL_CERTIFICATE",
+    "model": "3D discrete dipoles; exact exterior outgoing dyadic between dipoles; spherical self cell approximation; single oblique plane-wave source",
+    "self_model": "cube",
+    "self_coefficient": [
+      -0.26012753765436003,
+      0.02509907241446788
+    ],
+    "h_m": 0.00125,
+    "cells_xyz": [
+      40,
+      40,
+      8
+    ],
+    "included_material_cells": 10112,
+    "approx_relative_linear_residual": 8.080279545667021e-08,
+    "gmres_info": 0,
+    "gmres_iterations": 25,
+    "gmres_last_preconditioned_residual": 8.080279545392461e-08,
+    "wall_seconds": 0.5755280160001348,
+    "first_born_far_forward_xyz_V": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        -0.17103717632460064,
+        0.007250367620779967
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "multi_scattered_far_forward_xyz_V": [
+      [
+        -1.8182689222012443e-19,
+        9.06564760761908e-20
+      ],
+      [
+        -0.1282239519494028,
+        0.07547934205801594
+      ],
+      [
+        5.718191220678812e-20,
+        -2.85101427663944e-20
+      ]
+    ],
+    "full_multiscattering_minus_first_born_far_norm_V": 0.08054914732111094,
+    "scattered_E_at_detector_xyz_Vperm": [
+      [
+        1.599198204416119e-18,
+        -4.241940999849536e-18
+      ],
+      [
+        0.10040284919895134,
+        -1.2651344227104304
+      ],
+      [
+        9.0801931945661e-19,
+        -2.0125502826762176e-18
+      ]
+    ],
+    "detector_location_m": [
+      0.012,
+      0.0,
+      0.025
+    ],
+    "limit": "No exact cubical self-term, no voxel quadrature enclosure, no continuum residual or certified angular mode decomposition. This is a coarse full-vector finite DDA benchmark, not all 29 independent outgoing solutions."
+  },
+  {
+    "tag": "FULL_3COMPONENT_DISCRETE_DDA_NOT_CONTINUOUS_MAXWELL_CERTIFICATE",
+    "model": "3D discrete dipoles; exact exterior outgoing dyadic between dipoles; spherical self cell approximation; single oblique plane-wave source",
+    "self_model": "cube",
+    "self_coefficient": [
+      -0.31413710477359463,
+      0.0031987742652997125
+    ],
+    "h_m": 0.000625,
+    "cells_xyz": [
+      80,
+      80,
+      16
+    ],
+    "included_material_cells": 80384,
+    "approx_relative_linear_residual": 6.053914338413552e-08,
+    "gmres_info": 0,
+    "gmres_iterations": 25,
+    "gmres_last_preconditioned_residual": 6.053914338500447e-08,
+    "wall_seconds": 5.93906831699951,
+    "first_born_far_forward_xyz_V": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        -0.17237564130331398,
+        0.0060064965146847645
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "multi_scattered_far_forward_xyz_V": [
+      [
+        -8.480671445447441e-20,
+        5.316265739064955e-20
+      ],
+      [
+        -0.12726482818680682,
+        0.07388006628380421
+      ],
+      [
+        2.6670477844449136e-20,
+        -1.6718882286738413e-20
+      ]
+    ],
+    "full_multiscattering_minus_first_born_far_norm_V": 0.08149728175366316,
+    "scattered_E_at_detector_xyz_Vperm": [
+      [
+        -4.186036825330752e-18,
+        -8.512681119905718e-19
+      ],
+      [
+        0.08497099800366853,
+        -1.2605743393488438
+      ],
+      [
+        -9.9272261418204e-18,
+        -5.945324256777934e-18
+      ]
+    ],
+    "detector_location_m": [
+      0.012,
+      0.0,
+      0.025
+    ],
+    "limit": "No exact cubical self-term, no voxel quadrature enclosure, no continuum residual or certified angular mode decomposition. This is a coarse full-vector finite DDA benchmark, not all 29 independent outgoing solutions."
+  },
+  {
+    "tag": "FULL_3COMPONENT_DISCRETE_DDA_NOT_CONTINUOUS_MAXWELL_CERTIFICATE",
+    "model": "3D discrete dipoles; exact exterior outgoing dyadic between dipoles; spherical self cell approximation; single oblique plane-wave source",
+    "self_model": "cube",
+    "self_coefficient": [
+      -0.3209781689530976,
+      0.001641575370404219
+    ],
+    "h_m": 0.0005,
+    "cells_xyz": [
+      100,
+      100,
+      20
+    ],
+    "included_material_cells": 157200,
+    "approx_relative_linear_residual": 6.432235157827228e-08,
+    "gmres_info": 0,
+    "gmres_iterations": 25,
+    "gmres_last_preconditioned_residual": 6.432235157977207e-08,
+    "wall_seconds": 10.577950074999535,
+    "first_born_far_forward_xyz_V": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        -0.17330610889193937,
+        0.005952639007742236
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "multi_scattered_far_forward_xyz_V": [
+      [
+        -2.4864455899037948e-20,
+        -2.81330392193312e-20
+      ],
+      [
+        -0.12755497829267576,
+        0.0741299702456883
+      ],
+      [
+        7.819509627691059e-21,
+        8.847431527357892e-21
+      ]
+    ],
+    "full_multiscattering_minus_first_born_far_norm_V": 0.08210550801157918,
+    "scattered_E_at_detector_xyz_Vperm": [
+      [
+        -1.5814105125237787e-18,
+        -1.0355613054894262e-17
+      ],
+      [
+        0.08956074276785228,
+        -1.2599455510939486
+      ],
+      [
+        -1.1581481487808049e-17,
+        -1.4361973016288696e-17
+      ]
+    ],
+    "detector_location_m": [
+      0.012,
+      0.0,
+      0.025
+    ],
+    "limit": "No exact cubical self-term, no voxel quadrature enclosure, no continuum residual or certified angular mode decomposition. This is a coarse full-vector finite DDA benchmark, not all 29 independent outgoing solutions."
+  }
+]

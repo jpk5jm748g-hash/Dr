@@ -1,0 +1,153 @@
+{
+  "version": "R34",
+  "date_kst": "2026-10-31",
+  "class": "THEORY/SYNTHETIC ONLY; no physical measurements",
+  "prior_R33_pdf_sha256": "7cd5015f4ad4cc72d1b1d3ae5e38623e9260e5f2cb6e26279580f8e71d61d72f",
+  "no_guided_TE_vacuum_clad": {
+    "theorem": "for real epsilon(r)<=1 and vacuum exterior, no nontrivial square-integrable azimuthal TE solution with real q^2>k0^2",
+    "domain": "z-invariant finite-radius plasma cylinder; finite z lens excluded"
+  },
+  "finite_z_exact_slab": {
+    "rf_0p9_ncritical": {
+      "T": 0.3714610700501578,
+      "R": 0.6285389299498422,
+      "absorption": 0.0,
+      "continuity_residual": 2.00977967791608e-14,
+      "kz_in": [
+        198.82931676278727,
+        0.0
+      ]
+    },
+    "optical_1e23": {
+      "T": 0.999999999456644,
+      "R": 5.433561923055178e-10,
+      "absorption": 0.0,
+      "continuity_residual": 6.242741224839849e-10,
+      "kz_in": [
+        8055145.976091558,
+        0.0
+      ]
+    },
+    "incidence_tests": {
+      "0": {
+        "TE": {
+          "T": 0.8957885802291914,
+          "R": 0.10421141977080826,
+          "absorption": 3.469446951953614e-16,
+          "continuity_residual": 1.0254171250311378e-13,
+          "kz_in": [
+            444.5958682014308,
+            0.0
+          ]
+        },
+        "TM": {
+          "T": 0.8957885802291914,
+          "R": 0.10421141977080826,
+          "absorption": 3.469446951953614e-16,
+          "continuity_residual": 1.2118312081025475e-16,
+          "kz_in": [
+            444.5958682014308,
+            0.0
+          ]
+        }
+      },
+      "10": {
+        "TE": {
+          "T": 0.8959736075158798,
+          "R": 0.1040263924841201,
+          "absorption": 5.551115123125783e-17,
+          "continuity_residual": 1.6889429178284796e-13,
+          "kz_in": [
+            430.9812044610885,
+            0.0
+          ]
+        },
+        "TM": {
+          "T": 0.9123683262226377,
+          "R": 0.08763167377736228,
+          "absorption": 0.0,
+          "continuity_residual": 6.944603237212495e-18,
+          "kz_in": [
+            430.9812044610885,
+            0.0
+          ]
+        }
+      },
+      "15": {
+        "TE": {
+          "T": 0.9017516499029423,
+          "R": 0.09824835009705754,
+          "absorption": 1.3877787807814457e-16,
+          "continuity_residual": 4.4939399636901496e-14,
+          "kz_in": [
+            413.74307528496814,
+            0.0
+          ]
+        },
+        "TM": {
+          "T": 0.9349619881265929,
+          "R": 0.06503801187340684,
+          "absorption": 2.3592239273284576e-16,
+          "continuity_residual": 5.648214708500285e-17,
+          "kz_in": [
+            413.74307528496814,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "full_3d_finite_sphere_Mie": {
+    "radius_m": 0.005,
+    "rf_hz": 30000000000.0,
+    "size_x": 3.1437675329275225,
+    "density_fraction_ncritical": 0.5,
+    "lossless": {
+      "nmax": 20,
+      "Qsca": 0.892991674536051,
+      "Qext": 0.8929916745360511,
+      "Qabs": 1.1102230246251565e-16,
+      "max_lossless_unitarity_residual": 2.7755575615628914e-17
+    },
+    "collisional_ratio_nu_over_omega": 0.05,
+    "absorbing": {
+      "nmax": 20,
+      "Qsca": 0.8330561034923799,
+      "Qext": 0.9281641648875179,
+      "Qabs": 0.09510806139513794,
+      "max_lossless_unitarity_residual": null
+    },
+    "independent_high_precision_lossless_12": [
+      0.8929916745360506,
+      0.8929916745360506
+    ],
+    "independent_high_precision_absorbing_12": [
+      0.8330561034923802,
+      0.9281641648875161
+    ]
+  },
+  "cross_frequency_conflict": {
+    "ncritical_RF_m3": 1.1163983477797409e+19,
+    "optical_lens_edge_density_m3": 1e+23,
+    "ratio_n_edge_over_RF_ncritical": 8957.376208848476,
+    "log10_RF_T_in_1cm_slab_with_optical_density": -519.5937896986542,
+    "max_single_pass_780nm_phase_rad_given_30GHz_bulk_propagation": 0.0002453836255964252,
+    "minimum_paraxial_thin_screen_f_at_a0p5mm_m": 4103.455232014837
+  },
+  "optical_finite_pupil": {
+    "lambda_m": 7.8e-07,
+    "radius_m": 0.0005,
+    "nominal_paraxial_focal_length_m": 0.45477086982246917,
+    "first_Airy_null_m": 0.0004326428631310849,
+    "Fresnel_number_a2_over_lambda_f": 0.7047786957813292,
+    "uniform_circular_pupil_encircled_fraction_first_null": 0.8377848691733143
+  },
+  "four_mode_transfer": {
+    "minimum_singular_value_synthetic": 0.5099999999999999,
+    "inverse_test_Fnorm_residual": 3.6454230494232585e-15,
+    "synthetic_noise_residual_Fnorm": 0.0006702362235048357,
+    "analytical_noise_error_bound_Fnorm": 0.0016857986060067256,
+    "singular_counterexample_exact": true
+  },
+  "limitations": "Finite sphere is not the finite radially graded cylinder; no laboratory density/temperature/cryostat or 30 fps device measurements."
+}

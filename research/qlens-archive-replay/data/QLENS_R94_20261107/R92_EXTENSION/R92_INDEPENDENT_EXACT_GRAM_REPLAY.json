@@ -1,0 +1,15 @@
+{
+  "proof": "Independent exact interpolatory quadrature using degree-9 and degree-6 Newton-Cotes rules on each spline segment; polynomial degree 9 (r^3 times cubic times cubic) and 6 (cubic times cubic) exact",
+  "nodes_r_per_cell": 10,
+  "nodes_z_per_cell": 7,
+  "r_matrix_size": [
+    16,
+    16
+  ],
+  "z_matrix_size": [
+    12,
+    12
+  ],
+  "exact_rational_entrywise_identity": true,
+  "frozen_basis_sha256": "6e6e94af3b7eca7966e439a4345e41f99006cf0d3da10a804280bc632341f10d"
+}

@@ -1,0 +1,6 @@
+PASS mode +/- 2 strict > 267/1000000 actual lower diagnostic 0.00026783267656418675
+PASS mode +/- 3 strict > 21/125000 actual lower diagnostic 0.00016835365872586654
+PASS mode +/- 4 strict > 157/1000000 actual lower diagnostic 0.00015787804972362295
+PASS mode +/- 5 strict > 21/200000 actual lower diagnostic 0.0001055425562050802
+PASS mode +/- 6 strict > 9/250000 actual lower diagnostic 3.6597135529412246e-05
+GLOBAL CERT PASS: eta > 261/500000 V/m seconds 8.5

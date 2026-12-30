@@ -1,0 +1,4 @@
+Independent tensor-Gauss checks (diagnostics; not used in proof):
+14x10 eta lower n=20: 1.697452095333786e-05; n=80: 1.6974520953346075e-05
+18x12 eta lower n=20: 1.637725545441796e-05; n=80: 1.637725545441548e-05
+The certificates instead use exact rational monomial integration.

@@ -1,0 +1,52 @@
+{
+  "R50_relative_Gauss_projected_defect_reproduced": 1.1702306084670958e-12,
+  "R50_after_28_Gauss_defect_nonzero_but_tiny": true,
+  "R50_before": {
+    "model": "R50 uncorrected Gaussian interpolation",
+    "nodes_inside": 1264,
+    "curl_rms_V_per_m3": 122805.58371407766,
+    "curl_max_V_per_m3": 308199.07704795466,
+    "normalized_curl_rms_V_per_m": 0.31063992552686637,
+    "normalized_curl_max_V_per_m": 0.7795976000939009,
+    "spectral_operator_disagreement_max_V_per_m3": 1.8605846681025914e-10,
+    "P_gauss_rms_au": 0.022439047391787138,
+    "scattered_on_z_positive_face_max_V_per_m": 2.6256674599422256e-107,
+    "scattered_on_z_negative_face_max_V_per_m": 6.973098254066318e-108
+  },
+  "R50_after": {
+    "model": "R50 after 28 Gauss-only corrections",
+    "nodes_inside": 1264,
+    "curl_rms_V_per_m3": 118805.325073525,
+    "curl_max_V_per_m3": 291299.69083701586,
+    "normalized_curl_rms_V_per_m": 0.30052116700947956,
+    "normalized_curl_max_V_per_m": 0.7368501621090107,
+    "spectral_operator_disagreement_max_V_per_m3": 1.7346335315254922e-10,
+    "P_gauss_rms_au": 2.6258709540031102e-14,
+    "scattered_on_z_positive_face_max_V_per_m": 0.014457484114328697,
+    "scattered_on_z_negative_face_max_V_per_m": 0.011849686160678967
+  },
+  "R51_full_periodic": {
+    "model": "R51 GMRES periodic full-vector curl Maxwell",
+    "nodes_inside": 1264,
+    "curl_rms_V_per_m3": 2.900201604407445e-07,
+    "curl_max_V_per_m3": 7.53094100995363e-07,
+    "normalized_curl_rms_V_per_m": 7.336135566144875e-13,
+    "normalized_curl_max_V_per_m": 1.9049711615116435e-12,
+    "spectral_operator_disagreement_max_V_per_m3": 8.711497093327016e-10,
+    "P_gauss_rms_au": 4.3463499560018894e-14,
+    "scattered_on_z_positive_face_max_V_per_m": 2.055467345111042,
+    "scattered_on_z_negative_face_max_V_per_m": 1.6564674652310196
+  },
+  "R51_integral_residual_max_V_per_m": 2.9393547699938225e-12,
+  "R51_integral_residual_relative": 9.149034124996702e-13,
+  "R51_gmres_iterations": 138,
+  "auxiliary_periodic_fullcurl_collocation_criterion": "PASS",
+  "physical_outgoing_radiation_criterion": "FAIL: periodic nonzero scattered field cannot decay at infinity",
+  "R41_free_space_volume_integral_residual_certified": false,
+  "target_R41_volume_integral_residual_V_per_m": 1e-05,
+  "note": "R51 periodic integral residual uses a different Green operator from free-space R41. Compare only within same operator.",
+  "input_sha256": {
+    "R50_GAUSS_PROJECTED_T3_FIELD.npz": "6297816537e05d24a963d617646e1d7d65e6188ff681a918c3b762607359299e",
+    "R51_T3_FULLCURL_SOLUTION.npz": "271d472d2074194b01c2140be770d33887eee8564282b1816bb2acd15a80288f"
+  }
+}

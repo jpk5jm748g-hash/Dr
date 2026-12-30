@@ -1,0 +1,39 @@
+{
+  "V_upper": 49.53590010397796,
+  "B_upper": 858.9483350662993,
+  "chebyshev_eta_degree": 5249,
+  "chebyshev_far_degree": 5275,
+  "born_weighted_residual_lower": 0.0037754169658466533,
+  "born_forward_farfield": [
+    -0.15428730238237465,
+    0.004628619071471239
+  ],
+  "angular_samples": 361,
+  "quadrature_checks": [
+    {
+      "u": 0.0,
+      "H_bessel": 1.0,
+      "H_1d_quadrature": 1.0
+    },
+    {
+      "u": 0.5,
+      "H_bessel": 0.9588189107211468,
+      "H_1d_quadrature": 0.9588189107211468
+    },
+    {
+      "u": 2.0,
+      "H_bessel": 0.4477815582824718,
+      "H_1d_quadrature": 0.44778155828247135
+    },
+    {
+      "u": 5.0,
+      "H_bessel": -0.2769641472820529,
+      "H_1d_quadrature": -0.2769641472820528
+    },
+    {
+      "u": 12.0,
+      "H_bessel": -0.06976400733695337,
+      "H_1d_quadrature": -0.06976400733695338
+    }
+  ]
+}

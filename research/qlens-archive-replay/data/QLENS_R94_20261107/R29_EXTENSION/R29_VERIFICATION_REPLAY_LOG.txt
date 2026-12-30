@@ -1,0 +1,34 @@
+{
+  "analyzer_rank": 16,
+  "singular_min": 0.14285714285714282,
+  "unitarity_error": 2.9308192725913815e-16,
+  "robust_min_singular": 0.12272485529158962,
+  "G_error_sim": 0.005153438443849523,
+  "G_error_bound99": 0.04147746393678917,
+  "q_max": 0.08642857142857144,
+  "gclick_99": [
+    0.8609415150790621,
+    1.1578998967413532
+  ],
+  "gclick_obs": 1.0000396160089804,
+  "sensor_rate_Mcps": 0.612372741882242,
+  "camera_MBps": 7.86432,
+  "tag_MBps": 78.38371096092698
+}
+R28 EXACT AUDIT PASS: {'exact_Gram_verified': True, 'exact_rank': 16, 'exact_eigenvalues': {'1/7': 1, '3/49': 3, '1/49': 12}, 'exact_smallest_singular': '1/7', 'note': 'Linear map from Frobenius-orthonormal Hermitian coordinates to 28 real output intensities.'}
+PASS: 28x28 unitary, 28x4 exact target, two-mode rotations 156 spectral residual 1.2968268539160377e-15
+R29 EXACT AUDIT PASS {'status': 'PASS', 'vdet': '-3519/50000', 'p': ['7/10', '1/5', '1/10'], 'z': ['24801/25000', '29/32', '769/1000'], 'g2': '5/4', 'n3_4x4_normalized_det': '24633/100000000', 'n4_ambiguous_g2_pair': ['714560000/711235561', '6368960000/6398880049'], 'n4_ambiguous_no_click_same': True, 'two_plane_gram': '2*I2', 'seven_root_unity': '1+x+...+x^6=0 for nontrivial 7th root'}
+R29 ALL MODEL CHECKS PASS. Output: /mnt/data/qlens_r29_work/data/R29_VERIFICATION.json
+energy PASS
+two_plane PASS
+plasma PASS
+plasma_multipass PASS
+g2_finite_cutoff PASS
+astronomy_7cells PASS
+magnetometer PASS
+gravimeter PASS
+poynting_demo PASS
+no_go PASS
+PLASMA max phase rad 0.0002453836311691145 1-frame 5 sigma N 415191860.5742604
+Astronomy max abs 4.163336342344337e-17 g2 real 1.2499999999999998 g2 99 pct interval [0.24332598149018425, 6.469107811303235]
+Maxwell display E/B vs G M abs map err 1.734723475976807e-18

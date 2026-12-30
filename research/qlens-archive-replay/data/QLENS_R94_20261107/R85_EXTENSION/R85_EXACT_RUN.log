@@ -1,0 +1,7 @@
+R85 UNIVERSAL 25-MODE OBSTRUCTION: EXACT RATIONAL PASS
+L12= 1.9445544708793817e-10 threshold= 1.6900000000000001e-10
+smallest annulus m<=12: 12 1.5932311639566940e-10
+all -13..+13 individual energies >=L12/2: 9.7227723543969087e-11
+ANY <=25 DISTINCT INTEGER ANGULAR ORDERS impossible at 1.3e-5 V/m.
+R84 26-mode exact projected solution demonstrates cardinality 26 is attainable (mathematically, not executed numerically).
+certificate: /mnt/data/qlens_r85_work/QLENS_R84_20261106/R85_EXTENSION/R85_OPTIMAL_SUPPORT_CERTIFICATE.json

@@ -1,0 +1,27 @@
+{
+  "five_independent_positive_fourier_modes": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "strongest_verified_single_witness_lower_microvolts_per_m_by_mode": {
+    "2": 410,
+    "3": 218,
+    "4": 393,
+    "5": 339,
+    "6": 180
+  },
+  "sum_of_strict_lower_squares_microvolt2_per_m2": 517394,
+  "719_squared": 516961,
+  "strict_whole_cylinder_lower_V_per_m": "719/1000000",
+  "global_upper_target_V_per_m": "13/1000000",
+  "global_acceptance_target_disproved_for_this_new_nonoriginal_array": true,
+  "source_original_R100": false,
+  "source_R102_NPZ_sha256": "12765d769b45db5ac34d85867a1b2559422b30209970dc0a363f7cf1a2a89078",
+  "exact_witness_replay_script": "R103_AUDIT/replay_five_mode_nine_source.py",
+  "witness_data_exact_replayed": true,
+  "integer_comparison_passed": true,
+  "certified_upper_bound_for_any_R100_field": false
+}

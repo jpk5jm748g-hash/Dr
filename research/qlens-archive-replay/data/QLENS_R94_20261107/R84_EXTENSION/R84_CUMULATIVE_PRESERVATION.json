@@ -1,0 +1,19 @@
+{
+  "prior_pdf_sha256": "75ed904546778ed640d9f8cf4ab4da0718fc6c2415a74f6d122492747943212f",
+  "prior_pages": 459,
+  "new_pages": 462,
+  "prior_text_all_pages_identical": true,
+  "pixel_identical_one_to_one_pages": [
+    1,
+    2,
+    8,
+    84,
+    181,
+    313,
+    422,
+    451,
+    459
+  ],
+  "appendix_pages": 3,
+  "appended_new_pages": "460-462"
+}

@@ -1,0 +1,21 @@
+{
+  "file": "R101_EXTERIOR_3D_E_NONORIGINAL.npz",
+  "output_sha256": "867412475ed1a219e82ce2c6a8a56d78ed46c6b2c3d34e613bcdf9a38144d882",
+  "original_R98_exterior": false,
+  "shape": [
+    2,
+    64,
+    16,
+    3
+  ],
+  "radii_m": [
+    0.0275,
+    0.0325
+  ],
+  "max_abs_scattered_V_m": 0.539653402139199,
+  "max_abs_total_V_m": 1.309369225283115,
+  "max_complex_modal_q4phi96_vs_q5phi128": 2.1439593718731174e-05,
+  "comparison_is_not_an_interval_error_bound": true,
+  "global_eta_w_upper_certified": false,
+  "seconds": 11.466778286999897
+}

@@ -1,0 +1,16 @@
+{
+  "source_sha256": "b9546c225c20108adcdee2ab0ff6243c9fd080630f106735324cdbf6362e7c13",
+  "claim": "complete full static TE0 contribution of one single R75 source self-panel at one original interior observation point",
+  "certified_interval_V_m": {
+    "Re": [
+      "-0.0106602062231773491612236994545018137838404303029681018567278165378068",
+      "-0.0106602062231773491600026994545018137838404303029681018312911125402208"
+    ],
+    "Im": [
+      "-0.0194891387705400513437946379363214667232403626227300238222549213257244",
+      "-0.0194891387705400513425736379363214667232403626227300237760491488030134"
+    ]
+  },
+  "parts": "rigorously enclosed R76 full P logarithmic moment + R78 exact-rational complementary elliptic regular remainder",
+  "not_included": "other 139 panels, cosine and sine dynamic kernels, other 26 Maxwell modal components, full residual"
+}

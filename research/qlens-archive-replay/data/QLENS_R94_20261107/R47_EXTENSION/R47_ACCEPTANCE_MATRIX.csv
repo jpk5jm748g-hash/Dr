@@ -1,0 +1,12 @@
+id,scope,status,exact_basis,missing_interface
+F01,Original four-tool device specification,VERIFIED,R27 Main C07/C09 and Supplement S9; R28 Main,none
+F02,Ideal four-tool R28 optical transfer spectral rank,CLOSED,Archive 28-port CSV; unitary Frobenius action,Actual science-path Jones/ring transfer matrices
+F03,Gaussian noise and T3 pilot 99 percent bound,CLOSED_IN_MODEL,Independent Poisson/Gaussian fixture and union bound,Detector characterization and actual phase transfer
+F04,Glauber transfer transpose convention,CLOSED,G_out=conj(W) G_in W.T,none
+F05,Uncalibrated loop-to-science gauge ambiguity,CLOSED,Two distinct input/transfer pairs same output covariance,Independent calibrated science-coupled pilot
+F06,R46 Gaussian analytic polarization lift,CLOSED_CONSTRUCTION,1376 actual complex cell coefficients and Gaussian sum,Exact outgoing integral defect enclosure
+F07,Physical-support and first Born consistency,CLOSED_IN_MODEL,chi multiplication; alpha weak-contrast derivative,Does not bound higher-order scattering
+F08,Actual continuous Maxwell VIE residual under tolerance 1e-5,NOT_CLOSED,R46 defect requires singular dyadic volume integration,Validated interval quadrature and stability constant
+F09,RF 30GHz to optical 780nm apparatus coupling,NOT_CLOSED,R28 states isolated calibration and science branches,Measured or derived physical crossband transfer
+F10,Actual 30fps multimodal device measurements,NOT_CLOSED,R28 pipeline acceptance is a design specification,Actual device timing and sensor datasets
+F11,New-force/dark-matter/extra-dimension signal,NOT_CLOSED,No supported detector coupling in the standard-physics interface,Validated interaction operator plus independent measurements

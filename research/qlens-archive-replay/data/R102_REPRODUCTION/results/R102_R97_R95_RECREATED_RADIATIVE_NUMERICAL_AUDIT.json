@@ -1,0 +1,25 @@
+{
+  "R101_numerical": true,
+  "original_R97_reproduction": false,
+  "source_sha256": "dc01341b3acc85b366fcf562dc57917b51155965fd9e16a04eedb57d7d2cc26a",
+  "formula": "Im<P,V P> = (k^3/16pi^2) integral_(S2) |(I-ss^T)Phat(kss)|^2 dOmega",
+  "Fourier_Bessel_cartesian_direct_1024phi_comparison_abs": 6.497413668604471e-16,
+  "quadrature_results": [
+    {
+      "volume_gauss_per_axis": 3,
+      "sphere_gauss_cos_theta": 16,
+      "sphere_azimuth_nodes": 48,
+      "radiative_quadratic_numeric": 2.2338543578644215e-06
+    },
+    {
+      "volume_gauss_per_axis": 4,
+      "sphere_gauss_cos_theta": 24,
+      "sphere_azimuth_nodes": 64,
+      "radiative_quadratic_numeric": 2.2412579860771074e-06
+    }
+  ],
+  "abs_difference_between_quadrature_results_not_error_bound": 7.403628212685902e-09,
+  "exact_continuum_interval_error_enclosure": false,
+  "global_maxwell_eta_upper_certified": false,
+  "seconds": 2.199823099000014
+}

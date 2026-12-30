@@ -1,0 +1,26 @@
+{
+  "new_coordinates": true,
+  "raw_80point_RMS": [
+    0.01132693806995298,
+    0.012757898379091566
+  ],
+  "published_raw_80point_RMS": [
+    0.0096081,
+    0.0055508
+  ],
+  "fixed_surface": [
+    20,
+    320
+  ],
+  "raw_subtracted_near_volume_changes": [
+    0.0005422210396132114,
+    9.79686082925681e-05,
+    4.269296356797123e-06
+  ],
+  "published_changes": [
+    0.00041793233,
+    5.9927756e-05,
+    6.842951e-06
+  ],
+  "not_interval_bounds": true
+}

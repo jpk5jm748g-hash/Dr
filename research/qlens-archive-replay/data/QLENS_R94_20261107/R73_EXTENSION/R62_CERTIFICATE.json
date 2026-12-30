@@ -1,0 +1,55 @@
+{
+  "title": "R62: exact rational weight-aware Schur / Maxwell dyadic verifier",
+  "date_KST": "2026-11-02",
+  "r61_preserved": true,
+  "kernel": {
+    "global_const": "51/50",
+    "N_t_identity": "N_t(t) = exp(i*t)*(t^2+i*t-1)+1",
+    "F_identity": "F(t)=2-t^2+2*(t^2-1)*cos(t)-2*t*sin(t)-(101/2500)*t^4",
+    "t_0_to_1": "R61 integral bound |N_t|/t^2 <= 1/2+t/6<=2/3",
+    "t_1_to_8": "700 exact rational Taylor interval tests with derivative upper bound",
+    "t_above_8": "|N_t|/t^2 <= 1+1/t^2 <=65/64 <51/50",
+    "taylor_order_sin": 41,
+    "taylor_order_cos": 40,
+    "grid_step": "1/100",
+    "max_interval_upper_float_diagnostic": -0.660875003199793,
+    "max_interval_upper_index": 0,
+    "max_interval_upper_exact_lt": "-33/50",
+    "lower_bound_at_t6": "|N_t(6)|/6^2 > 507/500",
+    "checks_all_passed": true
+  },
+  "weighted_cylinder": {
+    "a_m": "0.025",
+    "height_m": "0.010",
+    "beta": "0.5",
+    "delta": "0.03",
+    "w": "(beta/delta)*(r/a)^2",
+    "wmax": "50/3",
+    "r_shell_parameter_cut": "1/4",
+    "R_ball_upper": "523/31250",
+    "k_Machin_bracket_verified": true,
+    "J_cylinder_upper_float": 0.00022665716666666667,
+    "fractional_exponent_q_upper": "77389/125000",
+    "dynamic_weighted_upper_float_diagnostic": 540.0364984837635,
+    "B_upper_float_diagnostic": 590.0531651504301,
+    "B_strict_upper": 591
+  },
+  "chebyshev_exact_operator": {
+    "eta_target_V_per_m": "1e-5",
+    "far_target_V": "4.85e-5",
+    "eta_first_scalar_sufficient_degree": 3607,
+    "far_first_scalar_sufficient_degree": 3625,
+    "eta_upper_float_diagnostic": 9.99631284366766e-06,
+    "far_upper_float_diagnostic": 4.84156347198905e-05,
+    "continuum_operator_applications_executed": 0,
+    "explicit_self_consistent_continuous_field_numeric_certificate": false
+  },
+  "status": {
+    "kernel_bound": "CLOSED",
+    "weighted_Schur_bound": "CLOSED",
+    "degree_bounds_for_exact_operator_expression": "CLOSED",
+    "numerically_evaluated_curved_cylinder_self_consistent_Maxwell_field": "NOT CLOSED",
+    "certified_continuum_residual_for_executed_field": "NOT CLOSED",
+    "780nm_integrated_hardware_and_30fps_photons": "NOT CLOSED"
+  }
+}

@@ -1,0 +1,10 @@
+ID,Target,R55_status,Direct_evidence,Scope
+R55-01,Exact global optical-power identity,CLOSED,"Equation Im(alpha A)-B|alpha|^2",Complete-cube voxel surrogate
+R55-02,Complete scalar balance locus,CLOSED,"Circle center c=i conj(A)/(2B); radius |A|/(2B)",Fixed archived voxel candidate
+R55-03,Nearest correction uniqueness,CLOSED,"Radial projection alpha*=c+R(1-c)/|1-c|",A nonzero and center !=1
+R55-04,Certified correction proximity,CLOSED,"Directed interval |alpha*-1|<0.01",Fixed R54 certified radiation range
+R55-05,Local Maxwell residual after balance,REFUTED,"Directed interval residual lower>0.7250 V/m",Artificial internal voxel face
+R55-06,Analytic-cylinder outgoing full Maxwell continuous accuracy,NOT CLOSED,"No a posteriori upper residual <1e-5 on analytic cylinder",Different physical material from surrogate
+R55-07,780nm finite optical plasma lens,NOT CLOSED,"No full continuous vector outgoing boundary solution",Separate optical plasma configuration
+R55-08,Cryogenic plasma optical integration and real observations,NOT CLOSED,"Requires calibrated hardware and measurements",Physical integration
+R55-09,Additional dimensions and new forces direct detection,NOT CLOSED,"No validated physical detector coupling",Beyond established standard-physics targets

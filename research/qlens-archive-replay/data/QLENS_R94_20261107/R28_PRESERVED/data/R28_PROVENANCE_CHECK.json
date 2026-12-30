@@ -1,0 +1,13 @@
+{
+  "prior_pages": 197,
+  "new_main_pages": 11,
+  "new_supp_pages": 6,
+  "expected_cumulative_pages": 214,
+  "historical_images_original_SHA256_match": true,
+  "image_sha256": [
+    "08b883e3f78b9f43d1340a247a183d9496ac541072f088649f46a06f2d10f6a3",
+    "55ba000ce3c905d3dd833be275ccc19577f250bd5079da9523d544252c227bab"
+  ],
+  "history_source_pdf_sha256": "1ad1986bb51124ca228d90fcfb6be66b652877a28ba97c5f96992cd06bc2dbdc",
+  "prior_verification_scope": "content streams compared after merge, not automated reproof of all 197 pages"
+}

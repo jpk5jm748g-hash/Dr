@@ -1,0 +1,106 @@
+{
+  "provenance": {
+    "version": "R28",
+    "date_kst": "2026-10-31",
+    "seed": 20261031,
+    "numpy": "2.3.5",
+    "python": "3.13.5",
+    "device_tested": false
+  },
+  "C04_parallel": {
+    "ports": 28,
+    "selected_quantum_modes": 4,
+    "camera_pixels_per_port": 16,
+    "total_analyzer_pixels": 448,
+    "isometry_norm_error": 2.2980768771498407e-16,
+    "unitary_extension_28_error": 2.9308192725913815e-16,
+    "linear_map_rank": 16,
+    "singular_values": [
+      0.3779644730092273,
+      0.24743582965269675,
+      0.24743582965269675,
+      0.24743582965269675,
+      0.14285714285714288,
+      0.14285714285714285,
+      0.14285714285714285,
+      0.14285714285714285,
+      0.14285714285714285,
+      0.14285714285714285,
+      0.14285714285714285,
+      0.14285714285714285,
+      0.14285714285714282,
+      0.14285714285714282,
+      0.14285714285714282,
+      0.14285714285714282
+    ],
+    "min_singular_exact": "1/7",
+    "row_complex_2norm_tolerance": 0.005,
+    "delta_measurement_map_spectral_upper": 0.02013228756555323,
+    "min_singular_for_all_accepted_transfers": 0.12272485529158962,
+    "photon_input_per_4ms_frame": 1200000,
+    "max_count_mean_per_16_pixel_spot": 103714.28571428572,
+    "max_count_mean_per_fanout_pixel": 6482.142857142858,
+    "single_simulated_G_Frobenius_error": 0.005153438443849523,
+    "simultaneous_99pct_G_Frobenius_error_upper_under_independent_Poisson": 0.04147746393678917,
+    "applicability": "simultaneous intensity in addressed 4 modes, time-averaged during one exposure, coherent-state Poisson intensity model"
+  },
+  "C08_detector": {
+    "legacy_true_continuous_rate_s": 1500000.0,
+    "deadtime_s": 5e-08,
+    "nonparalyzable_observed_rate_s": 1395348.8372093025,
+    "legacy_naive_ideal_coincidence_frame": 750.0,
+    "legacy_with_deadtime_marginal_rate_coincidence_frame_not_exact": 648.9994591671175,
+    "independent_gated_open_window_ns": 10,
+    "independent_gated_period_ns": 60,
+    "independent_gate_count_per_frame": 555555,
+    "coherent_p_click_each_gate": 0.03674236451293452,
+    "poisson_mean_detected_photons_open_window": 0.0374343687104373,
+    "coherent_expected_coincidences_frame": 750.0,
+    "coherent_single_clicks_per_detector_frame": 20412.40431698334,
+    "observed_click_rate_per_detector_s": 612372.741882242,
+    "synthetic_single_clicks_per_detector_frame": 20412,
+    "synthetic_coincidences_per_pair_frame": 750,
+    "simultaneous_family_coverage": 0.99,
+    "g2_click_estimate": 1.0000396160089804,
+    "g2_click_99pct_family_interval": [
+      0.8609415150790621,
+      1.1578998967413532
+    ],
+    "observable_type": "g2 of click event probabilities; normally ordered photon g2 requires separate calibrated finite-brightness model",
+    "8channel_tags_bytes_s": 78383710.96092698,
+    "tag_bytes_per_frame": 2612790.3653642326,
+    "2ms_link_required_bytes_s": 1306395182.6821163,
+    "independence_requires": "independent pulses and characterized active-gating reset, timing jitter and afterpulsing"
+  },
+  "C01_pipeline": {
+    "WCRT_design_targets_ms": [
+      4.0,
+      2.0,
+      2.0,
+      15.0,
+      2.0,
+      2.0
+    ],
+    "stage_service_bottleneck_ms": 15.0,
+    "stage_sum_plus_vsync_latency_upper_ms": 60.333333333333336,
+    "deterministic_10000frame_schedule_simulated": true,
+    "actual_hw_WCRT_certified": false,
+    "8tile_camera_bytes_per_frame": 262144,
+    "camera_bytes_s": 7864320
+  },
+  "C05_abs_flux": {
+    "photon_energy_J_at_780nm": 2.5467254578832414e-19,
+    "reference_power_W": 3e-12,
+    "reference_count_rate_s": 10000000,
+    "signal_counts_per_frame": 20000,
+    "pixel_area_m2": 4.2249999999999996e-11,
+    "conditional_normal_flux_W_m2": 0.0042603550295858
+  },
+  "limits": {
+    "no_unconditional_zero_error": true,
+    "arbitrary_3d_internal_inverse": false,
+    "full_camera_per_pixel_G2": false,
+    "world_first_novelty_certified": false,
+    "asbuilt_30fps_certified": false
+  }
+}

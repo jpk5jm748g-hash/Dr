@@ -1,0 +1,21 @@
+{
+  "date_kst": "2026-10-31",
+  "source_version": "R30",
+  "source_r30_pdf_sha256": "9d46827087ce499436cb6ec43efa90aa6874eed50dfee08c49097b7b2de7f675",
+  "source_r30_zip_sha256": "4333e11c36532f7de806ae0c52b99c1b11975d9d10fb9deaf2b1ae478a81b286",
+  "source_r30_zip_members": 68,
+  "prior_pages": 233,
+  "r31_extension_pages": 10,
+  "new_total_pages": 243,
+  "inherited_pages_text_equal": 233,
+  "inherited_pages_raster_equal": 233,
+  "pixmap_render_matrix_scale": 0.55,
+  "new_pdf_sha256": "a813d17cfdbc8008a5ef69f35f12030d3bc72966a90869ae90dd6c8035be543a",
+  "new_appendix_sha256": "8daa826f59fd2514800af6b80edf64f8852d8db1df3fc6ad3aebb1729b09e3df",
+  "new_synthetic_video_sha256": "595af9d0f0bd91e1dde90638653ce0ddd564eb8ef9c9764c0f6cb643acd286e4",
+  "video_frames": 60,
+  "video_fps": 30,
+  "old_archive_zips_embedded": false,
+  "hardware_measured": false,
+  "status": "PASS"
+}

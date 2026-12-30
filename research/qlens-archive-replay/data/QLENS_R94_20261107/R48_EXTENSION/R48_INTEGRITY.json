@@ -1,0 +1,12 @@
+{
+  "original_authority_pages": 335,
+  "new_supplement_pages": 3,
+  "cumulative_pages": 338,
+  "original_pdf_streams_identical": 335,
+  "original_page_text_identical": 335,
+  "original_page_sizes_identical": 335,
+  "prior_unique_files_sha256_retained": 381,
+  "new_pdf_sha256": "66452aabf146efe6ae6781eaa86421cbf7c6e40416e1e77ef2af0975c1618ae6",
+  "new_supplement_sha256": "fbb245e27c295962cee424b843822d4d65bb5980945287024cc2b6415a147293",
+  "gauss_interval_certificate_sha256": "05b857f38aa794394372bc20cc62fe381f08b9261b0f142e94cb4f8b7979fbf4"
+}

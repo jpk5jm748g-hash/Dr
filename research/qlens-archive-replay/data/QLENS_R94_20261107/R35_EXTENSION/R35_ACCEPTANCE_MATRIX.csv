@@ -1,0 +1,6 @@
+ID,Requested scope,R35 mathematical/model certificate,Exact unclosed interface,Status
+G1,Finite cylindrical gradient plasma full Maxwell,"Finite a/L 30 GHz TE_phi FVM, discrete Poynting conservation, mesh/control runs","All polarization/non-axisymmetric/780 nm finite lens; continuum+absorbing-boundary rigor; real wavefront","PARTIAL MODEL CLOSED / PHYSICAL NOT CLOSED"
+G2,Cryogenic RF optical measured integration,"Stationary Drude no upconversion, segregated cells, thermal inequality and T-matrix inversion","Real refrigerator heat loads, plasma densities and plasma-to-optical transfer and disturbance measurements","NOT CLOSED"
+G3,Actual astronomical magnetic gravity observations,"Calibration matrices, stable block singular-value bound, units and timestamp conditions","Actual sky data, vector sensor readings, atom interferometer phase and cross-coupling calibration","NOT CLOSED"
+G4,Extra dimensions new forces dark matter direct detection,"No-identification theorem absent forward coupling, Newton shell degeneracy","Distinct testable interaction law and measurement evidence","NOT CLOSED / UNDEFINED FORWARD MODEL"
+G5,Full integrated device 30fps measured,"Per-frame scheduling condition and synthetic timestamped asynchronous display","Measured WCET, counts, processor queues, clocks and per-sensor sample rates","MODEL CONDITIONAL / REAL HARDWARE NOT CLOSED"

@@ -1,0 +1,34 @@
+{
+  "schema": "R102 exact rational implication checks",
+  "R95_source_file": "R102_R95_5500_DISCRETE_CHEB_26MODE_20x16_RECREATED.npz",
+  "R95_source_sha256": "dc01341b3acc85b366fcf562dc57917b51155965fd9e16a04eedb57d7d2cc26a",
+  "model_constants": {
+    "M": "295027/500",
+    "N": 5500,
+    "gamma": "294527/295527",
+    "Theta_upper": "45443/4000000000",
+    "target": "13/1000000"
+  },
+  "R96_inexact_chebyshev": {
+    "Q_norm_upper": "31042740461/1000000000000",
+    "initial_residual_norm_upper": "9658446589987447/500000000000000",
+    "per_step_true_operator_defect_cap": "1/200000000000",
+    "per_step_update_error_cap": "1/1000000000000000000",
+    "final_field_lift_cap": "1/1000000000",
+    "ideal_term_approx": 3.095171894489959e-07,
+    "all_iterative_errors_approx": 3.554272941569332e-06,
+    "field_lift_approx": 5.90054e-07,
+    "squared_full_residual_bound_strictly_below_target": true,
+    "strict_upper_display_V_per_m": "12203/1000000000",
+    "exact_decision_was_Fraction": true,
+    "actual_5500_continuum_actions_verified": false
+  },
+  "R97_one_action": {
+    "rho_certified_required": "3/1000000",
+    "true_action_error_certified_required": "33/10000000",
+    "square_margin_exact_fraction": "3893751/16000000000000000000",
+    "strictly_below_target_if_caps_hold": true,
+    "actual_true_operator_error_enclosed": false
+  },
+  "global_maxwell_residual_accepted": false
+}

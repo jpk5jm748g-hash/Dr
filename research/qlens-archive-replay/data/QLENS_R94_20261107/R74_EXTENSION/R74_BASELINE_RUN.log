@@ -1,0 +1,10 @@
+kernel 80 / 320 sec 0.2
+kernel 160 / 320 sec 0.38
+kernel 240 / 320 sec 0.56
+kernel 320 / 320 sec 0.75
+FIT 10 8 unknown 80 N 320 mode lstsq eta 0.0011722909452312425 rank 80 sec 0.7611451148986816
+kernel 180 / 720 sec 0.96
+kernel 360 / 720 sec 1.91
+kernel 540 / 720 sec 2.91
+kernel 720 / 720 sec 3.88
+HOLDOUT 10 8 unknown 80 N 720 eta 0.0018868682097654872 sec 4.645040512084961

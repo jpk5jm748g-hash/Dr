@@ -1,0 +1,64 @@
+{
+  "title": "Q-LENS R55: exact optical-power balancing cannot certify a Maxwell field",
+  "scope": "R52 archived complete-cubic-voxel polarization and medium; not analytic curved cylinder or apparatus",
+  "exact_equation": "Im(alpha*A) = B*|alpha|^2, A=K int Einc* dot P, B=Pabs+Psca",
+  "exact_power_balance_locus": "circle centered at ((ImA)+ i(ReA))/(2B) with radius |A|/(2B)",
+  "exact_nearest_alpha": "c+R*(1-c)/|1-c|, where c=i*conj(A)/(2B) and R=|A|/(2B)",
+  "A_real_interval_W": [
+    "-0.00000317370429196376293947547889926266584509461588844119530687192",
+    "-0.00000317370429196376293947547876536145095228212799840576291100678"
+  ],
+  "A_imag_interval_W": [
+    "0.00000173981339222355716020346252317145178992415833365156316444293",
+    "0.00000173981339222355716020346259657562101117545493931998246373174"
+  ],
+  "B_power_interval_W": [
+    "0.00000175124919971728539872253994564616456901065566405928999997777",
+    "0.00000175544919971749598123826835863069412303421913025485000002502"
+  ],
+  "nearest_alpha_real_interval": [
+    "0.995800547731981130303686513330867381631127839670239872947284",
+    "1.00057404641561535022914464184224439382753137820084172200548"
+  ],
+  "nearest_alpha_imag_interval": [
+    "-0.00757624930167684355091295412805118594273089958080081972810012",
+    "0.0010643036890015355799089548461518744462263882114256937050938"
+  ],
+  "nearest_alpha_magnitude_interval": [
+    "0.995800547731981130303686513330867381631127839670239872937088",
+    "1.0006027293156855766728594132246719535302256518922214318767"
+  ],
+  "nearest_alpha_distance_from_one_interval": [
+    "0.0",
+    "0.00866227180550966595922582302185085066317461882454981320385853"
+  ],
+  "positive_real_gain_interval": [
+    "0.99109298776834152319223520964997825306675564720136040084934",
+    "0.993469914221474368629969489626810538232172720575561811426048"
+  ],
+  "baseline_face_residual_Linf_lower_V_per_m": [
+    "0.728059386559071909502800641626890021470202975797263654889809",
+    "0.728059386559071909502800641626890021470202975797263654910201"
+  ],
+  "nearest_alpha_face_residual_Linf_lower_V_per_m": [
+    "0.725001935916933987996941461635060524727568226669787013137695",
+    "0.728498209294911119653732240564480388948196003494197162620201"
+  ],
+  "real_gain_face_residual_Linf_lower_V_per_m": [
+    "0.721574552697616488780126062002228736226198759648377237597664",
+    "0.72330509631298041881685648218852451114958158840716740300599"
+  ],
+  "diagnostic_nearest_alpha": [
+    0.998184108049566,
+    -0.0032617312690490508
+  ],
+  "diagnostic_distance": 0.0037331427038278632,
+  "diagnostic_real_gain": 0.99228002756324,
+  "exact_local_obstruction": "At internal face between archived voxels 1109,1110: Einc and Vout[P] have continuous tangential trace; P/chi has nonzero jump. Therefore sup|rho_E| >= |alpha|*|jump_t(P/chi)|/2, regardless of global optical-power balance.",
+  "certified_thresholds": {
+    "nearest_alpha_distance_lt": "0.01",
+    "residual_bound_gt_V_per_m": "0.70",
+    "original_target_V_per_m": "1e-5"
+  },
+  "status": "CLOSED for scalar optical-power repair and counterexample; NOT CLOSED for actual analytic-cylinder continuum Maxwell numerical accuracy."
+}

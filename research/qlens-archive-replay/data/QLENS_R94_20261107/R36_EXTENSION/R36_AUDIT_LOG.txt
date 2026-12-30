@@ -1,0 +1,4 @@
+vacuum {'r_points_m': [0.003, 0.01, 0.021], 'vacuum_TE_and_TM_radial_ODE_absolute_residual': ['7.4184123013748427715e-67', '1.7804189523299622652e-66', '1.8546030753437106929e-67'], 'units': 'input J1 amplitude normalized; numerical mp eval'}
+null control [('TE', 1.0, 0.0), ('TM', 1.0, 0.0)]
+memory {'wavelength_m': 7.8e-07, 'nominal_cells_per_wavelength': 10, 'cell_side_m': 7.800000000000001e-08, 'radius_nodes_2D': 6412, 'length_nodes': 128207, 'cross_section_nodes_3D': 12822, 'meridional_nodes': 822063284, 'full_3D_nodes': 21077703114588, 'meridional_3_complex_E_only_bytes': 39459037632, 'full_3D_3_complex_E_only_bytes': 1011729749500224, 'warning': 'nominal sampling design, not proven accuracy criterion; excludes H, matrices and solver overhead'}
+PASS: bessel, angular tail, zero contrast, TE/TM controls

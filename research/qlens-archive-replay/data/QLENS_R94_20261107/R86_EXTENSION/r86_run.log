@@ -1,0 +1,41 @@
+R86: full vector Maxwell operator: nr=12 nz=10, m=0..13, q=4, phi=96
+row 24 of 120 quadrature 4 96
+row 48 of 120 quadrature 4 96
+row 72 of 120 quadrature 4 96
+row 96 of 120 quadrature 4 96
+row 120 of 120 quadrature 4 96
+Assembly done 4.54 s
+m= 0 linear residual= 3.178081237870338e-16
+m= 1 linear residual= 5.646864553878672e-16
+m= 2 linear residual= 6.224932284522734e-16
+m= 3 linear residual= 6.237999935965898e-16
+m= 4 linear residual= 6.188837817608397e-16
+m= 5 linear residual= 6.607691122528482e-16
+m= 6 linear residual= 5.790198459365831e-16
+m= 7 linear residual= 5.978372720980172e-16
+m= 8 linear residual= 4.83269668352217e-16
+m= 9 linear residual= 4.832650378373995e-16
+m= 10 linear residual= 4.187380688132078e-16
+m= 11 linear residual= 4.942805945709451e-16
+m= 12 linear residual= 3.583759987592068e-16
+m= 13 linear residual= 4.24366668757918e-16
+negative mode reflection crosscheck max abs [2.897767167584095e-16, 1.5611676763724124e-17, 4.8353297784707024e-21]
+row 10 of 30 quadrature 6 128
+row 20 of 30 quadrature 6 128
+row 30 of 30 quadrature 6 128
+holdout m 0 diagnostic weighted rms 0.0011802984482175453
+holdout m 1 diagnostic weighted rms 0.0017584397930231436
+holdout m 2 diagnostic weighted rms 0.0018240680467693782
+holdout m 3 diagnostic weighted rms 0.001512902489957233
+holdout m 4 diagnostic weighted rms 0.0015250313317725964
+holdout m 5 diagnostic weighted rms 0.001109219268343841
+holdout m 6 diagnostic weighted rms 0.0006167444510394475
+holdout m 7 diagnostic weighted rms 0.0002874414632867527
+holdout m 8 diagnostic weighted rms 0.00010948691128532167
+holdout m 9 diagnostic weighted rms 3.7053628895819555e-05
+holdout m 10 diagnostic weighted rms 1.1138452936554486e-05
+holdout m 11 diagnostic weighted rms 2.9855558339283003e-06
+holdout m 12 diagnostic weighted rms 7.264605405091028e-07
+holdout m 13 diagnostic weighted rms 1.6194500522054973e-07
+R86 holdout pooled rms diagnostic: 0.005184079289137819
+R86 EXECUTED 26-MODE: result = {"max_linear_relative_residual": 6.607691122528482e-16, "holdout_all26_weighted_sample_diagnostic_V_m": 0.005184079289137819, "runtime_s": 8.52}

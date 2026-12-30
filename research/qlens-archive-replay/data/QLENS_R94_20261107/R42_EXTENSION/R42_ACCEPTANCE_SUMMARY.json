@@ -1,0 +1,29 @@
+{
+  "previous_rows": 40,
+  "new_R42_rows": 7,
+  "total_rows": 47,
+  "new_exact_closed_mathematical_interfaces": [
+    "full vector modal Parseval and per-mode residual norm aggregation",
+    "conditional electron inventories and energy accounting",
+    "serial vs pipeline 30fps schedule"
+  ],
+  "numerical_advance_not_vector_maxwell": "29 scalar finite-box surrogate responses PLUS 29 separately driven vector dipole responses; continuum not certified",
+  "remaining_preexperiment_computations": [
+    "29 continuum-certified full-vector outgoing 30GHz Maxwell fields (29 discrete DDA responses now calculated)",
+    "continuous VIE residual per m at full accuracy",
+    "full 780nm optical plasma vector Maxwell wavefront/transmission",
+    "full quantified optical 4-mode transfer, missing mode and noise",
+    "definite cryogenic/source and sensor device parameter fixtures",
+    "actual integrated 30fps WCET on chosen hardware"
+  ],
+  "hardware_only": [
+    "actual plasma, cryogenic, optical device operation",
+    "real astronomy/magnetic/gravity images",
+    "30fps real raw acquisition"
+  ],
+  "no_standard_physics_detection_claim": [
+    "additional dimensions",
+    "new forces",
+    "dark matter species uniqueness"
+  ]
+}

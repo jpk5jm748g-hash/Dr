@@ -1,0 +1,6 @@
+PASS: loss-controlled VIE residual identity and bounds
+PASS: scalar passive mock example
+PASS: dense passive matrix mock example
+PASS: normally ordered Glauber covariance and vacuum counterexample
+PASS: joint field-covariance imaging error inequality: 100 cases
+SCOPE: actual continuous residual for 91 retained R36 modes NOT computed

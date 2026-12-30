@@ -1,0 +1,21 @@
+{
+  "version": "R32",
+  "date_kst": "2026-10-31",
+  "old_pages": 243,
+  "added_pages": 9,
+  "total_pages": 252,
+  "original_text_identical_every_page": true,
+  "original_content_streams_identical_every_page": true,
+  "sampled_pixel_identical_pages": [
+    1,
+    21,
+    89,
+    151,
+    201,
+    243
+  ],
+  "old_sha256": "a813d17cfdbc8008a5ef69f35f12030d3bc72966a90869ae90dd6c8035be543a",
+  "new_sha256": "78cbb74b61fa1a8a498154e327c0d064cb94f0934bb6f3f7eb8dac60cbfd2ee2",
+  "duplicate_r31_pdf_omitted_from_zip_but_preserved_as_pages_1_to_243": true,
+  "external_measurements_used": false
+}

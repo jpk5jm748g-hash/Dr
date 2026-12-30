@@ -1,0 +1,107 @@
+{
+  "version": "R33",
+  "date_kst": "2026-10-31",
+  "classification": "standard-physics model and synthetic verifier; NO instrument data",
+  "prior_R32_sha256": "78cbb74b61fa1a8a498154e327c0d064cb94f0934bb6f3f7eb8dac60cbfd2ee2",
+  "exact_maxwell_TE": {
+    "symbolic_m0_residual": "0",
+    "symbolic_m1_residual": "0",
+    "transverse_orthogonality": "0",
+    "RF": {
+      "k0_per_m": 628.7535065855045,
+      "a_m": 0.025,
+      "beta": 0.5,
+      "gamma_per_m2": 17783.834728057234,
+      "q0_per_m": 569.3817990868158,
+      "q1_per_m": 503.050985705336,
+      "delta_q_per_m": 66.3308133814798,
+      "half_beat_m": 0.04736249253453231,
+      "ring_radius_m": 0.00749872268842951,
+      "inside_aperture": true,
+      "local_intensity_peak_gain_over_z0": 9.0
+    },
+    "OPT": {
+      "k0_per_m": 8055365.778435366,
+      "a_m": 0.0005,
+      "beta": 5.457215750134014e-05,
+      "gamma_per_m2": 119014759.48140211,
+      "q0_per_m": 8055336.229193024,
+      "q1_per_m": 8055306.679842287,
+      "delta_q_per_m": 29.549350737594068,
+      "half_beat_m": 0.1063168081589323,
+      "ring_radius_m": 9.166416535997998e-05,
+      "inside_aperture": true,
+      "local_intensity_peak_gain_over_z0": 9.0
+    },
+    "numerical_RF_flux_z_variation_relative": 2.220446049250313e-16,
+    "numerical_OPT_flux_z_variation_relative": 4.440892098500626e-16,
+    "RF_tails_at_25mm": {
+      "mode0": 0.0001803771038814461,
+      "mode1": 0.009482969932273782
+    },
+    "scope": "unbounded cylindrical graded lossless plasma; no z entrance/exit or plasma creation"
+  },
+  "optical_plasma_tolerances": {
+    "ncrit_m3": 1.832436256483799e+27,
+    "nedge_m3": 1e+23,
+    "phase_edge_minus_center_rad": -2.198023438089758,
+    "focal_model_at_nominal_m": 0.45477086982246917,
+    "focal_for_plus_1pct_density_m": 0.4502350878023863,
+    "focal_for_minus_1pct_density_m": 0.4593982828164436,
+    "max_edge_density_perturbation_m3_for_0_1_rad_phase": 4.549477128053614e+21,
+    "bulk_absorption_95pct_collision_frequency_upper_Hz": 28181068792317.74,
+    "collision_condition": "uniform local bulk attenuation only; 3D scattering and wall losses extra"
+  },
+  "clicks": {
+    "s": 0.05,
+    "fock3": {
+      "mu1": 3.0,
+      "mu2": 6.0,
+      "mu3": 6.0,
+      "U_s": 2.8525000000000023,
+      "D_s": 5.700000000000126,
+      "first_bias": 0.14749999999999774,
+      "second_bias": 0.2999999999998737
+    },
+    "coherent_poisson1": {
+      "mu1": 1.0,
+      "mu2": 1.0,
+      "mu3": 1.0,
+      "U_s": 0.9754115099857197,
+      "D_s": 0.9514276138126385,
+      "first_bias": 0.024588490014280318,
+      "second_bias": 0.04857238618736148
+    },
+    "thermal1": {
+      "mu1": 1.0,
+      "mu2": 2.0,
+      "mu3": 6.0,
+      "U_s": 0.9523809523809534,
+      "D_s": 1.7316017316017613,
+      "first_bias": 0.04761904761904656,
+      "second_bias": 0.26839826839823866
+    }
+  },
+  "click_shot_budget_example": {
+    "shots_each": 1000000,
+    "delta": 0.01,
+    "two_no_click_probability_Hoeffding_halfwidth": 0.0017308183826022852,
+    "mu1_sample_error": 0.034616367652045704,
+    "mu2_sample_error": 2.076982059122742,
+    "M3_example": 1.0,
+    "optimal_efficiency_s_for_example_n": 0.2181729563081071,
+    "optimal_conservative_M2_error": 0.32725943446216066,
+    "sufficient_shots_each_for_M2_error_at_most_0_05_with_M3_at_most_1": 78619997788,
+    "s_example_for_target": 0.03333333333333333,
+    "NOTE": "sufficient condition for this two-efficiency Hoeffding estimator, NOT a universal measurement lower bound"
+  },
+  "PSD_screen": {
+    "synthetic_error_before_projection_fro": 0.5549612433450353,
+    "synthetic_error_after_projection_fro": 0.554092400038791,
+    "conditional_1_Lipschitz": true
+  },
+  "phase_nonidentifiability": {
+    "same_G1_and_all_normal_ordered_number_moments_but_coherent_a_mean_nonzero": true
+  },
+  "logical_status": "full 3D vector Maxwell infinite-medium benchmark closed; finite device / all preexperimental hardware premises NOT certified"
+}

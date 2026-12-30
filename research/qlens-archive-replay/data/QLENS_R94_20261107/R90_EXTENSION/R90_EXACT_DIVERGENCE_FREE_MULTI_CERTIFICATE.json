@@ -1,0 +1,262 @@
+{
+  "version": "R90",
+  "date_kst": "2026-11-06",
+  "basis_sha256": "a6daf4dd32362880e891ee8534ab42ebf6b2fa12f0b7728531ab060a396b9782",
+  "geometry": {
+    "radius_m": "1/40",
+    "height_m": "1/100",
+    "beta": "1/2",
+    "delta": "3/100",
+    "k": "(60000000000*pi)/299792458"
+  },
+  "test_definition": "psi_m = (r/a)^|m| exp(i*m*phi) P_m(x,y), U_m=a curl(psi_m e_z), P=(1-x)^3(1-y^2)^3 sum(c_pq T_p(2x-1)T_q(y)); r/a=t, x=t^2, y=2z/L",
+  "weak_maxwell_identity": "For full outgoing Maxwell rho=Einc+V(chi E)-E, divergence-free U vanishing with first derivatives on boundary gives eta_w >= abs(N_m)/sqrt(D_m). N_m=2 int_0^1 dt int_-1^1 dy t^|m| {E_r conj(i*m*H)-E_phi conj(K)+k^2 chi(t)[E_r conj(i*m*P)-E_phi conj(K1)]}. D_m=int_0^1 dx int_-1^1 dy x^(|m|-2)[m^2 |H|^2+|K|^2]. H= A2*(x Pxx+(|m|+1)Px)+B2 Pyy+k^2 P; K=|m| H+2x Hx; K1=|m| P+2x Px. Susceptibility chi is NOT conjugated.",
+  "pi_iv": [
+    "3.141592653589793238462643383279502884197169399375105821",
+    "3.141592653589793238462643383279502884197169399375105821"
+  ],
+  "k2_iv": [
+    "395330.9720435681055269467914007451199639417989837939839",
+    "395330.9720435681055269467914007451199639417989837939839"
+  ],
+  "certifications": [
+    {
+      "file": "R86_EXECUTED_26MODE_FULL_VECTOR_SCATTERING.npz",
+      "file_sha256": "b184e5e696af04f68a3baf1783e5bf76cbbac33b8b7044f36928920444f1965c",
+      "test_polynomial_terms": [
+        [
+          [
+            2,
+            0
+          ],
+          7035,
+          -390
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          4883,
+          -2804
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          9379,
+          -3468
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          3156,
+          475
+        ],
+        [
+          [
+            4,
+            0
+          ],
+          611,
+          173
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          -1340,
+          1420
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          899,
+          -802
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          -744,
+          753
+        ]
+      ],
+      "abs_mode": 2,
+      "test_polynomial_num_terms": 60,
+      "D0_D1_D2": [
+        "2608841290.5930448466122498756531390564024596658629",
+        "-6388.2910324328099453240978382503524028665553807079",
+        "0.0081643354329602268330207058145786084514023241961970"
+      ],
+      "individual_mode_witnesses": [
+        {
+          "m": 2,
+          "N_re_interval": [
+            "28.2477260254368763285738889971349175",
+            "28.2477260254368763285738889971349175"
+          ],
+          "N_im_interval": [
+            "-0.00238065330111550904220939142433987290",
+            "-0.00238065330111550904220939142433987290"
+          ],
+          "D_interval": [
+            "1359328029.07172597490662387374432268",
+            "1359328029.07172597490662387374432268"
+          ],
+          "certified_individual_lower_strict": "3/4000",
+          "diagnostic_from_exact_ratio": 0.0007661633227061018
+        },
+        {
+          "m": -2,
+          "N_re_interval": [
+            "28.2477260254368763285738889971349175",
+            "28.2477260254368763285738889971349175"
+          ],
+          "N_im_interval": [
+            "-0.00238065330111550904220939142433987290",
+            "-0.00238065330111550904220939142433987290"
+          ],
+          "D_interval": [
+            "1359328029.07172597490662387374432268",
+            "1359328029.07172597490662387374432268"
+          ],
+          "certified_individual_lower_strict": "3/4000",
+          "diagnostic_from_exact_ratio": 0.0007661633227061018
+        }
+      ],
+      "global_strict_lower_V_m": "21/20000",
+      "public_rational_witness": {
+        "abs_ReN_gt": "28",
+        "D_lt": "1360000000",
+        "per_mode_eta_gt": "3/4000",
+        "squared_margin": "19"
+      },
+      "proof": "The angular m and -m residual components are orthogonal. Each is bounded below by its own divergence-free weak test. Hence eta_w^2 >= eta_m^2+eta_-m^2 >2*per_mode_lower^2 > global_lower^2.",
+      "full_model_target_1e-3_certified_failure": true
+    },
+    {
+      "file": "R86_26MODE_WEIGHTED_LEAST_SQUARES_NUMERIC.npz",
+      "file_sha256": "abcb57af836786dfc847c866201693bc0b6d762e7b26d20153518b3ff9db95ca",
+      "test_polynomial_terms": [
+        [
+          [
+            1,
+            0
+          ],
+          -3038,
+          -7076
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          -1773,
+          -4165
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          -1605,
+          -3534
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          -577,
+          -934
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          9033,
+          -4290
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          7091,
+          -3400
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          5295,
+          -2647
+        ]
+      ],
+      "abs_mode": 4,
+      "test_polynomial_num_terms": 52,
+      "D0_D1_D2": [
+        "798139650.60283601523208849216175223501230827238153",
+        "-1293.2238758962506621780681054740328799602858876918",
+        "0.0010292042776493323279870066416852963639510426057213"
+      ],
+      "individual_mode_witnesses": [
+        {
+          "m": 4,
+          "N_re_interval": [
+            "16.8246542136067366046790884958443232",
+            "16.8246542136067366046790884958443232"
+          ],
+          "N_im_interval": [
+            "0.000262466585012646565409950599107394613",
+            "0.000262466585012646565409950599107394613"
+          ],
+          "D_interval": [
+            "447739012.732648535773289740972984287",
+            "447739012.732648535773289740972984287"
+          ],
+          "certified_individual_lower_strict": "39/50000",
+          "diagnostic_from_exact_ratio": 0.0007951218326945371
+        },
+        {
+          "m": -4,
+          "N_re_interval": [
+            "16.8246542136067366046790884958443232",
+            "16.8246542136067366046790884958443232"
+          ],
+          "N_im_interval": [
+            "0.000262466585012646565409950599107394613",
+            "0.000262466585012646565409950599107394613"
+          ],
+          "D_interval": [
+            "447739012.732648535773289740972984287",
+            "447739012.732648535773289740972984287"
+          ],
+          "certified_individual_lower_strict": "39/50000",
+          "diagnostic_from_exact_ratio": 0.0007951218326945371
+        }
+      ],
+      "global_strict_lower_V_m": "11/10000",
+      "public_rational_witness": {
+        "abs_ReN_gt": "84/5",
+        "D_lt": "448000000",
+        "per_mode_eta_gt": "39/50000",
+        "squared_margin": "6048/625"
+      },
+      "proof": "The angular m and -m residual components are orthogonal. Each is bounded below by its own divergence-free weak test. Hence eta_w^2 >= eta_m^2+eta_-m^2 >2*per_mode_lower^2 > global_lower^2.",
+      "full_model_target_1e-3_certified_failure": true
+    }
+  ],
+  "scope": "Exact lower certificates for two unmodified R86 26-mode spline reconstructions, no claim for new 26-mode continuum approximation, no measured device",
+  "elapsed_s": 3.52
+}

@@ -1,0 +1,23 @@
+{
+  "prior_pages": 252,
+  "new_appendix_pages": 7,
+  "total_cumulative_pages": 259,
+  "identical_old_page_extracted_text_count": 252,
+  "identical_old_page_content_streams_count": 252,
+  "pixel_identical_sample_pages": [
+    1,
+    2,
+    13,
+    49,
+    97,
+    139,
+    201,
+    243,
+    244,
+    252
+  ],
+  "pdf_sha256": "7cd5015f4ad4cc72d1b1d3ae5e38623e9260e5f2cb6e26279580f8e71d61d72f",
+  "prior_pdf_sha256": "78cbb74b61fa1a8a498154e327c0d064cb94f0934bb6f3f7eb8dac60cbfd2ee2",
+  "date_kst": "2026-10-31",
+  "status": "no original page content removed"
+}

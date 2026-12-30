@@ -1,0 +1,45 @@
+R91 ORIGINAL FULL MAXWELL numerical 26-mode candidate grid=16x12 q=6 phi=128
+row 24 of 192 quadrature 6 128
+row 48 of 192 quadrature 6 128
+row 72 of 192 quadrature 6 128
+row 96 of 192 quadrature 6 128
+row 120 of 192 quadrature 6 128
+row 144 of 192 quadrature 6 128
+row 168 of 192 quadrature 6 128
+row 192 of 192 quadrature 6 128
+assembled 33.22892155899996
+solved m 0 linear system residual 4.3114076074635097e-16
+solved m 1 linear system residual 7.21374521253743e-16
+solved m 2 linear system residual 7.443062641245937e-16
+solved m 3 linear system residual 8.071371025741644e-16
+solved m 4 linear system residual 7.248301599852895e-16
+solved m 5 linear system residual 7.517680301422302e-16
+solved m 6 linear system residual 7.625714280571344e-16
+solved m 7 linear system residual 6.541475817725991e-16
+solved m 8 linear system residual 6.879468219681335e-16
+solved m 9 linear system residual 5.89495079693613e-16
+solved m 10 linear system residual 6.900272165232714e-16
+solved m 11 linear system residual 6.257833996955263e-16
+solved m 12 linear system residual 6.221663932170762e-16
+solved m 13 linear system residual 5.583152079238022e-16
+new spatial array SHA256 151de41f24fd314cdae7da023f51b990e8fed0ad91e9b64f1e48b88d4bf1703b
+independent holdout points 32 quadrature 8 192
+row 8 of 32 quadrature 8 192
+row 16 of 32 quadrature 8 192
+row 24 of 32 quadrature 8 192
+row 32 of 32 quadrature 8 192
+m 0 holdout weighted local RMS 0.000838481872967532
+m 1 holdout weighted local RMS 0.001328981035697236
+m 2 holdout weighted local RMS 0.0013627487638087758
+m 3 holdout weighted local RMS 0.0011245648553649965
+m 4 holdout weighted local RMS 0.0011948237194852197
+m 5 holdout weighted local RMS 0.0008978023167761011
+m 6 holdout weighted local RMS 0.0004955670350243859
+m 7 holdout weighted local RMS 0.00022044887782889338
+m 8 holdout weighted local RMS 8.269002834934082e-05
+m 9 holdout weighted local RMS 2.6479820409641804e-05
+m 10 holdout weighted local RMS 7.597978431859944e-06
+m 11 holdout weighted local RMS 1.9710545941162158e-06
+m 12 holdout weighted local RMS 4.6237841645548044e-07
+m 13 holdout weighted local RMS 9.929212988483378e-08
+DONE total seconds 47.21909170400005 independent pooled diagnostic 0.0039433195648843605

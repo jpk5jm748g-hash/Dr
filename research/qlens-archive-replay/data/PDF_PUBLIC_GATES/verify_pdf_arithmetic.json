@@ -1,0 +1,36 @@
+{
+  "R99": {
+    "bounds_positive_m": [
+      219,
+      27,
+      67,
+      93,
+      53
+    ],
+    "target_microvolt": 358,
+    "sum_squares_double": 129274
+  },
+  "R100_weak": {
+    "bounds_positive_m": [
+      11,
+      5,
+      1,
+      0,
+      0
+    ],
+    "target_microvolt": 13,
+    "sum_squares_double": 294
+  },
+  "R100_reduced_basis": {
+    "bounds_positive_m": [
+      54,
+      151,
+      367,
+      303,
+      173
+    ],
+    "target_microvolt": 750,
+    "sum_squares_double": 564288
+  },
+  "WARNING": "Only printed public integer gates. Missing input-specific exact moment files and original original NPZ cannot be recovered from integer arithmetic alone."
+}

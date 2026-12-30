@@ -1,0 +1,55 @@
+{
+  "date_kst": "2026-11-01",
+  "status": "Rigorous conditional angular-passivity certificate; NOT a computed 27-mode full Maxwell solution",
+  "pi_machin": {
+    "series_terms": 30,
+    "pi_decimal_bracket": [
+      "3.14159265358979",
+      "3.1415926535898"
+    ],
+    "exact_enclosure_tests_passed": true
+  },
+  "material": {
+    "frequency_Hz": 30000000000,
+    "radius_m": 0.025,
+    "length_m": 0.01,
+    "beta": 0.5,
+    "delta": 0.03,
+    "transverse_incidence_fraction": 0.3,
+    "detector_min_distance_m": 0.01
+  },
+  "weighted_fourier_tail": {
+    "identity": "W_M(r)=J_M(xr/a)^2+J_(M+1)(xr/a)^2+2 sum_(n>=M+2) J_n(xr/a)^2",
+    "weighted_norm_squared": "4 int_0^1 t^3 W_M(at) dt",
+    "upper_formula": "U_M=B_M+B_(M+1)+2 B_(M+2)/(1-(x/(2(M+3)))^2); B_n=2/(n+2)*((x/2)^n/n!)^2",
+    "M13_upper_rational_Vperm": "4138158/1000000000000",
+    "M13_actual_diagnostic": "0.000002841888682775614383292",
+    "M12_lower_rational_Vperm": "1424/100000000",
+    "M12_actual_diagnostic": "0.00001581252217083481289856",
+    "M13_upper_inequality_verified_exact_rationals": true,
+    "M12_lower_inequality_verified_exact_rationals": true,
+    "minimal_M_for_specified_weighted_passivity_certificate_at_eta_1e-5": 13,
+    "minimum_symmetric_number_modes": 27
+  },
+  "continuous_residual": {
+    "assumed_max_Linfinity_Vperm": 1e-05,
+    "actually_measured": false,
+    "M13_farfield_bound_upper_V": 7.277671543028089e-05,
+    "M13_nearfield_bound_upper_Vperm": 0.00996080493343432,
+    "required_targets": {
+      "farfield_V": 0.001,
+      "nearfield_Vperm": 0.01
+    },
+    "M12_nearfield_lower_bound_on_CERTIFICATE_Vperm": 0.01003255602689572,
+    "gain_farfield_m": 5.147538698483982,
+    "gain_nearfield": 704.5334288550404
+  },
+  "m0_obstruction": {
+    "x_kperp_a": "4.7156512993912840772938641521",
+    "J1_x": "-0.282328567436160359708646313884",
+    "retained_squared_angular_norm_fraction": "0.0797094199905545478677291619988",
+    "omitted_squared_angular_norm_fraction": "0.920290580009445452132270838001",
+    "unavoidable_rms_residual_Vperm_for_m0_candidate": "0.959317768004661452352172585249",
+    "derivation": "Axisymmetric susceptibility and free-space dyadic Green preserve vector Fourier m; m0-only candidate cannot produce any nonzero-m incident source."
+  }
+}

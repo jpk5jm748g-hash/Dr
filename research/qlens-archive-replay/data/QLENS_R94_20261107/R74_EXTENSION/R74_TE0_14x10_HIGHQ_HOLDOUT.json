@@ -1,0 +1,8 @@
+{
+  "scope": "independent holdout residual for saved 14x10 spectral TE0; Gaussian target 3x3 and source 5x5; azimuth 192 midpoints",
+  "array_sha256": "b9546c225c20108adcdee2ab0ff6243c9fd080630f106735324cdbf6362e7c13",
+  "residual_diagnostic_V_per_m": 0.00021697500641922204,
+  "number_holdout": 1260,
+  "no_certified_continuum_upper": true,
+  "elapsed_s": 27.85
+}

@@ -1,0 +1,28 @@
+{
+  "title": "R63 33-azimuthal-mode exact continuum Maxwell certificate",
+  "KST_date": "2026-11-02",
+  "physical_cylinder": "a=1/40 m, height=1/100 m, 30 GHz, chi=-0.5(r/a)^2/(1+0.03i)",
+  "incident": "e_y exp(i k [0.3 x + sqrt(0.91) z]) V/m",
+  "bessel_mode_cutoff_M": 16,
+  "retained_azimuthal_modes": 33,
+  "bessel_argument_half_upper_exact": "1887/800",
+  "global_tail_weighted_relative_l2_upper": 1.87995934304255e-07,
+  "global_tail_upper_rational_squared_numerator": "11310668085302695980241470834983723061208842687755055484826082166140144510044996705958637129221263769",
+  "global_tail_upper_rational_squared_denominator": "320030480735644413340311001582014708405902508032000000000000000000000000000000000000000000000000000000000000000000",
+  "exact_33_mode_implicit_solution": {
+    "constitutive_residual_upper_V_per_m": 1.87995934304255e-07,
+    "farfield_error_upper_V": 9.677178658207611e-07,
+    "numerical_2d_scattering_solve_executed": false
+  },
+  "finite_exact_operator_polynomial_33_mode": {
+    "n_eta": 3607,
+    "eta_w_upper_V_per_m": 9.998080462759097e-06,
+    "n_far": 3625,
+    "farfield_error_upper_V": 4.842530498817796e-05,
+    "outgoing_continuum_operator_actions_executed": 0
+  },
+  "R62_previous_operator_norm_upper": 591,
+  "checks": "all exact rational assertions passed",
+  "residual_for_executed_numerical_fullwave_candidate": "NOT CERTIFIED",
+  "integrated_device_780nm_cryogenic_and_30fps": "NOT CERTIFIED"
+}

@@ -1,0 +1,50 @@
+{
+  "version": "R94",
+  "type": "executed_finite_dimensional_weak_projection",
+  "array_sha256": "8f1a991f4ad18f1fa96bf86c9c407a38251e188ba88a33be187090a00674f203",
+  "parent_sha256": "9fe29711b89e99001d30aac744472640fe1ff931da5ff1c7f6e962b384b154ce",
+  "entries": [
+    {
+      "s": 2,
+      "source": "R86_EXECUTED_26MODE_FULL_VECTOR_SCATTERING.npz",
+      "initial_numerator_abs": 8.641248019049565,
+      "new_numerator_abs": 4.582862941503293e-13,
+      "euclidean_correction_norm": 0.0017286741762194409,
+      "squared_coefficient_row_norm": 24987721.21789508
+    },
+    {
+      "s": 3,
+      "source": "R86_EXECUTED_26MODE_FULL_VECTOR_SCATTERING.npz",
+      "initial_numerator_abs": 5.1692315962275135,
+      "new_numerator_abs": 8.644125458514252e-14,
+      "euclidean_correction_norm": 0.001085907530363096,
+      "squared_coefficient_row_norm": 22660333.166124687
+    },
+    {
+      "s": 4,
+      "source": "R86_26MODE_WEIGHTED_LEAST_SQUARES_NUMERIC.npz",
+      "initial_numerator_abs": 7.0370193860288035,
+      "new_numerator_abs": 7.922232868288062e-14,
+      "euclidean_correction_norm": 0.002023622627537744,
+      "squared_coefficient_row_norm": 12092565.29478744
+    },
+    {
+      "s": 5,
+      "source": "R86_26MODE_WEIGHTED_LEAST_SQUARES_NUMERIC.npz",
+      "initial_numerator_abs": 5.911179446834499,
+      "new_numerator_abs": 1.0613755341814193e-13,
+      "euclidean_correction_norm": 0.0017462325652057291,
+      "squared_coefficient_row_norm": 11458931.438076288
+    },
+    {
+      "s": 6,
+      "source": "R86_26MODE_WEIGHTED_LEAST_SQUARES_NUMERIC.npz",
+      "initial_numerator_abs": 3.4024772120433053,
+      "new_numerator_abs": 6.613650485621525e-14,
+      "euclidean_correction_norm": 0.001032197545367934,
+      "squared_coefficient_row_norm": 10865877.548903726
+    }
+  ],
+  "continuum_residual_upper_certified": false,
+  "R92_exact_Chebyshev_applied": false
+}

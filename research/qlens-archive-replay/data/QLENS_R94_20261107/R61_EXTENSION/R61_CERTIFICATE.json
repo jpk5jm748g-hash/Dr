@@ -1,0 +1,111 @@
+{
+  "project": "Q-LENS R61: exact cylinder Schur + global dyadic kernel + certified Born failure",
+  "date_KST": "2026-11-02",
+  "basis": "standard outgoing free-space Maxwell dyadic, optical identity, exact analytic cylinder",
+  "physically_retained": {
+    "frequency_Hz": 30000000000,
+    "radius_m": "0.025",
+    "height_m": "0.010",
+    "beta": "0.5",
+    "delta": "0.03",
+    "Einc": "1 V/m transverse plane wave, d=(0.3,0,sqrt(0.91)), E0=(0,1,0)"
+  },
+  "kernel": {
+    "global_pointwise_bound": "||K_rem(x)|| <= 13*k^2/(48*pi*|x|)",
+    "tangential_polarization_split": "t=k*r<=7/2 vs t>=7/2",
+    "physical_cylinder_schur_integral": "sup_x integral_D |x-y|^-1 dy = 2*pi*J, J=l*sqrt(a^2+l^2)+a^2*asinh(l/a)-l^2",
+    "J_rational_upper": "1359943/6000000000",
+    "J_rational_lower": "19039151/84000000000",
+    "V_operator_strict_upper": "49.53590010397796",
+    "B_operator_strict_upper": "858.9483350662993",
+    "certified_V_lt": "49.54",
+    "certified_B_lt": "860"
+  },
+  "exact_chebyshev_operator": {
+    "spectrum_H_in": "[1,860^2]",
+    "eta_degree": 5249,
+    "far_degree": 5275,
+    "eta_target_V_per_m": "1e-5",
+    "far_target_V": "4.85e-5",
+    "eta_upper_display": 9.990908132886735e-06,
+    "far_upper_display": 4.841117117549015e-05,
+    "continuum_operator_numerically_evaluated": false
+  },
+  "true_cylinder_first_born": {
+    "source": "P_B(x)=chi(x) E0 exp(i k d*x) on D",
+    "Maxwell_constitutive_residual": "rho_B=V_out P_B (not zero)",
+    "far_field_angular_formula": "-k^2 beta a^2 L/[8(1+i delta)] * H(k*a*|d_perp-s_perp|)*sinc(k*L*(d_z-s_z)/2)*(I-ss^T)*E0",
+    "H": "4[J1(u)/u-2*J2(u)/u^2], H(0)=1",
+    "forward_far_y_V": {
+      "real": -0.15428730238237465,
+      "imag": 0.004628619071471239
+    },
+    "forward_real_rational_interval": [
+      "-98832898129/640576000000",
+      "-395330335009/2562304000000"
+    ],
+    "forward_imag_rational_interval": [
+      "1185991005027/256230400000000",
+      "296498694387/64057600000000"
+    ],
+    "angular_samples_n": 361,
+    "quadrature_crosscheck": [
+      {
+        "u": 0.0,
+        "H_bessel": 1.0,
+        "H_1d_quadrature": 1.0
+      },
+      {
+        "u": 0.5,
+        "H_bessel": 0.9588189107211468,
+        "H_1d_quadrature": 0.9588189107211468
+      },
+      {
+        "u": 2.0,
+        "H_bessel": 0.4477815582824718,
+        "H_1d_quadrature": 0.44778155828247135
+      },
+      {
+        "u": 5.0,
+        "H_bessel": -0.2769641472820529,
+        "H_1d_quadrature": -0.2769641472820528
+      },
+      {
+        "u": 12.0,
+        "H_bessel": -0.06976400733695337,
+        "H_1d_quadrature": -0.06976400733695338
+      }
+    ],
+    "cone_chord_radius": "1/40",
+    "amplitude_relative_in_cone": ">1/2",
+    "weight_residual_strict_lower_rational": "3869893/1025024000",
+    "weight_residual_strict_lower_display_V_per_m": 0.0037754169658466533,
+    "proved_conservative_lower_V_per_m": "0.0037754",
+    "acceptance_target_V_per_m": "1e-5",
+    "conclusion": "REJECTED first Born field for true curved cylinder; no conclusion about exact self-consistent solution"
+  },
+  "proof_and_numerics_split": {
+    "exact_arithmetic": [
+      "Machin pi brackets",
+      "kernel split constants",
+      "cylinder integral bounds",
+      "B norm",
+      "both polynomial indices",
+      "Born cap & eta lower",
+      "forward far-field intervals"
+    ],
+    "floating_diagnostics": [
+      "1D Bessel quadrature crosscheck",
+      "361-point analytic far-field sampling"
+    ],
+    "unperformed": [
+      "numerical self-consistent curved-cylinder Maxwell solve",
+      "rigorous continuum upper residual for an executed physical solution",
+      "780 nm full-wave hardware integration or observations"
+    ]
+  },
+  "dependencies": {
+    "R60 proof source sha256": "89d1819f452f64d466ac054eafe091383790fd7772654a123fd324f5c0550289",
+    "R57 proof source sha256": "608da410ea65de3f280fea49b635b01fe88373aac0c41c124669705974ccd8c7"
+  }
+}

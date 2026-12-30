@@ -1,0 +1,15 @@
+{
+  "quadrature_target_gauss_per_cell": 3,
+  "quadrature_source_gauss_per_cell": 8,
+  "quadrature_azimuthal_midpoint_n": 256,
+  "total_points": 1260,
+  "weighted_residual_l2_V_m": 5.708855253700055e-05,
+  "weighted_residual_max_sample": 2.560915827647322e-05,
+  "weighted_residual_l2_center": 1.2252280328163984e-05,
+  "no_Gauss_source_target_coincident_nodes": true,
+  "elapsed_s": 85.297,
+  "field_sha256": "b9546c225c20108adcdee2ab0ff6243c9fd080630f106735324cdbf6362e7c13",
+  "rigorous_continuum_upper": false,
+  "weighted_residual_max_center": 5.4477482812404494e-06,
+  "weighted_residual_center_median": 2.3317558608204594e-07
+}

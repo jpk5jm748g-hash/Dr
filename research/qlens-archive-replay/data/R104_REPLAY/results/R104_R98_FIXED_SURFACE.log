@@ -1,0 +1,11 @@
+action 80 8 160 8 160 sub False local None fields 2 sec 7.026010296000038
+raw 80 before/after [0.01132693806995298, 0.012757898379091566]
+action 16 8 160 20 320 sub False local None fields 1 sec 1.4546697110000082
+action 16 10 192 20 320 sub False local None fields 1 sec 2.8273262259999683
+fixed surface False None 0.0005422210396132114
+action 16 8 160 20 320 sub True local None fields 1 sec 1.5042316650000203
+action 16 10 192 20 320 sub True local None fields 1 sec 2.5570897270000046
+fixed surface True None 9.79686082925681e-05
+action 16 8 160 20 320 sub True local (24, 384) fields 1 sec 2.302476057999968
+action 16 10 192 20 320 sub True local (24, 384) fields 1 sec 3.0546167850000074
+fixed surface True (24, 384) 4.269296356797123e-06

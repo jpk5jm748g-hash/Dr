@@ -1,0 +1,15 @@
+ID,feature,R33_status,exact_math_or_model,remaining_independent_condition
+P01,4-mode Glauber energy image,M-CLOSED,"calibrated 28-output analyzer, selected 4-mode Maxwell operator","physical C, unmeasured-mode leakage"
+P02,general g2,M-CLOSED WITH CERTIFIED MOMENT BOUNDS,"two calibrated no-click efficiencies s,2s and M2,M3",independent M2/M3 and detector response
+P03,30GHz plasma lens,M-CLOSED INFINITE MEDIUM; S-SPECIFIED FINITE,exact full-vector Maxwell TE modes in infinite radial profile,real finite 3D boundary/collision/spectral focusing
+P04,780nm plasma lens,M-CLOSED INFINITE BENCHMARK AND PARAXIAL; S-SPECIFIED FINITE,"paraxial focus,density/collision tolerance,exact TE benchmark",real wavefront and finite lens propagation
+P05,cryogenics,S-SPECIFIED,thermal load and cycle time inequality,measured heat loads and temperature margins
+P06,astronomy,M-CLOSED 7-CELL MODEL,4-input 7-cell DFT inverse,measured true celestial visibilities
+P07,magnetic map,M-CLOSED GIVEN CALIBRATION,full-rank sensor K,3-axis sensor measurements and clock
+P08,gravity map,M-CLOSED GIVEN CALIBRATION,k_eff*g*T^2 and phase branch,physical fringes and platform correction
+P09,multi-sensor fusion,M-CLOSED GIVEN COMMON PHYSICAL MAP,Fisher information full-rank iff intersection kernels zero,shared measured sensitivity matrices not just juxtaposed plots
+P10,30fps,M-CLOSED TIMING CONDITIONS,frame period and age timestamps,bench worst-case latency and independent refresh
+P11,unrestricted unknown 3D,NOT CLOSED; NONINJECTIVE,limited two-plane and finite parametric reconstructions,new source assumptions or independent interior observations
+P12,extra dimensions/new forces/dark matter,NOT CLOSED; NO OPERATOR,none under established standard physics,well-defined independently testable field/interaction
+P13,unlimited energy,NOT CLOSED; NO-GO PASSIVE,passive energy conservation,measured external input/reservoir for finite output
+P14,world-first integrated physical instrument,NOT CLOSED; HISTORY,feature priority criterion and existing adjacent prior art,built timed instrument and full prior-art comparison

@@ -1,0 +1,15 @@
+{
+  "continuous_V_upper": 84.04741517002928,
+  "continuous_B_upper": 1434.1402528338215,
+  "eta_order_n": 8758,
+  "far_order_n": 8801,
+  "voxel_B_upper": 1424.841189825514,
+  "voxel_eta_delta_strict_upper": "7e-10",
+  "r58_eta_w_strict_lower": "0.00266997547",
+  "source_sha256": {
+    "R52_OPEN_COLLOCATION_Q20.npz": "95be3ced957a8e55fb6e4e577c84727b630d7c693fc0c846ef6e1160a22994d9",
+    "R58_EXECUTED_OUTGOING_Q20_FIELD.npz": "90f0c627958d54daf1e24bd6fcba366cb19b1e0f3f9ec575a7e752603a2baec5",
+    "R54_VALIDATED_INTERVAL_CERTIFICATE.json": "d2de3b26d94d1fa2d19552093ec105c0ae7788a2f2ce947b9a1eb7e1d3cc72c5",
+    "R59_CERTIFIED_TRANSFER.json": "3a2492391e0aab8c2af6d98bee0d8818f26591a7df8ad53121d74b0f5bc0ce86"
+  }
+}

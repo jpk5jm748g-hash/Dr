@@ -1,0 +1,2 @@
+R102_NINE_SOURCE_REDUCED_BASIS_26MODE_20x16_NONORIGINAL.npz ||Q||/sqrt C <= 0.030593080072
+PASS exact whole-domain norm upper for new arrays 0.9034104599999182
