@@ -62,12 +62,16 @@ theorem cosmic_potential (a ad add : ℝ) (ha : a ≠ 0) :
 theorem su5_hypercharge : 3 * (-(1 : ℚ) / 3) + 2 * (1 / 2) = 0 := by norm_num
 theorem su5_anomaly : (-1 : ℤ) + (5 - 4) = 0 := by norm_num
 
-/-- Corollary 41.3: Hamiltonian constraint with Λ, from G_nn − Λ g_nn with g_nn = −1. -/
+/-- Corollary 41.3: Hamiltonian constraint with Λ, from G_nn + Λ g_nn = κ T_nn with g_nn = −1. -/
 theorem hamiltonian_lambda (A G ρ Λ c : ℝ) (hc : c ≠ 0)
-    (h : A / (2 * c ^ 2) + Λ = 8 * Real.pi * G * ρ / c ^ 2) :
-    A = 16 * Real.pi * G * ρ - 2 * Λ * c ^ 2 := by
-  field_simp at h
-  linarith
+    (h : A / (2 * c ^ 2) - Λ = 8 * Real.pi * G * ρ / c ^ 2) :
+    A = 16 * Real.pi * G * ρ + 2 * Λ * c ^ 2 := by
+  have hc2 : c ^ 2 ≠ 0 := pow_ne_zero 2 hc
+  have e1 : A / (2 * c ^ 2) = 8 * Real.pi * G * ρ / c ^ 2 + Λ := by linarith
+  have e2 : A = 2 * c ^ 2 * (A / (2 * c ^ 2)) := by field_simp
+  rw [e2, e1]
+  field_simp
+  ring
 
 /-- Corollary 2.2 (Chapter 10.14): 3.17272³ < 32, hence 2^(5/3) > 3.17272. -/
 theorem cube_bound : (317272 / 100000 : ℚ) ^ 3 < 32 := by norm_num
