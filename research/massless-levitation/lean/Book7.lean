@@ -29,7 +29,7 @@ theorem t35_136_atoms {n m : Type*} [Fintype n] [DecidableEq n] [Fintype m] [Dec
   rw [← Matrix.mul_kronecker_mul, ← Matrix.mul_kronecker_mul]; simp [h]
 
 /-- Theorem 35.136 (ii): what is left in a subspace that the ideal state avoids is at most the distance. -/
-theorem t35_136_error {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] (P : E →L[ℂ] E)
+theorem t35_136_left {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] (P : E →L[ℂ] E)
     (hP : ‖P‖ ≤ 1) (x y : E) (d : ℝ) (hy : P y = 0) (hd : ‖x - y‖ ≤ d) : ‖P x‖^2 ≤ d^2 := by
   have h1 : P x = P (x - y) := by rw [map_sub, hy, sub_zero]
   have h2 : ‖P x‖ ≤ d := by
