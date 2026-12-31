@@ -1,7 +1,7 @@
 Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)
 exit 0
 Decompressing 5826 file(s)
-Unpacked in 92 ms
+Unpacked in 109 ms
 Completed successfully!
 == NWO
 NWO.lean:240:6: warning: `div_le_div_iff` has been deprecated: use `div_le_div_iff₀` instead
@@ -100,3 +100,7 @@ note: this linter can be disabled with `set_option linter.unusedVariables false`
 == NWO14
 'NWO.no_better_division' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NWO.nobody_loses' depends on axioms: [propext, Classical.choice, Quot.sound]
+== NWO15
+'NWO.margins_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.record_travels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.one_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
