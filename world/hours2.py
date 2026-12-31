@@ -33,6 +33,22 @@ for e in (.2,):
         cb=s*a+(1-s)*b; sc=np.sqrt(s*(1-s))*(a-b); be=e/mb; k=.5*be*Q*mo/1e6
         lo+=k*((mb-cb)**2+(sm-sc)**2); hi+=k*((mb-cb)**2+(sm+sc)**2); md+=k*((mb-cb)**2+sm**2+sc**2)
     print(f"  formula, straight demand, response 0.2 at the mean price: {lo:.0f}, {md:.0f}, {hi:.0f}")
+print("\n(1b) hour prices against one price at the mean cost, the cost of each hour counted; the joint table should not matter")
+for e in (.1,.2,.3):
+    O=[]
+    for nm,J in (("least",joint([2,1,0])),("same shape",np.outer(PG,[s,1-s])),("greatest",joint([0,1,2]))):
+        dd=0
+        for n,mo,a,b in seas:
+            cb=s*a+(1-s)*b
+            H=sum(J[g,k]*g1(MG[g],(a,b)[k],e) for g in range(3) for k in range(2))
+            Fl=sum(J[g,k]*(g1(MG[g],cb,e)+(cb-(a,b)[k])*((MG[g]/cb)**e-1)) for g in range(3) for k in range(2)); dd+=mo*Q*(H-Fl)/1e6
+        O.append(f"{nm} {dd:.1f}")
+    print(f"  response {e}: advantage in billion won a year: "+", ".join(O))
+bb=0
+for _ in range(3000):
+    n=int(rng.integers(2,8));K=int(rng.integers(2,6));x=rng.uniform(.2,3,(n,K));be=rng.uniform(.01,.2);mi=rng.uniform(1,5,n);c=rng.uniform(1,5,K);N=x.sum();cb=(x.sum(0)@c)/N
+    H=.5*be*(x*(mi[:,None]-c)**2).sum(); z=be*x*(mi[:,None]-cb); Fl=(z*(mi[:,None]-c)).sum()-(z**2/(2*be*x)).sum(); bb+=abs(H-Fl-.5*be*(x.sum(0)@(c-cb)**2))>1e-8
+print(f"  straight demand, 3000 random tables: advantage different from beta X sigma_c^2/2 in {bb}")
 print("\n(2) totals kept in each of 24 hours; share of each price group in an hour within delta of its share overall")
 def clr(sh,tot,e): # sh group use in this hour
     a,b=93.3,280.6
