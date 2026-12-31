@@ -1,0 +1,12 @@
+name: qlens-nucfilm
+on:
+  push:
+    branches: [qlens-m9-certificate]
+    paths: ['research/qlens-nucfilm/**','.github/workflows/qlens-nucfilm.yml']
+jobs:
+  nuc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy && python -u research/qlens-nucfilm/nuc.py
