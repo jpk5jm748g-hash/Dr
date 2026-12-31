@@ -2,7 +2,7 @@
 import json,math,re
 import numpy as np
 import importlib.util,sys
-src=open('hover_control.py').read();src=src[:src.index('DEV=dict')]
+src=open('hover_control.py').read();src='\n'.join(l for l in src[:src.index('DEV=dict')].split('\n') if 'scipy' not in l)
 g={};exec(src,g)
 rho,dm,cp,mu=1.72e-8,8960.,385.,4e-7*math.pi;out={}
 def length(pts):return float(np.linalg.norm(np.diff(np.vstack([pts,pts[:1]]),axis=0),axis=1).sum())
