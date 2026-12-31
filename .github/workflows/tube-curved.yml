@@ -1,5 +1,5 @@
-name: tube-torus-check
-on: {push: {branches: [solver/tube-torus-check-20261231]}}
+name: tube-figure
+on: {push: {branches: [solver/tube-figure-20261231]}}
 permissions: {contents: read}
 jobs:
   s:
@@ -9,16 +9,9 @@ jobs:
       fail-fast: false
       matrix:
         c:
-          - "curved.py spec 36 0 0 1 4.60e-06 .001 .001 .01 1.5,1.6,1.7,1.8,1.9,2.0"
-          - "curved.py spec 36 0 0 1 4.70e-06 .001 .001 .01 1.5,1.6,1.7,1.8,1.9,2.0"
-          - "curved.py spec 36 0 0 1 4.75e-06 .001 .001 .01 1.5,1.6,1.7,1.8,1.9,2.0"
-          - "curved.py spec 36 0 0 1 4.80e-06 .001 .001 .01 1.5,1.6,1.7,1.8,1.9,2.0"
-          - "curved.py spec 36 0 0 1 4.90e-06 .001 .001 .01 1.5,1.6,1.7,1.8,1.9,2.0"
-          - "curved.py spec 42 0 0 1 4.60e-06 .001 .001 .01 1.5,1.6,1.7,1.8,1.9,2.0"
-          - "curved.py spec 42 0 0 1 4.70e-06 .001 .001 .01 1.5,1.6,1.7,1.8,1.9,2.0"
-          - "curved.py spec 42 0 0 1 4.75e-06 .001 .001 .01 1.5,1.6,1.7,1.8,1.9,2.0"
-          - "curved.py spec 42 0 0 1 4.80e-06 .001 .001 .01 1.5,1.6,1.7,1.8,1.9,2.0"
-          - "curved.py spec 42 0 0 1 4.90e-06 .001 .001 .01 1.5,1.6,1.7,1.8,1.9,2.0"
+          - "branches.py 22 0"
+          - "branches.py 22 45"
+          - "branches.py 22 90"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

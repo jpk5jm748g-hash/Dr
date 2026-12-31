@@ -54,6 +54,8 @@ def arc(c,sg,maxst=400):
         if out and add(out[-1]) is None: pass
         if out and len(out)>=1 and l>1.0 and sg<0: 
             break
+        cb=S.newton(c0*l if l<1.05 else c0,Q*l,it=30)
+        if cb is not None: G1=S.G;print('PATH phi %g branch %d sg %d flow %.4f dp %.4f dp1 %.4f dist %.4f'%(ph,bn,sg,l,g,G1,sqrt((x-cb)@S.K0@(x-cb)/(cb@S.K0@cb))),flush=True)
         c,lam,G,tp=x,l,g,t;mn=min(mn,lam);ds=min(ds*(1.4 if it<5 else .8),.08)
         if lam<.02 or lam>1.3 or time.time()-t0>1000: break
     print('branch end: fraction %.4f least fraction %.4f steps %d'%(lam,mn,k+1),flush=True)
@@ -61,7 +63,7 @@ for g in F[1:]:
     o=S.newton(transfer(s,g,S),Q,it=40)
     if o is None: print('transfer failed');continue
     add(o)
-for o in list(known[1:]): arc(o,-1);
-for o in list(known[1:]):
+for bn,o in enumerate(list(known[1:]),2): arc(o,-1)
+for bn,o in enumerate(list(known[1:]),2):
     if time.time()-t0<800: arc(o,1)
 print('TOTAL flows',len(known),'sum of the indices',sum(int(np.linalg.slogdet(T.zero_flux(S,z)[1])[0]) for z in known),'time %.0f'%(time.time()-t0))
