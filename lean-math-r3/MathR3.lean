@@ -36,5 +36,7 @@ import MathR3.Study50Lifespan
 import MathR3.Study37Gershgorin
 import MathR3.Study71Ratio
 import MathR3.Study71Exception
+import MathR3.Study71Monotone
+import MathR3.Study36Mader
 import MathR3.Study64Exponent
 import MathR3.Study06Margins
