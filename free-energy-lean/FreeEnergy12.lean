@@ -87,11 +87,20 @@ theorem retained_not_passive (A b K c : ℝ) (hc : 0 < c) (hb : c ≤ b) (hK : 0
   have h2 : c ^ 2 ≤ b ^ 2 := pow_le_pow_left₀ hc.le hb 2
   linarith
 
-/-- J.142 (a): a form that is even in the charged coordinate has no mixed term. -/
+/-- J.142 (b): a form that is even in the charged coordinate has no mixed term. -/
 theorem neutral_uncoupled (A b K : ℝ)
     (h : ∀ R Y : ℝ, A * (-R) ^ 2 + 2 * b * (-R) * Y + K * Y ^ 2
       = A * R ^ 2 + 2 * b * R * Y + K * Y ^ 2) : b = 0 := by
   have := h 1 1
   linarith
+
+/-- J.143 (d): the loop of flux and induced voltage of every generator avoids zero. -/
+theorem generator_loop (P q : ℝ) (hP : 0 < P) :
+    (P * cos q) ^ 2 + (P * sin q) ^ 2 = P ^ 2 ∧ 0 < (P * cos q) ^ 2 + (P * sin q) ^ 2 := by
+  have h : (P * cos q) ^ 2 + (P * sin q) ^ 2 = P ^ 2 := by
+    have := Real.sin_sq_add_cos_sq q
+    calc (P * cos q) ^ 2 + (P * sin q) ^ 2 = P ^ 2 * (sin q ^ 2 + cos q ^ 2) := by ring
+      _ = P ^ 2 := by rw [this, mul_one]
+  exact ⟨h, by rw [h]; positivity⟩
 
 end FreeEnergy
