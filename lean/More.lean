@@ -102,12 +102,12 @@ theorem G_36 (x y I s : ℕ → ℝ) (d : ℕ → ℝ) (h0 : x 0 = y 0) (hx : �
   | zero => simp [h0]
   | succ n ih => rw [hx, hy, ih, sum_range_succ]; ring
 
-/-- Theorem E.108: a function that is concave and zero at zero stays nonnegative up to a nonnegative value. -/
+/-- Theorem E.135, step: a function that is concave and zero at zero stays nonnegative up to a nonnegative value. -/
 theorem E_135_step (f : ℝ → ℝ) (m : ℝ) (hm : 0 < m) (hf : ConcaveOn ℝ (Set.Icc 0 m) f) (h0 : f 0 = 0)
     (h1 : 0 ≤ f m) (x : ℝ) (hx : x ∈ Set.Icc 0 m) : 0 ≤ f x := by
   have h := hf.2 (Set.left_mem_Icc.2 hm.le) (Set.right_mem_Icc.2 hm.le)
-    (a := 1 - x / m) (b := x / m) (by rw [sub_nonneg, div_le_one hm]; exact hx.2)
-    (div_nonneg hx.1 hm.le) (by ring)
+    (show (0 : ℝ) ≤ 1 - x / m by rw [sub_nonneg, div_le_one hm]; exact hx.2)
+    (show (0 : ℝ) ≤ x / m from div_nonneg hx.1 hm.le) (by ring)
   simp only [smul_eq_mul, mul_zero, zero_add, h0] at h
   rw [div_mul_cancel₀ x hm.ne'] at h
   exact (mul_nonneg (div_nonneg hx.1 hm.le) h1).trans h
@@ -172,7 +172,7 @@ theorem D_38_step {n : ℕ} (F l A : Fin n → ℝ) (σ : ℝ) (hσ : 0 < σ) (h
   exact sum_le_sum fun i _ => by nlinarith [mul_le_mul_of_nonneg_right (h i) (hl i)]
 
 /-- Theorem H.42 and H.45: mean residence time is volume over flow, whatever the pattern. -/
-theorem H_45_mean {n : ℕ} (q τ : Fin n → ℝ) (V Q : ℝ) (hQ : 0 < Q) (hV : ∑ i, q i * τ i = V)
+theorem H_45_mean {n : ℕ} (q τ : Fin n → ℝ) (V Q : ℝ) (hV : ∑ i, q i * τ i = V)
     (hq : ∑ i, q i = Q) : (∑ i, q i * τ i) / ∑ i, q i = V / Q := by rw [hV, hq]
 
 /-- Theorem U.3 (iii): a schedule without idle crews ends within 2 - 1/m of the best. -/
