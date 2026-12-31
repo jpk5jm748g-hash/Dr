@@ -11,17 +11,17 @@ namespace FreeEnergy
 
 /-! ## 13. Protected transfer (Chapters 28 to 31) -/
 
-section protected
+section dark
 variable {A : Type*} [Ring A] [Algebra ℂ A] [StarRing A] [StarModule ℂ A]
 
 /-- A jump operator `L = λP + QKQ` with `PQ = QP = 0` acts on the protected sector as a number. -/
-theorem jump_on_protected (P Q K r : A) (l : ℂ) (hP : P * P = P) (hQP : Q * P = 0)
+theorem jump_on_protected (P Q K r : A) (l : ℂ) (hQP : Q * P = 0)
     (hr : P * r = r) : (l • P + Q * K * Q) * r = l • r := by
   have h : Q * r = 0 := by rw [← hr, ← mul_assoc, hQP, zero_mul]
   rw [add_mul, smul_mul_assoc, hr, mul_assoc, h, mul_zero, add_zero]
 
 /-- The dissipator vanishes on the protected sector: the transfer has no loss there. -/
-theorem dissipator_dark (P Q K r : A) (l : ℂ) (hP : P * P = P) (hQP : Q * P = 0)
+theorem dissipator_dark (P Q K r : A) (l : ℂ) (hQP : Q * P = 0)
     (hPQ : P * Q = 0) (hPs : star P = P) (hQs : star Q = Q) (hr : P * r = r) (hr' : r * P = r) :
     (l • P + Q * K * Q) * r * star (l • P + Q * K * Q)
       - (1 / 2 : ℂ) • (star (l • P + Q * K * Q) * (l • P + Q * K * Q) * r
@@ -29,9 +29,9 @@ theorem dissipator_dark (P Q K r : A) (l : ℂ) (hP : P * P = P) (hQP : Q * P = 
   set L := l • P + Q * K * Q with hL
   have hLs : star L = (conj l) • P + Q * star K * Q := by
     rw [hL, star_add, star_smul, hPs, star_mul, star_mul, hQs, mul_assoc]; rfl
-  have h1 : L * r = l • r := jump_on_protected P Q K r l hP hQP hr
+  have h1 : L * r = l • r := jump_on_protected P Q K r l hQP hr
   have h2 : star L * r = (conj l) • r := by
-    rw [hLs]; exact jump_on_protected P Q (star K) r (conj l) hP hQP hr
+    rw [hLs]; exact jump_on_protected P Q (star K) r (conj l) hQP hr
   have hQ : r * Q = 0 := by rw [← hr', mul_assoc, hPQ, mul_zero]
   have h3 : r * star L = (conj l) • r := by
     rw [hLs, mul_add, mul_smul_comm, hr', ← mul_assoc, ← mul_assoc, hQ, zero_mul, zero_mul, add_zero]
@@ -42,7 +42,7 @@ theorem dissipator_dark (P Q K r : A) (l : ℂ) (hP : P * P = P) (hQP : Q * P = 
   rw [mul_comm (conj l) l, ← two_smul ℂ, smul_smul, smul_smul]
   norm_num
 
-end protected
+end dark
 
 /-- The exchange of the two-state system is unitary. -/
 theorem exchange_unitary (th : ℝ) :
@@ -50,16 +50,17 @@ theorem exchange_unitary (th : ℝ) :
       !![(Real.cos th : ℂ), -Complex.I * Real.sin th; -Complex.I * Real.sin th, (Real.cos th : ℂ)]
     U * U.conjTranspose = 1 := by
   intro U
-  have h : (Real.sin th : ℂ) * Real.sin th + Real.cos th * Real.cos th = 1 := by
-    have := Real.sin_sq_add_cos_sq th
-    rw [sq, sq] at this
-    exact_mod_cast this
+  have h := Complex.sin_sq_add_cos_sq (th : ℂ)
+  have hc : conj (Complex.cos (th : ℂ)) = Complex.cos th := by
+    rw [← Complex.cos_conj, Complex.conj_ofReal]
+  have hs : conj (Complex.sin (th : ℂ)) = Complex.sin th := by
+    rw [← Complex.sin_conj, Complex.conj_ofReal]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [U, Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply] <;>
+    simp [U, Matrix.mul_apply, Fin.sum_univ_two, Matrix.conjTranspose_apply, hc, hs] <;>
     first
-      | (linear_combination h - (Real.sin th : ℂ) * Real.sin th * Complex.I_sq - (Real.sin th : ℂ) * Real.sin th)
-      | ring_nf
+      | (linear_combination h - Complex.sin (th : ℂ) ^ 2 * Complex.I_sq)
+      | ring
 
 /-- Full compression at zero stiffness (Chapters 11 and 115): determinant `-|b|²`, so one direction is negative. -/
 theorem zero_stiffness_det (a : ℝ) (b : ℂ) :
