@@ -128,8 +128,8 @@ theorem nonneg_of_deriv_ge_neg_mul
   have hgd : ∀ t ∈ Set.Icc (0:ℝ) T, HasDerivAt g
       (Real.exp (lam * t) * (lam * w t + deriv w t)) t := by
     intro t ht
-    have h1 : HasDerivAt (fun s : ℝ => Real.exp (lam * s)) (Real.exp (lam * t) * lam) t :=
-      ((hasDerivAt_id t).const_mul lam).exp
+    have h1 : HasDerivAt (fun s : ℝ => Real.exp (lam * s)) (Real.exp (lam * t) * lam) t := by
+      simpa using ((hasDerivAt_id t).const_mul lam).exp
     have := h1.mul (hd t ht)
     convert this using 1
     ring
