@@ -52,16 +52,17 @@ theorem hour_mean_close {ι : Type*} [Fintype ι] (ρ r m : ι → ℝ) (M δ : 
     have := mul_le_mul_of_nonneg_right (hr i) (abs_nonneg (m i - M))
     linarith
   have cs : (∑ i, ρ i * |m i - M|) ^ 2 ≤ ∑ i, ρ i * (m i - M) ^ 2 := by
-    set A := ∑ i, ρ i * |m i - M| with hA
+    obtain ⟨A, hA⟩ : ∃ A, A = ∑ i, ρ i * |m i - M| := ⟨_, rfl⟩
     have n : 0 ≤ ∑ i, ρ i * (|m i - M| - A) ^ 2 :=
       Finset.sum_nonneg (fun i _ => mul_nonneg (hρ i) (sq_nonneg _))
-    have x : ∑ i, ρ i * (|m i - M| - A) ^ 2
-        = ∑ i, ρ i * (m i - M) ^ 2 - 2 * A * ∑ i, ρ i * |m i - M| + A ^ 2 * ∑ i, ρ i := by
-      rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
-      refine Finset.sum_congr rfl (fun i _ => ?_)
+    have y : ∀ i, ρ i * (|m i - M| - A) ^ 2
+        = ρ i * (m i - M) ^ 2 - 2 * A * (ρ i * |m i - M|) + A ^ 2 * ρ i := by
+      intro i
       have := sq_abs (m i - M)
       linear_combination (ρ i) * this
-    rw [x, ← hA, h1] at n
+    rw [Finset.sum_congr rfl (fun i _ => y i), Finset.sum_add_distrib, Finset.sum_sub_distrib,
+      ← Finset.mul_sum, ← Finset.mul_sum, ← hA, h1] at n
+    rw [← hA]
     nlinarith
   have s0 : 0 ≤ ∑ i, ρ i * |m i - M| := Finset.sum_nonneg (fun i _ => mul_nonneg (hρ i) (abs_nonneg _))
   calc (∑ i, r i * m i - M) ^ 2 = |∑ i, r i * m i - M| ^ 2 := (sq_abs _).symm
