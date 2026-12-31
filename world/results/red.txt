@@ -7,4 +7,4 @@ C. 48 types, linear program over all contracts: fixed part of the last type agai
 C. 96 types, linear program over all contracts: fixed part of the last type against the first lies between -0.0211 and 0.0211
 D. few types far apart, any contract against one offer for each class: a contract with different fixed parts does it and one offer does not in 52 of 400 cases
 E. safe numbers [78, 38, 18] assembly n=101, d=0.05 0.1562
-F. one price, same total, corner cases: 0 violations; time 3 s
+F. one price, same total, corner cases: 0 violations; time 2 s
