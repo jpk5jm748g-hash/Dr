@@ -23,7 +23,7 @@ jobs:
           mkdir -p result
           (lake update && lake exe cache get) > result/setup.log 2>&1 || true
           tail -5 result/setup.log
-          set +e
+          set +e; python3 device_audit.py > result/device_audit.txt 2>&1
           lake build > result/build.log 2>&1; echo "exit $?" > result/status.txt
           { echo 'import FreeEnergy'; echo 'import FreeEnergy2'; echo 'import FreeEnergy3'; echo 'import FreeEnergy4'; echo 'import FreeEnergy5'; grep -hoP '^theorem \K\S+' FreeEnergy.lean FreeEnergy2.lean FreeEnergy3.lean FreeEnergy4.lean FreeEnergy5.lean | sed 's/^/#print axioms FreeEnergy./'; } > Axioms.lean
           lake env lean Axioms.lean > result/axioms.txt 2>&1
