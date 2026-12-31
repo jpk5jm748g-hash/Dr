@@ -26,7 +26,10 @@ theorem index_bound {T : ℝ} {m : ℕ} {ω : ℝ}
     (hlo : (2 * m - 1) * π < ω) (hπ : 0 < π) (hle : ω ≤ T) :
     (m : ℝ) < T / (2 * π) + 1 / 2 := by
   have h : (2 * (m : ℝ) - 1) * π < T := lt_of_lt_of_le hlo hle
-  rw [lt_div_iff₀ (by positivity : (0:ℝ) < 2 * π)] at *
-  nlinarith [h, hπ]
+  have h2π : (0 : ℝ) < 2 * π := by linarith
+  have hre : ((m : ℝ) - 1 / 2) * (2 * π) = (2 * (m : ℝ) - 1) * π := by ring
+  have key : ((m : ℝ) - 1 / 2) * (2 * π) < T := by rw [hre]; exact h
+  have hdiv : (m : ℝ) - 1 / 2 < T / (2 * π) := (lt_div_iff₀ h2π).mpr key
+  linarith [hdiv]
 
 end MathR3.Study10
