@@ -1,0 +1,38 @@
+2556 days 2020-01-01 2026-12-30
+(1) means weighted with load against the published ones
+  2020: simple 67.74, weighted 68.46, published 68.52
+  2021: simple 93.00, weighted 93.98, published 93.98
+  2022: simple 193.75, weighted 195.79, published 196.04
+  2023: simple 163.27, weighted 166.69, published 167.0
+  2024: simple 125.44, weighted 128.25, published 128.33
+  2025: simple 110.76, weighted 112.56, published 112.73
+  23 months from January 2025: mean difference -0.11 percent, greatest 0.50
+(2) highest load by year, GW: {2020: np.float64(89.1), 2021: np.float64(91.1), 2022: np.float64(94.5), 2023: np.float64(93.6), 2024: np.float64(97.1), 2025: np.float64(96.0), 2026: np.float64(95.4)}
+  capacity payments of 2024: 8.2274 trillion won, 84,718 won for each kW of the highest load; use of the transmission grid, both sides, 16,023 won for each kW and year
+(3) where the highest hours fall, share of the N highest hours of the year, mean over 2020 to 2026
+  N=50: summer dear 72%, other hours 0%, winter dear 25%, other hours 1%, spring, autumn dear 2%, other hours 0%
+  N=100: summer dear 69%, other hours 0%, winter dear 27%, other hours 2%, spring, autumn dear 2%, other hours 0%
+  N=200: summer dear 63%, other hours 0%, winter dear 28%, other hours 4%, spring, autumn dear 5%, other hours 0%
+  N=400: summer dear 57%, other hours 2%, winter dear 31%, other hours 5%, spring, autumn dear 6%, other hours 0%
+(4) difference dear minus other hours, won per kWh: energy alone / with capacity payments (N=100) / with the grid as well; tariff against one price, billion won a year
+  2020: summer 14.7 / 89.5 / 103.7 [fails, passes] -11.5, +21.4; winter 3.5 / 24.0 / 27.9 [fails, fails] -21.9, -9.8; spring, autumn 5.8 / 5.8 / 5.8 [fails, fails] -9.4, -9.4; year -42.8, with capacity +2.2, with grid +10.7; best two prices 0.8, 23.9
+  2021: summer 7.2 / 71.4 / 83.6 [fails, passes] -14.7, +13.5; winter 9.5 / 41.0 / 47.0 [fails, passes] -18.4, +0.1; spring, autumn 4.4 / 4.4 / 4.4 [fails, fails] -10.2, -10.2; year -43.3, with capacity +3.4, with grid +12.2; best two prices 0.6, 19.9
+  2022: summer 23.6 / 57.8 / 64.3 [fails, passes] -7.6, +7.5; winter 28.1 / 75.6 / 84.5 [fails, passes] -7.5, +20.4; spring, autumn 19.3 / 19.3 / 19.3 [fails, fails] -2.1, -2.1; year -17.1, with capacity +25.7, with grid +33.8; best two prices 6.6, 31.7
+  2023: summer 26.4 / 72.4 / 81.1 [fails, passes] -6.3, +13.9; winter 31.0 / 70.6 / 78.1 [fails, passes] -5.8, +17.5; spring, autumn 31.2 / 31.2 / 31.2 [passes, passes] +4.3, +4.3; year -7.7, with capacity +35.7, with grid +43.9; best two prices 11.1, 37.7
+  2024: summer 23.3 / 117.8 / 135.7 [fails, passes] -7.7, +33.8; winter 41.6 / 41.6 / 41.6 [passes, passes] +0.5, +0.5; spring, autumn 25.2 / 33.5 / 35.1 [passes, passes] +1.1, +5.6; year -6.1, with capacity +39.9, with grid +48.6; best two prices 11.5, 50.3
+  2025: summer 18.8 / 117.6 / 136.3 [fails, passes] -9.7, +33.8; winter 24.1 / 29.8 / 30.9 [fails, fails] -9.8, -6.4; spring, autumn 24.6 / 25.9 / 26.2 [passes, passes] +0.8, +1.5; year -18.7, with capacity +28.8, with grid +37.8; best two prices 6.6, 44.5
+  2026: summer 34.2 / 137.9 / 157.6 [fails, passes] -2.9, +42.7; winter 29.8 / 32.3 / 32.8 [fails, fails] -6.4, -5.0; spring, autumn 11.5 / 11.5 / 11.5 [fails, fails] -6.3, -6.3; year -15.7, with capacity +31.4, with grid +40.3; best two prices 7.2, 56.1
+  all: summer 21.1 / 94.8 / 108.7 [fails, passes] -8.6, +23.7; winter 23.5 / 44.5 / 48.5 [fails, passes] -10.1, +2.2; spring, autumn 17.4 / 18.8 / 19.1 [fails, fails] -3.1, -2.4; year -21.9, with capacity +23.5, with grid +32.1; best two prices 5.0, 33.4
+  number of the highest hours and the result of all years together
+  N=50: summer 98.2; winter 43.9; spring, autumn 18.5; year +24.5
+  N=100: summer 94.8; winter 44.5; spring, autumn 18.8; year +23.5
+  N=200: summer 88.3; winter 44.3; spring, autumn 20.7; year +21.6
+  N=400: summer 81.1; winter 46.2; spring, autumn 21.3; year +19.8
+  public holidays counted as other hours, 2022 to 2026, energy: summer 25.4 -> 25.3; winter 30.6 -> 34.8; spring, autumn 22.2 -> 23.7
+  response 0.1 and 0.3, all years, with capacity: [np.float64(11.5), np.float64(36.0)]
+  last three years together, energy / with capacity: summer 25.5 / 124.5; winter 31.9 / 34.6; spring, autumn 20.5 / 23.7
+  months that pass, energy alone: {'summer': '1 of 21', 'winter': '6 of 28', 'spring, autumn': '12 of 35'}
+(5) best two prices of 2024 to 2026 with capacity, same mean as now: summer 214 and 89 (now 188.8 and 107.0); winter 161 and 126 (now 188.8 and 107.0); spring, autumn 127 and 104 (now 140.7 and 94.1)
+  summer: twelve hours from 9 o'clock give the greatest difference, 124.5 against 124.5 from nine
+  winter: twelve hours from 8 o'clock give the greatest difference, 36.5 against 34.6 from nine
+  spring, autumn: twelve hours from 9 o'clock give the greatest difference, 23.7 against 23.7 from nine
