@@ -30,8 +30,10 @@ theorem extension_agrees (H G f : A) (a : ℝ) (hf : star G * f = 0) :
 /-- J.111 c: the added spectrum sits on the gauge directions. -/
 theorem extension_on_gauge (H G M v : A) (a : ℝ) (hG : H * G = G * M) :
     (H + a • (G * star G)) * (G * v) = G * ((M + a • (star G * G)) * v) := by
-  rw [← mul_assoc, add_mul, hG, smul_mul_assoc, mul_assoc G (star G) G, add_mul, mul_add,
-    smul_mul_assoc, smul_mul_assoc, mul_smul_comm, mul_assoc, mul_assoc]
+  have h : (H + a • (G * star G)) * (G * v) = (H * G) * v + a • (G * star G * (G * v)) := by
+    rw [add_mul, smul_mul_assoc, mul_assoc H]
+  rw [h, hG]
+  simp only [add_mul, mul_add, mul_assoc, smul_mul_assoc, mul_smul_comm]
 
 end constraint
 
