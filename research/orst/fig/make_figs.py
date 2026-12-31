@@ -131,10 +131,4 @@ ax.plot([-2.3,2.3],[-2.3,2.3],'k--',lw=.7);ax.plot([-2.3,2.3],[2.3,-2.3],'k--',l
 X=np.linspace(-2.3,2.3,400)
 for k in [0.5]:ax.plot(X,np.sqrt(X**2+k),'k:',lw=.6)
 ax.set_xlabel('X');ax.set_ylabel('T');ax.set_xlim(-2.3,2.3);ax.set_ylim(-2.3,2.3);ax.set_aspect('equal');save('f20_kruskal_turn')
-# f21: uniform-density body, flow law r u^2 = 2 G m(r) (Corollary 40.2), units G=M=R=1
-r=np.linspace(0,4,500);m=np.where(r<1,r**3,1.0);u=-np.sqrt(2*m/np.maximum(r,1e-9))
-acc=-np.where(r<1,r,1/np.maximum(r,1e-9)**2)
-fig,ax=plt.subplots(1,2,figsize=(6.4,2.8))
-ax[0].plot(r,u,'k',lw=1);ax[0].axvline(1,ls='--',lw=.6);ax[0].set_xlabel(r'$r/R$');ax[0].set_ylabel(r'$u/\sqrt{GM/R}$')
-ax[1].plot(r,acc,'k',lw=1,label=r'$-Gm(r)/r^2$');ax[1].axvline(1,ls='--',lw=.6);ax[1].set_xlabel(r'$r/R$');ax[1].set_ylabel(r'acceleration $/(GM/R^2)$');save('f21_flow_star')
 print('batch4 ok')
