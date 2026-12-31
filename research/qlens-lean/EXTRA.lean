@@ -24,7 +24,7 @@ theorem union_gates (N p a : ℝ) (hp : 0 < p) (h : 1 - N * p ≤ a) : (1 - a) /
   rw [div_le_iff₀ hp]; linarith
 
 /-- Theorem 104.25(b): independent gates, `∏ (1-p) ≤ F` gives the number of gates. -/
-theorem independent_gates (N : ℕ) (q F : ℝ) (hq : 0 < q) (hq1 : q < 1) (hF : 0 < F) (h : q ^ N ≤ F) :
+theorem independent_gates (N : ℕ) (q F : ℝ) (hq : 0 < q) (hq1 : q < 1) (h : q ^ N ≤ F) :
     Real.log (1 / F) / Real.log (1 / q) ≤ N := by
   have hl : 0 < Real.log (1 / q) := Real.log_pos (by rw [lt_div_iff₀ hq]; linarith)
   rw [div_le_iff₀ hl, one_div, one_div, Real.log_inv, Real.log_inv]
@@ -58,7 +58,7 @@ theorem projector : ((1:ℚ)/2*(1+1) - 1/3 = 2/3) ∧ ((1:ℚ)/2*(0+0) - 1/3 = -
 theorem isotropic_tenth (A : ℚ) : ((4/3*A) - 2*(-2/3*A) + 4/3*A)/4 = (9*A + 3*A - 2*A)/10 := by ring
 
 /-- Theorem 104.24(a): from the inequality of Bretagnolle and Huber to the number of gates. -/
-theorem variance_gates (N r s : ℝ) (hr : 0 < r) (hs : 0 < s) (h : Real.exp (-(N * r ^ 2 / 4)) / 2 ≤ s) :
+theorem variance_gates (N r s : ℝ) (hr : 0 < r) (h : Real.exp (-(N * r ^ 2 / 4)) / 2 ≤ s) :
     4 / r ^ 2 * Real.log (1 / (2 * s)) ≤ N := by
   have h1 : Real.exp (-(N * r ^ 2 / 4)) ≤ 2 * s := by linarith
   have h2 := Real.log_le_log (Real.exp_pos _) h1
@@ -79,7 +79,7 @@ theorem wave {k p : Type*} [Fintype k] [Fintype p] [DecidableEq p] (F : Matrix k
   · rw [dotProduct_add, Matrix.dotProduct_mulVec, hz, zero_dotProduct, zero_add]
 
 /-- Theorem 97.3, equation (2) for the photon number: conversion with efficiency `η` and noise `ν`. -/
-theorem conversion (η ν N : ℝ) (hη : η ≠ 0) : ((η * N + ν) - ν) / η = N := by field_simp; ring
+theorem conversion (η ν N : ℝ) (hη : η ≠ 0) : ((η * N + ν) - ν) / η = N := by field_simp
 
 /-- Proposition 98.2: the variance `e^N/N` is smallest for one photon. -/
 theorem best_pulse (N : ℝ) (hN : 0 < N) : Real.exp 1 ≤ Real.exp N / N := by
@@ -93,18 +93,15 @@ theorem best_pulse (N : ℝ) (hN : 0 < N) : Real.exp 1 ≤ Real.exp N / N := by
 theorem one_number (z : ℂ) (c : ℝ) : (-(Complex.I * c)) * z + star ((-(Complex.I * c)) * z) = ((2 * c * z.im : ℝ) : ℂ) := by
   apply Complex.ext <;> simp <;> ring
 
-/-- Theorem 102.4(a): the anticommutator and the commutator with a projector from the three parts of `B`. -/
+/-- Theorem 102.4(a): the anticommutator from the run without pulse and the reading with the phase flip `1-2n`. -/
 theorem spin_probe {R : Type*} [Ring R] (n B : R) :
-    n * B + B * n = B - ((1 - 2 * n) * B + B * (1 - 2 * n)) * 0 - (B - n * B - B * n) := by noncomm_ring
+    2 * (n * B + B * n) = 2 * B - ((1 - 2 * n) * B + B * (1 - 2 * n)) := by noncomm_ring
 
 /-- Theorem 102.2: distance of the polarizability from the Drude value. -/
 theorem drude (ν νm ω : ℝ) (h0 : 0 ≤ ν) (h1 : ν ≤ νm) (h2 : νm < ω) : ν ^ 2 / (ω ^ 2 - ν ^ 2) ≤ νm ^ 2 / (ω ^ 2 - νm ^ 2) := by
   have h3 : 0 < ω ^ 2 - νm ^ 2 := by nlinarith
   have h4 : 0 < ω ^ 2 - ν ^ 2 := by nlinarith
   rw [div_le_div_iff₀ h4 h3]; nlinarith [mul_self_le_mul_self h0 h1, sq_nonneg ω]
-
-/-- Theorem 101.1(c): the response of a conserved quantity vanishes. -/
-theorem conserved {R : Type*} [Ring R] (n Q : R) (h : n * Q = Q * n) : n * Q - Q * n = 0 := sub_eq_zero.mpr h
 
 /-- Proposition 95.1: a rotating and a non-rotating field have the same intensity, `Re(i x y) = 0`. -/
 theorem same_intensity (x y : ℝ) : (Complex.I * (x * y : ℝ)).re = 0 := by simp
@@ -114,9 +111,9 @@ theorem damped_bound (a : ℝ) (h0 : 0 ≤ a) (h1 : a < 1) (K : ℕ) : (K : ℝ)
   rcases K with _ | m
   · simp
   · have key : ((m + 1 : ℕ) : ℝ) * a ^ m ≤ ∑ i ∈ Finset.range (m + 1), a ^ i := by
-      rw [← nsmul_eq_mul, ← Finset.card_range (m + 1), ← Finset.sum_const]
+      have e : ((m + 1 : ℕ) : ℝ) * a ^ m = ∑ _i ∈ Finset.range (m + 1), a ^ m := by simp
+      rw [e]
       refine Finset.sum_le_sum fun i hi => ?_
-      simp only [Finset.card_range]
       exact pow_le_pow_of_le_one h0 h1.le (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi))
     have g := geom_sum_mul a (m + 1)
     have h2 : 0 ≤ a ^ (m + 1) := pow_nonneg h0 _
@@ -130,11 +127,11 @@ theorem p104_15 : (5:ℚ)^2 * ((1/2 + 1/(2*(1/4))) / (1 - 1/2))^2 = 625 := by no
 /-- Corollary 94.18: whatever linear element stands in the arm, the signal stays a trace with one matrix. -/
 theorem behind_lens {m n : Type*} [Fintype m] [Fintype n] (Q : Matrix m m ℂ) (T : Matrix m n ℂ) (G : Matrix n n ℂ) :
     (Q * (T * G * T.conjTranspose)).trace = (T.conjTranspose * Q * T * G).trace := by
-  rw [← Matrix.mul_assoc, Matrix.trace_mul_comm, ← Matrix.mul_assoc, ← Matrix.mul_assoc, ← Matrix.mul_assoc]
+  rw [← Matrix.mul_assoc, Matrix.trace_mul_comm, ← Matrix.mul_assoc, ← Matrix.mul_assoc]
 
-/-- Theorem 87.1, 86: the smallest singular value 1/5 of the 20-output analyzer: five bases, trace part and traceless part. -/
-theorem twenty (t s : ℝ) (hs : 0 ≤ s) : (1/25) * (t^2/4 + s) ≤ (5 * (t^2/4) + s) / 25 := by nlinarith [sq_nonneg t]
-
-/-- Degree comparisons of Sections 84 and 86. -/
-theorem degree_84 : 200000 * 333 ^ 2500 < 335 ^ 2500 := by norm_num
 end QEXTRA
+#print axioms QEXTRA.p104_30_sd
+#print axioms QEXTRA.independent_gates
+#print axioms QEXTRA.wave
+#print axioms QEXTRA.damped_bound
+#print axioms QEXTRA.behind_lens
