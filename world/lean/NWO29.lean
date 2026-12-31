@@ -101,7 +101,7 @@ theorem reserve (M γ α : ℝ) (hM : 0 ≤ M) (hγ : 0 < γ) (h0 : 0 ≤ α) (h
     exact h2.symm
   have hTR : (0:ℝ) < T := by exact_mod_cast hT
   have e1 : (∑ t ∈ range T, e t) / T - α = (b T - b 0) / (γ * T) := by
-    rw [total]; field_simp
+    rw [total]; field_simp; ring
   rw [e1, abs_div, abs_of_pos (mul_pos hγ hTR)]
   apply div_le_div_of_nonneg_right _ (mul_pos hγ hTR).le
   have h4 := range_ T
