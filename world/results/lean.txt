@@ -1,7 +1,7 @@
 Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)
-exit 0
+exit 1
 Decompressing 5826 file(s)
-Unpacked in 95 ms
+Unpacked in 141 ms
 Completed successfully!
 == NWO
 NWO.lean:240:6: warning: `div_le_div_iff` has been deprecated: use `div_le_div_iff₀` instead
@@ -110,3 +110,26 @@ note: this linter can be disabled with `set_option linter.unusedVariables false`
 'NWO.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NWO.offer_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NWO.everyone_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+== NWO17
+NWO17.lean:60:68: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ∑ x ∈ ?m.44539, ?m.44540 x + ∑ x ∈ ?m.44539, ?m.44541 x
+ι : Type u_1
+inst✝ : Fintype ι
+ρ r m : ι → ℝ
+M δ : ℝ
+hρ : ∀ (i : ι), 0 ≤ ρ i
+h1 : ∑ i : ι, ρ i = 1
+h2 : ∑ i : ι, r i = 1
+hM : ∑ i : ι, ρ i * m i = M
+hd : 0 ≤ δ
+hr : ∀ (i : ι), |r i - ρ i| ≤ δ * ρ i
+e : ∑ i : ι, r i * m i - M = ∑ i : ι, (r i - ρ i) * (m i - M)
+A : ℝ := ∑ i : ι, ρ i * |m i - M|
+b : |∑ i : ι, r i * m i - M| ≤ δ * A
+hA : A = ∑ i : ι, ρ i * |m i - M|
+n : 0 ≤ ∑ i : ι, ρ i * (|m i - M| - A) ^ 2
+⊢ ∑ i : ι, ρ i * (|m i - M| - A) ^ 2 =
+    ∑ x : ι, (ρ x * (m x - M) ^ 2 - (∑ i : ι, 2 * (ρ i * |m i - M|)) * (ρ x * |m x - M|)) + A ^ 2 * ∑ i : ι, ρ i
+'NWO.class_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.class_means_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.hour_mean_close' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
