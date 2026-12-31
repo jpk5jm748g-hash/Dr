@@ -9,6 +9,6 @@ def after(al,eta):
     with contextlib.redirect_stdout(io.StringIO()): return ns['run'](al,eta)[0]
 print('check 7580:',before(1.,.9),' 4.3e3:',after(1.2,.784**2*.9),flush=True)
 AL=(1.,1.2,1.4,2.,2.8)
-for q,cm in ((.026,11.06),(.083,11.06),(.35,6.4),(1.,6.4)):      # flat guides: 110.6 mm; strongly confined guides: 64 mm
+for q,cm in ((.026,11.06),(.083,11.06),(.36,11.06),(.35,6.4),(1.,6.4)):      # flat guides: 110.6 mm; strongly confined guides: 64 mm
     T=10**(-q*cm/10); eta=.81*T*.9; b=min((before(al,eta),al) for al in AL); c=min((after(al,.784**2*eta),al) for al in AL)
     print('loss %.3f dB/cm chip T %.3f eta total %.3f: before loss %.3g (|a|=%.1f) time for .009: %.1f s; after loss %.0f (|a|=%.1f) time for .01: %.1f s; atoms eta .1731*: %.3f'%(q,T,.6147*eta,*b,b[0]/.009**2/1.667e7,*c,c[0]/1e-4/1.667e7,.1731*eta),flush=True)

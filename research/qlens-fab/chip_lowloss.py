@@ -40,24 +40,22 @@ lib=gdstk.Library('QLENS_M4',unit=1e-6,precision=1e-9); top=lib.new_cell('QLENS_
 cols={}; S2=math.sqrt(4*R*D2-D2*D2); H2=(COL-2-2*SL-3*LC-4*S2)/2      # exchange element: inner separation 2*D2+W+GAP, two heaters of length H2
 for n,(col,i,j,th) in enumerate(NET): assert j==i+1; cols.setdefault(int(col),{})[i]=n
 assert max(cols)+1==NC
-paths=[]; WW=V['wide_um']; TP=V['taper_um']
-def wide(p,L):      # straight piece: widened to 3.6 um, the width for which the loss has been measured
-    if L>2*TP+10: p.segment((TP,0),width=WW,relative=True); p.segment((L-2*TP,0),relative=True); p.segment((TP,0),width=W,relative=True)
-    elif L>1e-9: p.segment((L,0),relative=True)
+paths=[]
 for m in range(NM):
-    p=gdstk.RobustPath((0,F(m)),WT,layer=1,tolerance=2e-3,max_evals=20000); p.segment((200,0),width=W,relative=True); fan(p,F(m),Y(m),X0-200); cur=X0
+    p=gdstk.RobustPath((0,F(m)),WT,layer=1,tolerance=2e-3,max_evals=20000); p.segment((200,0),width=W,relative=True); fan(p,F(m),Y(m),X0-200)
     for c in range(NC):
         el=cols.get(c,{}); x=X0+c*COL
         if m in el or m-1 in el:
             up=(m-1 in el); n=el[m-1] if up else el[m]; dy=off if up else -off; d2=-D2 if up else D2        # the lower guide moves up, the upper one down
             if SWAP[n]:
-                wide(p,x+1-cur); cur=x+COL-1; sbend(p,dy); p.segment((LC,0),relative=True)
-                for q in range(2): sbend(p,d2); wide(p,H2); sbend(p,-d2); p.segment((LC,0),relative=True)
+                p.segment((x+1,Y(m))); sbend(p,dy); p.segment((LC,0),relative=True)
+                for q in range(2): sbend(p,d2); p.segment((H2,0),relative=True); sbend(p,-d2); p.segment((LC,0),relative=True)
                 sbend(p,-dy)
             else:
-                wide(p,x+COL-(4*SL+2*LC+HT+2)-cur); cur=x+COL-1
-                for q in range(2): sbend(p,dy); p.segment((LC,0),relative=True); sbend(p,-dy); wide(p,HT) if q==0 else p.segment((1,0),relative=True)
-    wide(p,X0+NC*COL-cur); fan(p,Y(m),F(m),LX-200-(X0+NC*COL)); p.segment((LX,F(m)),width=WT); paths.append(p); top.add(p)
+                p.segment((x+COL-(4*SL+2*LC+HT+2),Y(m)))
+                for q in range(2): sbend(p,dy); p.segment((LC,0),relative=True); sbend(p,-dy); p.segment((HT if q==0 else 1,0),relative=True)
+        p.segment((x+COL,Y(m)))
+    fan(p,Y(m),F(m),LX-200-(X0+NC*COL)); p.segment((LX,F(m)),width=WT); paths.append(p); top.add(p)
 heat=0
 def heater(x0,x1,y):
     global heat
@@ -106,15 +104,3 @@ A=sorted([[int(c),i,j] for c,i,j,th in NET]); Bk=sorted([int(round((x-xm(0))/COL
 import csv; f=open('QLENS_M4_low_loss_heater_settings.csv','w'); wr=csv.writer(f); wr.writerow(['element','column','upper mode','type','heater 1 (rad)','heater 2 (rad)'])
 for n,(c,i,j,th) in enumerate(NET): wr.writerow([n+1,int(c)+1,i+1,'exchange: inner, inner' if SWAP[n] else 'splitter: inner, phase','%.9f'%SET[n][0],'%.9f'%SET[n][1]])
 f.close()
-
-# ---- loss of the light on its way through the mesh, from the loss measured at 3.6 um and the largest possible ratio of the narrow guide (research/qlens-lowloss/flat.py rough)
-def through(an,aw):     # dB/cm of narrow and wide pieces; returns transmitted power of the four inputs
-    A=lambda n,w:10**(-(n*an+w*aw)*1e-4/20); narrow={2:4*SL+2*LC+4*TP,3:2*SL+3*LC+4*S2+4*TP}; T=np.eye(NM,dtype=complex)*A(2*X0,0)
-    bycol={}
-    for x,a,(q1,q2),nc in el: bycol.setdefault(int(round((x-xm(0))/COL)),[]).append((a,q1,q2,nc))
-    for c in range(NC):
-        act={}
-        for a,q1,q2,nc in bycol.get(c,[]): T[[a,a+1]]=(BS@PS(q2)@BS@PS(q1)@BS if nc==3 else BS@PS(q1)@BS@PS(q2))@T[[a,a+1]]; act[a]=act[a+1]=narrow[nc]
-        T*=np.array([A(act.get(m,0.),COL-act.get(m,0.)) for m in range(NM)])[:,None]
-    C=T[:,:4]; return np.linalg.eigvalsh(C.conj().T@C)
-for nm,an,aw in (('0.026 dB/cm, all of it at the faces or in the core',.026*V['ratio_face'],.026),('0.026 dB/cm, all of it at the side walls',.026*V['ratio_wall'],.026),('0.083 dB/cm, all of it at the side walls',.083*V['ratio_wall'],.083)): t_=through(an,aw); print('LOSS measured',nm,': narrow guide %.3f dB/cm; transmission of the mesh between %.3f and %.3f'%(an,t_[0],t_[-1]))
