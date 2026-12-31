@@ -20,7 +20,7 @@ theorem deriv_gt {ω : ℝ} (hω : ω ≠ 0) (hc : cos (ω / 2) ≠ 0) :
     have h2 := Real.cos_le_one (ω / 2)
     nlinarith [this, h2]
   have h1 : 1 / 2 ≤ 1 / (2 * cos (ω / 2) ^ 2) := by
-    rw [div_le_div_iff (by norm_num) (by positivity)]
+    rw [div_le_div_iff₀ (by norm_num) (by positivity)]
     nlinarith [hle, hcs]
   have h2 : 0 < 4 / ω ^ 2 := by positivity
   linarith
