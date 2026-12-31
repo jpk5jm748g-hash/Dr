@@ -1,5 +1,5 @@
 name = "ArchCivil"
-defaultTargets = ["Part1", "City", "Deep", "More"]
+defaultTargets = ["Part1", "City", "Deep", "More", "Extra"]
 
 [[require]]
 name = "mathlib"
@@ -17,3 +17,6 @@ name = "Deep"
 
 [[lean_lib]]
 name = "More"
+
+[[lean_lib]]
+name = "Extra"
