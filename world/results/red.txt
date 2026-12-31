@@ -1,0 +1,10 @@
+A. worths that are not quadratic, 3000 economies: price list 0, someone loses 0, kept totals 0 violations; least ratio of gain to bound 1.129
+B. exact fractions, 2000 cases, best price for each class included: 0 violations
+C. 6 types, linear program over all contracts: fixed part of the last type against the first lies between -0.4000 and 0.4000
+C. 12 types, linear program over all contracts: fixed part of the last type against the first lies between -0.1818 and 0.1818
+C. 24 types, linear program over all contracts: fixed part of the last type against the first lies between -0.0870 and 0.0870
+C. 48 types, linear program over all contracts: fixed part of the last type against the first lies between -0.0426 and 0.0426
+C. 96 types, linear program over all contracts: fixed part of the last type against the first lies between -0.0211 and 0.0211
+D. few types far apart, any contract against one offer for each class: a contract with different fixed parts does it and one offer does not in 52 of 400 cases
+E. safe numbers [78, 38, 18] assembly n=101, d=0.05 0.1562
+F. one price, same total, corner cases: 0 violations; time 3 s
