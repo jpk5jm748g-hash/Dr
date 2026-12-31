@@ -13,9 +13,9 @@ theorem t35_97_norm (a b c d : ℝ) : 3/2*(a^2+b^2) ≤ a^2 + 2*b^2 + (c^2 + d^2
 
 /-- Theorem 35.97: the rate of the residual acceleration at the balance point. -/
 theorem t35_97_rate (χ μ g B S : ℝ) (hχ : χ ≠ 0) (hμ : 0 < μ) (hB : 0 < B)
-    (hS : 3/2*(μ*g/(|χ|*B))^2 ≤ S) : 3*μ*g^2/(2*|χ|*B^2) ≤ |χ|/μ*S := by
+    (hS : 3/2*(μ*g/(|χ| * B))^2 ≤ S) : 3*μ*g^2/(2*|χ| * B^2) ≤ |χ|/μ*S := by
   have hc : 0 < |χ| := abs_pos.mpr hχ
-  have h1 : 3*μ*g^2/(2*|χ|*B^2) = |χ|/μ*(3/2*(μ*g/(|χ|*B))^2) := by field_simp; ring
+  have h1 : 3*μ*g^2/(2*|χ| * B^2) = |χ|/μ*(3/2*(μ*g/(|χ| * B))^2) := by field_simp; ring
   rw [h1]; exact mul_le_mul_of_nonneg_left hS (by positivity)
 
 /-- Theorem 35.101: the gradient that carries a magnet and a further body. -/
@@ -50,7 +50,7 @@ theorem t35_106_pole (s l σ g K δ θ x : ℝ) (hσ : σ ≠ 0) (hg : g ≠ 0) 
 /-- Theorem 35.105: the least heat equals the weight times the final speed of the shorted fall. -/
 theorem t35_105 (G R W v : ℝ) (hG : G ≠ 0) (hR : 0 < R) (h : G^2/R*v = W) :
     R*(W/G)^2 = W*v := by
-  subst h; field_simp
+  subst h; field_simp; ring
 
 /-- Theorem 35.104 (iii): the electrical power equals the mechanical power. -/
 theorem t35_104 (n : ℕ) (I G : Fin n → ℝ) (v : ℝ) :
@@ -59,10 +59,10 @@ theorem t35_104 (n : ℕ) (I G : Fin n → ℝ) (v : ℝ) :
 
 /-- Theorem 35.104: one flux, the conversion amplitude is linear in the current. -/
 theorem t35_104_time (I X h : ℝ) (hI : I ≠ 0) (hX : X ≠ 0) (hh : h ≠ 0) :
-    (I*X/(2*h))*(Real.pi*h/(I*X)) = Real.pi/2 := by field_simp
+    (I*X/(2*h))*(Real.pi*h/(I*X)) = Real.pi/2 := by field_simp; ring
 
 /-- Theorem 35.113: the threshold of the lock strength. -/
-theorem t35_113 (F k m : ℝ) (hF : 0 ≤ F) (hk : 0 < k) (hm : F^4/(16*k^3) < m) :
+theorem t35_113 (F k m : ℝ) (hk : 0 < k) (hm : F^4/(16*k^3) < m) :
     2*F^2/k < 8*Real.sqrt (k*m) := by
   have h0 : 0 < k^3 := by positivity
   have h1 : F^4 < m*(16*k^3) := (div_lt_iff₀ (by positivity)).mp hm
@@ -73,7 +73,7 @@ theorem t35_113 (F k m : ℝ) (hF : 0 ≤ F) (hk : 0 < k) (hm : F^4/(16*k^3) < m
   rw [h3]; linarith
 
 /-- Theorem 35.113, Step 3: the energy bound from Cauchy-Schwarz. -/
-theorem t35_113_step (E F k : ℝ) (hk : 0 < k) (hE : 0 ≤ E) (hF : 0 ≤ F)
+theorem t35_113_step (E F k : ℝ) (hk : 0 < k) (hE : 0 ≤ E)
     (h : E ≤ F*Real.sqrt (2*E/k)) : E ≤ 2*F^2/k := by
   rcases hE.eq_or_lt with h0 | h0
   · rw [← h0]; positivity
@@ -99,8 +99,8 @@ theorem t35_114_energy {n : Type*} [Fintype n] [DecidableEq n] (U H : Matrix n n
 
 /-- Theorem 35.116, Step 4: the reflection of (x-y)/sqrt 2 exchanges x and y. -/
 theorem t35_116 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (x y : E)
-    (hx : ‖x‖ = 1) (hxy : inner ℝ x y = (0:ℝ)) : x - (inner ℝ (x-y) x) • (x-y) = y := by
-  have h1 : inner ℝ (x-y) x = (1:ℝ) := by
+    (hx : ‖x‖ = 1) (hxy : @inner ℝ E _ x y = 0) : x - (@inner ℝ E _ (x-y) x) • (x-y) = y := by
+  have h1 : @inner ℝ E _ (x-y) x = 1 := by
     rw [inner_sub_left, real_inner_self_eq_norm_sq, hx, real_inner_comm, hxy]; norm_num
   rw [h1, one_smul]; abel
 
@@ -135,6 +135,28 @@ theorem t35_107 (a h : ℝ) (ha : 0 < a) (hh : 0 < h) : a^2/4 = h^2/12 ↔ h = R
 /-- Section 35.25: copper mass times heat does not depend on the current density. -/
 theorem copper (r q N l J : ℝ) (hJ : J ≠ 0) : (r*N*l/J)*(q*J*N*l) = r*q*(N*l)^2 := by
   field_simp; ring
+
+/-- Appendix, cesium: the balance on the axis has the stated solution. -/
+theorem app_cs (q B b : ℝ) (hB : 0 < B) (hb : 0 < b) (hq : q^2 < 1) :
+    let z := -(B/(2*b))*(q/Real.sqrt (1-q^2))
+    2*b*z = -q*Real.sqrt (B^2+4*b^2*z^2) := by
+  intro z
+  have h1 : 0 < 1-q^2 := by linarith
+  have hs := Real.sqrt_pos.mpr h1
+  have h2 := Real.sq_sqrt h1.le
+  have hz : 2*b*z = -(B*q/Real.sqrt (1-q^2)) := by simp only [z]; field_simp; ring
+  have h3 : B^2+4*b^2*z^2 = (B/Real.sqrt (1-q^2))^2 := by
+    have : 4*b^2*z^2 = (2*b*z)^2 := by ring
+    rw [this, hz, neg_sq, div_pow, div_pow, h2]; field_simp; ring
+  rw [h3, Real.sqrt_sq (by positivity), hz]; ring
+
+/-- Appendix, plasma: the stress of the flow cancels the magnetic tension. -/
+theorem app_alfven (r m Bi Bj : ℝ) (hr : 0 < r) (hm : 0 < m) :
+    r*(Bi/Real.sqrt (m*r))*(Bj/Real.sqrt (m*r)) - Bi*Bj/m = 0 := by
+  have h := Real.mul_self_sqrt (show 0 ≤ m*r by positivity)
+  have e : r*(Bi/Real.sqrt (m*r))*(Bj/Real.sqrt (m*r)) = r*Bi*Bj/(Real.sqrt (m*r)*Real.sqrt (m*r)) := by
+    field_simp
+  rw [e, h]; field_simp; ring
 
 /-- Theorem 35.98 (i): the mean over the two null vectors. -/
 theorem t35_98 (T0 T1 Tp : ℝ) (h1 : 0 ≤ T0 + 2*T1 + Tp) (h2 : 0 ≤ T0 - 2*T1 + Tp) : 0 ≤ T0 + Tp := by
