@@ -4,8 +4,8 @@ after growing by almost half the gap 28
 after growing by slightly more than half the gap 1
 trenches 624 overlap of trenches with guides grown by 2 um 0 heaters 312 heater centred on a guide 312
 couplers found 382 length min/max 19.523000000001048 19.6820000000007
-READBACK largest deviation of a detected mode from Section 13 3.977930018585609e-13 order True isometry 1.6824535283072246e-14
-READBACK smallest singular value 0.14285714285700327 1/7 = 0.14285714285714285
+READBACK largest deviation of a detected mode from Section 13 3.9775079799506465e-13 order True isometry 1.6568617039034234e-14
+READBACK smallest singular value 0.14285714285700318 1/7 = 0.14285714285714285
 NETLIST equal True 156
 chip exit 0
 CHIP length 110.5 mm, width 6.0 mm, column 2390 um
@@ -15,9 +15,12 @@ after growing by almost half the gap 28
 after growing by slightly more than half the gap 1
 trenches 624 overlap of trenches with guides grown by 2 um 0 heaters 312 heater centred on a guide 312
 couplers found 382 length min/max 116.17999999999302 116.27999999999884
-READBACK largest deviation of a detected mode from Section 13 3.977930018585609e-13 order True isometry 1.6824535283072246e-14
-READBACK smallest singular value 0.14285714285700327 1/7 = 0.14285714285714285
+READBACK largest deviation of a detected mode from Section 13 3.9775079799506465e-13 order True isometry 1.6568617039034234e-14
+READBACK smallest singular value 0.14285714285700318 1/7 = 0.14285714285714285
 NETLIST equal True 156
+LOSS measured 0.026 dB/cm, all of it at the faces or in the core : narrow guide 0.023 dB/cm; transmission of the mesh between 0.937 and 0.938
+LOSS measured 0.026 dB/cm, all of it at the side walls : narrow guide 0.333 dB/cm; transmission of the mesh between 0.748 and 0.841
+LOSS measured 0.083 dB/cm, all of it at the side walls : narrow guide 1.062 dB/cm; transmission of the mesh between 0.402 and 0.578
 chip_lowloss exit 0
 VOL ring with grooves 78702.6765 78702.6765 ok
 VOL window 37132.1172 37132.1172 ok
