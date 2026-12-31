@@ -64,8 +64,9 @@ theorem worth (par : E → Option E) (depth : E → ℕ) (hd : ∀ e p, par e = 
       have := hup x y (mem_filter.1 hy).2
       exact ih y (by omega)
   refine ⟨V (D + 1), fun x => ?_, fun x => above (D + 1) x (by omega)⟩
-  rw [← V1]
-  exact (stable (D + 1) x (by omega)).symm
+  have h := stable (D + 1) x (by omega)
+  rw [V1 (D + 1) x] at h
+  exact h.symm
 
 /-- the links between purses (inl) and promises (inr) -/
 def cap (par : E → Option E) (β : E → ℝ) (c : E → ι → ι → ℝ) (M : ℝ) :
