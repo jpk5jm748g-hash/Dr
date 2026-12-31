@@ -87,3 +87,16 @@ def _(f,a):
     a[1].axvspan(9,21,color=LT,lw=0); x=np.arange(24)
     a[1].bar(x+.29,100*np.array(H6['hr']['homes']),width=.4,color=O); a[1].bar(x+.71,100*np.array(H6['hr']['all']),width=.4,color=T); a[1].set_xlim(0,24); a[1].set_xticks(range(0,25,3)); a[1].set_ylim(0,26)
     a[1].legend(handles=[Rectangle((0,0),1,1,color=c) for c in (O,T)],labels=['homes alone','all users'],loc='upper left'); t(a[1],'Busiest hours of the lines, percent','hour of the day')
+
+@F('f79_j')
+def _(f,a):
+    al=.5; l=2
+    def S(x):
+        r=0; s=[0]
+        for v in x: d=v-r; s.append(s[-1]+(d if d>=0 else l*d)); r+=al*d
+        return s
+    T_=15; n=np.arange(T_+1)
+    for x,c,lb,yy in (([1]*5+[0]*10,O,'ends after five years',-2.55),([1]*T_,B,'lasts',1.35),([1+.1*i for i in range(T_)],T,'rises',3.45)): z=S(x); a[0].plot(n,z,color=c); lab(a[0],14.8,yy,lb,ha='right',color=c)
+    a[0].axhline(0,color=K,lw=.6); a[0].set_xlim(0,15); a[0].set_ylim(-3,5.4); t(a[0],'What is felt, added up','years')
+    A=.9; dl=.9998; ro=dl*A/(1-dl*(1-A)); N=np.arange(1,31); w=1/(dl*A); k=[w*sum(ro**-j for j in range(m)) for m in N]; s_=[w*sum((dl*A)**-j for j in range(m)) for m in N]
+    a[1].plot(N,s_,color=O); a[1].plot(N,k,color=T); a[1].plot(N,N*w,color=K,lw=1,ls='--'); a[1].set_xlim(1,30); a[1].set_ylim(0,240); a[1].set_xticks([1,10,20,30]); lab(a[1],17.5,150,'starts again\nafter a failure',ha='center',color=O); lab(a[1],29.5,4,'kept, or paid each time',ha='right',color=T); t(a[1],'Least prize, in days of effort','number of successes $N$')
