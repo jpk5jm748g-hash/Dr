@@ -39,24 +39,27 @@ def _(f,a):
     r=np.array([[1,0,98.9,0,195.8,0,290.5],[2,25.8,75.3,51.3,149.1,76.4,221.7],[4,38.4,63.2,76.3,125.3,113.7,186.3],[12,46.8,55,92.8,109.2,138.2,162.4]])
     for k,c,v,s in ((1,G,50.9,'0.1'),(3,B,101,'0.2'),(5,T,150.4,'0.3')): a[0].fill_between(r[:,0],r[:,k],r[:,k+1],color=c,alpha=.2,lw=0); a[0].plot(r[:,0],r[:,k],color=c,lw=1); a[0].plot(r[:,0],r[:,k+1],color=c,lw=1); a[0].axhline(v,color=c,lw=.8,ls='--'); lab(a[0],12.25,v+5,s,color=c if c!=G else '#5b6068')
     a[0].set_xlim(1,13.4); a[0].set_xticks([1,2,4,8,12]); a[0].set_ylim(0,295); t(a[0],'The gain that the meters show','steps $N$','billion won a year')
-    for i,(lo,m,hi) in enumerate(((87,121,161),(176,247,328),(270,377,500))): a[1].plot([lo,hi],[i,i],color=LT,lw=9,solid_capstyle='butt'); a[1].plot(m,i,'o',color=T,ms=5); lab(a[1],lo-8,i-.08,str(lo),ha='right'); lab(a[1],hi+8,i-.08,str(hi))
-    lab(a[1],247,1.24,'same shape of use',ha='center'); a[1].set_yticks(range(3)); a[1].set_yticklabels(['0.1','0.2','0.3']); a[1].set_ylim(-.5,2.6); a[1].set_xlim(20,570); a[1].grid(axis='x'); a[1].grid(False,axis='y'); t(a[1],'All joint tables, tariff taken as cost','billion won a year','response')
-H5=json.load(open('/home/claude/dr/world/results/hours5.json')); H6=json.load(open('/home/claude/dr/world/results/hours6.json'))
+    for i,(lo,m,hi) in enumerate(((92,125,166),(187,255,338),(286,390,516))): a[1].plot([lo,hi],[i,i],color=LT,lw=9,solid_capstyle='butt'); a[1].plot(m,i,'o',color=T,ms=5); lab(a[1],lo-8,i-.08,str(lo),ha='right'); lab(a[1],hi+8,i-.08,str(hi))
+    lab(a[1],255,1.24,'same shape of use',ha='center'); a[1].set_yticks(range(3)); a[1].set_yticklabels(['0.1','0.2','0.3']); a[1].set_ylim(-.5,2.6); a[1].set_xlim(20,570); a[1].grid(axis='x'); a[1].grid(False,axis='y'); t(a[1],'All joint tables, tariff taken as cost','billion won a year','response')
+H5=json.load(open('/home/claude/dr/world/results/hours5.json')); H6=json.load(open('/home/claude/dr/world/results/hours8.json'))
 @F('f79_e',h=2.6,w=[1.35,1])
 def _(f,a):
     C={'s':O,'w':B,'o':T}; k=lambda m:'s' if m in (6,7,8) else 'w' if m in (11,12,1,2) else 'o'
     for y,m,d,e in H6['month']: a[0].plot(y+(m-.5)/12,d,{'s':'o','w':'s','o':'^'}[k(m)],color=C[k(m)],ms=3.4)
     a[0].axhline(40.9,color=K,lw=.8,ls='--'); a[0].axhline(23.3,color=T,lw=.8,ls='--'); lab(a[0],2019.9,42.3,'needed in summer, winter'); lab(a[0],2019.9,24.7,'needed in other months',color=T)
     a[0].plot([],[],'o',color=O,ms=3.6,label='summer'); a[0].plot([],[],'s',color=B,ms=3.6,label='winter'); a[0].plot([],[],'^',color=T,ms=3.6,label='spring, autumn'); a[0].legend(loc='upper left',bbox_to_anchor=(0,1.02),ncol=3,handletextpad=.1,columnspacing=.8); a[0].set_ylim(-4,68); a[0].set_xlim(2019.8,2027.1); a[0].set_xticks(range(2020,2028)); t(a[0],'Wholesale price: dear hours minus others, won')
-    r=[x for x in H6['rows'] if x[0]=='all'][0]; v=[(r[6],r[7]),(r[8],r[9]),(r[10],r[11])]
-    for i,(p,c) in enumerate(v): a[1].bar(i-.2,p,width=.38,color=G); a[1].bar(i+.2,c,width=.38,color=T); z=(40.9,40.9,23.3)[i]; lab(a[1],i-.2,(p if i<2 else z)+1.5,f'{p:.0f}',ha='center'); lab(a[1],i+.2,(c if i<2 else z)+1.5,f'{c:.0f}',ha='center'); a[1].plot([i-.42,i+.42],[z,z],color=K,lw=1.1,ls='--')
-    a[1].set_xticks(range(3)); a[1].set_xticklabels(['summer','winter','spring,\nautumn']); a[1].set_ylim(0,118); a[1].legend(handles=[Rectangle((0,0),1,1,color=G),Rectangle((0,0),1,1,color=T),plt.Line2D([],[],color=K,lw=1.1,ls='--')],labels=['fuel alone','with the highest load','needed'],loc='upper right'); t(a[1],'All seven years, won per kWh')
+    v=[tuple(H6['lines'][k][n]+(H6['lines']['tot'][n] if k=='homes' else 0) for k in ('en','tot','homes')) for n in ('summer','winter','spring, autumn')]
+    for i,x in enumerate(v):
+        z=(40.9,40.9,23.3)[i]
+        for j,c in enumerate((G,T,O)): a[1].bar(i+(j-1)*.28,x[j],width=.26,color=c); lab(a[1],i+(j-1)*.28,(z if x[j]<z and z-x[j]<9 else x[j])+2,f'{x[j]:.0f}',ha='center',fontsize=6.8)
+        a[1].plot([i-.43,i+.43],[z,z],color=K,lw=1.1,ls='--')
+    a[1].set_xticks(range(3)); a[1].set_xticklabels(['summer','winter','spring,\nautumn']); a[1].set_ylim(0,142); a[1].legend(handles=[Rectangle((0,0),1,1,color=c) for c in (G,T,O)]+[plt.Line2D([],[],color=K,lw=1.1,ls='--')],labels=['fuel alone','with readiness','with lines as well','needed'],loc='upper right'); t(a[1],'All seven years, won per kWh')
 @F('f79_f')
 def _(f,a):
     R_=[x for x in H6['rows'] if x[0]!='all']
     for i,x in enumerate(R_):
-        a[0].bar(i-.2,x[1],width=.38,color=G); a[0].bar(i+.2,x[2],width=.38,color=T); lab(a[0],i-.2,x[1]-3.9,f'{x[1]:.0f}'.replace('-','$-$'),ha='center',fontsize=6.6); lab(a[0],i+.2,x[2]+1,f'{x[2]:.0f}',ha='center',fontsize=6.6)
-    a[0].axhline(0,color=K,lw=.6); a[0].set_xticks(range(7)); a[0].set_xticklabels([x[0] for x in R_]); a[0].set_ylim(-54,66); a[0].legend(handles=[Rectangle((0,0),1,1,color=c) for c in (G,T)],labels=['fuel alone','with the highest load'],loc='upper left',ncol=1); t(a[0],'Tariff against one price, billion won a year')
+        for j,c in enumerate((G,T,O)): y=x[1+j]; a[0].bar(i+(j-1)*.28,y,width=.26,color=c); lab(a[0],i+(j-1)*.28,y+1.2 if y>0 else y-4.6,f'{y:.0f}'.replace('-','$-$'),ha='center',fontsize=5.6)
+    a[0].axhline(0,color=K,lw=.6); a[0].set_xticks(range(7)); a[0].set_xticklabels([x[0] for x in R_]); a[0].set_ylim(-54,86); a[0].legend(handles=[Rectangle((0,0),1,1,color=c) for c in (G,T,O)],labels=['fuel alone','with readiness','with lines as well'],loc='upper left',ncol=1); t(a[0],'Tariff against one price, billion won a year')
     d=np.array([10,20,30,50]); a[1].plot(np.linspace(0,50,60),np.linspace(0,50,60)**2/100,color=K,lw=1,ls='--'); a[1].plot([0,*d],[0,.32,1.28,2.83,8.07],color=T,marker='o',ms=4); lab(a[1],27,13.5,'bound $\\delta^2$'); lab(a[1],35,2,'largest found',color=T); a[1].set_xlim(0,52); a[1].set_ylim(0,26); t(a[1],'Loss if hours are unknown, percent','groups differ by at most $\\delta$, percent')
 @F('f79_g')
 def _(f,a):
@@ -75,3 +78,12 @@ def _(f,a):
         box(1,y,27,9,l.replace(', ',',\n',1),'w',G); box(37,y,27,9,m.replace('can be','can\nbe').replace('group','\ngroup'),c,'none'); a.annotate('',(36.4,y+4.5),(28.6,y+4.5),arrowprops=dict(arrowstyle='-|>',color=G,lw=1)); a.annotate('',(75.4,23.5),(64.6,y+4.5),arrowprops=dict(arrowstyle='-|>',color=G,lw=1))
     box(76,14.5,23,18,'',T,'none'); a.text(87.5,27.5,'$\\Lambda$',ha='center',va='center',fontsize=15,color='w'); a.text(87.5,19.2,'the sum, divided by\nthose who need it',ha='center',va='center',fontsize=7.4,color='w')
     for x,s in ((14.5,'what raises it'),(50.5,'Theorem 79.5'),(87.5,'sure gain for all')): a.text(x,44.3,s,ha='center',color='#5b6068',fontsize=7.4)
+
+@F('f79_i')
+def _(f,a):
+    h=np.arange(24)+.5; a[0].axvspan(9,21,color=LT,lw=0)
+    for n,c,l in (('summer',O,'summer'),('winter',B,'winter'),('spring, autumn','#5b6068','spring, autumn')): y=np.array(H6['home'][n][0]); a[0].plot(h,y/y.mean(),color=c,label=l)
+    a[0].set_xlim(0,24); a[0].set_xticks(range(0,25,3)); a[0].set_ylim(.6,1.62); a[0].legend(loc='upper left',ncol=1); lab(a[0],15,.64,'dear hours',ha='center'); t(a[0],'Use of homes on weekdays','hour of the day','mean of the day = 1')
+    a[1].axvspan(9,21,color=LT,lw=0); x=np.arange(24)
+    a[1].bar(x+.29,100*np.array(H6['hr']['homes']),width=.4,color=O); a[1].bar(x+.71,100*np.array(H6['hr']['all']),width=.4,color=T); a[1].set_xlim(0,24); a[1].set_xticks(range(0,25,3)); a[1].set_ylim(0,26)
+    a[1].legend(handles=[Rectangle((0,0),1,1,color=c) for c in (O,T)],labels=['homes alone','all users'],loc='upper left'); t(a[1],'Busiest hours of the lines, percent','hour of the day')
