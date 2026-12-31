@@ -1,6 +1,6 @@
 """Interval proof of the temperature range 20 to 80 C for the ten-tonne orbit.
-The static recoil c runs through [0.05,0.0581]. The matrices are quadratic forms in the orbit constants (alpha,b,beta) with fixed coefficient
-arrays (rounded to 14 digits). For every part of the interval
+The static recoil c runs through [0.05,0.0581]. The matrices are quadratic forms in the orbit constants (alpha,b,beta) with coefficients that
+are exact moments of polynomials over the cylinder and the enclosing ball, enclosed with 90 bits. For every part of the interval
   1. the orbit constants are enclosed by the Krawczyk operator,
   2. X=-(Ac'P+P Ac+W1+lam W2+P(N1+N2/lam)P) at the middle and its derivative on the whole part are enclosed in outward rounded interval arithmetic,
   3. X>0 is proved by exact elimination on the midpoint minus the norm of the radius.
@@ -118,6 +118,83 @@ def orbit_box(c0,c1):
     raise SystemExit('Krawczyk failed')
 hz,dd_,d2_=[[[I(v) for v in row] for row in q] for q in Hz],[[[[I(v) for v in row] for row in s] for s in q] for q in DD],[[[[I(v) for v in row] for row in s] for s in q] for q in D2]
 qv,qe,qa=ivm(QV),ivm(QE),ivm(QA);KI=[I(v) for v in K[0]];Lam=I(lam)
+# ---- exact coefficients: all fields are polynomials, all integrals are moments of a cylinder or a ball, enclosed with 90 bits
+fr=lambda x:iv.mpf(repr(float(x)));pi_=iv.pi;third=iv.mpf(1)/3
+root=lambda x:iv.exp(iv.log(x)*third)
+Va=fr(w.M)/fr(w.rho);ia=root(Va/(pi_*fr(la)));iL=fr(la)*ia;Id=fr(da)*ia;ih=fr(ha)*ia;IJ=(3*ia*ia+iL*iL)/12;Il=iv.sqrt(IJ);Ip=fr(w.Br)/mu*Va;IK=ia*ia/2/IJ;Mg=fr(w.M)*fr(w.g);IM=fr(w.M);ICP=iv.mpf('0.4273')*root(Va)
+def pm(A,B):
+    o_={}
+    for p_,x in A.items():
+        for q_,y in B.items():
+            e_=tuple(i+j for i,j in zip(p_,q_))
+            if sum(e_[3:])<=2:o_[e_]=o_[e_]+x*y if e_ in o_ else x*y
+    return o_
+def pa(*T):
+    o_={}
+    for c,A in T:
+        for p_,x in A.items():o_[p_]=o_[p_]+c*x if p_ in o_ else c*x
+    return o_
+def mono(k):return {tuple(int(i==k) for i in range(8)):iv.mpf(1)}
+one={(0,)*8:iv.mpf(1)};xv=[mono(i) for i in range(3)];yv=[mono(3+i) for i in range(5)];e1,e2=yv[3],yv[4];hf=iv.mpf('0.5')
+R3=[[pa((1,one),(-hf,pm(e1,e1))),pa((-hf,pm(e1,e2))),e1],[pa((-hf,pm(e1,e2))),pa((1,one),(-hf,pm(e2,e2))),e2],[pa((-1,e1)),pa((-1,e2)),pa((1,one),(-hf,pm(e1,e1)),(-hf,pm(e2,e2)))]]
+q0_=[iv.mpf(0),Id,-ih];X3=[pa(*[(1,pm(R3[i][j],xv[j])) for j in range(3)],(q0_[i],one),*([(Il,yv[i])])) for i in range(3)]
+x_,y_,z_=X3;xx,yy,zz=pm(x_,x_),pm(y_,y_),pm(z_,z_);q_=pa((1,xx),(-1,yy));s_=pa((iv.mpf(1)/6,xx),(iv.mpf(1)/6,yy),(-1,zz))
+FF=[[x_,pa((-1,y_)),{}],[pa((1,pm(s_,x_)),(iv.mpf(1)/6,pm(q_,x_))),pa((-1,pm(s_,y_)),(iv.mpf(1)/6,pm(q_,y_))),pa((-1,pm(z_,q_)))],[pa((-hf,x_)),pa((-hf,y_)),z_]]
+BF=[[pa(*[(1,pm(FF[q][i],R3[i][j])) for i in range(3)]) for j in range(3)] for q in range(3)]       # field in body axes
+def part(A,idx):                                                                            # derivative with respect to the listed y at y=0
+    want=[0]*5
+    for i in idx:want[i]+=1
+    f_=2 if len(idx)==2 and idx[0]==idx[1] else 1;return {p_[:3]:f_*x for p_,x in A.items() if list(p_[3:])==want}
+G0=[[part(BF[q][j],[]) for j in range(3)] for q in range(3)];G1=[[[part(BF[q][j],[i]) for j in range(3)] for i in range(5)] for q in range(3)];G2=[[[[part(BF[q][j],[i,k]) for j in range(3)] for k in range(5)] for i in range(5)] for q in range(2)]
+def df2(n):
+    r_=1
+    while n>1:r_*=n;n-=2
+    return r_
+_m={}
+def mcyl(e_):
+    if e_ not in _m:
+        i,j,k=e_
+        _m[e_]=iv.mpf(0) if i%2 or j%2 or k%2 else ia**(i+j+2)/(i+j+2)*2*pi_*df2(i-1)*df2(j-1)/df2(i+j)*2*(iL/2)**(k+1)/(k+1)
+    return _m[e_]
+RB=iv.sqrt(ia*ia+iL*iL/4);_b={}
+def mball(e_):
+    if e_ not in _b:
+        i,j,k=e_;n=i+j+k;_b[e_]=iv.mpf(0) if i%2 or j%2 or k%2 else RB**(n+3)/(n+3)*4*pi_*df2(i-1)*df2(j-1)*df2(k-1)/df2(n+1)
+    return _b[e_]
+def dt(A,B,mo=mcyl):
+    t=iv.mpf(0)
+    for c in range(3):
+        for p_,x in A[c].items():
+            for q1_,y in B[c].items():
+                e_=tuple(i+j for i,j in zip(p_,q1_))
+                if not any(v%2 for v in e_):t+=x*y*mo(e_)
+    return t
+zi=lambda A:sum((x*mcyl(p_) for p_,x in A[2].items()),iv.mpf(0))
+Elz=[[zi(G1[q][j]) for j in range(5)] for q in range(3)];Ehz=[[[zi(G2[q][i][j]) for j in range(5)] for i in range(5)] for q in(0,1)]
+Edg=[[[dt(G0[q],G1[s][j]) for j in range(5)] for s in range(3)] for q in range(3)];Edd=[[[[dt(G1[q][i],G1[s][j]) for j in range(5)] for i in range(5)] for s in(0,1)] for q in(0,1)];Ed2=[[[[dt(G0[q],G2[s][i][j]) for j in range(5)] for i in range(5)] for s in(0,1)] for q in(0,1)]
+TT=[*G1[0],*G1[1],G0[2]];Eqv=[[dt(u,v) for v in TT] for u in TT];Eqe=[[dt(u,v,mball) for v in TT] for u in TT]
+def cross_x(B):                                                                              # int_0^1 t B(tX) x X dt
+    sc=[{p_:x/(sum(p_)+2) for p_,x in c.items()} for c in B];up=lambda A,k,sg_:{tuple(v+int(i==k) for i,v in enumerate(p_)):sg_*x for p_,x in A.items()}
+    def add(A,B):
+        o_=dict(A)
+        for p_,x in B.items():o_[p_]=o_[p_]+x if p_ in o_ else x
+        return o_
+    return [add(up(sc[1],2,1),up(sc[2],1,-1)),add(up(sc[2],0,1),up(sc[0],2,-1)),add(up(sc[0],1,1),up(sc[1],0,-1))]
+Ap=[cross_x(B) for B in TT];gauge=np.linalg.lstsq(Gm,np.array([(sw*x).ravel() for x in As]).T,rcond=None)[0];ix=[(i,j,m) for i,j,m in itertools.product(range(6),repeat=3) if 0<i+j+m<=5]
+for n_ in range(11):                                                                         # any gauge gives an upper bound of the eddy loss
+    for g_,(i,j,m) in enumerate(ix):
+        cg=float('%.14g'%gauge[g_,n_])
+        if abs(cg)<1e-300:continue
+        cg=fr(cg);D_=ia**(i+j+m-1)
+        for c,(f_,e_) in enumerate(((i,(i-1,j,m)),(j,(i,j-1,m)),(m,(i,j,m-1)))):
+            if f_:Ap[n_][c][e_]=Ap[n_][c].get(e_,iv.mpf(0))-cg*f_/D_
+Eqa=[[dt(u,v) for v in Ap] for u in Ap]
+def dev(E,N_):
+    N_=np.array(N_);E=np.array([mid(v) for v in np.array(E,dtype=object).ravel()]).reshape(N_.shape);return float(np.abs(E-N_).max()/np.abs(N_).max())
+print('COEFFICIENTS',json.dumps(dict(Lz=dev(Elz,Lz),Hz=dev(Ehz,Hz),Dg=dev(Edg,Dg),DD=dev(Edd,DD),D2=dev(Ed2,D2),QV=dev(Eqv,QV),QE=dev(Eqe,QE),QA=dev(Eqa,QA),
+    width=max(hi_(v)-lo_(v) for row in Eqv for v in row))),flush=True)
+lz,hz,dg,dd_,d2_,qv,qe,qa=Elz,Ehz,Edg,Edd,Ed2,Eqv,Eqe,Eqa
+
 def form(q,al,b,be):                                                                       # 6x6 block of a quadratic form
     P_=(al,b);R=[[iv.mpf(0)]*6 for _ in range(6)]
     for i in range(5):
@@ -125,17 +202,17 @@ def form(q,al,b,be):                                                            
         R[i][5]=R[5][i]=sum(P_[x]*be*q[5*x+i][10] for x in(0,1))
     R[5][5]=be*be*q[10][10];return R
 def matrices(c,al,b):
-    P_=(al,b);Om2=-grad(al,b,c,1)/(IM*Id*Il);Om=dsqrt(Om2);U=IM*Om2*IJ;be=IM*Om2*Il/I(p)
+    P_=(al,b);Om2=-grad(al,b,c,1)/(IM*Id*Il);Om=dsqrt(Om2);U=IM*Om2*IJ;be=IM*Om2*Il/Ip
     H=[[(Mz*(al*hz[0][i][j]+b*hz[1][i][j])+c/mu*sum(P_[q]*P_[s]*(dd_[q][s][i][j]+d2_[q][s][i][j]) for q in(0,1) for s in(0,1)))/U for j in range(5)] for i in range(5)]
     f=[be*(Mz*lz[2][j]+c/mu*sum(P_[q]*(dg[2][q][j]+dg[q][2][j]) for q in(0,1)))/U for j in range(5)]
-    ka=I(o.ka);kin=[iv.mpf(1),iv.mpf(1),iv.mpf(0),1-ka,1-ka];A=[[iv.mpf(0)]*11 for _ in range(11)]
+    ka=IK;kin=[iv.mpf(1),iv.mpf(1),iv.mpf(0),1-ka,1-ka];A=[[iv.mpf(0)]*11 for _ in range(11)]
     for i in range(5):
         A[i][5+i]=iv.mpf(1);A[5+i][10]=f[i]
         for j in range(5):A[5+i][j]=H[i][j]+(kin[i] if i==j else 0)
     A[5][6]=iv.mpf(2);A[6][5]=iv.mpf(-2);A[8][9]=2-ka;A[9][8]=ka-2
     for j in range(11):A[10][j]=A[10][j]-KI[j]
     th,ph=iv.mpf(2),iv.mpf('0.15');q=1/(1-2*chi)**2;FV,FE,FA=form(qv,al,b,be),form(qe,al,b,be),form(qa,al,b,be);co=chi/mu/U
-    S_=[[((1+th)*FV[i][j]+(1+1/th)*iv.mpf('1.75')*FE[i][j])*q for j in range(6)] for i in range(6)];cP=iv.mpf('0.4273')*I((w.M/w.rho)**(1/3))
+    S_=[[((1+th)*FV[i][j]+(1+1/th)*iv.mpf('1.75')*FE[i][j])*q for j in range(6)] for i in range(6)];cP=ICP
     Dm=[[sg*Om/U*FA[i][j] for j in range(6)] for i in range(6)];W2=[[(1+ph)*Dm[i][j]+(1+1/ph)*sg*Om/U*cP**2*chi**2*S_[i][j] for j in range(6)] for i in range(6)]
     n1=[[co*FV[i][j] for j in range(5)] for i in range(5)];w1=[[co*S_[i][j] for j in range(6)] for i in range(6)];n2=[row[:5] for row in Dm[:5]]
     return A,n1,w1,n2,W2,Om
