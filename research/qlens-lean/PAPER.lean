@@ -24,7 +24,7 @@ theorem p3_28 (p a b : ℝ) :
   simp only [Real.sin_add, Real.sin_sub, Real.cos_add, Real.cos_sub]; ring
 
 /-- Proposition 3.22, 4.7.1: only the sum of two parameters with the same response enters. -/
-theorem p3_22 {V Y : Type*} (law : ℝ → Y) (η ξ s : ℝ) : law ((η + s) + (ξ - s)) = law (η + ξ) := by
+theorem p3_22 {Y : Type*} (law : ℝ → Y) (η ξ s : ℝ) : law ((η + s) + (ξ - s)) = law (η + ξ) := by
   congr 1; ring
 
 /-! ### Parts II and III -/
@@ -171,7 +171,7 @@ theorem t94_16 {V : Type*} [NormedAddCommGroup V] (L : V → V) (θ : ℝ) (hθ 
 
 /-! ### Part VIII -/
 /-- Proposition 96.6: systematic error of a tensor of order `n`. -/
-theorem p96_6 {R : Type*} [NormedRing R] [NormOneClass R] (a b : R) (θ : ℝ) (hθ : 0 ≤ θ) (ha : ‖a‖ ≤ 1) (hb : ‖b - a‖ ≤ θ) (n : ℕ) :
+theorem p96_6 {R : Type*} [NormedRing R] [NormOneClass R] (a b : R) (θ : ℝ) (ha : ‖a‖ ≤ 1) (hb : ‖b - a‖ ≤ θ) (n : ℕ) :
     ‖b ^ n - a ^ n‖ ≤ (1 + θ) ^ n - 1 := by
   have hb1 : ‖b‖ ≤ 1 + θ := by
     calc ‖b‖ = ‖a + (b - a)‖ := by rw [add_sub_cancel]
@@ -227,7 +227,7 @@ theorem p104_19 : (!![0, 1; -1, 0] : Matrix (Fin 2) (Fin 2) ℤ) + !![1, 0; 0, -
 
 /-- Corollary 104.20: floor from the measured power. -/
 theorem c104_20 (h P w f N : ℝ) (hw : 0 < w) (hP : P = w / 2 * f) (hN : h * f ≤ N) : 2 * h * P / w ≤ N := by
-  have : 2 * h * P / w = h * f := by rw [hP]; field_simp
+  have : 2 * h * P / w = h * f := by rw [hP]; field_simp; ring
   rw [this]; exact hN
 
 /-- Proposition 104.28: calibration of an unknown plasma. -/
