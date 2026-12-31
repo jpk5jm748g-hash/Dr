@@ -1,0 +1,19 @@
+✖ [5838/5840] Building OrstLean.Core
+trace: .> LEAN_PATH=././.lake/packages/Cli/.lake/build/lib:././.lake/packages/batteries/.lake/build/lib:././.lake/packages/Qq/.lake/build/lib:././.lake/packages/aesop/.lake/build/lib:././.lake/packages/proofwidgets/.lake/build/lib:././.lake/packages/importGraph/.lake/build/lib:././.lake/packages/LeanSearchClient/.lake/build/lib:././.lake/packages/plausible/.lake/build/lib:././.lake/packages/mathlib/.lake/build/lib:././.lake/build/lib LD_LIBRARY_PATH= /home/runner/.elan/toolchains/leanprover--lean4---v4.15.0/bin/lean ././././OrstLean/Core.lean -R ./././. -o ././.lake/build/lib/OrstLean/Core.olean -i ././.lake/build/lib/OrstLean/Core.ilean -c ././.lake/build/ir/OrstLean/Core.c --json
+error: ././././OrstLean/Core.lean:22:31: failed to synthesize
+  Nonempty E
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: ././././OrstLean/Core.lean:34:2: no goals to be solved
+warning: ././././OrstLean/Core.lean:58:41: unused variable `ha`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+error: ././././OrstLean/Core.lean:70:2: linarith failed to find a contradiction
+case h1.h
+A G ρ Λ c : ℝ
+hc : c ≠ 0
+h : (A + Λ * (2 * c ^ 2)) * c ^ 2 = 8 * Real.pi * G * ρ * (2 * c ^ 2)
+a✝ : A < 16 * Real.pi * G * ρ - 2 * Λ * c ^ 2
+⊢ False failed
+error: Lean exited with code 1
+Some required builds logged failures:
+- OrstLean.Core
+error: build failed
