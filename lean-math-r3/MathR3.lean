@@ -7,15 +7,20 @@ the surrounding apparatus, and proves it against Mathlib.  Nothing in the librar
 admitted; every declaration is fully proved.
 -/
 import MathR3.Study10Trig
+import MathR3.Study10Spacing
 import MathR3.Study10Equation
 import MathR3.Study13Average
 import MathR3.Study13Bound
 import MathR3.Study14Exponents
+import MathR3.Study14Fraction
 import MathR3.Study20Descent
 import MathR3.Study21Parity
+import MathR3.Study21Hasse
 import MathR3.Study23Jacobian
 import MathR3.Study28Handles
+import MathR3.Study28Euler
 import MathR3.Study38Gap
+import MathR3.Study38Growth
 import MathR3.Study49Moment
 import MathR3.Study71Ratio
 import MathR3.Study06Margins
