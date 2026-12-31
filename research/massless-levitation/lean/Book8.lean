@@ -4,9 +4,9 @@ namespace MassBook
 
 /-- Theorem 35.121 (i), Step 1: triangle and Cauchy-Schwarz inequality for the sum over the particles. -/
 theorem t35_121_all (n : ℕ) (q m p : Fin n → ℝ) (A X : ℝ) (hm : ∀ j, 0 < m j)
-    (hX : |X| ≤ ∑ j, (|q j|*A/Real.sqrt (m j))*(p j/Real.sqrt (m j))) :
+    (hX : |X| ≤ ∑ j, (|q j| * A/Real.sqrt (m j))*(p j/Real.sqrt (m j))) :
     X^2 ≤ (∑ j, (q j)^2*A^2/m j)*(∑ j, (p j)^2/m j) := by
-  have h1 : X^2 ≤ (∑ j, (|q j|*A/Real.sqrt (m j))*(p j/Real.sqrt (m j)))^2 := by
+  have h1 : X^2 ≤ (∑ j, (|q j| * A/Real.sqrt (m j))*(p j/Real.sqrt (m j)))^2 := by
     rw [← sq_abs X]; exact pow_le_pow_left₀ (abs_nonneg X) hX 2
   refine h1.trans ((Finset.sum_mul_sq_le_sq_mul_sq Finset.univ _ _).trans (le_of_eq ?_))
   congr 1
