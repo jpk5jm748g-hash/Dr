@@ -2,6 +2,7 @@ import Mathlib
 /-! Machine-checked core steps of Sections 100.1, 104.11 and 104.12 of the Q-LENS paper. -/
 namespace QVAC
 open Matrix
+open scoped ComplexOrder
 
 /-- Theorem 104.18, Step 1: for an isometry `V` the defect `Φ(AᴴA) - Φ(A)ᴴΦ(A)` is a square. -/
 theorem schwarz_defect {m n : Type*} [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
@@ -53,7 +54,7 @@ theorem entropy_bound (r : ℝ) (hr : 0 ≤ r) : Real.log (1 + r) - r / (1 + r) 
     have d4 := d1.log hx1
     have d := (d2.add d3).sub d4
     convert d using 1
-    simp; field_simp; ring
+    simp
   have mono : MonotoneOn f (Set.Ici 0) := by
     apply monotoneOn_of_deriv_nonneg (convex_Ici 0)
     · exact fun x hx => (hd x hx).continuousAt.continuousWithinAt
@@ -73,7 +74,7 @@ theorem overlap (r : ℝ) (hr : 0 ≤ r) : (2 / Real.sqrt ((2 + r) * 2)) ^ 2 = 1
   rw [div_pow, Real.sq_sqrt h]; field_simp; ring
 
 /-- Theorem on gates (c): the two error probabilities. -/
-theorem errors (α β : ℝ) (ha : 0 ≤ α) (ha1 : α ≤ 1) (hb : 0 ≤ β) (hb1 : β ≤ 1) :
+theorem errors (α β : ℝ) (ha : 0 ≤ α) (hb : 0 ≤ β) :
     Real.sqrt ((1 - α) * β) + Real.sqrt (α * (1 - β)) ≤ Real.sqrt α + Real.sqrt β := by
   have h1 : Real.sqrt ((1 - α) * β) ≤ Real.sqrt β := Real.sqrt_le_sqrt (by nlinarith)
   have h2 : Real.sqrt (α * (1 - β)) ≤ Real.sqrt α := Real.sqrt_le_sqrt (by nlinarith)
@@ -83,6 +84,7 @@ theorem errors (α β : ℝ) (ha : 0 ≤ α) (ha1 : α ≤ 1) (hb : 0 ≤ β) (h
 theorem gap (h G m d w c : ℝ) (hh : h ≠ 0) (hG : G ≠ 0) (hm : m ≠ 0) (hd : d ≠ 0) (hc : c ≠ 0) :
     (2 * h * G / (15 * c ^ 5) * m ^ 2 * d ^ 2 * w ^ 5) / (h * (2 * G * m ^ 2 / d ^ 3)) = (w * d / c) ^ 5 / 15 := by
   field_simp
+  ring
 
 /-- Price of the direct film: `E²T²⟨h²⟩/4ħ²` with `⟨h²⟩ = 16πħG/5c⁵T²` does not contain `T`. -/
 theorem planck (E T h G c : ℝ) (hT : T ≠ 0) (hh : h ≠ 0) (hc : c ≠ 0) :
@@ -90,7 +92,7 @@ theorem planck (E T h G c : ℝ) (hT : T ≠ 0) (hh : h ≠ 0) (hc : c ≠ 0) :
   field_simp; ring
 
 /-- Narrow guide: ratio of the roughness factors. -/
-theorem roughness (q Δ L : ℝ) (hq : 0 ≤ q) (hD : 0 ≤ Δ) (hL : 0 ≤ L) :
+theorem roughness (q Δ L : ℝ) (hD : 0 ≤ Δ) (hL : 0 ≤ L) :
     (1 + (q + Δ) ^ 2 * L ^ 2) / (1 + q ^ 2 * L ^ 2) ≤ 1 + Δ * L + Δ ^ 2 * L ^ 2 := by
   have h : 0 < 1 + q ^ 2 * L ^ 2 := by positivity
   rw [div_le_iff₀ h]
@@ -98,7 +100,7 @@ theorem roughness (q Δ L : ℝ) (hq : 0 ≤ q) (hD : 0 ≤ Δ) (hL : 0 ≤ L) :
   nlinarith [mul_nonneg h1 (sq_nonneg (q * L - 1)), mul_nonneg (mul_nonneg (sq_nonneg (Δ * L)) (sq_nonneg (q * L))) zero_le_one]
 
 /-- Theorem 100.7, Step 3: the Möbius map sends `w = -a` to `s = 0`, and `(s-a)/η = (1+a)w/(1+aw)`. -/
-theorem moebius_zero (a : ℝ) (ha : a ^ 2 ≠ 1) : (-a + a) / (1 + a * (-a)) = 0 := by simp
+theorem moebius_zero (a : ℝ) : (-a + a) / (1 + a * (-a)) = 0 := by simp
 
 theorem moebius_step (a w : ℝ) (h1 : 1 + a * w ≠ 0) (h2 : 1 - a ≠ 0) :
     ((w + a) / (1 + a * w) - a) / (1 - a) = (1 + a) * w / (1 + a * w) := by
@@ -113,4 +115,8 @@ theorem moebius_radius (a r : ℝ) (ha : 0 ≤ a) (ha1 : a < 1) (hr : 0 ≤ r) (
   apply div_le_div_of_nonneg_left (mul_nonneg (by linarith) (by linarith)) h
   nlinarith
 
+#print axioms schwarz_pos
+#print axioms film_bound
+#print axioms entropy_bound
+#print axioms planck
 end QVAC
