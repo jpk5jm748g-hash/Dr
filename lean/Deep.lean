@@ -64,7 +64,7 @@ theorem Q_27 {X Y : Type*} [PseudoMetricSpace X] [MetricSpace Y]
       linarith
     choose ν hν x' hx' hnot using fun n : ℕ => hcon _ (hd n)
     have hlim : Tendsto (fun n : ℕ => (1:ℝ) / (n + 2)) atTop (𝓝 0) := by
-      have h := (tendsto_add_atTop_iff_nat 1).2 (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
+      have h := (tendsto_add_atTop_iff_nat 1).2 (tendsto_one_div_add_atTop_nhds_zero_nat : Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 1)) atTop (𝓝 0))
       refine h.congr fun n => ?_
       push_cast; ring_nf
     have hxlim : Tendsto x' atTop (𝓝 x) := by
@@ -237,7 +237,8 @@ theorem Q_20 (π x X : ℝ) (h0 : 0 < π) (h1 : π < 1) (hx : 0 < x) (hX : x ≤
     1 / (π + (1 - π) * X) ≤ (π / (π + (1 - π) * x)) / π := by
   have h2 : 0 < 1 - π := by linarith
   have a1 : 0 < π + (1 - π) * x := by positivity
-  rw [div_div, mul_comm, ← div_div, div_self h0.ne']
+  have e : (π / (π + (1 - π) * x)) / π = 1 / (π + (1 - π) * x) := by field_simp
+  rw [e]
   apply one_div_le_one_div_of_le a1
   nlinarith [mul_le_mul_of_nonneg_left hX h2.le]
 

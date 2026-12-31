@@ -73,8 +73,10 @@ theorem U_10 (a : ℕ → ℝ) (ha : Antitone a) (h0 : ∀ k, 0 ≤ a k) (n : �
 /-- Proposition U.22: the same freight on axles of half the load does 2^(m-1) times less damage. -/
 theorem U_22 (F P c : ℝ) (m : ℕ) (hP : P ≠ 0) :
     F / (P / 2) * (c * (P / 2) ^ (m + 1)) = F / P * (c * P ^ (m + 1)) / 2 ^ m := by
+  have h2 : (P / 2) ^ (m + 1) = P ^ (m + 1) / (2 ^ m * 2) := by rw [div_pow, pow_succ 2 m]
+  rw [h2]
+  have h3 : (2 : ℝ) ^ m ≠ 0 := by positivity
   field_simp
-  ring
 
 /-- Theorem U.23: the expected number of infections is largest for even doses. -/
 theorem U_23 {n : ℕ} (hn : 0 < n) (D : Fin n → ℝ) :
