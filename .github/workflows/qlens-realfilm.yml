@@ -1,0 +1,14 @@
+name: qlens-realfilm
+on:
+  push:
+    branches: [qlens-m9-certificate]
+    paths: ['research/qlens-realfilm/**','.github/workflows/qlens-realfilm.yml']
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy scipy matplotlib
+      - run: cd research/qlens-realfilm && python fetch.py
+      - run: cd research/qlens-realfilm && if [ -f film.py ]; then python film.py; fi
