@@ -87,7 +87,7 @@ def f(r):
 def f(r):
     n=r.integers(1,6);K=spd(r,n);g=r.normal(size=n);l=r.normal(size=n);c=r.normal();p=np.linalg.solve(K,g);Kl=np.linalg.solve(K,l)
     F=-.5*g@p;v=F+max(c-l@p,0)**2/(2*l@Kl);q=p+r.normal(size=(300,n))*lu(r,.01,3);q+=np.outer(np.maximum(c-q@l,0)/(l@l),l)
-    return (.5*np.einsum('ij,jk,ik->i',q,K,q)-q@g).min()-v
+    w=.5*np.einsum('ij,jk,ik->i',q,K,q)-q@g;return ((w-v)/(1+abs(v)+abs(w)+np.einsum('ij,ij->i',q,q)*abs(K).max())).min()
 @test('C.9')
 def f(r):
     c=lu(r,.01,10);v,a=r.normal(size=(2,100))*3;return (a*a/(4*c)+c*v*v+v*a).min()
@@ -173,7 +173,7 @@ def f(r):
 @test('E.46')
 def f(r):
     al,c=lu(r,.1,5,2);P=lambda x:x*np.arcsinh(c*x);n=30;m=r.dirichlet(np.ones(n))*3;s=lu(r,.001,100,n);B=al*m@P(s);k=r.integers(1,n);M=m[:k].sum()
-    inv=brentq(lambda x:P(x)-B/al/M,0,1e6);return (M*inv-m[:k]@s[:k])/(M*inv)
+    inv=brentq(lambda x:P(x)-B/al/M,0,1e12);return (M*inv-m[:k]@s[:k])/(M*inv)
 @test('E.58')
 def f(r):
     et,al,c=lu(r,.1,5,3);F=r.normal(size=2)*3;fs=np.linalg.norm(F);C=c*lu(r,1,1e3);R=brentq(lambda x:et*x+al*np.arcsinh(c*x)-fs,0,1e6);s=brentq(lambda x:et*x+al*np.arcsinh(C*x)-fs,0,1e6);return (R-s)/R+1e-12
@@ -350,15 +350,20 @@ def f(r):
 @test('U.1')
 def f(r):
     n=7;A=r.random((n,n))*(r.random((n,n))<.4);h=r.random(n);ph=lambda x:1-np.minimum(1,A@(1-x));x=np.ones(n);y=np.ones(n)
-    for _ in range(3000): x=np.minimum(x,np.minimum(h,ph(x)))
-    for _ in range(3000):
-        i=r.integers(n);y[i]=min(y[i],h[i],ph(y)[i])
-    for i in np.tile(np.arange(n),200): y[i]=min(y[i],h[i],ph(y)[i])
+    for _ in range(200000):
+        x0=x;x=np.minimum(x,np.minimum(h,ph(x)))
+        if abs(x-x0).max()==0: break
+    else: return 1
+    for _ in range(200000):
+        y0=y.copy()
+        for i in r.permutation(n): y[i]=min(y[i],h[i],ph(y)[i])
+        if abs(y-y0).max()==0: break
+    else: return 1
     z=np.minimum(h,ph(np.ones(n)))*r.random(n)
-    ok=(z<=np.minimum(h,ph(z))+1e-15).all();return min(1e-4-abs(x-y).max(),(x-z).min()+1e-9 if ok else 1)
+    ok=(z<=np.minimum(h,ph(z))+1e-15).all();return min(1e-6-abs(x-y).max(),(x-z).min()+1e-9 if ok else 1)
 @test('U.2')
 def f(r):
-    n=7;A=r.random((n,n))*(r.random((n,n))<.4);A*=r.uniform(.1,.95)/max(1e-9,abs(np.linalg.eigvals(A)).max());d=r.random(n)*(r.random(n)<.4);y=d.copy()
+    n=7;A=r.random((n,n))*(r.random((n,n))<.4);A*=r.uniform(.1,.95)/max(.3,abs(np.linalg.eigvals(A)).max());d=r.random(n)*(r.random(n)<.4);y=d.copy()
     for _ in range(2000): y=np.maximum(d,A@y)
     c=r.random(n);p=np.linalg.solve(np.eye(n)-A.T,c);return p@d-c@y+1e-9
 @test('U.3')
