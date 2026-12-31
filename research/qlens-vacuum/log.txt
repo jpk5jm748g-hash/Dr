@@ -15,3 +15,10 @@ VAC FLOOR t 150 damping 0.4219 smallest eigenvalue with the vacuum noise 4.751e-
 VAC FOCK r 0.40 1-p0 0.08712907 formula 0.08712907 mean number 0.10000000 r/4 0.10000000
 VAC FOCK r 0.10 1-p0 0.02409993 formula 0.02409993 mean number 0.02500000 r/4 0.02500000
 VAC FOCK r 0.02 1-p0 0.00496281 formula 0.00496281 mean number 0.00500000 r/4 0.00500000
+VAC PLANCK largest (1-F)/bound in 400 random probes 0.1363
+VAC PLANCK superposition of both arms: (1-F)/bound 0.999967
+VAC PLANCK E 1.0e+03 J: largest probability per gate 6.57e-13, gates 1.52e+12, years at 10 ms 482
+VAC PLANCK E 7.5e+03 J: largest probability per gate 3.69e-11, gates 2.71e+10, years at 10 ms 8.58
+VAC PLANCK E 1.0e+06 J: largest probability per gate 6.57e-07, gates 1.52e+06, years at 10 ms 0.000482
+VAC PLANCK energy 1.9561e+09 J
+VAC PAIR agreement of both criteria 4000, disagreement 0
