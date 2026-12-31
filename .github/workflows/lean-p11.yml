@@ -1,0 +1,37 @@
+name: lean-p11
+on:
+  push:
+    branches: [round2-certs]
+    paths: ["lean/**", ".github/workflows/lean-p11.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lean/Mathlib check of lean/*.lean
+        run: |
+          set -uo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          git clone -q --depth 1 --branch v4.19.0 https://github.com/leanprover-community/mathlib4.git /tmp/m
+          mkdir -p out
+          cd /tmp/m && lake exe cache get > /dev/null 2>&1; cd -
+          for f in lean/*.lean; do
+            b=$(basename $f .lean); cp $f /tmp/m/$b.lean
+            (cd /tmp/m && timeout 600 lake env lean $b.lean) > out/$b.log 2>&1 && echo "LEAN_OK $b" >> out/summary.txt || echo "LEAN_FAIL $b" >> out/summary.txt
+            grep -c "sorry" $f | sed "s/^/sorry_count $b /" >> out/summary.txt
+          done
+          echo "commit ${GITHUB_SHA}" >> out/summary.txt
+      - name: publish log to branch lean-results
+        run: |
+          git config user.name "lean-bot"; git config user.email "actions@users.noreply.github.com"
+          git fetch origin lean-results || true
+          git checkout -B lean-results
+          mkdir -p lean-out && cp -r out/* lean-out/
+          git add -f lean-out
+          git commit -m "lean results ${GITHUB_SHA}" || true
+          git push -f origin lean-results
