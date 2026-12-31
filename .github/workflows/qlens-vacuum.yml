@@ -1,0 +1,17 @@
+name: qlens-vacuum
+on:
+  push:
+    branches: [qlens-m9-certificate]
+    paths: ['research/qlens-vacuum/**','.github/workflows/qlens-vacuum.yml']
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: {fail-fast: false, matrix: {part: [gates,fock,floor,film]}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy
+      - run: cd research/qlens-vacuum && python3 vacuum.py ${{ matrix.part }}
+      - uses: actions/upload-artifact@v4
+        if: matrix.part == 'film'
+        with: {name: film, path: research/qlens-vacuum/film.npz}
