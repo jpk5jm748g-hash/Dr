@@ -1,0 +1,19 @@
+name: ORST symbolic cross-check
+on:
+  push:
+    branches: [orst-figures-20261231]
+    paths: ['research/orst/sym/**','.github/workflows/orst-sym.yml']
+permissions:
+  contents: write
+jobs:
+  sym:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install sympy
+      - run: cd research/orst/sym && python3 flow_einstein_check.py | tee flow_einstein_check.out
+      - run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git pull --rebase origin orst-figures-20261231 || true
+          git add research/orst/sym/*.out; git commit -m "symbolic check (run $GITHUB_RUN_ID)"; git push
