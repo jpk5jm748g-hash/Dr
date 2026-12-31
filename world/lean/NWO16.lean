@@ -15,7 +15,7 @@ theorem twice (d e : ℝ) (he : 0 < e) : 0 < d ^ 2 - (e - d) ^ 2 ↔ e < 2 * d :
   constructor
   · intro h
     have h2 : 0 < e * (2 * d - e) := by nlinarith
-    have := pos_of_mul_pos_of_pos_left h2 he.le
+    have := (mul_pos_iff_of_pos_left he).mp h2
     linarith
   · intro h
     have := mul_pos he (sub_pos.mpr h)
