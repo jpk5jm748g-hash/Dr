@@ -1,0 +1,6 @@
+P11_Bias.lean:22:32: warning: unused variable `hE`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+P11_Bias.lean:22:45: warning: unused variable `hP`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+P11_Bias.lean:22:58: warning: unused variable `hQ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
