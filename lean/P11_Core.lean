@@ -61,7 +61,9 @@ theorem clip_attains (m U : ℝ) (hU : 0 ≤ U) :
       rcases abs_cases m with ⟨hm, _⟩ | ⟨hm, _⟩ <;>
       rcases abs_cases (U - m) with ⟨h1, _⟩ | ⟨h1, _⟩ <;> rw [hm, h1] <;>
         simp only [max_def] <;> split_ifs <;> linarith
-    · linarith
+    · have h0 : U = 0 := by linarith
+      have hm0 : m = 0 := by linarith
+      subst h0; subst hm0; simp
   · rw [abs_le]
     constructor
     · exact le_max_left _ _
