@@ -66,7 +66,7 @@ theorem null_excludes (e k D Z C d : ℝ) (he : 0 < e) (hD : 0 < D) (hZ : 0 < Z)
   exact absurd (member_opens e k D Z C d he (not_lt.mp hk) hD hZ hC hd h) (not_lt.mpr hn)
 
 /-- J.141 (a): in a circuit the coupling is tied to the stiffness and cancels. -/
-theorem circuit_cancels (q K : ℝ) (hK : 0 < K) : (-(q * K)) ^ 2 / K - q ^ 2 * K = 0 := by
+theorem circuit_tied (q K : ℝ) (_ : 0 < K) : (-(q * K)) ^ 2 / K - q ^ 2 * K = 0 := by
   field_simp
   ring
 
