@@ -1,10 +1,13 @@
-name: tube-energy-limit
-on: {push: {branches: [solver/tube-energy-limit-20261231]}}
+name: tube-stability
+on: {push: {branches: [solver/tube-stability-20261231]}}
 permissions: {contents: read}
 jobs:
-  e:
+  s:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
+    strategy: {fail-fast: false, matrix: {N: [22,28,34], j: [0,1]}}
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q numpy && python tube/energy_limit.py
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy && cd tube && for q in 0 1; do OPENBLAS_NUM_THREADS=2 python tube_stability.py ${{ matrix.N }} $((2*${{ matrix.j }}+q)) 4 > o$q.txt 2>&1 & done; wait; cat tube/o?.txt o?.txt 2>/dev/null
