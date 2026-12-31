@@ -1,0 +1,16 @@
+name = "ArchCivil"
+defaultTargets = ["Part1", "City", "Deep"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.24.0"
+
+[[lean_lib]]
+name = "Part1"
+
+[[lean_lib]]
+name = "City"
+
+[[lean_lib]]
+name = "Deep"

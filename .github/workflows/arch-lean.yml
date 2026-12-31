@@ -1,0 +1,19 @@
+name: arch-lean
+on: {push: {branches: [solver/arch-lean-20261231]}}
+permissions: {contents: read}
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: check
+        working-directory: lean
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          (lake update && lake exe cache get) > setup.log 2>&1 || tail -20 setup.log
+          set +e
+          for f in *.lean; do [ $f = Axioms.lean ] || lake build ${f%.lean} 2>&1 | grep -v "^✔\|Replayed\|^⚠\|^ℹ" ; done
+          for f in $(ls *.lean); do m=${f%.lean}; echo "import $m" ; done > A0; grep -hoP '^theorem \K\S+' *.lean | sed 's/^/#print axioms ArchCivil./' > A1; cat A0 A1 > /tmp/Axioms.lean; cp /tmp/Axioms.lean Axioms.lean
+          echo "THEOREMS $(wc -l < A1)"; lake env lean Axioms.lean; echo "SORRY $(cat *.lean | grep -c 'sorry\|admit\|native_decide')"
