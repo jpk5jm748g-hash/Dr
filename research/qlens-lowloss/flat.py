@@ -31,3 +31,15 @@ if part=='sens':
     def spl(g,W=w,H_=h): n,fr,_=solve([(-(g+W)/2,W),((g+W)/2,W)],H_,nm=4,guess=1.485,**G); t=te(n,fr); return float(t[0].real-t[1].real)
     b=spl(.8); ld=.2/math.log(b/spl(1.)); print('FLAT gap 0.8 splitting %.4e decay length %.3f um; full length %.1f, straight part for bends of 250 um %.1f'%(b,ld,lam/4/b,lam/4/b-math.sqrt(math.pi*250*ld)))
     for nm,a in (('gap +20 nm',(.82,)),('width +20 nm at fixed pitch',(.78,1.22)),('thickness +1 nm',(.8,1.2,.051)),('thickness -1 nm',(.8,1.2,.049))): print('FLAT SENS',nm,'relative change %.3f, angle error %.3f rad'%(spl(*a)/b-1,(spl(*a)/b-1)*math.pi/4),flush=True)
+if part=='rough':
+    # scattering and absorption per length are proportional to the intensity at the side walls, at the two faces, and in the core; ratios 1.2 um : 3.6 um for equal power
+    o={}
+    for d in (.1,.05):
+        for W,g0 in ((1.2,1.485),(3.6,1.4992),(2.4,1.4960)):
+            n,fr,(v,nx,ny,X,Y)=solve([(0,W)],h,nm=3,guess=g0,**dict(G,d=d,d2=.0125)); c=[i for i in range(3) if fr[i]>.5]; c=max(c,key=lambda i:n[i].real); N_=nx*ny; I=np.abs(v[:N_,c]).reshape(ny,nx)**2+np.abs(v[N_:,c]).reshape(ny,nx)**2; dx=X[1]-X[0]; dy=Y[1]-Y[0]; x=X[:-1]+dx/2; y=(Y[:-1]+Y[1:])/2; P_=I.sum()*dx*dy*n[c].real
+            core=(abs(y)<h/2); wall=0.
+            for s_ in (-1,1): k=np.argsort(abs(x-s_*W/2))[:2]; wall+=I[np.ix_(core,k)].max(1).sum()*dy
+            face=0.
+            for s_ in (-1,1): k=np.argsort(abs(y-s_*h/2))[:2]; face+=I[k][:,abs(x)<W/2].max(0).sum()*dx
+            o[W]=(wall/P_,face/P_,I[np.ix_(core,abs(x)<W/2)].sum()*dx*dy/P_); print('FLAT ROUGH d',d,'width',W,'n %.5f'%n[c].real,'wall %.4e face %.4e core %.4e'%o[W],flush=True)
+        for W in (1.2,2.4): print('FLAT ROUGH d',d,'ratio %.1f to 3.6: wall %.2f face %.2f core %.2f'%((W,)+tuple(p/q for p,q in zip(o[W],o[3.6]))),flush=True)

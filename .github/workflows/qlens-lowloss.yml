@@ -7,7 +7,7 @@ jobs:
   r:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    strategy: {fail-fast: false, matrix: {cmd: ['flat.py sens','flat.py bend','loss_inverse.py']}}
+    strategy: {fail-fast: false, matrix: {cmd: ['flat.py rough']}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
