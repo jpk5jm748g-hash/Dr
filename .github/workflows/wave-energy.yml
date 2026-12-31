@@ -1,5 +1,5 @@
-name: wave-energy-bound-b
-on: {push: {branches: [solver/wave-bound-b-20261231]}}
+name: wave-energy-bound-c
+on: {push: {branches: [solver/wave-bound-c-20261231]}}
 permissions: {contents: read}
 jobs:
   bound:
@@ -9,65 +9,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {site: 20.2073, target: 428.9, j: 0, n: 14}
-          - {site: 20.2073, target: 428.9, j: 1, n: 14}
-          - {site: 20.2073, target: 428.9, j: 2, n: 14}
-          - {site: 20.2073, target: 428.9, j: 3, n: 14}
-          - {site: 20.2073, target: 428.9, j: 4, n: 14}
-          - {site: 20.2073, target: 428.9, j: 5, n: 14}
-          - {site: 20.2073, target: 428.9, j: 6, n: 14}
-          - {site: 20.2073, target: 428.9, j: 7, n: 14}
-          - {site: 20.2073, target: 428.9, j: 8, n: 14}
-          - {site: 20.2073, target: 428.9, j: 9, n: 14}
-          - {site: 20.2073, target: 428.9, j: 10, n: 14}
-          - {site: 20.2073, target: 428.9, j: 11, n: 14}
-          - {site: 20.2073, target: 428.9, j: 12, n: 14}
-          - {site: 20.2073, target: 428.9, j: 13, n: 14}
-          - {site: 28.8675, target: 435.0, j: 0, n: 40}
-          - {site: 28.8675, target: 435.0, j: 1, n: 40}
-          - {site: 28.8675, target: 435.0, j: 2, n: 40}
-          - {site: 28.8675, target: 435.0, j: 3, n: 40}
-          - {site: 28.8675, target: 435.0, j: 4, n: 40}
-          - {site: 28.8675, target: 435.0, j: 5, n: 40}
-          - {site: 28.8675, target: 435.0, j: 6, n: 40}
-          - {site: 28.8675, target: 435.0, j: 7, n: 40}
-          - {site: 28.8675, target: 435.0, j: 8, n: 40}
-          - {site: 28.8675, target: 435.0, j: 9, n: 40}
-          - {site: 28.8675, target: 435.0, j: 10, n: 40}
-          - {site: 28.8675, target: 435.0, j: 11, n: 40}
-          - {site: 28.8675, target: 435.0, j: 12, n: 40}
-          - {site: 28.8675, target: 435.0, j: 13, n: 40}
-          - {site: 28.8675, target: 435.0, j: 14, n: 40}
-          - {site: 28.8675, target: 435.0, j: 15, n: 40}
-          - {site: 28.8675, target: 435.0, j: 16, n: 40}
-          - {site: 28.8675, target: 435.0, j: 17, n: 40}
-          - {site: 28.8675, target: 435.0, j: 18, n: 40}
-          - {site: 28.8675, target: 435.0, j: 19, n: 40}
-          - {site: 28.8675, target: 435.0, j: 20, n: 40}
-          - {site: 28.8675, target: 435.0, j: 21, n: 40}
-          - {site: 28.8675, target: 435.0, j: 22, n: 40}
-          - {site: 28.8675, target: 435.0, j: 23, n: 40}
-          - {site: 28.8675, target: 435.0, j: 24, n: 40}
-          - {site: 28.8675, target: 435.0, j: 25, n: 40}
-          - {site: 28.8675, target: 435.0, j: 26, n: 40}
-          - {site: 28.8675, target: 435.0, j: 27, n: 40}
-          - {site: 28.8675, target: 435.0, j: 28, n: 40}
-          - {site: 28.8675, target: 435.0, j: 29, n: 40}
-          - {site: 28.8675, target: 435.0, j: 30, n: 40}
-          - {site: 28.8675, target: 435.0, j: 31, n: 40}
-          - {site: 28.8675, target: 435.0, j: 32, n: 40}
-          - {site: 28.8675, target: 435.0, j: 33, n: 40}
-          - {site: 28.8675, target: 435.0, j: 34, n: 40}
-          - {site: 28.8675, target: 435.0, j: 35, n: 40}
-          - {site: 28.8675, target: 435.0, j: 36, n: 40}
-          - {site: 28.8675, target: 435.0, j: 37, n: 40}
-          - {site: 28.8675, target: 435.0, j: 38, n: 40}
-          - {site: 28.8675, target: 435.0, j: 39, n: 40}
+          - {site: 46.188, target: 449.4}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q numpy scipy numba
-      - run: cd wave-layout && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1; for q in 0 1 2 3; do python -W ignore ebound.py run ${{ matrix.site }} ${{ matrix.target }} $((4*${{ matrix.j }}+q)) $((4*${{ matrix.n }})) 16 > o$q.txt 2>&1 & done; wait; cat o?.txt | grep -v OPEN | tail -8
+      - run: cd wave-layout && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1; for q in 54 254 454 654 854; do python -W ignore ebound.py run ${{ matrix.site }} ${{ matrix.target }} $q 1000 16 > o$q.txt 2>&1 & done; wait; cat o*.txt | grep -v OPEN | tail -8
       - uses: actions/upload-artifact@v4
-        with: {name: "left-${{ matrix.site }}-${{ matrix.j }}", path: "wave-layout/left_*.json", retention-days: 30}
+        with: {name: "left-${{ matrix.site }}-c", path: "wave-layout/left_*.json", retention-days: 30}
