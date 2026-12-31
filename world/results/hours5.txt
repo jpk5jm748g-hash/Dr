@@ -1,0 +1,30 @@
+days 1864 2020-01-01 2025-02-06 in order True lowest 0.0 highest 359.5
+simple mean of the year against the published mean weighted with load
+  2020: 67.7, published 68.52
+  2021: 93.0, published 93.98
+  2022: 193.7, published 196.04
+  2023: 163.3, published 167.0
+  2024: 125.4, published 128.33
+difference dear minus other hours, won; share of the hourly gain that the best two prices reach; tariff against one price in billion won a year
+  2020: summer 14.7 (share 46%, fails, -11.5, best two 0.6); winter 3.5 (share 2%, fails, -21.9, best two 0.0); spring, autumn 5.8 (share 4%, fails, -9.4, best two 0.2); together -42.8, best two 0.8
+  2021: summer 7.2 (share 21%, fails, -14.7, best two 0.1); winter 9.5 (share 2%, fails, -18.4, best two 0.3); spring, autumn 4.4 (share 2%, fails, -10.2, best two 0.1); together -43.3, best two 0.6
+  2022: summer 23.6 (share 12%, fails, -7.6, best two 1.5); winter 28.1 (share 6%, fails, -7.5, best two 2.9); spring, autumn 19.3 (share 4%, fails, -2.1, best two 2.2); together -17.1, best two 6.6
+  2023: summer 26.4 (share 37%, fails, -6.3, best two 1.9); winter 31.0 (share 5%, fails, -5.8, best two 3.5); spring, autumn 31.2 (share 14%, passes, +4.3, best two 5.7); together -7.7, best two 11.1
+  2024: summer 23.3 (share 31%, fails, -7.7, best two 1.5); winter 41.6 (share 44%, passes, +0.5, best two 6.2); spring, autumn 25.2 (share 29%, passes, +1.1, best two 3.7); together -6.1, best two 11.5
+  2020 to 2024: summer 19.0 (share 5%, fails, -9.6, best two 1.0); winter 22.2 (share 3%, fails, -10.9, best two 1.8); spring, autumn 17.2 (share 2%, fails, -3.2, best two 1.7); together -23.7, best two 4.5
+month by month: difference, and does the tariff of the month pass e<2d?
+  months that pass: {'summer': '0 of 15', 'winter': '4 of 21', 'spring, autumn': '8 of 25'}
+  one week instead of the season, summer: error of d has the spread 6.6 won (65 weeks)
+  one week instead of the season, winter: error of d has the spread 8.2 won (80 weeks)
+  one week instead of the season, spring, autumn: error of d has the spread 10.2 won (100 weeks)
+  August 2026: d=43.6
+  early October 2026: d=4.9
+  December 2026: d=49.6
+children: share of homes that may have changed so that all gains are reached, by the added use and the spread
+  use up 3.1%: 2%: 49.1%, 5%: 23.3%, 10%: 13.3%, 20%: 9.0%, 30%: 7.2%
+  use up 6.0%: 2%: 45.2%, 5%: 21.2%, 10%: 14.5%, 20%: 9.1%, 30%: 6.6%
+  use up 10.0%: 2%: 53.5%, 5%: 20.6%, 10%: 12.2%, 20%: 8.2%, 30%: 6.4%
+other distributions of use with the same bands: price that keeps the total, gain a year
+  as in the text [174.91, np.float64(101.03), np.float64(0.12)]
+  exponential within bands [174.91, np.float64(101.03), np.float64(0.68)]
+  lognormal, mean 226, spread 0.5 [165.36, np.float64(156.7), np.float64(56.84)]
