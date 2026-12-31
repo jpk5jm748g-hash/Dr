@@ -12,6 +12,11 @@ namespace MathR3.Study13
 
 open Real
 
+/-- `1 < exp x` for positive `x`. -/
+theorem one_lt_exp {x : ℝ} (hx : 0 < x) : 1 < Real.exp x := by
+  have h := Real.exp_lt_exp.mpr hx
+  rwa [Real.exp_zero] at h
+
 /-- If `log(q/(q−1)) ≥ x` with `x > 0` and `q > 1`, then `q ≤ e^x/(e^x − 1)`. -/
 theorem bound_of_log_ge {q x : ℝ} (hq : 1 < q) (hx : 0 < x)
     (h : x ≤ Real.log (q / (q - 1))) :
@@ -21,22 +26,21 @@ theorem bound_of_log_ge {q x : ℝ} (hq : 1 < q) (hx : 0 < x)
   have hexp : Real.exp x ≤ q / (q - 1) := by
     calc Real.exp x ≤ Real.exp (Real.log (q / (q - 1))) := Real.exp_le_exp.mpr h
       _ = q / (q - 1) := Real.exp_log hpos
-  have hgt : 1 < Real.exp x := by
-    simpa using Real.one_lt_exp_iff_of_pos hx |>.mpr hx
+  have hgt : 1 < Real.exp x := one_lt_exp hx
   have hden : 0 < Real.exp x - 1 := by linarith
+  have hmul : Real.exp x * (q - 1) ≤ q := by
+    rw [le_div_iff hq1] at hexp
+    linarith [hexp]
   rw [le_div_iff hden]
-  have := (le_div_iff hq1).mp hexp
-  nlinarith [hexp, hq1, hden]
+  linarith [hmul]
 
-/-- The same statement in the form used in the text: the bound is `1/(1 − e^{−x})`. -/
+/-- The same bound in the form used in the text. -/
 theorem bound_alt {x : ℝ} (hx : 0 < x) :
     Real.exp x / (Real.exp x - 1) = 1 / (1 - Real.exp (-x)) := by
-  have hgt : 1 < Real.exp x := by
-    simpa using Real.one_lt_exp_iff_of_pos hx |>.mpr hx
+  have hgt : 1 < Real.exp x := one_lt_exp hx
   have h1 : Real.exp x ≠ 0 := ne_of_gt (Real.exp_pos x)
-  have h2 : Real.exp x - 1 ≠ 0 := by intro h; rw [sub_eq_zero] at h; linarith [h.symm]
+  have h2 : Real.exp x - 1 ≠ 0 := by intro hh; rw [sub_eq_zero] at hh; linarith [hh.symm]
   rw [Real.exp_neg]
   field_simp
-  ring
 
 end MathR3.Study13
