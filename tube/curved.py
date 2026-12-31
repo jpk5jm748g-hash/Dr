@@ -53,7 +53,7 @@ class Tube:
         return S
     def res(s,V):
         w=s.W*s.h*rho;return sum((s.B0['u'][i]*w)@(V['u'][0]*V['x'][i]+V['u'][1]*V['y'][i]+V['u'][2]*V['s'][i]) for i in range(3))
-    def newton(s,c,Q,it=30,tol=1e-11):
+    def newton(s,c,Q,it=30,tol=1e-9,F=()):
         q=s.B0['u'][2]@s.W;K=s.K0;n=len(c)
         for j in range(it):
             V=s.field(s.B0,c);L=K+s.conv(s.B0,V);r=K@c+s.res(V)
@@ -61,6 +61,13 @@ class Tube:
             try: d=np.linalg.solve(A,-np.r_[r,0*Q]+np.r_[np.zeros(n),Q-q@c])
             except np.linalg.LinAlgError: return None
             # unknown pressure gradient G enters linearly: L dc - q G = -r
+            if F:
+                g=0;
+                for z in F:
+                    D=c-z;m=D@K@D/s.E;g+=-2*(D@K@d[:n])/s.E/m**2/(1+1/m)
+                d=d/(1-g) if abs(1-g)>1e-3 else d
+                sc=sqrt(abs(d[:n]@K@d[:n])/s.E)
+                if sc>1: d=d/sc
             c=c+d[:n];e=sqrt(abs(d[:n]@K@d[:n])/max(c@K@c,1e-300));s.G=d[n]
             if not np.isfinite(e) or e>1e6: return None
             if e<tol: return c
@@ -68,7 +75,7 @@ class Tube:
     def start(s): s.K0=s.K(s.B0);return s
     def steady(s):
         c=np.zeros(len(s.K0));r=None
-        for lam in np.linspace(.05,1,14):
+        for lam in np.linspace(.04,1,25):
             c=s.newton(c,lam*s.Q)
             if c is None: raise SystemExit('continuation failed at %g'%lam)
         return c
@@ -91,14 +98,25 @@ if __name__=='__main__':
     print('N',N,'phi',sys.argv[3],'dim0',len(c),'Re',round(Re,2),'dp/ds %.4f'%s.G,'ratio to straight %.5f'%(s.G/(4*mu*U*(1/a**2+1/b**2))),'vortices,psi',vort(s,c),'max u/U %.4f'%((c@s.B0['u'][2]).max()/U),flush=True)
     if mode=='base':
         e,L=zero_flux(s,c);print('k 0 growth %.6f'%e.real.max(),'leading',np.round(e[np.argsort(-e.real)[:4]],4),'det sign',np.linalg.slogdet(L)[0],flush=True)
-        rng=np.random.default_rng(0);F=[(c,s.G)];n1=s.n1;lk=np.linalg.cholesky(s.K0)
-        for t in range(int(60)):
-            z=rng.standard_normal(len(c))*np.exp(-np.arange(len(c))/ (10+20*rng.random()));z=np.linalg.solve(lk.T,z);amp=10**rng.uniform(-1,.8);d=c+z/sqrt(z@s.K0@z)*sqrt(c@s.K0@c)*amp
-            o=s.newton(d,Q,it=40)
+        import time;t0=time.time();rng=np.random.default_rng(int(1000*phi)+N);s.E=c@s.K0@c;F=[c];G0=s.G;lk=np.linalg.cholesky(s.K0);lim=float(ex[4])*60 if len(ex)>4 else 600;tr=0
+        while time.time()-t0<lim:
+            z=rng.standard_normal(len(c))*np.exp(-np.arange(len(c))/(5+25*rng.random()));z[s.n1:]*=np.exp(-np.arange(len(c)-s.n1)/(5+25*rng.random()));z=np.linalg.solve(lk.T,z);amp=10**rng.uniform(-1.3,.3);d=F[rng.integers(len(F))]+z/sqrt(z@s.K0@z)*sqrt(s.E)*amp;tr+=1
+            o=s.newton(d,Q,it=60,F=F if tr%3 else ())
             if o is None: continue
-            if all(sqrt((o-g)@s.K0@(o-g))>1e-5*sqrt(c@s.K0@c) for g,_ in F):
-                F.append((o,s.G));e,L=zero_flux(s,o);e=e[np.argsort(-e.real)];print('OTHER steady flow: dp ratio to first %.5f distance %.4f vortices'%(s.G/F[0][1],sqrt((o-c)@s.K0@(o-c)/(c@s.K0@c))),vort(s,o),'leading',np.round(e[:5],4),'unstable',(e.real>1e-6).sum(),'real unstable',((e.real>1e-6)&(abs(e.imag)<1e-8)).sum(),'det sign',np.linalg.slogdet(L)[0],flush=True)
-        print('number of steady flows found',len(F),flush=True)
+            o=s.newton(o,Q,it=10,tol=1e-10)
+            if o is None: continue
+            if all(sqrt((o-g)@s.K0@(o-g)/s.E)>1e-4 for g in F):
+                F.append(o);e,L=zero_flux(s,o);e=e[np.argsort(-e.real)];V=s.field(s.B0,o);A=V['u'][2]
+                print('OTHER steady flow',len(F),': dp ratio to first %.5f distance %.4f vortices'%(s.G/G0,sqrt((o-c)@s.K0@(o-c)/s.E)),vort(s,o),'leading',np.round(e[:4],3),'unstable',(e.real>1e-6).sum(),'real unstable',((e.real>1e-6)&(abs(e.imag)<1e-8)).sum(),'det sign',np.linalg.slogdet(L)[0],'trial',tr,flush=True)
+        print('number of steady flows found',len(F),'trials',tr,flush=True)
+        for m,o in enumerate(F[1:],2):   # follow each one to smaller flow rates
+            g=o;lam=1.;st=.02;last=1.
+            while st>2e-4 and lam>.05:
+                h=s.newton(g*(lam-st)/lam,Q*(lam-st),it=25)
+                base=s.newton(c*(lam-st),Q*(lam-st),it=25)
+                if h is None or (base is not None and sqrt((h-base)@s.K0@(h-base)/(h@s.K0@h))<1e-3) or sqrt((h-g)@s.K0@(h-g)/(g@s.K0@g))>.25: st/=2;continue
+                lam-=st;g=h
+            print('flow',m,'followed down to the fraction %.4f of the flow rate, Re %.1f'%(lam,Re*lam),flush=True)
     else:
         V=s.field(s.B0,c);k0=1/(2*(R or .12));ks=np.r_[k0*np.arange(1,17),np.geomspace(18*k0,3/b,22),np.geomspace(2300,27000,8)]
         if len(sys.argv)>10: ks=np.array([float(z) for z in sys.argv[10].split(',')])/a
