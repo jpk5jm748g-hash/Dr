@@ -1,5 +1,5 @@
 name = "FreeEnergy"
-defaultTargets = ["FreeEnergy", "FreeEnergy2", "FreeEnergy3", "FreeEnergy4", "FreeEnergy5", "FreeEnergy6", "FreeEnergy7", "FreeEnergy8", "FreeEnergy9", "FreeEnergy10", "FreeEnergy11"]
+defaultTargets = ["FreeEnergy", "FreeEnergy2", "FreeEnergy3", "FreeEnergy4", "FreeEnergy5", "FreeEnergy6", "FreeEnergy7", "FreeEnergy8", "FreeEnergy9", "FreeEnergy10", "FreeEnergy11", "FreeEnergy12"]
 
 [[require]]
 name = "mathlib"
@@ -38,3 +38,6 @@ name = "FreeEnergy10"
 
 [[lean_lib]]
 name = "FreeEnergy11"
+
+[[lean_lib]]
+name = "FreeEnergy12"
