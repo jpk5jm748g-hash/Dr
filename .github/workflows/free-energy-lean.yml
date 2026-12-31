@@ -1,0 +1,37 @@
+name: free-energy-lean
+on:
+  push:
+    branches: [free-energy-lean-20261231]
+    paths: ["free-energy-lean/**", ".github/workflows/free-energy-lean.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: free-energy-lean
+  cancel-in-progress: true
+jobs:
+  lean:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: check
+        working-directory: free-energy-lean
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          mkdir -p result
+          (lake update && lake exe cache get) > result/setup.log 2>&1 || true
+          tail -5 result/setup.log
+          set +e
+          lake build > result/build.log 2>&1; echo "exit $?" > result/status.txt
+          { echo 'import FreeEnergy'; grep -oP '^theorem \K\S+' FreeEnergy.lean | sed 's/^/#print axioms FreeEnergy./'; } > Axioms.lean
+          lake env lean Axioms.lean > result/axioms.txt 2>&1
+          grep -c '^theorem' FreeEnergy.lean > result/count.txt
+          grep -n 'sorry\|admit\|native_decide' FreeEnergy.lean > result/sorry.txt
+          tail -5 result/setup.log > result/setup_tail.txt; rm result/setup.log
+          cat result/status.txt; tail -60 result/build.log
+      - name: store
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add free-energy-lean/result; git commit -m "Lean check result [skip ci]"; git push
