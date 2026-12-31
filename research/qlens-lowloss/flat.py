@@ -43,3 +43,23 @@ if part=='rough':
             for s_ in (-1,1): k=np.argsort(abs(y-s_*h/2))[:2]; face+=I[k][:,abs(x)<W/2].max(0).sum()*dx
             o[W]=(wall/P_,face/P_,I[np.ix_(core,abs(x)<W/2)].sum()*dx*dy/P_); print('FLAT ROUGH d',d,'width',W,'n %.5f'%n[c].real,'wall %.4e face %.4e core %.4e'%o[W],flush=True)
         for W in (1.2,2.4): print('FLAT ROUGH d',d,'ratio %.1f to 3.6: wall %.2f face %.2f core %.2f'%((W,)+tuple(p/q for p,q in zip(o[W],o[3.6]))),flush=True)
+if part=='rough2':
+    # convergence of the side-wall ratio: finer lateral grids; intensity in the cells at the wall and mean intensity in strips of 0.1 um inside and outside (the field near the edge has the same form in both guides)
+    p=dict(padx=3.,pady=2.5)
+    for d in [float(a) for a in sys.argv[2:]]:
+        o={}
+        for W,g0 in ((1.2,1.4852),(3.6,1.4996)):
+            n,fr,(v,nx,ny,X,Y)=solve([(0,W)],h,nm=3,guess=g0,**dict(p,d=d,d2=.0125)); c=[i for i in range(3) if fr[i]>.5]; c=max(c,key=lambda i:n[i].real); N_=nx*ny; Ix=np.abs(v[:N_,c]).reshape(ny,nx)**2; Iy=np.abs(v[N_:,c]).reshape(ny,nx)**2; I=Ix+Iy; dx=X[1]-X[0]; dy=Y[1]-Y[0]; x=X[:-1]+dx/2; y=(Y[:-1]+Y[1:])/2; P_=I.sum()*dx*dy*n[c].real; core=abs(y)<h/2; r=[]
+            for s_ in (-1,1):
+                k=np.argsort(abs(x-s_*W/2))[:2]; q=I[np.ix_(core,k)]; u=s_*x-W/2; r.append([q.max(1).sum(),q[:,0].sum(),q[:,1].sum(),I[np.ix_(core,(u>0)&(u<.1))].sum()*dx/.1,I[np.ix_(core,(u<0)&(u>-.1))].sum()*dx/.1])
+            o[W]=np.array(r).sum(0)*dy/P_; print('FLAT ROUGH2 d',d,'width',W,'n %.6f'%n[c].real,'dx %.4f'%dx,np.array2string(o[W],precision=5),'%.0fs'%(time.time()-T0),flush=True)
+        print('FLAT ROUGH2 d',d,'ratios: larger cell, two cells, strip outside, strip inside',np.array2string(o[1.2]/o[3.6],precision=3),flush=True)
+if part=='slab':
+    # independent check: effective-index slab, TM-like lateral mode; intensity at the wall over power
+    from scipy.optimize import brentq
+    nf,nc=nsin(lam),nox(lam); nf=float(np.real(nf)); nc=float(np.real(nc)); f=lambda n: math.tan(k0*math.sqrt(nf**2-n**2)*h/2)-math.sqrt(n**2-nc**2)/math.sqrt(nf**2-n**2); ns=brentq(f,nc+1e-9,1.6)
+    for tm in (0,1):
+        o={}
+        for W in (1.2,3.6):
+            r=(ns/nc)**2 if tm else 1.; lo=max(nc,math.sqrt(max(ns**2-(math.pi/(k0*W))**2,0)))+1e-9; g=lambda n: math.tan(k0*math.sqrt(ns**2-n**2)*W/2)-r*math.sqrt(n**2-nc**2)/math.sqrt(ns**2-n**2); n=brentq(g,lo,ns-1e-12); K=k0*math.sqrt(ns**2-n**2); q=k0*math.sqrt(n**2-nc**2); c2=math.cos(K*W/2)**2; o[W]=c2/(W/2+math.sin(K*W)/2/K+c2/q); print('FLAT SLAB tm',tm,'width',W,'n %.5f'%n,'slab index %.5f'%ns)
+        print('FLAT SLAB tm',tm,'ratio of the wall intensity %.3f'%(o[1.2]/o[3.6]))

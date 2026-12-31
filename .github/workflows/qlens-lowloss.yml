@@ -7,7 +7,7 @@ jobs:
   r:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    strategy: {fail-fast: false, matrix: {cmd: ['flat.py rough','widen.py']}}
+    strategy: {fail-fast: false, matrix: {cmd: ['flat.py rough2 .1 .05 .025','flat.py rough2 .0125']}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
