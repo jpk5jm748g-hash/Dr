@@ -1,0 +1,36 @@
+⚠ [7351/7360] Built FreeEnergy3 (11s)
+warning: FreeEnergy3.lean:18:0: automatically included section variable(s) unused in theorem `FreeEnergy.jump_on_protected`:
+  [StarRing A]
+  [StarModule ℂ A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StarRing A] [StarModule ℂ A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✖ [7353/7360] Building FreeEnergy5 (12s)
+trace: .> LEAN_PATH=/home/runner/work/Dr/Dr/free-energy-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/Dr/Dr/free-energy-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/Dr/Dr/free-energy-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/Dr/Dr/free-energy-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/Dr/Dr/free-energy-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/Dr/Dr/free-energy-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/Dr/Dr/free-energy-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/Dr/Dr/free-energy-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/Dr/Dr/free-energy-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/Dr/Dr/free-energy-lean/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.24.0/bin/lean /home/runner/work/Dr/Dr/free-energy-lean/FreeEnergy5.lean -o /home/runner/work/Dr/Dr/free-energy-lean/.lake/build/lib/lean/FreeEnergy5.olean -i /home/runner/work/Dr/Dr/free-energy-lean/.lake/build/lib/lean/FreeEnergy5.ilean -c /home/runner/work/Dr/Dr/free-energy-lean/.lake/build/ir/FreeEnergy5.c --setup /home/runner/work/Dr/Dr/free-energy-lean/.lake/build/ir/FreeEnergy5.setup.json --json
+warning: FreeEnergy5.lean:17:0: automatically included section variable(s) unused in theorem `FreeEnergy.constraint_kept`:
+  [Algebra ℝ A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℝ A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+error: FreeEnergy5.lean:33:81: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a * (?b + ?c)
+in the target expression
+  G * M * v + a • (G * (star G * G)) * v = G * ((M + a • (star G * G)) * v)
+
+A : Type u_1
+inst✝² : Ring A
+inst✝¹ : StarRing A
+inst✝ : Algebra ℝ A
+H G M v : A
+a : ℝ
+hG : H * G = G * M
+⊢ G * M * v + a • (G * (star G * G)) * v = G * ((M + a • (star G * G)) * v)
+error: Lean exited with code 1
+✔ [7355/7360] Built FreeEnergy4 (13s)
+✔ [7357/7360] Built FreeEnergy2 (17s)
+✔ [7359/7360] Built FreeEnergy (9.0s)
+Some required targets logged failures:
+- FreeEnergy5
+error: build failed
