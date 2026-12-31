@@ -23,6 +23,6 @@ theorem minimal_configuration : (1 : ℤ) - 2 + 1 = 0 := by norm_num
 
 /-- Any configuration with `h₁ + h₃ ≤ 1` has `h₂ ≤ 1`, hence cancels. -/
 theorem small_collapses (h₁ h₂ h₃ : ℤ) (hrel : h₁ - h₂ + h₃ = 0)
-    (hnn₁ : 0 ≤ h₁) (hnn₃ : 0 ≤ h₃) (hsmall : h₁ + h₃ ≤ 1) : h₂ ≤ 1 := by linarith
+    (hsmall : h₁ + h₃ ≤ 1) : h₂ ≤ 1 := by linarith
 
 end MathR3.Study28
