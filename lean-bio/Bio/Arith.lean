@@ -63,8 +63,13 @@ theorem C70_gap :
 /-- The two inclinations of the blind pair are distinct: `4/5 < 1`. -/
 theorem C70_distinct : (4:ℚ)/5 < 1 := by norm_num
 
-/-- **Corollary C.65a.**  The linearised window the chapter uses, exactly. -/
-theorem C65a_linearised : (11 : ℚ)/192 = 11/192 := rfl
+/-- **Corollary C.65a.**  At the benchmark the ratio `b/(gA)` is `55/192`, and the
+linearised window `b*tau/(gA)` is `11/192`; the two are different numbers and the
+proof must not interchange them. -/
+theorem C65a_ratio :
+    (55:ℚ)/10000 / ((8/10) * (24/1000)) = 55/192
+    ∧ (55:ℚ)/10000 * (1/5) / ((8/10) * (24/1000)) = 11/192 := by
+  constructor <;> norm_num
 
 /-- **Corollary C.65a.**  `x <= -log(1-x)` on `(0,1)`, so the exact positivity window is
 never shorter than the linearised one.  Here in the form the appendix uses. -/

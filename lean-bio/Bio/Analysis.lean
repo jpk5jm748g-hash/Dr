@@ -39,17 +39,28 @@ satisfies both. -/
 theorem C46a_no_common : ¬ ∃ a : ℝ, 0 < a ∧ a ≤ 1/2 ∧ 1 ≤ a := by
   rintro ⟨a, _, h2, h3⟩; linarith
 
-/-- **Theorem C.47a, the absorption step.**  If the bounded part is absorbed by Young's
-inequality into `a_*/4` of the coercivity and the tail is bounded by `a_*/4` of it, then
-half the coercivity survives and Gronwall closes. -/
+/-- **Theorem C.47a, the Young step, proved rather than assumed.**  The bounded part of
+the drift is absorbed into a quarter of the coercivity with the stated constant. -/
+theorem C47a_young {aStar L M w g : ℝ} (ha : 0 < aStar) :
+    L * M * w * g ≤ aStar/4 * g^2 + (L^2 * M^2 / aStar) * w^2 := by
+  have h : 0 ≤ (aStar * g / 2 - L * M * w)^2 / aStar :=
+    div_nonneg (sq_nonneg _) ha.le
+  have e : (aStar * g / 2 - L * M * w)^2 / aStar
+      = aStar/4 * g^2 - L * M * w * g + (L^2 * M^2 / aStar) * w^2 := by
+    field_simp; ring
+  rw [e] at h; linarith
+
+/-- **Theorem C.47a, the absorption step.**  With the tail chosen below `a_*/4` and the
+bounded part absorbed by the step above, half the coercivity survives. -/
 theorem C47a_absorption {aStar L M C₃ ω g w : ℝ}
-    (ha : 0 < aStar) (hg : 0 ≤ g) (hw : 0 ≤ w)
-    (htail : L * C₃ * ω ≤ aStar/4)
-    (hbdd : L * M * w * g ≤ aStar/4 * g^2 + (L^2 * M^2 / aStar) * w^2)
-    (hcoer : 0 ≤ g^2) :
+    (ha : 0 < aStar)
+    (htail : L * C₃ * ω ≤ aStar/4) :
     L * M * w * g + L * C₃ * ω * g^2
       ≤ aStar/2 * g^2 + (L^2 * M^2 / aStar) * w^2 := by
-  nlinarith [hbdd, mul_le_mul_of_nonneg_right htail hcoer]
+  have h1 := C47a_young (aStar := aStar) (L := L) (M := M) (w := w) (g := g) ha
+  have h2 : L * C₃ * ω * g^2 ≤ aStar/4 * g^2 :=
+    mul_le_mul_of_nonneg_right htail (sq_nonneg g)
+  linarith
 
 /-- **Lemma C.6a, scalar form.**  If `s >= 0` and `c > 0` then `s + c >= c > 0`.
 With `s` an eigenvalue of `J_y^2` and `c = 25(e^(3/2) - 1)`, this is the statement

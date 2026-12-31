@@ -22,11 +22,45 @@ noncomputable def Q (u : ℝ) : ℝ := 78*u^4 - 472*u^3 + 1443*u^2 - 432*u - 492
 noncomputable def N' (u : ℝ) : ℝ := 30*u^2 - 6*u - 19
 noncomputable def D' (u : ℝ) : ℝ := -96*u^2 + 144*u - 128
 
+/-- `N'` really is the derivative of `N`, not a polynomial asserted to be it. -/
+theorem N_hasDerivAt (u : ℝ) : HasDerivAt N (N' u) u := by
+  have h : HasDerivAt (fun x : ℝ => 10*x^3 - 3*x^2 - 19*x + 12)
+      (10*(3*u^2) - 3*(2*u) - 19 + 0) u := by
+    simpa using
+      ((((hasDerivAt_pow 3 u).const_mul (10:ℝ)).sub
+        ((hasDerivAt_pow 2 u).const_mul (3:ℝ))).sub
+        ((hasDerivAt_id u).const_mul (19:ℝ))).add_const (12:ℝ)
+  have e : N = fun x : ℝ => 10*x^3 - 3*x^2 - 19*x + 12 := by
+    funext x; unfold N; ring
+  rw [e]; convert h using 1; unfold N'; ring
+
+/-- `D'` really is the derivative of `D`.  This is the step whose absence allowed a
+transcription error to survive: `D` is cubic, not quadratic. -/
+theorem D_hasDerivAt (u : ℝ) : HasDerivAt D (D' u) u := by
+  have h : HasDerivAt (fun x : ℝ => -32*x^3 + 72*x^2 - 128*x + 288)
+      (-32*(3*u^2) + 72*(2*u) - 128 + 0) u := by
+    simpa using
+      ((((hasDerivAt_pow 3 u).const_mul (-32:ℝ)).add
+        ((hasDerivAt_pow 2 u).const_mul (72:ℝ))).sub
+        ((hasDerivAt_id u).const_mul (128:ℝ))).add_const (288:ℝ)
+  have e : D = fun x : ℝ => -32*x^3 + 72*x^2 - 128*x + 288 := by
+    funext x; unfold D; ring
+  rw [e]; convert h using 1; unfold D'; ring
+
 /-- **Theorem C.68(iii), the identity.**  The numerator of `(N/D)'` is exactly `8Q`,
 so `dp_S/du` carries exactly the sign of `Q`. -/
 theorem yield_derivative_numerator (u : ℝ) :
     N' u * D u - N u * D' u = 8 * Q u := by
   unfold N N' D D' Q; ring
+
+/-- The identity above is about the genuine derivative of `N/D`: at any `u` where the
+denominator does not vanish, `(N/D)' = 8Q/D^2`.  This closes the gap between the
+polynomial identity and the statement it is used for. -/
+theorem yield_hasDerivAt {u : ℝ} (hu : D u ≠ 0) :
+    HasDerivAt (fun x => N x / D x) (8 * Q u / (D u)^2) u := by
+  have h := (N_hasDerivAt u).div (D_hasDerivAt u) hu
+  convert h using 1
+  rw [yield_derivative_numerator]
 
 /-- The yield denominator is strictly positive on `[4/5,1]`. -/
 theorem D_pos {u : ℝ} (h₁ : (4:ℝ)/5 ≤ u) (h₂ : u ≤ 1) : 0 < D u := by
