@@ -1,4 +1,4 @@
-"""Theorems 79.44 to 79.48: what holds for any tastes, any rule for the highest load, any mixture of homes; rewards that add up."""
+"""Theorems 79.41 to 79.48: what holds for any tastes, any rule for the highest load, any mixture of homes; rewards that add up."""
 import io,contextlib,json,os,time
 import numpy as np
 b_=io.StringIO()
@@ -71,7 +71,7 @@ for y in (2020,2021,2022):
     c_=np.corrcoef(np.log(np.clip(gr,.2,20)),sh)[0,1]
     print(f"  {y}: {len(B)} offices; share in dear hours: least {sh.min():.3f}, 5% {np.quantile(sh,.05):.3f}, median {np.median(sh):.3f}, 95% {np.quantile(sh,.95):.3f}, greatest {sh.max():.3f}; correlation with growth of meters {c_:+.2f}")
     for nm,g in zip(("readiness","with lines"),res): print(f"     {nm}: gains in {np.sum(g>0)} of {len(g)}; least {g.min():.0f}, 5% {np.quantile(g,.05):.0f}, median {np.median(g):.0f}; mean weighted {np.average(g,weights=us3):.0f}; if the unmeasured half were like the worst office {(.5*np.average(g,weights=us3)+.5*g.min()):.0f}")
-print("(F) red team, Theorem 79.44: any choices from finite lists, any worths")
+print("(F) red team, Theorem 79.41: any choices from finite lists, any worths")
 bad=[0]*5; n_=0
 for _ in range(40000):
     k=int(rng.integers(1,6)); m=int(rng.integers(2,30)); X=rng.uniform(0,4,(m,k)); v=rng.normal(0,6,m)+X@rng.uniform(0,4,k); q=rng.uniform(0,5,k); c=rng.uniform(0,5,k); lam=rng.uniform(.01,1); h=q+lam*(c-q)

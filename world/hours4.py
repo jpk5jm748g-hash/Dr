@@ -1,4 +1,4 @@
-"""Hourly wholesale prices of 2026 and lives as counted: Theorems 79.40 and 79.43 with data."""
+"""Hourly wholesale prices of 2026 and lives as counted: Theorems 79.40 and 79.45 with data."""
 import numpy as np, json
 from smp2026 import AUG,OCT,DEC
 rng=np.random.default_rng(7944)

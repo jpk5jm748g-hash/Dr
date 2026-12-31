@@ -44,7 +44,7 @@ theorem margins_suffice {ι : Type*} [Fintype ι] (w m c : ι → ℝ) (a b s t 
   rw [e2, hs, ht, h1, z1, z2]
   nlinarith
 
-/-- Theorem 79.41: splitting and joining records changes nothing that anybody else receives,
+/-- Theorem 79.43: splitting and joining records changes nothing that anybody else receives,
 and whoever keeps her part of the old use and the old payment has her old bill. -/
 theorem record_travels {ι κ : Type*} [Fintype ι] [Fintype κ] (p b : κ → ℝ) (B : ℝ)
     (bi : ι → κ → ℝ) (Bi : ι → ℝ) (x : ι → κ → ℝ)
@@ -58,7 +58,7 @@ theorem record_travels {ι κ : Type*} [Fintype ι] [Fintype κ] (p b : κ → �
     rw [← Finset.mul_sum, Finset.sum_sub_distrib, hb]
   · intro i; simp
 
-/-- Theorem 79.42(ii): one fixed payment for all, no household and no supplier below the old tariff,
+/-- Theorem 79.44(ii): one fixed payment for all, no household and no supplier below the old tariff,
 only if the old fixed parts differ by no more than the gain. -/
 theorem one_fee {ι : Type*} (φ g : ι → ℝ) :
     (∃ F, ∀ i, φ i ≤ F ∧ F ≤ φ i + g i) → ∀ i j, φ i - φ j ≤ g j := by

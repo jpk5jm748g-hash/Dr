@@ -2,7 +2,7 @@ import Mathlib
 namespace NWO
 open Finset BigOperators
 
-/-- Theorem 79.44(i): the gain in worth less cost lies between two numbers that prices, costs and meters give.
+/-- Theorem 79.41(i): the gain in worth less cost lies between two numbers that prices, costs and meters give.
 Only that each choice is best at its price is used. -/
 theorem certificate {κ : Type*} [Fintype κ] (q h c x y : κ → ℝ) (Vx Vy : ℝ)
     (hq : Vy - ∑ k, q k * y k ≤ Vx - ∑ k, q k * x k)
@@ -17,7 +17,7 @@ theorem certificate {κ : Type*} [Fintype κ] (q h c x y : κ → ℝ) (Vx Vy : 
   rw [e h, e q]
   constructor <;> linarith
 
-/-- Theorem 79.44(ii): a price list that goes the part `l` of the way to cost never does harm. -/
+/-- Theorem 79.41(ii): a price list that goes the part `l` of the way to cost never does harm. -/
 theorem part_of_the_way {κ : Type*} [Fintype κ] (q c x y : κ → ℝ) (Vx Vy l : ℝ) (h0 : 0 < l) (h1 : l ≤ 1)
     (hq : Vy - ∑ k, q k * y k ≤ Vx - ∑ k, q k * x k)
     (hh : Vx - ∑ k, (q k + l * (c k - q k)) * x k ≤ Vy - ∑ k, (q k + l * (c k - q k)) * y k) :
@@ -35,7 +35,7 @@ theorem part_of_the_way {κ : Type*} [Fintype κ] (q c x y : κ → ℝ) (Vx Vy 
     nlinarith [mul_pos_of_neg_of_neg hn' (by linarith : -l < 0)]
   exact le_trans (mul_nonneg (by linarith) hS) a'
 
-/-- Theorem 79.45(i): a list with a one at a busiest hour is a subgradient of the highest load. -/
+/-- Theorem 79.42(i): a list with a one at a busiest hour is a subgradient of the highest load. -/
 theorem busiest_subgradient {κ : Type*} [Fintype κ] (L Z : κ → ℝ) (b : κ) (M : ℝ)
     (hb : ∀ k, L k ≤ L b) (hM : ∀ k, L k + Z k ≤ M) : L b + Z b ≤ M ∧ ∀ k, L k ≤ L b :=
   ⟨hM b, hb⟩
