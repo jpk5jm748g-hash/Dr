@@ -1,5 +1,5 @@
-name: tube-figure
-on: {push: {branches: [solver/tube-figure-20261231]}}
+name: tube-complete
+on: {push: {branches: [solver/tube-complete-20261231]}}
 permissions: {contents: read}
 jobs:
   s:
@@ -9,9 +9,18 @@ jobs:
       fail-fast: false
       matrix:
         c:
-          - "branches.py 22 0"
-          - "branches.py 22 45"
-          - "branches.py 22 90"
+          - "complete.py 18 0 0 16"
+          - "complete.py 18 0 1 16"
+          - "complete.py 18 45 0 16"
+          - "complete.py 18 45 1 16"
+          - "complete.py 18 90 0 16"
+          - "complete.py 18 90 1 16"
+          - "complete.py 18 22.5 0 16"
+          - "complete.py 18 67.5 0 16"
+          - "complete.py 18 67.5 1 16"
+          - "complete.py 22 90 2 16"
+          - "complete.py 22 0 2 16"
+          - "complete.py 22 45 2 16"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
