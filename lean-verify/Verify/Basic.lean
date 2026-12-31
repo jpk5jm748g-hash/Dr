@@ -35,10 +35,13 @@ theorem dryout_time_lower_bound
 lemma sqrt_le_div_add (s u : ℝ) (hs : 0 < s) (hu : 0 ≤ u) :
     Real.sqrt u ≤ u / (2 * s) + s / 2 := by
   have hsq : Real.sqrt u ^ 2 = u := Real.sq_sqrt hu
+  have hsne : s ≠ 0 := ne_of_gt hs
   have hs2 : (0:ℝ) < 2 * s := by linarith
   rw [← sub_nonneg]
   have key : u / (2 * s) + s / 2 - Real.sqrt u = (Real.sqrt u - s) ^ 2 / (2 * s) := by
-    rw [← hsq]; field_simp; ring
+    rw [← hsq]
+    field_simp
+    ring
   rw [key]
   positivity
 
@@ -81,13 +84,18 @@ theorem slope_monotone {f : ℝ → ℝ} {M a b : ℝ}
     linarith
   have hsum : a / b + (1 - a / b) = 1 := by ring
   have hcv := hf.2 hmemb hmem0 ht0 ht1 hsum
+  have hbne : b ≠ 0 := ne_of_gt hb
+  have hane : a ≠ 0 := ne_of_gt ha
   have hpt : (a / b) • b + (1 - a / b) • (0:ℝ) = a := by
     simp only [smul_eq_mul, mul_zero, add_zero]
     field_simp
   rw [hpt, h0] at hcv
   simp only [smul_eq_mul, mul_zero, add_zero] at hcv
-  rw [div_le_div_iff ha hb]
-  nlinarith [hcv, ha, hb]
+  have key : f a * b ≤ f b * a := by nlinarith [hcv, ha, hb]
+  have hab2 : (0:ℝ) < a * b := mul_pos ha hb
+  calc f a / a = f a * b / (a * b) := by field_simp
+    _ ≤ f b * a / (a * b) := by gcongr
+    _ = f b / b := by field_simp; ring
 
 /-- Dichotomy of Section 10.2: a positive slope at the origin forbids any flat interval. -/
 theorem order_cost_dichotomy {f : ℝ → ℝ} {M σ m : ℝ}
