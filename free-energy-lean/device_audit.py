@@ -52,6 +52,12 @@ ck('J.128 reference magnet, least l* (m)',6.4e-14,st(.01,1.2)); ck('J.128 7 T ma
 dn=(12+2*17)*1e-23*(1.2/2.5)**2; ck('J.131 birefringence bound at 1.2 T',1.1e-22,dn,.05); ck('J.131 quality factor',1.9e22,2/dn,.02); ck('J.128 field energy density 1.2 T (J/m3)',5.73e5,ub(1.2))
 un=3*z5/(64*pi**6); be=24*un*hbc/1e-76; nu=4*ub(1.2)
 ck('J.132 n^2 u at 7 T (J/m3)',7.8e7,4*ub(7.)); ck('J.132 lower bound on K (J/m3)',2e28,nu/dn,.1); ck('J.132 decay lengths, birefringence',51,log(1/dn),.02); ck('J.134 K at 1e-19 m (J/m3)',7.7e48,20*be); ck('J.134 drop (J/m3)',2.9e47,9.06e-4*hbc/1e-76,.02); ck('J.134 decay lengths',98,log(20*be/nu),.01); ck('J.134 displacement',5e-22,sqrt(2e6/(20*be)),.05)
+for nm,Ms,BA,p1,p2 in(('Nd-Fe-B',1.61,7.6,5e-22,7e-8),('Sm-Co',1.07,40.,2e-21,5e-8),('ferrite',.48,1.7,3e-23,2e-7)):
+    MB=Ms/mu0*BA; ck('J.136 needed s/MBA '+nm,p1,MB/2e28,.35); ck('J.136 thermal s/MBA '+nm,p2,(27*kB*300/(8*MB*4e-6))**(1/3),.15)
+K3=3/(64*pi**6); S1=lambda t:sum(cos(k*t)/k**5 for k in range(1,60)); P1=lambda t:K3*(S1(0)-S1(t)); Us=lambda x:12*P1(2*pi*x)-8*P1(2*pi*x/3)-4*P1(4*pi*x/3); Ag=2/3/1.2; T1=[Us(k/200) for k in range(201)]
+def Ep(r,w=32.): return 4*pi*Ag/w*sum((r+w*(1-k/200))**2 for k in range(201))/201+4*pi*w*sum(T1[k]*(r+w*(1-k/200))**2 for k in range(201))/201+4*pi/3*r**3*T1[200]
+def E0(q,w=32.): return 4*pi*(Ag*q*q*w/3+w**3*sum(Us(q*k/60)*(1-k/60)**2 for k in range(61))/61)
+top=max(Ep(k/2) for k in range(400)); ck('J.138 passage (hbar c/R)',906,top); ck('J.138 below 910',1,float(top<910)); ck('J.138 first part below 120',1,float(max(E0(k/10) for k in range(11))<120)); ck('J.138 energy at 1e-19 m (J)',2.9e-4,910*hbc/1e-19); ck('J.138 fall at large r',1,float(Ep(400.)<0)); ck('J.137 m in units',17.92,121/144*64/3)
 R.append(f'J.116 value {2*eps*(k/ma+n*(Nf*k/ma+bb)):.3g} eps {eps:.3g} m0 a {ma:.3g}')
 R.append(f'quartic b0 log form at pc/mc2=1e3: {(log(2e3)-1)/(8*pi**2):.4g} x 1/(hbar c)^3')
 print('\n'.join(R)); print('checked',len(R)-2,'bad',bad)
