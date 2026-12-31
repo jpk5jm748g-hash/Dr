@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shape: ["1.5 2 0.4 64","1.5 2 0.4 256"]
+        shape: ["1.5 2 0.4 16","1.5 2 0.4 64"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

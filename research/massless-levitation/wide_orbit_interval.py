@@ -2,7 +2,7 @@
 The static recoil c runs through [0.05,0.0581]. The matrices are quadratic forms in the orbit constants (alpha,b,beta) with fixed coefficient
 arrays (rounded to 14 digits). For every part of the interval
   1. the orbit constants are enclosed by the Krawczyk operator,
-  2. all matrices and X=-(Ac'P+P Ac+W1+lam W2+P(N1+N2/lam)P) are evaluated in outward rounded interval arithmetic,
+  2. X=-(Ac'P+P Ac+W1+lam W2+P(N1+N2/lam)P) at the middle and its derivative on the whole part are enclosed in outward rounded interval arithmetic,
   3. X>0 is proved by exact elimination on the midpoint minus the norm of the radius.
 One matrix P is used for the whole interval if possible. Nothing is interpolated.
 usage: wide_orbit_interval.py LA DA HA PARTS
@@ -71,6 +71,23 @@ import itertools
 for i,j,m in itertools.product(range(6),repeat=3):
     if 0<i+j+m<=5:gs.append(np.stack([i*pw(Y[:,0],i-1)*Y[:,1]**j*Y[:,2]**m,j*Y[:,0]**i*pw(Y[:,1],j-1)*Y[:,2]**m,m*Y[:,0]**i*Y[:,1]**j*pw(Y[:,2],m-1)],1))
 sw=np.sqrt(W)[:,None];Gm=np.array([(sw*x).ravel() for x in gs]).T;Am=np.array([(sw*x).ravel() for x in As]).T;Am=Am-Gm@np.linalg.lstsq(Gm,Am,rcond=None)[0];QA=Am.T@Am
+class Du:                                                                                  # interval value and derivative with respect to c
+    __slots__=('v','d')
+    def __init__(q,v,d=0):q.v=v;q.d=d
+    def __add__(q,o):return Du(q.v+o.v,q.d+o.d) if isinstance(o,Du) else Du(q.v+o,q.d)
+    __radd__=__add__
+    def __neg__(q):return Du(-q.v,-q.d)
+    def __sub__(q,o):return Du(q.v-o.v,q.d-o.d) if isinstance(o,Du) else Du(q.v-o,q.d)
+    def __rsub__(q,o):return Du(o-q.v,-q.d)
+    def __mul__(q,o):return Du(q.v*o.v,q.v*o.d+q.d*o.v) if isinstance(o,Du) else Du(q.v*o,q.d*o)
+    __rmul__=__mul__
+    def __truediv__(q,o):
+        if isinstance(o,Du):r_=q.v/o.v;return Du(r_,(q.d-r_*o.d)/o.v)
+        return Du(q.v/o,q.d/o)
+    def __rtruediv__(q,o):r_=o/q.v;return Du(r_,-r_*q.d/q.v)
+def dsqrt(x):
+    if isinstance(x,Du):r_=iv.sqrt(x.v);return Du(r_,x.d/(2*r_))
+    return iv.sqrt(x)
 # interval helpers
 I=lambda x:iv.mpf(repr(float('%.14g'%x)));ivm=lambda A:[[I(v) for v in row] for row in np.atleast_2d(A)]
 Mz=iv.mpf(repr(float(w.Br)))/(4*iv.pi*iv.mpf('1e-7'));mu=4*iv.pi*iv.mpf('1e-7');Mg=I(w.M*w.g);IM=I(w.M);Id,Il,IJ=I(d),I(l),I(J);sg=I(w.sig);chi=iv.mpf(repr(float(CHI)))
@@ -100,7 +117,7 @@ def form(q,al,b,be):                                                            
         R[i][5]=R[5][i]=sum(P_[x]*be*q[5*x+i][10] for x in(0,1))
     R[5][5]=be*be*q[10][10];return R
 def matrices(c,al,b):
-    P_=(al,b);Om2=-grad(al,b,c,1)/(IM*Id*Il);Om=iv.sqrt(Om2);U=IM*Om2*IJ;be=IM*Om2*Il/I(p)
+    P_=(al,b);Om2=-grad(al,b,c,1)/(IM*Id*Il);Om=dsqrt(Om2);U=IM*Om2*IJ;be=IM*Om2*Il/I(p)
     H=[[(Mz*(al*hz[0][i][j]+b*hz[1][i][j])+c/mu*sum(P_[q]*P_[s]*(dd_[q][s][i][j]+d2_[q][s][i][j]) for q in(0,1) for s in(0,1)))/U for j in range(5)] for i in range(5)]
     f=[be*(Mz*lz[2][j]+c/mu*sum(P_[q]*(dg[2][q][j]+dg[q][2][j]) for q in(0,1)))/U for j in range(5)]
     ka=I(o.ka);kin=[iv.mpf(1),iv.mpf(1),iv.mpf(0),1-ka,1-ka];A=[[iv.mpf(0)]*11 for _ in range(11)]
@@ -134,26 +151,39 @@ def positive(Xi):
     rn=float(r2)**.5*1.000001
     for i in range(n):Mx[i][i]-=F(rn)
     lo=float(np.linalg.eigvalsh(np.array([[float(v) for v in row] for row in Mx])).min());return r.posdef(Mx)[0],rn,lo
+def slope(c,Kr):                                                                           # alpha'(c), b'(c) from the implicit function theorem, enclosed
+    al,b=Kr;P_=(al,b);J_=jac(al,b,c);Fc=[sum(P_[q]*P_[t]*dg[q][t][j] for q in(0,1) for t in(0,1))/mu for j in(2,4)]
+    det=J_[0][0]*J_[1][1]-J_[0][1]*J_[1][0];return -(J_[1][1]*Fc[0]-J_[0][1]*Fc[1])/det,-(J_[0][0]*Fc[1]-J_[1][0]*Fc[0])/det
+def certify(P,c0,c1):
+    """X>0 on [c0,c1] for the fixed matrix P: value at the middle and enclosed derivative (mean value theorem)"""
+    m=(c0+c1)/2;cm,Km,_=orbit_box(m,m);Xm=Xmat(P,cm,*Km)[0];c,Kr,_=orbit_box(c0,c1);da_,db=slope(c,Kr)
+    Xd=Xmat(P,Du(c,iv.mpf(1)),Du(Kr[0],da_),Du(Kr[1],db))[0];ha_=iv.mpf([repr(-float(c1-c0)/2*(1+1e-9)),repr(float(c1-c0)/2*(1+1e-9))])
+    Xi=[[Xm[i][j]+Xd[i][j].d*ha_ if isinstance(Xd[i][j],Du) else Xm[i][j] for j in range(11)] for i in range(11)];return positive(Xi)
 if __name__=='__main__':
-    # consistency of the interval matrices with the program of the point tests
     o_,N1,W1,N2,W2,_=r.forms(la,da,ha,.054,chi=CHI);c,Kr,x0=orbit_box(.054,.054);A,n1,w1,n2,w2,Om=matrices(c,*Kr);Ac=r.closed(o_,K,W1,W2)[0]
     df=lambda U_,V_:float(np.abs(np.array([[mid(v) for v in row] for row in U_])-V_).max())
     print('CONSISTENT',json.dumps(dict(A=df(A,Ac),N1=df(n1,N1),W1=df(w1,W1),N2=df(n2,N2),W2=df(w2,W2),Om=abs(mid(Om)-o_.Om))),flush=True)
-    done=False
-    for eps in (3e-2,1e-2,3e-3,1e-3):
+    done=False;P=None
+    for eps in (3e-1,1e-1,3e-2,1e-2,3e-3):
         P=solveP((C0+C1)/2,eps)
         if P is None:continue
-        test=[]
-        for c0 in(C0,C1-(C1-C0)/NP):
-            c,Kr,_=orbit_box(c0,c0+(C1-C0)/NP);test.append(positive(Xmat(P,c,*Kr)[0]))
-        print('SINGLE',json.dumps(dict(eps=eps,normP=float(np.linalg.norm(P,2)),ends=test)),flush=True)
+        test=[positive(Xmat(P,*(lambda q:(q[0],*q[1]))(orbit_box(x,x)))[0]) for x in(C0,(C0+C1)/2,C1)]
+        print('SINGLE',json.dumps(dict(eps=eps,normP=float(np.linalg.norm(P,2)),points=test)),flush=True)
         if all(t[0] for t in test):done=True;break
+    if not done:
+        for eps in (1e-1,3e-2,1e-2,3e-3):
+            P=solveP((C0+C1)/2,eps)
+            if P is not None:break
     PF=[[F(repr(float('%.12g'%v))) for v in row] for row in (P+P.T)/2];print('P positive',r.posdef(PF)[0],flush=True)
-    G=[C0+(C1-C0)*k/NP for k in range(NP+1)];G[-1]=C1;ok=0;wr=0;wl=1e9
-    for k in range(NP):
-        c,Kr,_=orbit_box(G[k],G[k+1])
-        if not done:P=solveP((G[k]+G[k+1])/2,3e-3)
-        Xi,_,Om=Xmat(P,c,*Kr);q,rn,lo=positive(Xi);ok+=q;wr=max(wr,rn);wl=min(wl,lo)
-        if k%max(1,NP//16)==0 or not q:print('PART',json.dumps(dict(interval=[G[k],G[k+1]],ok=q,radius=rn,lower=lo,alpha=[lo_(Kr[0]),hi_(Kr[0])],b=[lo_(Kr[1]),hi_(Kr[1])])),flush=True)
-    print('RESULT',json.dumps(dict(single_P=done,parts=NP,ok=ok,largest_radius=wr,smallest_lower_bound=wl,lam=lam,eps=eps)),flush=True)
+    todo=[(C0+(C1-C0)*k/NP,C0+(C1-C0)*(k+1)/NP if k<NP-1 else C1,0) for k in range(NP)][::-1];ok=0;bad=0;wl=1e9;wr=0;kk=0
+    while todo:
+        c0,c1,dep=todo.pop()
+        if not done:P=solveP((c0+c1)/2,eps)
+        q,rn,lo=certify(P,c0,c1);kk+=1
+        if kk%16==1:print('PART',json.dumps(dict(interval=[c0,c1],ok=q,radius=rn,lower=lo)),flush=True)
+        if q:ok+=1;wl=min(wl,lo);wr=max(wr,rn);continue
+        if dep>=6:bad+=1;print('FAILED',c0,c1,rn,lo,flush=True);
+        else:m=(c0+c1)/2;todo+=[(m,c1,dep+1),(c0,m,dep+1)]
+        if bad>4:break
+    print('RESULT',json.dumps(dict(single_P=done,parts=ok,failed=bad,largest_radius=wr,smallest_lower_bound=wl,lam=lam,eps=eps)),flush=True)
     print('PMATRIX',json.dumps([[float('%.12g'%v) for v in row] for row in P]))
