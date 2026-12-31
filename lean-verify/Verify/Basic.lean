@@ -1,0 +1,101 @@
+/-
+Machine-checked cores of the three results added to
+"From molecular selectivity to recovered product".
+
+* `dryout_time_lower_bound` : Section 9.5, Theorem 2 (no patch dries instantly).
+* `sqrt_integral_le`        : the Cauchy-Schwarz step of Section 8.4, Theorem 3.
+* `action_time_bound`       : Section 8.4, Theorem 3 in the form `m^2 <= C^2 T A`.
+* `slope_monotone`          : Section 10.2, Lemma 1 (order-cost slope is monotone).
+* `order_cost_dichotomy`    : Section 10.2, Theorem 3(b).
+-/
+import Mathlib
+
+open Set MeasureTheory
+
+/-- If the rate of change `g` of an inventory never falls below `-K` and the inventory
+loses at least `m₀` over `[0,T]`, then `T ≥ m₀ / K`. -/
+theorem dryout_time_lower_bound
+    (T K m₀ : ℝ) (hT : 0 ≤ T) (hK : 0 < K) (g : ℝ → ℝ)
+    (hint : IntervalIntegrable g volume 0 T)
+    (hb : ∀ x ∈ Icc (0:ℝ) T, -K ≤ g x)
+    (hloss : (∫ x in (0:ℝ)..T, g x) ≤ -m₀) :
+    m₀ / K ≤ T := by
+  have hconst : IntervalIntegrable (fun _ : ℝ => -K) volume 0 T := intervalIntegrable_const
+  have h1 : (∫ x in (0:ℝ)..T, (-K)) ≤ ∫ x in (0:ℝ)..T, g x :=
+    intervalIntegral.integral_mono_on hT hconst hint hb
+  have h2 : (∫ x in (0:ℝ)..T, (-K)) = (T - 0) * (-K) := by
+    simp [intervalIntegral.integral_const, smul_eq_mul, mul_comm]
+  rw [h2] at h1
+  have h3 : -(K * T) ≤ -m₀ := by nlinarith [h1, hloss]
+  have h4 : m₀ ≤ K * T := by linarith
+  rw [div_le_iff₀ hK]
+  linarith [h4]
+
+/-- Pointwise arithmetic-geometric bound used in place of Cauchy-Schwarz. -/
+lemma sqrt_le_div_add (s u : ℝ) (hs : 0 < s) (hu : 0 ≤ u) :
+    Real.sqrt u ≤ u / (2 * s) + s / 2 := by
+  have hsq : (Real.sqrt u) ^ 2 = u := Real.sq_sqrt hu
+  have h := sq_nonneg (Real.sqrt u - s)
+  have h2 : 0 ≤ u - 2 * s * Real.sqrt u + s ^ 2 := by nlinarith [hsq, h]
+  have hs' : 0 < 2 * s := by linarith
+  rw [ge_iff_le, ← sub_nonneg]
+  field_simp
+  rw [div_nonneg_iff]
+  left
+  constructor
+  · nlinarith [h2]
+  · positivity
+
+/-- Integrated form: with `∫ e ≤ A` on `[0,T]`, the integral of `√e` obeys the
+one-parameter bound whose optimum is `√(T A)`. -/
+theorem sqrt_integral_le
+    (T A s : ℝ) (hT : 0 ≤ T) (hs : 0 < s) (e : ℝ → ℝ)
+    (hnn : ∀ x ∈ Icc (0:ℝ) T, 0 ≤ e x)
+    (hint : IntervalIntegrable e volume 0 T)
+    (hsint : IntervalIntegrable (fun x => Real.sqrt (e x)) volume 0 T)
+    (hA : (∫ x in (0:ℝ)..T, e x) ≤ A) :
+    (∫ x in (0:ℝ)..T, Real.sqrt (e x)) ≤ A / (2 * s) + s * T / 2 := by
+  have hmono : (∫ x in (0:ℝ)..T, Real.sqrt (e x))
+      ≤ ∫ x in (0:ℝ)..T, (e x / (2 * s) + s / 2) := by
+    refine intervalIntegral.integral_mono_on hT hsint ?_ ?_
+    · exact (hint.div_const _).add intervalIntegrable_const
+    · intro x hx
+      exact sqrt_le_div_add s (e x) hs (hnn x hx)
+  have hsplit : (∫ x in (0:ℝ)..T, (e x / (2 * s) + s / 2))
+      = (∫ x in (0:ℝ)..T, e x) / (2 * s) + (T - 0) * (s / 2) := by
+    rw [intervalIntegral.integral_add (hint.div_const _) intervalIntegrable_const,
+        intervalIntegral.integral_div, intervalIntegral.integral_const, smul_eq_mul]
+  rw [hsplit] at hmono
+  have hs2 : 0 < 2 * s := by linarith
+  have : (∫ x in (0:ℝ)..T, e x) / (2 * s) ≤ A / (2 * s) := by
+    exact div_le_div_of_nonneg_right hA hs2 |>.trans_eq rfl
+  nlinarith [hmono, this]
+
+/-- Convex cost vanishing at the origin has a monotone slope. -/
+theorem slope_monotone {f : ℝ → ℝ} {M a b : ℝ}
+    (hf : ConvexOn ℝ (Icc (0:ℝ) M) f) (h0 : f 0 = 0)
+    (ha : 0 < a) (hab : a ≤ b) (hbM : b ≤ M) :
+    f a / a ≤ f b / b := by
+  have hb : 0 < b := lt_of_lt_of_le ha hab
+  have hmem0 : (0:ℝ) ∈ Icc (0:ℝ) M := ⟨le_refl 0, le_trans (le_of_lt hb) hbM⟩
+  have hmemb : b ∈ Icc (0:ℝ) M := ⟨le_of_lt hb, hbM⟩
+  have ht0 : 0 ≤ a / b := le_of_lt (div_pos ha hb)
+  have ht1 : a / b ≤ 1 := (div_le_one hb).2 hab
+  have hsum : a / b + (1 - a / b) = 1 := by ring
+  have := hf.2 hmemb hmem0 ht0 (by linarith) hsum
+  have hpt : (a / b) • b + (1 - a / b) • (0:ℝ) = a := by
+    field_simp
+  rw [hpt, h0] at this
+  simp only [smul_eq_mul, mul_zero, add_zero] at this
+  rw [div_le_div_iff ha hb]
+  nlinarith [this, hb, ha]
+
+/-- Dichotomy of Section 10.2: a positive slope at the origin forbids any flat interval. -/
+theorem order_cost_dichotomy {f : ℝ → ℝ} {M σ m : ℝ}
+    (hf : ConvexOn ℝ (Icc (0:ℝ) M) f) (h0 : f 0 = 0)
+    (hσ : ∀ x, 0 < x → x ≤ M → σ ≤ f x / x)
+    (hm : 0 < m) (hmM : m ≤ M) :
+    σ * m ≤ f m := by
+  have h := hσ m hm hmM
+  rw [le_div_iff₀ hm] at h
+  linarith

@@ -1,0 +1,9 @@
+name = "verify"
+defaultTargets = ["Verify"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "Verify"

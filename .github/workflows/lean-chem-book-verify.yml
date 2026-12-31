@@ -1,0 +1,39 @@
+name: lean-chem-book-verify
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'lean-verify/**'
+      - '.github/workflows/lean-chem-book-verify.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: install elan
+        run: |
+          curl -sSfL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain stable
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: resolve mathlib and matching toolchain
+        working-directory: lean-verify
+        run: |
+          lake update
+          cp .lake/packages/mathlib/lean-toolchain ./lean-toolchain
+          cat lean-toolchain
+      - name: mathlib cache
+        working-directory: lean-verify
+        run: lake exe cache get
+      - name: build
+        working-directory: lean-verify
+        run: lake build
+      - name: report
+        working-directory: lean-verify
+        run: |
+          echo "LEAN VERIFY OK" | tee result.txt
+          grep -c "theorem\|lemma" Verify/Basic.lean >> result.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-verify-result
+          path: lean-verify/result.txt
