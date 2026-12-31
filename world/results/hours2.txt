@@ -38,4 +38,4 @@ use by price of the last unit: shares [0.186 0.692 0.121], mean 181.5, spread 51
   response 0.1: fixed part that keeps the supplier whole runs from -15216 to 197765 won a month, mean -9884; greatest gain up to 500 kWh 1189, mean gain 188; one fixed part for all possible: for each False, on average False; best voluntary single offer is taken by 0.0% and brings 0.2% of the gain
   response 0.2: fixed part that keeps the supplier whole runs from -15393 to 195723 won a month, mean -10083; greatest gain up to 500 kWh 2371, mean gain 373; one fixed part for all possible: for each False, on average False; best voluntary single offer is taken by 0.0% and brings 0.2% of the gain
   response 0.3: fixed part that keeps the supplier whole runs from -15567 to 193711 won a month, mean -10280; greatest gain up to 500 kWh 3546, mean gain 555; one fixed part for all possible: for each False, on average False; best voluntary single offer is taken by 0.0% and brings 0.2% of the gain
-time 52 s
+time 27 s
