@@ -1,0 +1,22 @@
+name: qlens-gwfilm
+on:
+  push:
+    branches: [qlens-m9-certificate]
+    paths: ['research/qlens-gwfilm/**','.github/workflows/qlens-gwfilm.yml']
+jobs:
+  gw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        e: ['GW170814 GWTC-1-confident 30 350','GW190412 GWTC-2.1-confident 30 350','GW190814 GWTC-2.1-confident 30 350','GW200129_065458 GWTC-3-confident 50 350','GW200311_115853 GWTC-3-confident 30 350']
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy scipy h5py astropy && python -u research/qlens-gwfilm/gw.py ${{ matrix.e }}
+  nuc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -u research/qlens-gwfilm/probe.py
