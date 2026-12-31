@@ -1,0 +1,29 @@
+(1) wholesale price, weekdays from nine to nine against all other hours
+  August (week from 2026-08-10, 168 of 168 hours): dear 173.2, other 129.6, difference 43.6, twice 87.3; variance over hours 1053, of it between the two kinds 44%
+  early October (week from 2026-09-30, 165 of 168 hours): dear 109.9, other 105.0, difference 4.9, twice 9.8; variance over hours 48, of it between the two kinds 12%
+  December (week from 2026-11-30, 146 of 168 hours): dear 165.0, other 115.4, difference 49.6, twice 99.1; variance over hours 1325, of it between the two kinds 45%
+(2) the household tariff against one price, cost = wholesale price + a constant that gives the same mean; billion won a year if the week stands for its season
+  response 0.1, August: tariff +0.7, best two prices 2.9, price of every hour about 5.2 (straight demand; best two prices then 2.3)
+  response 0.1, December: tariff +2.2, best two prices 3.8, price of every hour about 6.5 (straight demand; best two prices then 2.9)
+  response 0.1, early October: tariff -4.7, best two prices 0.1, price of every hour about 0.3 (straight demand; best two prices then 0.0)
+  response 0.2, August: tariff +1.4, best two prices 6.0, price of every hour about 10.4 (straight demand; best two prices then 4.5)
+  response 0.2, December: tariff +4.5, best two prices 7.7, price of every hour about 13.0 (straight demand; best two prices then 5.9)
+  response 0.2, early October: tariff -9.9, best two prices 0.1, price of every hour about 0.7 (straight demand; best two prices then 0.1)
+  response 0.3, August: tariff +2.2, best two prices 9.2, price of every hour about 15.5 (straight demand; best two prices then 6.8)
+  response 0.3, December: tariff +6.9, best two prices 11.9, price of every hour about 19.5 (straight demand; best two prices then 8.8)
+  response 0.3, early October: tariff -15.5, best two prices 0.2, price of every hour about 1.0 (straight demand; best two prices then 0.1)
+(3) lives as counted
+  margin at p = 174.9 {1: -14330, 2: -13563, 3: -13446, 4: -13329}
+  events per household a year: {'births': '1.09%', 'marriages': '1.03%', 'divorces_two_homes': '0.76%', 'deaths': '1.56%'} all 4.45%
+  two singles who marry: records added -28660, old tariff for two -13563, supplier short by 15097 won a month; all marriages of a year 43.5 billion won a year
+  a child as second to third person: use +3.1%, third to fourth +3.0%; margin +117 and +117
+  spread 1.0%: all gains reached if at most 58.3% have changed (use up 3.1 percent), 65.2% (up 20 percent)
+  spread 2.0%: all gains reached if at most 48.8% have changed (use up 3.1 percent), 45.8% (up 20 percent)
+  spread 3.0%: all gains reached if at most 39.5% have changed (use up 3.1 percent), 23.1% (up 20 percent)
+  spread 5.0%: all gains reached if at most 24.3% have changed (use up 3.1 percent), 15.1% (up 20 percent)
+  spread 7.5%: all gains reached if at most 20.3% have changed (use up 3.1 percent), 11.7% (up 20 percent)
+  spread 10.0%: all gains reached if at most 14.5% have changed (use up 3.1 percent), 9.3% (up 20 percent)
+  spread 15.0%: all gains reached if at most 11.5% have changed (use up 3.1 percent), 8.5% (up 20 percent)
+  spread 20.0%: all gains reached if at most 9.7% have changed (use up 3.1 percent), 7.0% (up 20 percent)
+  spread 25.0%: all gains reached if at most 7.9% have changed (use up 3.1 percent), 5.9% (up 20 percent)
+  spread 30.0%: all gains reached if at most 7.2% have changed (use up 3.1 percent), 5.5% (up 20 percent)
