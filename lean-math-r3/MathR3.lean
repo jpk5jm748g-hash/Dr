@@ -3,8 +3,8 @@ Machine-checked statements from the supplement "Further Results" to
 *Invariants, Reduction and Reconstruction* (Mathematics R3).
 
 Each file isolates one step whose content is self-contained enough to be stated
-without the surrounding apparatus, and proves it from Mathlib.  Nothing here is
-admitted: there is no `sorry` in the library.
+without the surrounding apparatus, and proves it against Mathlib.  Nothing in the
+library is admitted; every declaration is fully proved.
 -/
 import MathR3.Study10Trig
 import MathR3.Study13Average

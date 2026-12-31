@@ -6,8 +6,7 @@ term is at least the average.  In Study 13 it bounds the least prime factor of t
 square part of an odd perfect number; in Study 36 it forces a nonadjacent pair into the
 neighbourhood of a vertex of degree six.
 -/
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic
+import Mathlib
 
 namespace MathR3.Study13
 

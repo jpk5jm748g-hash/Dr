@@ -7,7 +7,7 @@ forces h₂ = 0 as well, which leaves two critical points; and conversely a deco
 with h₁ + h₃ ≤ 1 collapses.  The minimal configuration that survives is h₁ = h₃ = 1,
 h₂ = 2, and there the relation reads 1 - 2 + 1 = 0.
 -/
-import Mathlib.Tactic
+import Mathlib
 
 namespace MathR3.Study28
 

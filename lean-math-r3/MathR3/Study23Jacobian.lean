@@ -6,8 +6,7 @@ powers of one form h.  The Jacobian of two functions of h then vanishes identica
 the Jacobian condition is invisible at the top degree and must be carried by the next
 layer of the expansion.  The computation is a two-line cancellation.
 -/
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic
+import Mathlib
 
 namespace MathR3.Study23
 

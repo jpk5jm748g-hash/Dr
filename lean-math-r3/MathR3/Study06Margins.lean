@@ -1,9 +1,10 @@
 /-
-Study 6 (duodecimal).  Both advantages exceed one, so every weighting of them does.
-That is what makes the workload inequality independent of the weighting.
+Study 6, duodecimal arithmetic.
+
+Both advantages exceed one, so every weighting of them does.  That is what makes the
+workload inequality independent of the weighting.
 -/
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Tactic
+import Mathlib
 
 namespace MathR3.Study06
 
@@ -13,8 +14,16 @@ open Real
 theorem weighted_mean_gt_one {a b w₁ w₂ : ℝ} (ha : 1 < a) (hb : 1 < b)
     (h₁ : 0 ≤ w₁) (h₂ : 0 ≤ w₂) (hpos : 0 < w₁ + w₂) :
     1 < (w₁ * a + w₂ * b) / (w₁ + w₂) := by
-  rw [lt_div_iff hpos]
-  nlinarith
+  rw [lt_div_iff hpos, one_mul]
+  have e₁ : w₁ * 1 ≤ w₁ * a := mul_le_mul_of_nonneg_left ha.le h₁
+  have e₂ : w₂ * 1 ≤ w₂ * b := mul_le_mul_of_nonneg_left hb.le h₂
+  rcases lt_or_eq_of_le h₁ with hw₁ | hw₁
+  · have : w₁ * 1 < w₁ * a := by
+      exact (mul_lt_mul_left hw₁).mpr ha
+    linarith
+  · have hw₂ : 0 < w₂ := by linarith [hpos, hw₁]
+    have : w₂ * 1 < w₂ * b := (mul_lt_mul_left hw₂).mpr hb
+    linarith
 
 /-- The density advantage exceeds one. -/
 theorem density_margin : 1 < Real.log 5 / Real.log 3 := by
