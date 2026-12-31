@@ -36,8 +36,7 @@ theorem quality_needed (K w Q : ℝ) (hK : 0 < K) (hw : 0 < w) :
 
 /-- J.131 (a): value of the Lagrangian after the modulus has followed the field. -/
 theorem modulus_follows (K n s : ℝ) (hK : K ≠ 0) :
-    -(1 / 2 * K * (-(n * s) / K) ^ 2) + 0 - n * (-(n * s) / K) * s * (-1) * (-1) - 0
-      = 1 / 2 * (n ^ 2 * s ^ 2 / K) := by
+    -(1 / 2 * K * (n * s / K) ^ 2) + n * (n * s / K) * s = 1 / 2 * (n ^ 2 * s ^ 2 / K) := by
   field_simp; ring
 
 /-- J.130 (a): only the reservoir remains when field and magnet return. -/
