@@ -2,6 +2,11 @@ import numpy as np,scipy.sparse as sp,sys
 from scipy.optimize import linprog,milp,LinearConstraint,Bounds
 from net import load
 N=load(sys.path[0]+'/data')
+import os
+SC=os.environ.get('DEMAND','1')
+if SC.startswith('r'): _g=np.random.default_rng(int(SC[1:]));_f=lambda:float(_g.uniform(.8,1.2)) # every demand on its own, within 20 percent
+else: _f=lambda:float(SC)
+N['load']={k:(n,p*_f()) for k,(n,p) in N['load'].items()};N['wdem']={n:d*_f() for n,d in N['wdem'].items()}
 PT=sum(p for _,p in N['load'].values());WT=sum(N['wdem'].values())
 COMP=list(N['src'])+[l[0] for l in N['plink']]+list(N['pump'])+[l[0] for l in N['pipe']]
 CI={c:i for i,c in enumerate(COMP)};NC=len(COMP)
