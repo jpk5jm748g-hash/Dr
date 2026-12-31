@@ -8,6 +8,17 @@ READBACK largest deviation of a detected mode from Section 13 3.977930018585609e
 READBACK smallest singular value 0.14285714285700327 1/7 = 0.14285714285714285
 NETLIST equal True 156
 chip exit 0
+CHIP length 110.5 mm, width 6.0 mm, column 2390 um
+S-bend length 215.86801523152985 146.68333238647122 coupler 111.9 heater lengths: phase 775.7279390738806 inner 500.0 exchange 506.9153199955276 heaters 312 exchange elements 70
+waveguide polygons after union 28
+after growing by almost half the gap 28
+after growing by slightly more than half the gap 1
+trenches 624 overlap of trenches with guides grown by 2 um 0 heaters 312 heater centred on a guide 312
+couplers found 382 length min/max 116.17999999999302 116.27999999999884
+READBACK largest deviation of a detected mode from Section 13 3.977930018585609e-13 order True isometry 1.6824535283072246e-14
+READBACK smallest singular value 0.14285714285700327 1/7 = 0.14285714285714285
+NETLIST equal True 156
+chip_lowloss exit 0
 VOL ring with grooves 78702.6765 78702.6765 ok
 VOL window 37132.1172 37132.1172 ok
 VOL flange 51582.8151 51582.8151 ok
