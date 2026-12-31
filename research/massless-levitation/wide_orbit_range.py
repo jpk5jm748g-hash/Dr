@@ -1,5 +1,5 @@
-"""Whole interval of the static recoil 0.05..0.0581 (20 to 80 C). On each sub-interval one matrix P is tested in exact arithmetic at both ends and
-in the middle with a margin c that is not smaller than the second difference of the matrix along the interval.
+"""Whole interval of the static recoil 0.05..0.0581 (20 to 80 C). On each sub-interval the matrix P is interpolated linearly between the two nodes.
+The inequality is tested in exact arithmetic at both ends and in the middle with a margin of twice the second difference of the matrix inequality.
 Temperature range 20 to 80 C: the controller of the reference temperature is tested with the scaled recoil and conductivity.
 Based on wide_orbit_cert.py. Exact certificate for the ten-tonne N42 magnet on a wide synchronous orbit.
 Blocks (per unit of the change dB of the applied field in body axes; chi = static susceptibility bound, sigma = conductivity):
@@ -97,18 +97,28 @@ if __name__=='__main__':
         m=int(sys.argv[4]) if len(sys.argv)>4 else 4;G=np.linspace(.05,.0581,2*m+1);DAT=[forms(la,da,ha,float(c),chi=.0581)[:5] for c in G]
         def Xf(d,P):
             Ac,Q1,Q2=closed(d[0],K,d[2],d[4]);N=np.zeros((11,11));N[5:10,5:10]=d[1]+d[3]/lam;return -(P@Ac+Ac.T@P+Q1+lam*Q2+P@N@P)
+        def solve(k,lam_,eps):                                 # certificate matrix at the node k for the common lam and eps
+            global EPS,lam
+            EPS,lam=eps,lam_;r=feas(*DAT[k]);return PLAST if r else None
+        setting=None
+        for eps in (1e-1,3e-2,1e-2,3e-3,1e-3,3e-4,1e-4,3e-5,1e-5,3e-6,1e-6):   # largest slack that is available at all nodes tested
+            for f_ in (1.,.9,1.1,.8,1.2,.7,1.35):
+                l_=round(L0*f_,4)
+                if all((lambda P:P is not None and np.linalg.eigvalsh(P).min()>0)(solve(k,l_,eps)) for k in (0,m,2*m)):setting=(eps,l_);break
+            if setting:break
+        print('SETTING',json.dumps(setting),flush=True)
+        if setting is None:sys.exit(0)
+        eps,lam_=setting;NP=[solve(2*j,lam_,eps) for j in range(m+1)];lam=lam_;nok=0;worst=1e9
         for j in range(m):
-            ok=False
-            for EPS in (1e-5,1e-4,1e-3,3e-3,1e-2):
-                for f_ in (1.,.9,1.1,.8,1.2):
-                    lam=round(L0*f_,4);r_=feas(*DAT[2*j+1])
-                    if not r_:continue
-                    P=PLAST;Xs=[Xf(DAT[2*j+i],P) for i in range(3)];c=float(np.linalg.norm(Xs[0]+Xs[2]-2*Xs[1],2));res=[]
-                    if min(np.linalg.eigvalsh((x+x.T)/2).min() for x in Xs)<=2*c:continue
-                    for i in range(3):
-                        d=DAT[2*j+i];Ac,Q1,Q2=closed(d[0],K,d[2],d[4]);res.append(exact(Ac,Q1,Q2,d[1],d[3],P,lam,2*c))
-                    ok=all(x[0][0] and x[1][0] for x in res)
-                    if ok:break
-                if ok:break
-            print('RANGE',json.dumps(dict(interval=[float(G[2*j]),float(G[2*j+2])],ok=ok,lam=lam,eps=EPS,margin_c=2*c if r_ else None,min_eig=[float(np.linalg.eigvalsh((x+x.T)/2).min()) for x in Xs] if r_ else None,pivots=[x[1][1] for x in res] if r_ else None)),flush=True)
+            if NP[j] is None or NP[j+1] is None:print('RANGE',json.dumps(dict(interval=[float(G[2*j]),float(G[2*j+2])],ok=False,why='no node matrix')),flush=True);continue
+            Ps=[NP[j],(NP[j]+NP[j+1])/2,NP[j+1]];Xs=[Xf(DAT[2*j+i],Ps[i]) for i in range(3)];c=float(np.linalg.norm(Xs[0]+Xs[2]-2*Xs[1],2))
+            me=[float(np.linalg.eigvalsh((x+x.T)/2).min()) for x in Xs];ok=False;pv=None
+            if min(me)>2*c:
+                res=[]
+                for i in range(3):
+                    d=DAT[2*j+i];Ac,Q1,Q2=closed(d[0],K,d[2],d[4]);res.append(exact(Ac,Q1,Q2,d[1],d[3],Ps[i],lam,2*c))
+                ok=all(x[0][0] and x[1][0] for x in res);pv=[x[1][1] for x in res]
+            nok+=ok;worst=min(worst,min(me)/(2*c))
+            print('RANGE',json.dumps(dict(interval=[float(G[2*j]),float(G[2*j+2])],ok=ok,second_difference=c,min_eig=me,dP=float(np.linalg.norm(NP[j+1]-NP[j],2)/np.linalg.norm(NP[j],2)),pivots=pv)),flush=True)
+        print('RESULT',json.dumps(dict(intervals=m,ok=nok,eps=eps,lam=lam,smallest_ratio=worst)),flush=True)
         print('ORBITS',json.dumps([dict(cs=float(c),b=d[0].b,alpha=d[0].al,Omega=d[0].Om,residual=max(map(abs,d[0].res))) for c,d in zip(G,DAT)]))
