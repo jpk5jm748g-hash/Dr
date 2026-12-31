@@ -1,0 +1,105 @@
+name: wave-energy-bound
+on: {push: {branches: [solver/wave-bound-20261231]}}
+permissions: {contents: read}
+jobs:
+  bound:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {site: 20.2073, target: 430.2, j: 0, n: 8}
+          - {site: 20.2073, target: 430.2, j: 1, n: 8}
+          - {site: 20.2073, target: 430.2, j: 2, n: 8}
+          - {site: 20.2073, target: 430.2, j: 3, n: 8}
+          - {site: 20.2073, target: 430.2, j: 4, n: 8}
+          - {site: 20.2073, target: 430.2, j: 5, n: 8}
+          - {site: 20.2073, target: 430.2, j: 6, n: 8}
+          - {site: 20.2073, target: 430.2, j: 7, n: 8}
+          - {site: 28.8675, target: 435.9, j: 0, n: 28}
+          - {site: 28.8675, target: 435.9, j: 1, n: 28}
+          - {site: 28.8675, target: 435.9, j: 2, n: 28}
+          - {site: 28.8675, target: 435.9, j: 3, n: 28}
+          - {site: 28.8675, target: 435.9, j: 4, n: 28}
+          - {site: 28.8675, target: 435.9, j: 5, n: 28}
+          - {site: 28.8675, target: 435.9, j: 6, n: 28}
+          - {site: 28.8675, target: 435.9, j: 7, n: 28}
+          - {site: 28.8675, target: 435.9, j: 8, n: 28}
+          - {site: 28.8675, target: 435.9, j: 9, n: 28}
+          - {site: 28.8675, target: 435.9, j: 10, n: 28}
+          - {site: 28.8675, target: 435.9, j: 11, n: 28}
+          - {site: 28.8675, target: 435.9, j: 12, n: 28}
+          - {site: 28.8675, target: 435.9, j: 13, n: 28}
+          - {site: 28.8675, target: 435.9, j: 14, n: 28}
+          - {site: 28.8675, target: 435.9, j: 15, n: 28}
+          - {site: 28.8675, target: 435.9, j: 16, n: 28}
+          - {site: 28.8675, target: 435.9, j: 17, n: 28}
+          - {site: 28.8675, target: 435.9, j: 18, n: 28}
+          - {site: 28.8675, target: 435.9, j: 19, n: 28}
+          - {site: 28.8675, target: 435.9, j: 20, n: 28}
+          - {site: 28.8675, target: 435.9, j: 21, n: 28}
+          - {site: 28.8675, target: 435.9, j: 22, n: 28}
+          - {site: 28.8675, target: 435.9, j: 23, n: 28}
+          - {site: 28.8675, target: 435.9, j: 24, n: 28}
+          - {site: 28.8675, target: 435.9, j: 25, n: 28}
+          - {site: 28.8675, target: 435.9, j: 26, n: 28}
+          - {site: 28.8675, target: 435.9, j: 27, n: 28}
+          - {site: 46.188, target: 449.4, j: 0, n: 50}
+          - {site: 46.188, target: 449.4, j: 1, n: 50}
+          - {site: 46.188, target: 449.4, j: 2, n: 50}
+          - {site: 46.188, target: 449.4, j: 3, n: 50}
+          - {site: 46.188, target: 449.4, j: 4, n: 50}
+          - {site: 46.188, target: 449.4, j: 5, n: 50}
+          - {site: 46.188, target: 449.4, j: 6, n: 50}
+          - {site: 46.188, target: 449.4, j: 7, n: 50}
+          - {site: 46.188, target: 449.4, j: 8, n: 50}
+          - {site: 46.188, target: 449.4, j: 9, n: 50}
+          - {site: 46.188, target: 449.4, j: 10, n: 50}
+          - {site: 46.188, target: 449.4, j: 11, n: 50}
+          - {site: 46.188, target: 449.4, j: 12, n: 50}
+          - {site: 46.188, target: 449.4, j: 13, n: 50}
+          - {site: 46.188, target: 449.4, j: 14, n: 50}
+          - {site: 46.188, target: 449.4, j: 15, n: 50}
+          - {site: 46.188, target: 449.4, j: 16, n: 50}
+          - {site: 46.188, target: 449.4, j: 17, n: 50}
+          - {site: 46.188, target: 449.4, j: 18, n: 50}
+          - {site: 46.188, target: 449.4, j: 19, n: 50}
+          - {site: 46.188, target: 449.4, j: 20, n: 50}
+          - {site: 46.188, target: 449.4, j: 21, n: 50}
+          - {site: 46.188, target: 449.4, j: 22, n: 50}
+          - {site: 46.188, target: 449.4, j: 23, n: 50}
+          - {site: 46.188, target: 449.4, j: 24, n: 50}
+          - {site: 46.188, target: 449.4, j: 25, n: 50}
+          - {site: 46.188, target: 449.4, j: 26, n: 50}
+          - {site: 46.188, target: 449.4, j: 27, n: 50}
+          - {site: 46.188, target: 449.4, j: 28, n: 50}
+          - {site: 46.188, target: 449.4, j: 29, n: 50}
+          - {site: 46.188, target: 449.4, j: 30, n: 50}
+          - {site: 46.188, target: 449.4, j: 31, n: 50}
+          - {site: 46.188, target: 449.4, j: 32, n: 50}
+          - {site: 46.188, target: 449.4, j: 33, n: 50}
+          - {site: 46.188, target: 449.4, j: 34, n: 50}
+          - {site: 46.188, target: 449.4, j: 35, n: 50}
+          - {site: 46.188, target: 449.4, j: 36, n: 50}
+          - {site: 46.188, target: 449.4, j: 37, n: 50}
+          - {site: 46.188, target: 449.4, j: 38, n: 50}
+          - {site: 46.188, target: 449.4, j: 39, n: 50}
+          - {site: 46.188, target: 449.4, j: 40, n: 50}
+          - {site: 46.188, target: 449.4, j: 41, n: 50}
+          - {site: 46.188, target: 449.4, j: 42, n: 50}
+          - {site: 46.188, target: 449.4, j: 43, n: 50}
+          - {site: 46.188, target: 449.4, j: 44, n: 50}
+          - {site: 46.188, target: 449.4, j: 45, n: 50}
+          - {site: 46.188, target: 449.4, j: 46, n: 50}
+          - {site: 46.188, target: 449.4, j: 47, n: 50}
+          - {site: 46.188, target: 449.4, j: 48, n: 50}
+          - {site: 46.188, target: 449.4, j: 49, n: 50}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy scipy numba
+      - run: cd wave-layout && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1; for q in 0 1 2 3; do python -W ignore ebound.py run ${{ matrix.site }} ${{ matrix.target }} $((4*${{ matrix.j }}+q)) $((4*${{ matrix.n }})) 16 > o$q.txt 2>&1 & done; wait; cat o?.txt | grep -v OPEN | tail -8
+      - uses: actions/upload-artifact@v4
+        with: {name: "left-${{ matrix.site }}-${{ matrix.j }}", path: "wave-layout/left_*.json", retention-days: 30}
