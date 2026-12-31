@@ -24,6 +24,7 @@ theorem box_mix {c f g : ι → ι → ℝ} (hf : Box c f) (hg : Box c g) (a b :
   have h3 := mul_le_mul_of_nonneg_left (hf i j).2 ha
   have h4 := mul_le_mul_of_nonneg_left (hg i j).2 hb
   have h5 : a * c i j + b * c i j = c i j := by rw [← add_mul, hab, one_mul]
+  show 0 ≤ a * f i j + b * g i j ∧ a * f i j + b * g i j ≤ c i j
   exact ⟨by linarith, by linarith⟩
 
 theorem cut_le {c f : ι → ι → ℝ} (hf : Box c f) (A : Finset ι) :
@@ -384,7 +385,7 @@ theorem smallest {c : ι → ι → ℝ} {k g : ι → ℝ} {f : ι → ι → �
   refine ⟨B', hc, ?_⟩
   rcases B'.eq_empty_or_nonempty with h | h
   · have : B = ∅ := by rw [← Finset.card_eq_zero, ← hc, h]; rfl
-    rw [h, this]
+    rw [h, this]; simp
   obtain ⟨m, hm, hmax⟩ := Finset.exists_max_image B' z h
   have out : ∀ j, j ∉ B' → z m ≤ z j := by
     intro j hj
@@ -474,7 +475,7 @@ theorem one_fairest_division (c : ι → ι → ℝ) (k g : ι → ℝ) (hne : �
     have h3 : ∑ i ∈ T, (g i + net f i) ≤ (T.card : ℝ) * (g m + net f m) := by
       calc _ ≤ ∑ _i ∈ T, (g m + net f m) := Finset.sum_le_sum (fun i hi => by
               have := hi; simp only [hT, low, mem_filter] at this; exact this.2)
-        _ = _ := by simp
+        _ = _ := by rw [Finset.sum_const, nsmul_eq_mul]
     have hpos : (0:ℝ) < T.card := by exact_mod_cast Finset.card_pos.2 ⟨m, hmT⟩
     have h4 : l ≤ g m + net f m := le_of_mul_le_mul_left (h2.trans (h1.trans h3)) hpos
     exact h4.trans (hm i (mem_univ i))

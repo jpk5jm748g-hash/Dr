@@ -112,7 +112,7 @@ theorem groups_iff (c : ι → ι → ℝ) (hc : ∀ i j, 0 ≤ c i j) (r : Fins
   have hf : Box c f := fun i j => hz.1.2 i trivial j trivial
   have hu : ∀ X : Finset ι, r X ≤ ∑ i ∈ X, u i := hz.2
   have huB : ∀ i, u i ≤ B := fun i => (hz.1.1 i trivial).2
-  have hmin : ∀ u' f', Box c f' → (∀ X : Finset ι, r X ≤ ∑ i ∈ X, u' i) → (∀ i, u' i ≤ B) →
+  have hmin : ∀ (u' : ι → ℝ) (f' : ι → ι → ℝ), Box c f' → (∀ X : Finset ι, r X ≤ ∑ i ∈ X, u' i) → (∀ i, u' i ≤ B) →
       ∑ i, (u i - net f i) ^ 2 ≤ ∑ i, (u' i - net f' i) ^ 2 :=
     fun u' f' h1 h2 h3 => hm (memQ u' f' h1 h2 h3)
   set d : ι → ℝ := fun i => u i - net f i with hd

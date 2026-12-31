@@ -61,7 +61,7 @@ theorem steady (c : Fin n → Fin n → ℝ) (g h ρ : Fin n → ℝ) (δ : ℝ)
   have lim : ∀ i, Filter.Tendsto (fun k => net (F (φ k)) i) Filter.atTop (nhds (net f i)) :=
     fun i => ((NWO.continuous_net i).tendsto f).comp hlim
   have small : Filter.Tendsto (fun k => (1:ℝ) / ((φ k : ℝ) + 1)) Filter.atTop (nhds 0) :=
-    (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).comp hφ.tendsto_atTop
+    (tendsto_one_div_add_atTop_nhds_zero_nat).comp hφ.tendsto_atTop
   have hp : 0 < 1 - δ := by linarith
   refine ⟨f, fun i j => hfK i trivial j trivial, fun i => ⟨?_, ?_, ?_⟩⟩
   · -- the common gain
@@ -118,7 +118,7 @@ theorem steady (c : Fin n → Fin n → ℝ) (g h ρ : Fin n → ℝ) (δ : ℝ)
         rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum] at this
         simp only [Finset.sum_const, card_range, nsmul_eq_mul] at this
         push_cast at this
-        linarith
+        rw [hM, hX, hY]; linarith
       have a2 : ∑ s ∈ range (N + 1), V s = M * g i + X + δ * Y := by
         rw [Finset.sum_congr rfl (fun s _ => rec s), Finset.sum_add_distrib,
           Finset.sum_add_distrib, ← Finset.mul_sum]
@@ -135,7 +135,8 @@ theorem steady (c : Fin n → Fin n → ℝ) (g h ρ : Fin n → ℝ) (δ : ℝ)
       have hd : 0 ≤ δ / (1 - δ) := div_nonneg h0 hp.le
       have a5 : δ * Y ≤ δ / (1 - δ) * (M * g i + X + 2 * W) := by
         have := mul_le_mul_of_nonneg_left a4 hd
-        have e : δ / (1 - δ) * ((1 - δ) * Y) = δ * Y := by field_simp
+        have e : δ / (1 - δ) * ((1 - δ) * Y) = δ * Y := by
+          rw [← mul_assoc, div_mul_cancel₀ δ hp.ne']
         linarith
       have hMp : 0 < M := pos N
       rw [netF]
@@ -146,7 +147,10 @@ theorem steady (c : Fin n → Fin n → ℝ) (g h ρ : Fin n → ℝ) (δ : ℝ)
         have e : M * (h i + X / M + δ / (1 - δ) * (g i + X / M) + δ / (1 - δ) * (2 * W) * (1 / M))
             = M * h i + M * (X / M) + δ / (1 - δ) * (M * g i + M * (X / M))
               + δ / (1 - δ) * (2 * W) * (M * (1 / M)) := by ring
-        rw [e, e1, e2]; linarith
+        rw [e, e1, e2]
+        calc M * ρ i ≤ M * h i + X + δ * Y := a1
+          _ ≤ M * h i + X + δ / (1 - δ) * (M * g i + X + 2 * W) := by linarith
+          _ = _ := by ring
       exact le_of_mul_le_mul_left a6 hMp
     have L : Filter.Tendsto (fun k => h i + net (F (φ k)) i + δ / (1 - δ) * (g i + net (F (φ k)) i)
         + δ / (1 - δ) * (2 * W) * (1 / ((φ k : ℝ) + 1))) Filter.atTop
