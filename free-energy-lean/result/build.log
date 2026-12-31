@@ -1,0 +1,31 @@
+✔ [7351/7354] Built FreeEnergy (16s)
+✖ [7353/7354] Building FreeEnergy2 (17s)
+trace: .> LEAN_PATH=/home/runner/work/Dr/Dr/free-energy-lean/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/Dr/Dr/free-energy-lean/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/Dr/Dr/free-energy-lean/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/Dr/Dr/free-energy-lean/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/Dr/Dr/free-energy-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/Dr/Dr/free-energy-lean/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/Dr/Dr/free-energy-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/Dr/Dr/free-energy-lean/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/Dr/Dr/free-energy-lean/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/Dr/Dr/free-energy-lean/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.24.0/bin/lean /home/runner/work/Dr/Dr/free-energy-lean/FreeEnergy2.lean -o /home/runner/work/Dr/Dr/free-energy-lean/.lake/build/lib/lean/FreeEnergy2.olean -i /home/runner/work/Dr/Dr/free-energy-lean/.lake/build/lib/lean/FreeEnergy2.ilean -c /home/runner/work/Dr/Dr/free-energy-lean/.lake/build/ir/FreeEnergy2.c --setup /home/runner/work/Dr/Dr/free-energy-lean/.lake/build/ir/FreeEnergy2.setup.json --json
+error: FreeEnergy2.lean:171:2: linarith failed to find a contradiction
+case h.e'_9.h1.h
+x : ℝ
+hc : cosh x ≠ 0
+h1 : HasDerivAt (fun y => log (cosh y)) (sinh x / cosh x) x
+h2 : HasDerivAt (sinh / cosh) ((cosh x * cosh x - sinh x * sinh x) / cosh x ^ 2) x
+h3 : HasDerivAt (id * (sinh / cosh)) (1 * (sinh / cosh) x + id x * ((cosh x * cosh x - sinh x * sinh x) / cosh x ^ 2)) x
+this : cosh x ^ 2 = sinh x ^ 2 + 1
+a✝ : -x < cosh x * sinh x - (cosh x ^ 2 * (sinh / cosh) x + x * (cosh x ^ 2 - sinh x ^ 2))
+⊢ False
+failed
+warning: FreeEnergy2.lean:227:26: unused variable `L`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FreeEnergy2.lean:227:64: unused variable `hmono`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+error: FreeEnergy2.lean:361:2: linarith failed to find a contradiction
+case h1.h
+E th : ℝ
+this : sin th ^ 2 + cos th ^ 2 = 1
+a✝ : E * cos th ^ 2 + E * sin th ^ 2 < E
+⊢ False
+failed
+error: Lean exited with code 1
+Some required targets logged failures:
+- FreeEnergy2
+error: build failed
