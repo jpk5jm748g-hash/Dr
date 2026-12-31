@@ -212,9 +212,9 @@ theorem t35_103 {n : Type*} [Fintype n] [DecidableEq n] (H : Matrix n n ℂ)
     (X : Matrix (Fin 2) (Fin 2) ℂ) :
     kroneckerMap (· * ·) H (1 : Matrix (Fin 2) (Fin 2) ℂ) * kroneckerMap (· * ·) (1 : Matrix n n ℂ) X
       = kroneckerMap (· * ·) (1 : Matrix n n ℂ) X * kroneckerMap (· * ·) H 1 := by
-  have a := Matrix.mul_kronecker_mul H 1 1 X
-  have b := Matrix.mul_kronecker_mul 1 H X 1
-  rw [Matrix.mul_one, Matrix.one_mul] at a b
+  have a := Matrix.mul_kronecker_mul H (1 : Matrix n n ℂ) (1 : Matrix (Fin 2) (Fin 2) ℂ) X
+  have b := Matrix.mul_kronecker_mul (1 : Matrix n n ℂ) H X (1 : Matrix (Fin 2) (Fin 2) ℂ)
+  simp only [Matrix.mul_one, Matrix.one_mul] at a b
   exact a.symm.trans b
 
 /-- Theorem 35.103 (iii): on the branch D the payload energy is zero. -/
@@ -269,7 +269,7 @@ theorem port_solution (g d L t : ℝ) (hL : L ≠ 0) (h : L^2 = g^2 - d^2) :
   · have h2 : g*(g/L*Real.sin (L*t)) = L*Real.sin (L*t) + d*(d/L*Real.sin (L*t)) := by
       field_simp
       linear_combination (-Real.sin (L*t)) * h
-    have h3 : d/L*(Real.cos (L*t)*L) = d*Real.cos (L*t) := by field_simp
+    have h3 : d/L*(Real.cos (L*t)*L) = d*Real.cos (L*t) := by field_simp; ring
     convert hc.sub (hs.const_mul (d/L)) using 1
     linear_combination (-1)*h2 + h3
   · convert hs.const_mul (g/L) using 1

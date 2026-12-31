@@ -13,9 +13,9 @@ theorem t2_28 (a b : ℝ) (hb : b ≠ 0) : (!![a, b; b, 0]).det < 0 := by
   rw [Matrix.det_fin_two_of]; nlinarith [sq_pos_of_ne_zero hb]
 
 /-- Lemma 7.120: the transmission never exceeds one. -/
-theorem t7_120 (D GL GR : ℝ) (h : 0 < GL + GR) :
-    GL*GR/(D^2 + (GL+GR)^2/4) ≤ 1 := by
-  rw [div_le_one (by positivity)]; nlinarith [sq_nonneg (GL-GR), sq_nonneg D]
+theorem t7_120 (D ga gb : ℝ) (h : 0 < ga + gb) :
+    ga*gb/(D^2 + (ga+gb)^2/4) ≤ 1 := by
+  rw [div_le_one (by positivity)]; nlinarith [sq_nonneg (ga-gb), sq_nonneg D]
 
 /-- Theorem 7.272: at the pole with equal widths the transmission is one. -/
 theorem t7_272 (G : ℝ) (h : 0 < G) : G*G/(0^2 + (G+G)^2/4) = 1 := by
@@ -46,7 +46,7 @@ theorem t7_109 {n : Type*} [Fintype n] [DecidableEq n] (U ρ : Matrix n n ℂ) (
     _ = ρ := by rw [h, Matrix.one_mul, Matrix.mul_one]
 
 /-- Proposition 1.13: different Hamiltonians with equal moments in one state. -/
-theorem t1_13 (x : ℝ) (k : ℕ) : (!![2, 0; 0, x]^k) *ᵥ ![1, 0] = ![2^k, 0] := by
+theorem t1_13 (x : ℝ) (k : ℕ) : ((!![2, 0; 0, x] : Matrix (Fin 2) (Fin 2) ℝ) ^ k) *ᵥ ![1, 0] = ![2^k, 0] := by
   induction k with
   | zero => ext i; fin_cases i <;> simp
   | succ k ih =>
