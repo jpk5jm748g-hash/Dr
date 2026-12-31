@@ -76,7 +76,7 @@ class Tube:
     def steady(s):
         c=np.zeros(len(s.K0));r=None
         for lam in np.linspace(.04,1,25):
-            c=s.newton(c,lam*s.Q)
+            c=s.newton(c,lam*s.Q,tol=1e-7 if lam<.999 else 3e-9,it=40)
             if c is None: raise SystemExit('continuation failed at %g'%lam)
         return c
 def rates(L,M):
