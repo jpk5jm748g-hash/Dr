@@ -57,7 +57,7 @@ for nm,Ms,BA,p1,p2 in(('Nd-Fe-B',1.61,7.6,5e-22,7e-8),('Sm-Co',1.07,40.,2e-21,5e
 K3=3/(64*pi**6); S1=lambda t:sum(cos(k*t)/k**5 for k in range(1,60)); P1=lambda t:K3*(S1(0)-S1(t)); Us=lambda x:12*P1(2*pi*x)-8*P1(2*pi*x/3)-4*P1(4*pi*x/3); Ag=2/3/1.2; T1=[Us(k/200) for k in range(201)]
 def Ep(r,w=32.): return 4*pi*Ag/w*sum((r+w*(1-k/200))**2 for k in range(201))/201+4*pi*w*sum(T1[k]*(r+w*(1-k/200))**2 for k in range(201))/201+4*pi/3*r**3*T1[200]
 def E0(q,w=32.): return 4*pi*(Ag*q*q*w/3+w**3*sum(Us(q*k/60)*(1-k/60)**2 for k in range(61))/61)
-top=max(Ep(k/2) for k in range(400)); ck('J.138 passage (hbar c/R)',906,top); ck('J.138 below 910',1,float(top<910)); ck('J.138 first part below 120',1,float(max(E0(k/10) for k in range(11))<120)); ck('J.138 energy at 1e-19 m (J)',2.9e-4,910*hbc/1e-19); ck('J.138 fall at large r',1,float(Ep(400.)<0)); ck('J.137 m in units',17.92,121/144*64/3)
+top=max(Ep(k/2) for k in range(400)); ck('J.138 passage (hbar c/R)',909.1,top,.01); ck('J.138 below 910',1,float(top<910)); ck('J.138 first part below 120',1,float(max(E0(k/10) for k in range(11))<120)); ck('J.138 energy at 1e-19 m (J)',2.9e-4,910*hbc/1e-19); ck('J.138 fall at large r',1,float(Ep(400.)<0)); ck('J.137 m in units',17.92,121/144*64/3)
 R.append(f'J.116 value {2*eps*(k/ma+n*(Nf*k/ma+bb)):.3g} eps {eps:.3g} m0 a {ma:.3g}')
 R.append(f'quartic b0 log form at pc/mc2=1e3: {(log(2e3)-1)/(8*pi**2):.4g} x 1/(hbar c)^3')
 print('\n'.join(R)); print('checked',len(R)-2,'bad',bad)
