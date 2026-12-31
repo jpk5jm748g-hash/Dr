@@ -100,3 +100,13 @@ np.savetxt(O+'f15_deflection.txt',np.c_[bs,dev,ex,2/bs+15*np.pi/16/bs**2],header
 t=np.linspace(0,3,300);a=np.exp(t)
 plt.plot(a,1/a,'k',lw=1,label=r'$|k|\,a_0/|k_0|$ from $dk/dt=-Hk$');plt.xlabel(r'$a/a_0$');plt.ylabel(r'$|k|/|k_0|$');plt.legend();save('f16_redshift')
 print('batch2 ok')
+# ---- batch 3: Flamm fold angle (Supplement S105) ----
+fig,ax=plt.subplots(1,2,figsize=(6.6,2.9))
+r=np.linspace(1,8,800);z=2*np.sqrt(r-1)
+for s in [1,-1]:ax[0].plot(r,s*z,'k',lw=1);ax[0].plot(-r,s*z,'k',lw=1)
+ax[0].plot([1,1],[-1.2,1.2],'r--',lw=.8);ax[0].set_xlabel(r'$r/r_s$ (radial, embedding plane)');ax[0].set_ylabel(r'$z/r_s$');ax[0].set_title('static slice (Flamm)',fontsize=8)
+rr=np.linspace(1.0001,10,500);th=np.degrees(np.arctan(np.sqrt(1/(rr-1))))
+ax[1].plot(rr,th,'k',lw=1.2,label=r'fold angle $\theta=\arctan(dz/dr)$')
+ax[1].plot(rr,np.degrees(np.arcsin(np.sqrt(1/rr))),'r--',lw=1,label=r'$\arcsin(|u|/c)$, flow speed of space')
+ax[1].axhline(90,color='gray',lw=.6);ax[1].set_xlabel(r'$r/r_s$');ax[1].set_ylabel('degrees');ax[1].legend(fontsize=7);save('f17_fold_angle')
+print('batch3 ok')
