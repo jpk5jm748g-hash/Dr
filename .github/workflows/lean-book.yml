@@ -1,0 +1,29 @@
+name: lean-book
+on:
+  push:
+    branches: [massless-levitation-static-20261224]
+    paths: ['research/massless-levitation/lean/**','.github/workflows/lean-book.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: check
+        run: |
+          set -eo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          git clone -q --depth 1 --branch v4.19.0 https://github.com/leanprover-community/mathlib4.git /tmp/m
+          cp research/massless-levitation/lean/*.lean /tmp/m/
+          cd /tmp/m; lake exe cache get > /tmp/cache.log 2>&1 || tail -5 /tmp/cache.log
+          lean --version
+          for f in Book*.lean; do
+            grep -o '^theorem [A-Za-z0-9_]*' $f | awk '{print "#print axioms MassBook." $2}' > /tmp/ax; cat /tmp/ax >> $f
+            lake env lean $f 2>&1 | tee -a /tmp/out.txt || true
+          done
+          echo "THEOREMS $(grep -c 'depends on axioms\|does not depend' /tmp/out.txt) ERRORS $(grep -c 'error' /tmp/out.txt) SORRY $(grep -c 'sorryAx' /tmp/out.txt)"
+          ! grep -q "error\|sorryAx" /tmp/out.txt
