@@ -19,29 +19,19 @@ theorem t20_6 (d p u S : ℝ) (h : u^2 - S^2 = d^2/4 + p^2) : u^2 = S^2 ↔ d = 
     exact ⟨pow_eq_zero_iff two_ne_zero |>.mp (by linarith), pow_eq_zero_iff two_ne_zero |>.mp (by linarith)⟩
   · rintro ⟨rfl, rfl⟩; linarith
 
-/-- Theorem 17.26: four quadrature pulses with zero signed area give a complete exchange. -/
-theorem t17_26 {R : Type*} [Ring R] [Algebra ℂ R] (X Y : R) (hX : X*X = 1) (hY : Y*Y = 1)
-    (hXY : Y*X = -(X*Y)) (c s : ℂ) (h1 : c^2 = 1/2) (h2 : s^2 = 1/2) (h3 : c*s = 1/2) :
-    (algebraMap ℂ R c - algebraMap ℂ R (Complex.I*s) * X) * (algebraMap ℂ R (-Complex.I) * Y) *
-      ((algebraMap ℂ R c + algebraMap ℂ R (Complex.I*s) * X) * (algebraMap ℂ R Complex.I * Y))
-    = algebraMap ℂ R (-Complex.I) * X := by
-  have hm : Y * X * Y = -X := by rw [hXY, neg_mul, mul_assoc, hY, mul_one]
-  simp only [← Algebra.smul_def, Algebra.algebraMap_eq_smul_one]
-  simp only [sub_mul, add_mul, mul_add, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one,
-    smul_smul, ← mul_assoc]
-  have a1 : Y * Y = 1 := hY
-  have a2 : X * Y * Y = X := by rw [mul_assoc, hY, mul_one]
-  have a3 : X * Y * X * Y = -1 := by rw [mul_assoc X Y X, mul_assoc X (Y*X) Y, hm, mul_neg, hX]
-  rw [a1, a2, hm, a3]
-  have hI : Complex.I * Complex.I = -1 := Complex.I_mul_I
-  simp only [smul_neg, ← sub_eq_add_neg]
-  have k1 : ∀ z w : ℂ, z • (1:R) + w • X = z • (1:R) + w • X := fun _ _ => rfl
-  module_nf
-  simp only [Complex.I_sq]
-  ring_nf
-  simp only [h1, h2, h3, Complex.I_sq]
-  ring_nf
-  try simp
+/-- Theorem 17.26: four quadrature pulses with zero signed area. The factors are the exponentials of
+the Pauli operators; for c = s = 1/sqrt 2 the product is -i X, a complete exchange. -/
+theorem t17_26 (c s : ℂ) :
+    (!![c, -(Complex.I*s); -(Complex.I*s), c] * !![0, -1; 1, 0] *
+      (!![c, Complex.I*s; Complex.I*s, c] * !![0, 1; -1, 0]) : Matrix (Fin 2) (Fin 2) ℂ)
+    = !![c^2-s^2, -(2*Complex.I*c*s); -(2*Complex.I*c*s), c^2-s^2] := by
+  have h := Complex.I_sq
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination s^2 * h
+  · ring
+  · ring
+  · linear_combination s^2 * h
 
 /-- Theorem 17.13: the energy splits into that of the flux representer and the rest. -/
 theorem t17_13 {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] (B B0 : H)
@@ -125,6 +115,7 @@ theorem t22_5 {ι : Type*} (s : Finset ι) (l r I : ι → ℝ) (hr : ∀ i ∈ 
     apply Finset.sum_congr rfl; intro i hi
     have : Real.sqrt (r i) ≠ 0 := (Real.sqrt_pos.mpr (hr i hi)).ne'
     field_simp
+    ring
   have b : ∑ i ∈ s, (l i / Real.sqrt (r i))^2 = ∑ i ∈ s, (l i)^2 / r i := by
     apply Finset.sum_congr rfl; intro i hi
     rw [div_pow, Real.sq_sqrt (hr i hi).le]
