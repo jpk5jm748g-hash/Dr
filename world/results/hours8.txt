@@ -1,0 +1,79 @@
+2556 days 2020-01-01 2026-12-30
+(1) means weighted with load against the published ones
+  2020: simple 67.74, weighted 68.46, published 68.52
+  2021: simple 93.00, weighted 93.98, published 93.98
+  2022: simple 193.75, weighted 195.79, published 196.04
+  2023: simple 163.27, weighted 166.69, published 167.0
+  2024: simple 125.44, weighted 128.25, published 128.33
+  2025: simple 110.76, weighted 112.56, published 112.73
+  23 months from January 2025: mean difference -0.11 percent, greatest 0.50
+
+===== hours8 =====
+(1) share of the use of homes in the dear hours, 2020 to 2022: {'summer': 0.3843, 'winter': 0.3724, 'spring, autumn': 0.3696} all 0.3747 ; share of the year's use: {'summer': 0.284, 'winter': 0.331, 'spring, autumn': 0.384}
+    by year: {2020: 0.3768, 2021: 0.3767, 2022: 0.3706}
+(2) traded in 2023, from January to August and the load: 543,302 GWh
+    paid for readiness, trillion won: {2020: 6.552, 2021: 6.587, 2022: 7.089, 2023: 7.465, 2024: 8.227, 2025: 7.871, 2026: 7.871} (2025, 2026: 2024 times 0.9567, list prices of the ends of the years)
+    check for January to August 2024: 5.470 trillion won; 2023 from months: 4.929 to August
+    won for each kW of the highest load: {2020: 73545, 2021: 72275, 2022: 75011, 2023: 79741, 2024: 84718, 2025: 82034, 2026: 82531}
+(3) d weighted with the use of homes, energy alone | with what was paid in each year; tariff against one price per season, billion won a year | best two prices
+  2020: summer 12.7 (fails), winter 3.4 (fails), spring, autumn 5.3 (fails); -42.0 | summer 101.6, winter 21.2 (fails), spring, autumn 5.3 (fails); +6.1 | 29.0
+  2021: summer 6.6 (fails), winter 8.6 (fails), spring, autumn 4.3 (fails); -42.2 | summer 82.3, winter 36.9 (fails), spring, autumn 4.3 (fails); +6.2 | 22.9
+  2022: summer 22.2 (fails), winter 24.8 (fails), spring, autumn 17.6 (fails); -19.5 | summer 61.7, winter 65.4, spring, autumn 17.6 (fails); +20.4 | 26.9
+  2023: summer 22.6 (fails), winter 30.0 (fails), spring, autumn 29.1; -10.5 | summer 71.6, winter 65.6, spring, autumn 29.1; +30.7 | 33.5
+  2024: summer 20.0 (fails), winter 39.5 (fails), spring, autumn 23.3; -9.2 | summer 129.1, winter 39.5 (fails), spring, autumn 32.4; +42.3 | 55.4
+  2025: summer 15.9 (fails), winter 22.8 (fails), spring, autumn 22.7 (fails); -20.7 | summer 131.6, winter 28.3 (fails), spring, autumn 23.9; +32.6 | 51.7
+  2026: summer 31.2 (fails), winter 27.9 (fails), spring, autumn 11.2 (fails); -17.2 | summer 154.5, winter 30.2 (fails), spring, autumn 11.2 (fails); +37.0 | 67.0
+  all: summer 18.6 (fails), winter 21.8 (fails), spring, autumn 15.9 (fails); -23.6 | summer 104.2, winter 40.2 (fails), spring, autumn 17.4 (fails); +24.2 | 36.1
+    passes with capacity: summer 7 of 7, winter 2 of 7, spring, autumn 3 of 7; energy alone: summer 0 of 7, winter 0 of 7, spring, autumn 2 of 7
+    hours counted equally as before, all years: summer 21.1 / 90.3, winter 23.5 / 42.3, spring, autumn 17.4 / 18.8
+    typical days instead of the days themselves for 2020 to 2022: summer 104.2, winter 40.2 (fails), spring, autumn 17.4 (fails) -> summer 99.3, winter 39.9, spring, autumn 17.7
+    50 hours: summer 109.6, winter 39.6 (fails), spring, autumn 17.1 (fails); +26.1
+    200 hours: summer 94.9, winter 40.4 (fails), spring, autumn 19.5 (fails); +21.5
+    400 hours: summer 83.7, winter 42.4, spring, autumn 20.0 (fails); +18.1
+    responses 0.1, 0.3: [11.9, 37.1]
+    the same 72,275 won in all years (least of all years): 2020 +5.3, 2021 +6.2, 2022 +18.9, 2023 +26.8, 2024 +34.8, 2025 +26.3, 2026 +30.3; all +20.4
+    the same 84,718 won in all years (greatest of all years): 2020 +13.4, 2021 +14.6, 2022 +25.5, 2023 +33.2, 2024 +42.3, 2025 +34.4, 2026 +38.4; all +28.0
+    the tariff breaks even at this part of what was paid: all 0.49, 2020 0.87, 2021 0.87, 2022 0.49, 2023 0.25, 2024 0.18, 2025 0.39, 2026 0.32
+(4) paid by month, September 2023 to August 2024, share of the year: {1: 0.13, 2: 0.097, 3: 0.065, 4: 0.041, 5: 0.043, 6: 0.067, 7: 0.123, 8: 0.116, 9: 0.072, 10: 0.049, 11: 0.08, 12: 0.117} summer 0.306 winter 0.424
+    each month's payment on its 8 highest hours: summer 53.0, winter 47.6, spring, autumn 31.3; all +13.7; 2020 -4.6, 2021 -6.2, 2022 +16.7, 2023 +26.5, 2024 +28.7, 2025 +20.8, 2026 +17.8
+    each month's payment on its 20 highest hours: summer 52.9, winter 46.2, spring, autumn 31.6; all +13.0; 2020 -7.3, 2021 -5.4, 2022 +17.1, 2023 +24.6, 2024 +28.6, 2025 +19.1, 2026 +18.6
+    each month's payment on its 50 highest hours: summer 52.5, winter 46.0, spring, autumn 31.7; all +12.8; 2020 -7.9, 2021 -6.9, 2022 +16.1, 2023 +25.3, 2024 +30.0, 2025 +17.2, 2026 +20.2
+(5) use of the lines at low voltage: 14.15 won per kWh for the 3 kW of a home with 226 kWh a month and 11.33 won for each kWh, together 25.48
+  lines loaded like the homes of a branch, 50 busiest hours: share of them that is dear: summer 0.503 (of all 0.893), winter 0.360 (of all 0.065), spring, autumn 0.505 (of all 0.042); change of d: summer +40.2, winter -0.3, spring, autumn +1.6; all costs: summer 144.4, winter 39.9 (fails), spring, autumn 19.0 (fails); +42.2 billion, best two prices 62.7
+  lines loaded like the homes of a branch, 100 busiest hours: share of them that is dear: summer 0.456 (of all 0.895), winter 0.473 (of all 0.065), spring, autumn 0.478 (of all 0.040); change of d: summer +24.3, winter +2.2, spring, autumn +1.2; all costs: summer 128.5, winter 42.4, spring, autumn 18.6 (fails); +36.5 billion, best two prices 51.8
+  lines loaded like the homes of a branch, 200 busiest hours: share of them that is dear: summer 0.442 (of all 0.887), winter 0.471 (of all 0.075), spring, autumn 0.455 (of all 0.038); change of d: summer +19.4, winter +2.4, spring, autumn +0.9; all costs: summer 123.6, winter 42.7, spring, autumn 18.3 (fails); +34.4 billion, best two prices 48.6
+  lines loaded like the homes of a branch, 400 busiest hours: share of them that is dear: summer 0.456 (of all 0.829), winter 0.524 (of all 0.129), spring, autumn 0.427 (of all 0.041); change of d: summer +22.6, winter +6.5, spring, autumn +0.7; all costs: summer 126.8, winter 46.7, spring, autumn 18.1 (fails); +37.9 billion, best two prices 51.9
+  lines loaded like all users of a branch, 50 busiest hours: share of them that is dear: summer 0.982 (of all 0.468), winter 0.905 (of all 0.309), spring, autumn 0.754 (of all 0.224); change of d: summer +106.0, winter +54.1, spring, autumn +24.4; all costs: summer 210.2, winter 94.3, spring, autumn 41.8; +113.0 billion, best two prices 159.8
+  lines loaded like all users of a branch, 100 busiest hours: share of them that is dear: summer 0.958 (of all 0.494), winter 0.893 (of all 0.323), spring, autumn 0.742 (of all 0.183); change of d: summer +107.4, winter +55.4, spring, autumn +19.4; all costs: summer 211.6, winter 95.6, spring, autumn 36.7; +111.7 billion, best two prices 160.1
+  lines loaded like all users of a branch, 200 busiest hours: share of them that is dear: summer 0.920 (of all 0.507), winter 0.896 (of all 0.353), spring, autumn 0.721 (of all 0.141); change of d: summer +102.9, winter +60.7, spring, autumn +14.0; all costs: summer 207.1, winter 100.9, spring, autumn 31.4; +110.0 billion, best two prices 156.3
+  lines loaded like all users of a branch, 400 busiest hours: share of them that is dear: summer 0.888 (of all 0.491), winter 0.888 (of all 0.398), spring, autumn 0.711 (of all 0.110); change of d: summer +93.7, winter +67.5, spring, autumn +10.7; all costs: summer 197.9, winter 107.7, spring, autumn 28.1; +108.2 billion, best two prices 149.6
+    homes, 2020 alone, change of d with 50, 100, 200, 400 hours: summer +50.5, +34.5, +25.3, +19.1; winter -1.0, +6.2, +6.3, +13.1; spring, autumn +4.5, +3.2, +3.1, +3.0
+    homes, 2021 alone, change of d with 50, 100, 200, 400 hours: summer +42.7, +26.0, +26.8, +36.2; winter +0.1, +0.1, +0.5, +3.6; spring, autumn +0.2, +0.1, +0.2, +0.4
+    homes, 2022 alone, change of d with 50, 100, 200, 400 hours: summer +27.3, +12.5, +6.1, +12.4; winter +0.1, +0.2, +0.6, +2.7; spring, autumn +0.2, +0.4, -0.5, -1.4
+    only the part for the kW: summer +13.5, winter +1.2, spring, autumn +0.7; +31.1
+    every year, lines like homes, 100 hours: 2020 +18.4, 2021 +18.5, 2022 +32.7, 2023 +43.0, 2024 +54.6, 2025 +44.9, 2026 +49.3
+    use of homes by hour, weekdays in summer, mean 1: [0.94, 0.82, 0.75, 0.71, 0.69, 0.71, 0.79, 0.91, 0.94, 0.93, 0.93, 0.96, 1.0, 1.0, 0.99, 1.0, 1.04, 1.14, 1.27, 1.37, 1.4, 1.36, 1.26, 1.11]
+    each month's payment on its 20 highest hours, and the lines: summer 77.3, winter 48.4, spring, autumn 32.8; all +25.3; 2020 +5.0, 2021 +6.9, 2022 +29.4, 2023 +36.8, 2024 +40.8, 2025 +31.4, 2026 +30.9
+    how much of the 25.48 won may fall on the lines at worst: least tau of the dear hours in summer over years and numbers of hours 0.40085204587004963 against the share of use 0.3843
+    100 busiest hours by hour of the day, mean of 2020 to 2022: homes, 18 to 23 h 0.824 ; all users, 9 to 18 h 0.841
+(6) 2026: 5,371 hours measured, 3,365 filled in; forecast of the exchange in 6,504; where both are there, forecast (mainland) over measured: mean 0.9380, spread 0.0299, correlation 0.9846
+    as before: 100 of the 100 highest hours the same, 3 of them filled in; 2026: summer 154.5, winter 30.2 (fails), spring, autumn 11.2 (fails); +37.0; all years +24.2
+    measured hours alone: 97 of the 100 highest hours the same, 0 of them filled in; 2026: summer 158.2, winter 27.9 (fails), spring, autumn 11.2 (fails); +37.3; all years +24.3
+    forecast of the exchange where nothing is measured: 88 of the 100 highest hours the same, 12 of them filled in; 2026: summer 143.1, winter 34.2 (fails), spring, autumn 11.2 (fails); +34.4; all years +23.9
+    forecast of the exchange wherever there is one: 71 of the 100 highest hours the same, 9 of them filled in; 2026: summer 145.3, winter 33.0 (fails), spring, autumn 11.2 (fails); +34.6; all years +23.9
+    without 2026: summer 95.8, winter 41.9, spring, autumn 18.4 (fails); +22.1
+(7) fuel, readiness, both grids: summer 145.8, winter 46.3, spring, autumn 18.9 (fails); +46.3 billion, best two prices 65.7; every year 2020 +28.9, 2021 +29.2, 2022 +41.2, 2023 +51.2, 2024 +64.4, 2025 +55.3, 2026 +59.8
+    best two prices 2024 to 2026, fuel and readiness: summer 224 and 85; winter 158 and 125; spring, autumn 126 and 103 | with the lines: summer 239 and 76; winter 159 and 124; spring, autumn 126 and 103
+    d of 2024 to 2026: summer 138.4, winter 32.7 (fails), spring, autumn 22.5 (fails)
+    months that pass, energy alone: {'summer': [0, 21], 'winter': [3, 28], 'spring, autumn': [11, 35]}
+    summer: the twelve hours that bring most begin at 9: 4522 against 4522 from nine (s(1-s)d^2)
+    winter: the twelve hours that bring most begin at 8: 278 against 250 from nine (s(1-s)d^2)
+    spring, autumn: the twelve hours that bring most begin at 9: 119 against 119 from nine (s(1-s)d^2)
+(8) tariff as cost, share measured: response 0.1: 26.0; response 0.2: 53.3; response 0.3: 82.3
+    old difference 26.6 won: summer -6.0 (best 1.9), winter -7.8 (best 2.5), spring, autumn +1.9 (best 4.0)
+    gain of the tariff over the old one, response 0.1: least, same shape, greatest: 92, 125, 166
+    gain of the tariff over the old one, response 0.2: least, same shape, greatest: 187, 255, 338
+    gain of the tariff over the old one, response 0.3: least, same shape, greatest: 286, 390, 516
+    hours against one price, response 0.1: 26.1, 26.0, 25.7
+    hours against one price, response 0.2: 54.0, 53.3, 52.5
+    hours against one price, response 0.3: 83.8, 82.3, 80.3
