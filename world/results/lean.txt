@@ -1,7 +1,7 @@
 Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)
-exit 0
+exit 1
 Decompressing 5826 file(s)
-Unpacked in 146 ms
+Unpacked in 124 ms
 Completed successfully!
 == NWO
 NWO.lean:240:6: warning: `div_le_div_iff` has been deprecated: use `div_le_div_iff₀` instead
@@ -105,3 +105,9 @@ note: this linter can be disabled with `set_option linter.unusedVariables false`
 'NWO.record_travels' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NWO.one_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NWO.hour_advantage' depends on axioms: [propext, Classical.choice, Quot.sound]
+== NWO16
+NWO16.lean:18:12: error: unknown identifier 'pos_of_mul_pos_of_pos_left'
+'NWO.wrong_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.twice' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'NWO.offer_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.everyone_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
