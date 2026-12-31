@@ -15,7 +15,7 @@ jobs:
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           export PATH=$HOME/.elan/bin:$PATH
           cp -r research/qlens-lean /tmp/q; cd /tmp/q; (lake update; lake exe cache get) > /tmp/setup.txt 2>&1 || true; tail -3 /tmp/setup.txt
-          lake env lean --version; for f in QLENS VACUUM; do if lake env lean $f.lean; then echo "LEAN ACCEPTED $f"; else echo "LEAN REJECTED $f"; fi; done
+          lake env lean --version; for f in QLENS VACUUM PAPER; do if lake env lean $f.lean; then echo "LEAN ACCEPTED $f"; else echo "LEAN REJECTED $f"; fi; done
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 20
