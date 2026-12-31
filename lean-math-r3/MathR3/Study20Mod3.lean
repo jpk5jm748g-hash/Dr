@@ -9,8 +9,8 @@ theorem sq_mod_three (k : ℕ) (h : ¬ 3 ∣ k) : k ^ 2 % 3 = 1 := by
   have hsq : k ^ 2 % 3 = (k % 3) ^ 2 % 3 := by simp [Nat.pow_mod]
   have h12 : k % 3 = 1 ∨ k % 3 = 2 := by omega
   rcases h12 with h1 | h2
-  · rw [hsq, h1]
-  · rw [hsq, h2]
+  · rw [hsq, h1]; norm_num
+  · rw [hsq, h2]; norm_num
 
 theorem two_not_square_prime_to_three (Q : ℕ) (hQ : Q % 3 = 2) :
     ¬ ∃ k, Q = k ^ 2 ∧ ¬ 3 ∣ k := by
