@@ -1,21 +1,21 @@
-"""Flat silicon-nitride guide (50 nm x 3.6 um, thick silica) at 780 nm: modes, couplers, bends, facet.  Vector finite differences of research/qlens-chip-values/modes.py on a rectangular grid."""
+"""Flat silicon-nitride guide (50 nm x 1.2 um, thick silica) at 780 nm: modes, couplers, bends, facet.  Vector finite differences of research/qlens-chip-values/modes.py on a rectangular grid."""
 import sys,os,math,time,numpy as np
 H=os.path.dirname(os.path.abspath(__file__)); s=open(os.path.join(H,'../qlens-chip-values/modes.py')).read().split("if __name__=='__main__'")[0]
 s=s.replace('R=None,guess=None,nc=None):','R=None,guess=None,nc=None,d2=.0125,out=8.,pml=3.):').replace('ny=int(round((h+2*pady)/d))','ny=int(round((h+2*pady)/d2))').replace('(1.6 if R else 0)','(out if R else 0)').replace('L=.8;','L=pml;'); exec(s)
-lam=.78; h,w=.05,3.6; k0=2*math.pi/lam; T0=time.time(); part=sys.argv[1]; G=dict(padx=6.,pady=4.,d=.1,d2=.025)
+SL=1.50277; lam=.78; h,w=.05,1.2; k0=2*math.pi/lam; T0=time.time(); part=sys.argv[1]; G=dict(padx=6.,pady=4.,d=.1,d2=.025)
 te=lambda n,fr:[x for x,y in zip(n,fr) if y>.5]
 if part=='mode':
     print('INDEX',nsin(lam),nox(lam))
-    for d,d2 in ((.1,.025),(.05,.025),(.1,.0125)): n,fr,_=solve([(0,w)],h,nm=4,guess=1.4635,**dict(G,d=d,d2=d2)); print('FLAT grid',d,d2,[(round(float(x.real),6),round(y,3)) for x,y in zip(n,fr)],'%.0fs'%(time.time()-T0),flush=True)
-    n0=te(*solve([(0,w)],h,nm=2,guess=1.4635,**G)[:2])[0].real; n1=te(*solve([(0,w)],h,nm=2,guess=1.4635,dT=100.,**G)[:2])[0].real; print('FLAT dn/dT',(n1-n0)/100,'n',n0)
-    n,fr,(v,nx,ny,X,Y)=solve([(0,w)],h,nm=2,guess=1.4635,**G); c=[i for i in range(2) if fr[i]>.5][0]; f=np.abs(v[:nx*ny,c]).reshape(ny,nx); x=X[:-1]; y=(Y[:-1]+Y[1:])/2
+    for d,d2 in ((.1,.025),(.05,.025),(.1,.0125)): n,fr,_=solve([(0,w)],h,nm=3,guess=1.485,**dict(G,d=d,d2=d2)); print('FLAT grid',d,d2,[(round(float(x.real),6),round(y,3)) for x,y in zip(n,fr)],'%.0fs'%(time.time()-T0),flush=True)
+    n0=te(*solve([(0,w)],h,nm=2,guess=1.485,**G)[:2])[0].real; n1=te(*solve([(0,w)],h,nm=2,guess=1.485,dT=100.,**G)[:2])[0].real; print('FLAT dn/dT',(n1-n0)/100,'n',n0)
+    n,fr,(v,nx,ny,X,Y)=solve([(0,w)],h,nm=2,guess=1.485,**G); c=[i for i in range(2) if fr[i]>.5][0]; f=np.abs(v[:nx*ny,c]).reshape(ny,nx); x=X[:-1]; y=(Y[:-1]+Y[1:])/2
     for wx in (1.5,2.,2.5): print('FLAT overlap with beam radius',wx,[(wy,round(float((f*g).sum()**2/(f*f).sum()/(g*g).sum()),3)) for wy in (1.,1.5,2.,2.5) for g in [np.exp(-y[:,None]**2/wy**2-x[None]**2/wx**2)]])
     W2=(f*f)/(f*f).sum(); print('FLAT rms half width x %.2f y %.2f um'%((W2*x[None]**2).sum()**.5,(W2*y[:,None]**2).sum()**.5),'share of the power in the core %.3f'%W2[np.ix_(abs(y)<h/2,abs(x)<w/2)].sum())
 if part=='couple':
-    for g in (1.,1.5,2.,2.5,3.):
-        n,fr,_=solve([(-(g+w)/2,w),((g+w)/2,w)],h,nm=4,guess=1.4635,**G); t=te(n,fr); dn=float(t[0].real-t[1].real); print('FLAT gap %.1f splitting %.3e length 50:50 %.1f um'%(g,dn,lam/4/dn),'%.0fs'%(time.time()-T0),flush=True)
-    for nm,kw,gg in (('width +50 nm',dict(w=w+.05),1.95),('thickness +2 nm',dict(h=h+.002),2.),('gap +50 nm',{},2.05)):
-        W=kw.get('w',w); n,fr,_=solve([(-(gg+W)/2,W),((gg+W)/2,W)],kw.get('h',h),nm=4,guess=1.4635,**G); t=te(n,fr); print('FLAT SENS',nm,float(t[0].real-t[1].real),flush=True)
+    for g in (.8,1.,1.2,1.5,2.,2.5):
+        n,fr,_=solve([(-(g+w)/2,w),((g+w)/2,w)],h,nm=4,guess=1.485,**G); t=te(n,fr); dn=float(t[0].real-t[1].real); print('FLAT gap %.1f splitting %.3e length 50:50 %.1f um'%(g,dn,lam/4/dn),'%.0fs'%(time.time()-T0),flush=True)
+    for nm,kw,gg in (('width +50 nm',dict(w=w+.05),1.45),('thickness +2 nm',dict(h=h+.002),1.5),('gap +50 nm',{},1.55)):
+        W=kw.get('w',w); n,fr,_=solve([(-(gg+W)/2,W),((gg+W)/2,W)],kw.get('h',h),nm=4,guess=1.485,**G); t=te(n,fr); print('FLAT SENS',nm,float(t[0].real-t[1].real),flush=True)
 if part=='bend':
-    for R in (200.,300.,400.,500.,700.):
-        n,fr,_=solve([(0,w)],h,nm=3,guess=1.4635,R=R,**dict(G,out=12.,pml=4.)); b=sorted(((abs(x.imag),x,y) for x,y in zip(n,fr) if y>.5),key=lambda q:q[0]); print('FLAT BEND R %.0f'%R,[(round(q[1].real,5),'dB per 90 deg %.2e'%(8.686*k0*q[0]*R*math.pi/2)) for q in b],'%.0fs'%(time.time()-T0),flush=True)
+    for R in (100.,150.,200.,300.,400.):
+        n,fr,_=solve([(0,w)],h,nm=3,guess=1.485,R=R,**dict(G,out=12.,pml=4.)); b=sorted(((abs(x.imag),x,y) for x,y in zip(n,fr) if y>.5),key=lambda q:q[0]); print('FLAT BEND R %.0f'%R,[(round(q[1].real,5),'dB per 90 deg %.2e'%(8.686*k0*q[0]*R*math.pi/2)) for q in b],'%.0fs'%(time.time()-T0),flush=True)
