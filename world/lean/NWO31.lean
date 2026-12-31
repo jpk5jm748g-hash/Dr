@@ -30,7 +30,9 @@ theorem advantage (ρ s : ℝ) (h0 : 0 ≤ ρ) (h1 : ρ < 1) (v : ℕ → ℝ)
     induction k with
     | zero => simp
     | succ m ih =>
-      rw [hv m, ih, pow_succ]; field_simp; ring
+      have hc : s / (1 - ρ ^ 2) * (1 - ρ ^ 2) = s := div_mul_cancel₀ s hp
+      rw [hv m, ih, pow_succ]
+      linear_combination -hc
   have h3 := (tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity : 0 ≤ ρ ^ 2) h2).mul_const
     (v 0 - s / (1 - ρ ^ 2))
   have h4 := h3.add_const (s / (1 - ρ ^ 2))
@@ -63,8 +65,8 @@ theorem every_scale {n : ℕ} (a : Fin n → ℝ) :
       have h3 : ∑ j, a j ≤ A := Finset.sum_le_sum fun j _ => le_abs_self _
       have h4 : a i * (t - 1) = -(A + 1) := by
         simp only [t]
-        have : a i ≠ 0 := hneg.ne
-        field_simp
+        have h7 : (A + 1) / (-a i) * (-a i) = A + 1 := div_mul_cancel₀ _ (by linarith)
+        linear_combination -h7
       rw [h2, h4] at h1
       linarith
     refine ⟨h0, ?_⟩
@@ -204,7 +206,7 @@ theorem no_sure_loss {J Ω : Type} [Fintype J] [Fintype Ω] [Nonempty Ω] (X : J
 theorem boxes (a M K : ℝ) (hM : 0 < M) :
     ((1 - a) * M + K < a * M ↔ 1 / 2 + K / (2 * M) < a) ∧ ∀ box : ℝ, (box + K) - box = K := by
   constructor
-  · have e : 1 / 2 + K / (2 * M) = (M + K) / (2 * M) := by field_simp; ring
+  · have e : 1 / 2 + K / (2 * M) = (M + K) / (2 * M) := by field_simp
     rw [e, div_lt_iff₀ (by linarith)]
     constructor <;> intro h <;> linarith
   · intro box; ring
