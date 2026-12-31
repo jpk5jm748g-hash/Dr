@@ -34,4 +34,4 @@
   response 0.2, use up by 20% on average with spread 30%: break-even offers reach 2% of the gain of the changed; to reach all of it 6382 won a month for each changed household, paid from the gains of the others (373 each) if at most 5.5% of all have changed
   newcomers without any past, use as in the population: break-even offer reaches 0.2%; all of it needs 4614 won a month each, possible up to a share of 7.5% newcomers
   attack on Theorem 79.43: a household below the old tariff 0 , supplier loses in a class 0 , accounts 0 , condition 0
-time 3 s
+time 6 s
