@@ -4,7 +4,7 @@ arrays (rounded to 14 digits). For every part of the interval
   1. the orbit constants are enclosed by the Krawczyk operator,
   2. X=-(Ac'P+P Ac+W1+lam W2+P(N1+N2/lam)P) at the middle and its derivative on the whole part are enclosed in outward rounded interval arithmetic,
   3. X>0 is proved by exact elimination on the midpoint minus the norm of the radius.
-One matrix P is used for the whole interval if possible. Nothing is interpolated.
+P is linear between the ends of a part. No smoothness estimate is taken from numbers.
 usage: wide_orbit_interval.py LA DA HA PARTS
 """
 import sys,json,numpy as np,mpmath as mp
@@ -131,8 +131,9 @@ def matrices(c,al,b):
     Dm=[[sg*Om/U*FA[i][j] for j in range(6)] for i in range(6)];W2=[[(1+ph)*Dm[i][j]+(1+1/ph)*sg*Om/U*cP**2*chi**2*S_[i][j] for j in range(6)] for i in range(6)]
     n1=[[co*FV[i][j] for j in range(5)] for i in range(5)];w1=[[co*S_[i][j] for j in range(6)] for i in range(6)];n2=[row[:5] for row in Dm[:5]]
     return A,n1,w1,n2,W2,Om
-def Xmat(P,c,al,b):
-    A,n1,w1,n2,w2,Om=matrices(c,al,b);Pi=[[iv.mpf(repr(float('%.12g'%v))) for v in row] for row in (P+P.T)/2];z=iv.mpf(0);n=11
+def ivP(P):return [[iv.mpf(repr(float('%.12g'%v))) for v in row] for row in (P+P.T)/2]
+def Xmat(Pi,c,al,b):
+    A,n1,w1,n2,w2,Om=matrices(c,al,b);z=iv.mpf(0);n=11
     s=[[z]*n for _ in range(6)];t=[[z]*n for _ in range(6)]
     for i in range(5):s[i][i]=iv.mpf(1);t[i][5+i]=iv.mpf(1)
     s[5][10]=iv.mpf(1);t[5]=[-v for v in KI]
@@ -154,36 +155,32 @@ def positive(Xi):
 def slope(c,Kr):                                                                           # alpha'(c), b'(c) from the implicit function theorem, enclosed
     al,b=Kr;P_=(al,b);J_=jac(al,b,c);Fc=[sum(P_[q]*P_[t]*dg[q][t][j] for q in(0,1) for t in(0,1))/mu for j in(2,4)]
     det=J_[0][0]*J_[1][1]-J_[0][1]*J_[1][0];return -(J_[1][1]*Fc[0]-J_[0][1]*Fc[1])/det,-(J_[0][0]*Fc[1]-J_[1][0]*Fc[0])/det
-def certify(P,c0,c1):
-    """X>0 on [c0,c1] for the fixed matrix P: value at the middle and enclosed derivative (mean value theorem)"""
-    m=(c0+c1)/2;cm,Km,_=orbit_box(m,m);Xm=Xmat(P,cm,*Km)[0];c,Kr,_=orbit_box(c0,c1);da_,db=slope(c,Kr)
-    Xd=Xmat(P,Du(c,iv.mpf(1)),Du(Kr[0],da_),Du(Kr[1],db))[0];ha_=iv.mpf([repr(-float(c1-c0)/2*(1+1e-9)),repr(float(c1-c0)/2*(1+1e-9))])
-    Xi=[[Xm[i][j]+Xd[i][j].d*ha_ if isinstance(Xd[i][j],Du) else Xm[i][j] for j in range(11)] for i in range(11)];return positive(Xi)
+def certify(PA_,PB_,c0,c1):
+    """X>0 on [c0,c1] for the matrix P that is linear between PA_ and PB_: value at the middle and enclosed derivative (mean value theorem)"""
+    m=(c0+c1)/2;a_,b_=ivP(PA_),ivP(PB_);Pm=[[(a_[i][j]+b_[i][j])/2 for j in range(11)] for i in range(11)];cm,Km,_=orbit_box(m,m);Xm=Xmat(Pm,cm,*Km)[0]
+    c,Kr,_=orbit_box(c0,c1);da_,db=slope(c,Kr);w_=iv.mpf(repr(float(c1)))-iv.mpf(repr(float(c0)));u=iv.mpf([0,1])
+    Pd=[[Du(a_[i][j]+(b_[i][j]-a_[i][j])*u,(b_[i][j]-a_[i][j])/w_) for j in range(11)] for i in range(11)]
+    Xd=Xmat(Pd,Du(c,iv.mpf(1)),Du(Kr[0],da_),Du(Kr[1],db))[0];h_=float(c1-c0)/2*(1+1e-9);ha_=iv.mpf([repr(-h_),repr(h_)])
+    return positive([[Xm[i][j]+Xd[i][j].d*ha_ for j in range(11)] for i in range(11)])
 if __name__=='__main__':
     o_,N1,W1,N2,W2,_=r.forms(la,da,ha,.054,chi=CHI);c,Kr,x0=orbit_box(.054,.054);A,n1,w1,n2,w2,Om=matrices(c,*Kr);Ac=r.closed(o_,K,W1,W2)[0]
     df=lambda U_,V_:float(np.abs(np.array([[mid(v) for v in row] for row in U_])-V_).max())
     print('CONSISTENT',json.dumps(dict(A=df(A,Ac),N1=df(n1,N1),W1=df(w1,W1),N2=df(n2,N2),W2=df(w2,W2),Om=abs(mid(Om)-o_.Om))),flush=True)
-    done=False;P=None
-    for eps in (3e-1,1e-1,3e-2,1e-2,3e-3):
-        P=solveP((C0+C1)/2,eps)
-        if P is None:continue
-        test=[positive(Xmat(P,*(lambda q:(q[0],*q[1]))(orbit_box(x,x)))[0]) for x in(C0,(C0+C1)/2,C1)]
-        print('SINGLE',json.dumps(dict(eps=eps,normP=float(np.linalg.norm(P,2)),points=test)),flush=True)
-        if all(t[0] for t in test):done=True;break
-    if not done:
-        for eps in (1e-1,3e-2,1e-2,3e-3):
-            P=solveP((C0+C1)/2,eps)
-            if P is not None:break
-    PF=[[F(repr(float('%.12g'%v))) for v in row] for row in (P+P.T)/2];print('P positive',r.posdef(PF)[0],flush=True)
+    eps=None
+    for e_ in (3e-2,1e-2,3e-3,1e-3):
+        if all(solveP(x,e_) is not None for x in(C0,(C0+C1)/2,C1)):eps=e_;break
+    print('SLACK',eps,flush=True);cache={}
+    def node(c):
+        if c not in cache:
+            cache[c]=solveP(c,eps);PF=[[F(repr(float('%.12g'%v))) for v in row] for row in (cache[c]+cache[c].T)/2]
+            if not r.posdef(PF)[0]:raise SystemExit('P not positive')
+        return cache[c]
     todo=[(C0+(C1-C0)*k/NP,C0+(C1-C0)*(k+1)/NP if k<NP-1 else C1,0) for k in range(NP)][::-1];ok=0;bad=0;wl=1e9;wr=0;kk=0
     while todo:
-        c0,c1,dep=todo.pop()
-        if not done:P=solveP((c0+c1)/2,eps)
-        q,rn,lo=certify(P,c0,c1);kk+=1
-        if kk%16==1:print('PART',json.dumps(dict(interval=[c0,c1],ok=q,radius=rn,lower=lo)),flush=True)
+        c0,c1,dep=todo.pop();q,rn,lo=certify(node(c0),node(c1),c0,c1);kk+=1
+        if kk%8==1 or not q and kk<40:print('PART',json.dumps(dict(interval=[c0,c1],ok=q,radius=rn,lower=lo)),flush=True)
         if q:ok+=1;wl=min(wl,lo);wr=max(wr,rn);continue
-        if dep>=6:bad+=1;print('FAILED',c0,c1,rn,lo,flush=True);
+        if dep>=7:bad+=1;print('FAILED',c0,c1,rn,lo,flush=True)
         else:m=(c0+c1)/2;todo+=[(m,c1,dep+1),(c0,m,dep+1)]
         if bad>4:break
-    print('RESULT',json.dumps(dict(single_P=done,parts=ok,failed=bad,largest_radius=wr,smallest_lower_bound=wl,lam=lam,eps=eps)),flush=True)
-    print('PMATRIX',json.dumps([[float('%.12g'%v) for v in row] for row in P]))
+    print('RESULT',json.dumps(dict(parts=ok,failed=bad,largest_radius=wr,smallest_lower_bound=wl,lam=lam,eps=eps,nodes=len(cache))),flush=True)
