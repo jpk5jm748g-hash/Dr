@@ -1,0 +1,12 @@
+⚠ [7351/7358] Built FreeEnergy3 (10s)
+warning: FreeEnergy3.lean:18:0: automatically included section variable(s) unused in theorem `FreeEnergy.jump_on_protected`:
+  [StarRing A]
+  [StarModule ℂ A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StarRing A] [StarModule ℂ A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [7353/7358] Built FreeEnergy4 (12s)
+✔ [7355/7358] Built FreeEnergy (15s)
+✔ [7357/7358] Built FreeEnergy2 (16s)
+Build completed successfully (7358 jobs).
