@@ -1,0 +1,1 @@
+Axioms.lean:1:0: error: import FreeEnergy12 failed, environment already contains 'FreeEnergy.circuit_cancels' from FreeEnergy7
