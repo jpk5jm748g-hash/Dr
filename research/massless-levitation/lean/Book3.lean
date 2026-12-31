@@ -107,7 +107,7 @@ theorem converter_state (k1 k2 G s : ℝ) (h1 : 0 < k1) (h2 : 0 < k2) :
   intro C a b
   have hC : 0 ≤ C := by positivity
   have h : 1 + C ≠ 0 := by positivity
-  have h3 : k1*(1+C) = k1 + 4*G^2/k2 := by simp only [C]; field_simp
+  have h3 : k1*(1+C) = k1 + 4*G^2/k2 := by simp only [C]; field_simp; ring
   have h4 : k1 + 4*G^2/k2 ≠ 0 := by positivity
   simp only [b, a, h3]
   field_simp
