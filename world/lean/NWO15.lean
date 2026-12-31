@@ -65,10 +65,9 @@ theorem one_fee {ι : Type*} (φ g : ι → ℝ) :
   rintro ⟨F, h⟩ i j
   linarith [(h i).1, (h j).2]
 
-/-- Theorem 79.39(iv), one unit of old use: the advantage of the price of the hour over the mean price,
-apart from a term that adds up to zero, does not contain what the household pays. -/
-theorem hour_advantage {ι : Type*} [Fintype ι] (w m c : ι → ℝ) (b β : ℝ)
-    (h : ∑ i, w i * (c i - b) = 0) :
+/-- Theorem 79.39(iv): the advantage of the price of the hour over any single price b
+does not contain what the households paid. -/
+theorem hour_advantage {ι : Type*} [Fintype ι] (w m c : ι → ℝ) (b β : ℝ) :
     ∑ i, w i * (β / 2 * (m i - c i) ^ 2)
       - ∑ i, w i * ((m i - c i) * (β * (m i - b)) - β / 2 * (m i - b) ^ 2)
       = β / 2 * ∑ i, w i * (c i - b) ^ 2 := by
