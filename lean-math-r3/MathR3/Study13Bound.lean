@@ -29,9 +29,9 @@ theorem bound_of_log_ge {q x : ℝ} (hq : 1 < q) (hx : 0 < x)
   have hgt : 1 < Real.exp x := one_lt_exp hx
   have hden : 0 < Real.exp x - 1 := by linarith
   have hmul : Real.exp x * (q - 1) ≤ q := by
-    rw [le_div_iff hq1] at hexp
+    rw [le_div_iff₀ hq1] at hexp
     linarith [hexp]
-  rw [le_div_iff hden]
+  rw [le_div_iff₀ hden]
   linarith [hmul]
 
 /-- The same bound in the form used in the text. -/

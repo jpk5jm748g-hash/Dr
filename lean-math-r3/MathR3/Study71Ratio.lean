@@ -16,7 +16,7 @@ theorem ratio_lt (n : ℕ) (hn : 1 ≤ n) :
   have h3 : (0 : ℝ) < 3 * (n : ℝ) - 2 := by linarith
   have hsq : (0 : ℝ) < ((n : ℝ) + 1) ^ 2 := by positivity
   have hden : (0 : ℝ) < (3 * (n : ℝ) - 2) * ((n : ℝ) + 1) ^ 2 := mul_pos h3 hsq
-  rw [div_lt_div_iff hden (by norm_num : (0 : ℝ) < 3)]
+  rw [div_lt_div_iff₀ hden (by norm_num : (0 : ℝ) < 3)]
   nlinarith [hn1, sq_nonneg ((n : ℝ) - 1), sq_nonneg (n : ℝ)]
 
 /-- The polynomial inequality behind it. -/
