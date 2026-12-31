@@ -103,7 +103,7 @@ for kind in ("homes","all"):
     for y in (2020,2021,2022):
         l=next(x for x in open(f"results/elec_{y}.txt") if x.startswith(f"{kind}, 100 ")); a.append(json.loads(l[l.rindex("["):]))
     hr[kind]=np.mean(a,0).tolist()
-out["hr"]=hr
+out["hr"]=hr; print("    100 busiest hours by hour of the day, mean of 2020 to 2022: homes, 18 to 23 h",round(sum(hr["homes"][18:23]),3),"; all users, 9 to 18 h",round(sum(hr["all"][9:18]),3))
 # ---- load of 2026
 F_=np.full(P.shape,np.nan); M_=np.zeros(P.shape,bool)
 for r in list(csv.reader(open("data/load_2026_sources.csv")))[1:]:
@@ -143,5 +143,7 @@ def adv(Jf,e):
         J=Jf(S[n]); a,b=post[n]; cb=S[n]*a+(1-S[n])*b; t+=len(ms)*Q*(sum(J[g,k]*g1(MG[g],(a,b)[k],e) for g in range(3) for k in range(2))-sum(J[g,k]*(g1(MG[g],cb,e)+(cb-(a,b)[k])*((MG[g]/cb)**e-1)) for g in range(3) for k in range(2)))/1e6
     return t
 for e in (.1,.2,.3): print(f"    hours against one price, response {e}: "+", ".join(f"{adv(j,e):.1f}" for j in (lambda s:joint([2,1,0],s),lambda s:np.outer(PG,[s,1-s]),lambda s:joint([0,1,2],s))))
-rr=dist("homes",100,Rk+Re)[0]; aa=dist("all",100,Rk+Re)[0]; out["lines"]={"homes":rr,"all":aa,"total":z[0],"tot":T["all"][2],"en":T["all"][0]}; out["K"]={str(y):K[y] for y in YR}; out["pay"]={str(y):pay[y] for y in YR}; out["S"]=S; out["us"]=us
+rr=dist("homes",100,Rk+Re)[0]; aa=dist("all",100,Rk+Re)[0]; out["lines"]={"homes":rr,"all":aa,"total":z[0],"tot":T["all"][2],"en":T["all"][0]}; lin=[float(year(P+C,A0 if y=="all" else Y==y,ex=rr)[1]) for y in YR+["all"]]
+for r,v in zip(out["rows"],lin): r[3]=v
+out["K"]={str(y):K[y] for y in YR}; out["pay"]={str(y):pay[y] for y in YR}; out["S"]=S; out["us"]=us
 json.dump(out,open("results/hours8.json","w"))
