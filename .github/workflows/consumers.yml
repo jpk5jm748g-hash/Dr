@@ -1,0 +1,19 @@
+name: consumers
+on:
+  push:
+    branches: [massless-levitation-static-20261224]
+    paths: ['research/massless-levitation/consumers.py','research/massless-levitation/harness_body.py','.github/workflows/consumers.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: {fail-fast: false, matrix: {s: [consumers, harness_body]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy
+      - run: cd research/massless-levitation && python -u ${{ matrix.s }}.py
