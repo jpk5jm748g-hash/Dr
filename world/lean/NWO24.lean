@@ -46,6 +46,9 @@ theorem small {α : Type} (S : Finset α) (s : α → ℝ) (h : ∀ x ∈ S, 0 <
   · obtain ⟨m, hm, hb⟩ := Finset.exists_min_image S s hn
     exact ⟨s m, h m hm, hb⟩
 
+theorem no_gain (x η S : ℝ) (h0 : 0 < η) (h1 : η ≤ x / 2)
+    (h : S ≤ S + 2 * η * (0 - x) + 2 * η ^ 2) : False := by nlinarith
+
 /-- Net receipts that give every group at least r exist if and only if no group needs more than
 what can flow into it, for every r that grows with company. -/
 theorem groups_iff (c : ι → ι → ℝ) (hc : ∀ i j, 0 ≤ c i j) (r : Finset ι → ℝ) (r0 : r ∅ = 0)
@@ -159,7 +162,7 @@ theorem groups_iff (c : ι → ι → ℝ) (hc : ∀ i j, 0 ≤ c i j) (r : Fins
         intro X hX
         have h1 := hcon X (mem_filter.1 hX).2
         have h2 := lt_of_le_of_ne (hu X) (Ne.symm h1)
-        linarith)
+        exact sub_pos.2 h2)
     set η := min ε (d b) with hη
     have h0 : 0 < η := lt_min he hb
     have := hmin (fun i => u i + if i = b then -η else 0) f hf ?_ ?_
@@ -190,9 +193,9 @@ theorem groups_iff (c : ι → ι → ℝ) (hc : ∀ i j, 0 ≤ c i j) (r : Fins
         have hX' := (mem_filter.1 hX).2
         have h1 := hcon X hX'.1 hX'.2
         have h2 := lt_of_le_of_ne (hu X) (Ne.symm h1)
-        linarith)
+        exact sub_pos.2 h2)
     set η := min ε (min 1 (d b / 2)) with hη
-    have h0 : 0 < η := lt_min he (lt_min one_pos (by linarith))
+    have h0 : 0 < η := lt_min he (lt_min one_pos (half_pos hb))
     have h1 : η ≤ ε := min_le_left _ _
     have h2 : η ≤ 1 := (min_le_right _ _).trans (min_le_left _ _)
     have h3 : η ≤ d b / 2 := (min_le_right _ _).trans (min_le_right _ _)
@@ -201,7 +204,7 @@ theorem groups_iff (c : ι → ι → ℝ) (hc : ∀ i j, 0 ≤ c i j) (r : Fins
         intro i; simp only [hd]; ring
       simp only [e] at this
       rw [quad d hab, ha] at this
-      nlinarith
+      exact no_gain _ _ _ h0 h3 this
     · intro X
       have e : ∑ i ∈ X, (u i + η * e1 b a i)
           = ∑ i ∈ X, u i + η * ((if a ∈ X then 1 else 0) - (if b ∈ X then 1 else 0)) := by
@@ -239,12 +242,12 @@ theorem groups_iff (c : ι → ι → ℝ) (hc : ∀ i j, 0 ≤ c i j) (r : Fins
       simp only [e] at this
       have h5 : ∑ i, (u i - net f i) ^ 2 = ∑ i, d i ^ 2 := rfl
       rw [quad d hab, ha, h5] at this
-      nlinarith
+      exact no_gain _ _ _ h0 h1 this
     constructor
     · by_contra hne'
       have hlt : f a b < c a b := lt_of_le_of_ne (hf a b).2 hne'
       set η := min (c a b - f a b) (d b / 2) with hη
-      have h0 : 0 < η := lt_min (by linarith) (by linarith)
+      have h0 : 0 < η := lt_min (sub_pos.2 hlt) (half_pos hb)
       have h1 : η ≤ c a b - f a b := min_le_left _ _
       refine go (bump f a b η) η h0 (min_le_right _ _) ?_ (fun i => net_bump f a b η i)
       intro i j
@@ -256,7 +259,7 @@ theorem groups_iff (c : ι → ι → ℝ) (hc : ∀ i j, 0 ≤ c i j) (r : Fins
     · by_contra hne'
       have hlt : 0 < f b a := lt_of_le_of_ne (hf b a).1 (Ne.symm hne')
       set η := min (f b a) (d b / 2) with hη
-      have h0 : 0 < η := lt_min hlt (by linarith)
+      have h0 : 0 < η := lt_min hlt (half_pos hb)
       have h1 : η ≤ f b a := min_le_left _ _
       refine go (bump f b a (-η)) η h0 (min_le_right _ _) ?_ ?_
       · intro i j

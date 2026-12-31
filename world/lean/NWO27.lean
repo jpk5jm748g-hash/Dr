@@ -47,7 +47,7 @@ theorem worth (par : E → Option E) (depth : E → ℕ) (hd : ∀ e p, par e = 
     | zero => intro x h; have := hD x.2; omega
     | succ m ih =>
       intro x h
-      rw [V1, V1 m]
+      rw [V1 (m + 1) x, V1 m x]
       congr 1
       apply Finset.sum_congr rfl
       intro y hy
@@ -63,7 +63,7 @@ theorem worth (par : E → Option E) (depth : E → ℕ) (hd : ∀ e p, par e = 
       refine (hQ x).trans (add_le_add_left (Finset.sum_le_sum fun y hy => ?_) _)
       have := hup x y (mem_filter.1 hy).2
       exact ih y (by omega)
-  refine ⟨V (D + 1), fun x => ?_, fun x => above _ x (by omega)⟩
+  refine ⟨V (D + 1), fun x => ?_, fun x => above (D + 1) x (by omega)⟩
   rw [← V1]
   exact (stable (D + 1) x (by omega)).symm
 
