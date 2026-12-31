@@ -1,5 +1,5 @@
-name: wave-energy-bound-c
-on: {push: {branches: [solver/wave-bound-c-20261231]}}
+name: wave-energy-bound-d
+on: {push: {branches: [solver/wave-bound-d-20261231]}}
 permissions: {contents: read}
 jobs:
   bound:
@@ -9,12 +9,209 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {site: 46.188, target: 449.4}
+          - {site: 20.2073, target: 428.4, j: 0, n: 22}
+          - {site: 20.2073, target: 428.4, j: 1, n: 22}
+          - {site: 20.2073, target: 428.4, j: 2, n: 22}
+          - {site: 20.2073, target: 428.4, j: 3, n: 22}
+          - {site: 20.2073, target: 428.4, j: 4, n: 22}
+          - {site: 20.2073, target: 428.4, j: 5, n: 22}
+          - {site: 20.2073, target: 428.4, j: 6, n: 22}
+          - {site: 20.2073, target: 428.4, j: 7, n: 22}
+          - {site: 20.2073, target: 428.4, j: 8, n: 22}
+          - {site: 20.2073, target: 428.4, j: 9, n: 22}
+          - {site: 20.2073, target: 428.4, j: 10, n: 22}
+          - {site: 20.2073, target: 428.4, j: 11, n: 22}
+          - {site: 20.2073, target: 428.4, j: 12, n: 22}
+          - {site: 20.2073, target: 428.4, j: 13, n: 22}
+          - {site: 20.2073, target: 428.4, j: 14, n: 22}
+          - {site: 20.2073, target: 428.4, j: 15, n: 22}
+          - {site: 20.2073, target: 428.4, j: 16, n: 22}
+          - {site: 20.2073, target: 428.4, j: 17, n: 22}
+          - {site: 20.2073, target: 428.4, j: 18, n: 22}
+          - {site: 20.2073, target: 428.4, j: 19, n: 22}
+          - {site: 20.2073, target: 428.4, j: 20, n: 22}
+          - {site: 20.2073, target: 428.4, j: 21, n: 22}
+          - {site: 28.8675, target: 434.7, j: 0, n: 66}
+          - {site: 28.8675, target: 434.7, j: 1, n: 66}
+          - {site: 28.8675, target: 434.7, j: 2, n: 66}
+          - {site: 28.8675, target: 434.7, j: 3, n: 66}
+          - {site: 28.8675, target: 434.7, j: 4, n: 66}
+          - {site: 28.8675, target: 434.7, j: 5, n: 66}
+          - {site: 28.8675, target: 434.7, j: 6, n: 66}
+          - {site: 28.8675, target: 434.7, j: 7, n: 66}
+          - {site: 28.8675, target: 434.7, j: 8, n: 66}
+          - {site: 28.8675, target: 434.7, j: 9, n: 66}
+          - {site: 28.8675, target: 434.7, j: 10, n: 66}
+          - {site: 28.8675, target: 434.7, j: 11, n: 66}
+          - {site: 28.8675, target: 434.7, j: 12, n: 66}
+          - {site: 28.8675, target: 434.7, j: 13, n: 66}
+          - {site: 28.8675, target: 434.7, j: 14, n: 66}
+          - {site: 28.8675, target: 434.7, j: 15, n: 66}
+          - {site: 28.8675, target: 434.7, j: 16, n: 66}
+          - {site: 28.8675, target: 434.7, j: 17, n: 66}
+          - {site: 28.8675, target: 434.7, j: 18, n: 66}
+          - {site: 28.8675, target: 434.7, j: 19, n: 66}
+          - {site: 28.8675, target: 434.7, j: 20, n: 66}
+          - {site: 28.8675, target: 434.7, j: 21, n: 66}
+          - {site: 28.8675, target: 434.7, j: 22, n: 66}
+          - {site: 28.8675, target: 434.7, j: 23, n: 66}
+          - {site: 28.8675, target: 434.7, j: 24, n: 66}
+          - {site: 28.8675, target: 434.7, j: 25, n: 66}
+          - {site: 28.8675, target: 434.7, j: 26, n: 66}
+          - {site: 28.8675, target: 434.7, j: 27, n: 66}
+          - {site: 28.8675, target: 434.7, j: 28, n: 66}
+          - {site: 28.8675, target: 434.7, j: 29, n: 66}
+          - {site: 28.8675, target: 434.7, j: 30, n: 66}
+          - {site: 28.8675, target: 434.7, j: 31, n: 66}
+          - {site: 28.8675, target: 434.7, j: 32, n: 66}
+          - {site: 28.8675, target: 434.7, j: 33, n: 66}
+          - {site: 28.8675, target: 434.7, j: 34, n: 66}
+          - {site: 28.8675, target: 434.7, j: 35, n: 66}
+          - {site: 28.8675, target: 434.7, j: 36, n: 66}
+          - {site: 28.8675, target: 434.7, j: 37, n: 66}
+          - {site: 28.8675, target: 434.7, j: 38, n: 66}
+          - {site: 28.8675, target: 434.7, j: 39, n: 66}
+          - {site: 28.8675, target: 434.7, j: 40, n: 66}
+          - {site: 28.8675, target: 434.7, j: 41, n: 66}
+          - {site: 28.8675, target: 434.7, j: 42, n: 66}
+          - {site: 28.8675, target: 434.7, j: 43, n: 66}
+          - {site: 28.8675, target: 434.7, j: 44, n: 66}
+          - {site: 28.8675, target: 434.7, j: 45, n: 66}
+          - {site: 28.8675, target: 434.7, j: 46, n: 66}
+          - {site: 28.8675, target: 434.7, j: 47, n: 66}
+          - {site: 28.8675, target: 434.7, j: 48, n: 66}
+          - {site: 28.8675, target: 434.7, j: 49, n: 66}
+          - {site: 28.8675, target: 434.7, j: 50, n: 66}
+          - {site: 28.8675, target: 434.7, j: 51, n: 66}
+          - {site: 28.8675, target: 434.7, j: 52, n: 66}
+          - {site: 28.8675, target: 434.7, j: 53, n: 66}
+          - {site: 28.8675, target: 434.7, j: 54, n: 66}
+          - {site: 28.8675, target: 434.7, j: 55, n: 66}
+          - {site: 28.8675, target: 434.7, j: 56, n: 66}
+          - {site: 28.8675, target: 434.7, j: 57, n: 66}
+          - {site: 28.8675, target: 434.7, j: 58, n: 66}
+          - {site: 28.8675, target: 434.7, j: 59, n: 66}
+          - {site: 28.8675, target: 434.7, j: 60, n: 66}
+          - {site: 28.8675, target: 434.7, j: 61, n: 66}
+          - {site: 28.8675, target: 434.7, j: 62, n: 66}
+          - {site: 28.8675, target: 434.7, j: 63, n: 66}
+          - {site: 28.8675, target: 434.7, j: 64, n: 66}
+          - {site: 28.8675, target: 434.7, j: 65, n: 66}
+          - {site: 46.188, target: 448.8, j: 0, n: 110}
+          - {site: 46.188, target: 448.8, j: 1, n: 110}
+          - {site: 46.188, target: 448.8, j: 2, n: 110}
+          - {site: 46.188, target: 448.8, j: 3, n: 110}
+          - {site: 46.188, target: 448.8, j: 4, n: 110}
+          - {site: 46.188, target: 448.8, j: 5, n: 110}
+          - {site: 46.188, target: 448.8, j: 6, n: 110}
+          - {site: 46.188, target: 448.8, j: 7, n: 110}
+          - {site: 46.188, target: 448.8, j: 8, n: 110}
+          - {site: 46.188, target: 448.8, j: 9, n: 110}
+          - {site: 46.188, target: 448.8, j: 10, n: 110}
+          - {site: 46.188, target: 448.8, j: 11, n: 110}
+          - {site: 46.188, target: 448.8, j: 12, n: 110}
+          - {site: 46.188, target: 448.8, j: 13, n: 110}
+          - {site: 46.188, target: 448.8, j: 14, n: 110}
+          - {site: 46.188, target: 448.8, j: 15, n: 110}
+          - {site: 46.188, target: 448.8, j: 16, n: 110}
+          - {site: 46.188, target: 448.8, j: 17, n: 110}
+          - {site: 46.188, target: 448.8, j: 18, n: 110}
+          - {site: 46.188, target: 448.8, j: 19, n: 110}
+          - {site: 46.188, target: 448.8, j: 20, n: 110}
+          - {site: 46.188, target: 448.8, j: 21, n: 110}
+          - {site: 46.188, target: 448.8, j: 22, n: 110}
+          - {site: 46.188, target: 448.8, j: 23, n: 110}
+          - {site: 46.188, target: 448.8, j: 24, n: 110}
+          - {site: 46.188, target: 448.8, j: 25, n: 110}
+          - {site: 46.188, target: 448.8, j: 26, n: 110}
+          - {site: 46.188, target: 448.8, j: 27, n: 110}
+          - {site: 46.188, target: 448.8, j: 28, n: 110}
+          - {site: 46.188, target: 448.8, j: 29, n: 110}
+          - {site: 46.188, target: 448.8, j: 30, n: 110}
+          - {site: 46.188, target: 448.8, j: 31, n: 110}
+          - {site: 46.188, target: 448.8, j: 32, n: 110}
+          - {site: 46.188, target: 448.8, j: 33, n: 110}
+          - {site: 46.188, target: 448.8, j: 34, n: 110}
+          - {site: 46.188, target: 448.8, j: 35, n: 110}
+          - {site: 46.188, target: 448.8, j: 36, n: 110}
+          - {site: 46.188, target: 448.8, j: 37, n: 110}
+          - {site: 46.188, target: 448.8, j: 38, n: 110}
+          - {site: 46.188, target: 448.8, j: 39, n: 110}
+          - {site: 46.188, target: 448.8, j: 40, n: 110}
+          - {site: 46.188, target: 448.8, j: 41, n: 110}
+          - {site: 46.188, target: 448.8, j: 42, n: 110}
+          - {site: 46.188, target: 448.8, j: 43, n: 110}
+          - {site: 46.188, target: 448.8, j: 44, n: 110}
+          - {site: 46.188, target: 448.8, j: 45, n: 110}
+          - {site: 46.188, target: 448.8, j: 46, n: 110}
+          - {site: 46.188, target: 448.8, j: 47, n: 110}
+          - {site: 46.188, target: 448.8, j: 48, n: 110}
+          - {site: 46.188, target: 448.8, j: 49, n: 110}
+          - {site: 46.188, target: 448.8, j: 50, n: 110}
+          - {site: 46.188, target: 448.8, j: 51, n: 110}
+          - {site: 46.188, target: 448.8, j: 52, n: 110}
+          - {site: 46.188, target: 448.8, j: 53, n: 110}
+          - {site: 46.188, target: 448.8, j: 54, n: 110}
+          - {site: 46.188, target: 448.8, j: 55, n: 110}
+          - {site: 46.188, target: 448.8, j: 56, n: 110}
+          - {site: 46.188, target: 448.8, j: 57, n: 110}
+          - {site: 46.188, target: 448.8, j: 58, n: 110}
+          - {site: 46.188, target: 448.8, j: 59, n: 110}
+          - {site: 46.188, target: 448.8, j: 60, n: 110}
+          - {site: 46.188, target: 448.8, j: 61, n: 110}
+          - {site: 46.188, target: 448.8, j: 62, n: 110}
+          - {site: 46.188, target: 448.8, j: 63, n: 110}
+          - {site: 46.188, target: 448.8, j: 64, n: 110}
+          - {site: 46.188, target: 448.8, j: 65, n: 110}
+          - {site: 46.188, target: 448.8, j: 66, n: 110}
+          - {site: 46.188, target: 448.8, j: 67, n: 110}
+          - {site: 46.188, target: 448.8, j: 68, n: 110}
+          - {site: 46.188, target: 448.8, j: 69, n: 110}
+          - {site: 46.188, target: 448.8, j: 70, n: 110}
+          - {site: 46.188, target: 448.8, j: 71, n: 110}
+          - {site: 46.188, target: 448.8, j: 72, n: 110}
+          - {site: 46.188, target: 448.8, j: 73, n: 110}
+          - {site: 46.188, target: 448.8, j: 74, n: 110}
+          - {site: 46.188, target: 448.8, j: 75, n: 110}
+          - {site: 46.188, target: 448.8, j: 76, n: 110}
+          - {site: 46.188, target: 448.8, j: 77, n: 110}
+          - {site: 46.188, target: 448.8, j: 78, n: 110}
+          - {site: 46.188, target: 448.8, j: 79, n: 110}
+          - {site: 46.188, target: 448.8, j: 80, n: 110}
+          - {site: 46.188, target: 448.8, j: 81, n: 110}
+          - {site: 46.188, target: 448.8, j: 82, n: 110}
+          - {site: 46.188, target: 448.8, j: 83, n: 110}
+          - {site: 46.188, target: 448.8, j: 84, n: 110}
+          - {site: 46.188, target: 448.8, j: 85, n: 110}
+          - {site: 46.188, target: 448.8, j: 86, n: 110}
+          - {site: 46.188, target: 448.8, j: 87, n: 110}
+          - {site: 46.188, target: 448.8, j: 88, n: 110}
+          - {site: 46.188, target: 448.8, j: 89, n: 110}
+          - {site: 46.188, target: 448.8, j: 90, n: 110}
+          - {site: 46.188, target: 448.8, j: 91, n: 110}
+          - {site: 46.188, target: 448.8, j: 92, n: 110}
+          - {site: 46.188, target: 448.8, j: 93, n: 110}
+          - {site: 46.188, target: 448.8, j: 94, n: 110}
+          - {site: 46.188, target: 448.8, j: 95, n: 110}
+          - {site: 46.188, target: 448.8, j: 96, n: 110}
+          - {site: 46.188, target: 448.8, j: 97, n: 110}
+          - {site: 46.188, target: 448.8, j: 98, n: 110}
+          - {site: 46.188, target: 448.8, j: 99, n: 110}
+          - {site: 46.188, target: 448.8, j: 100, n: 110}
+          - {site: 46.188, target: 448.8, j: 101, n: 110}
+          - {site: 46.188, target: 448.8, j: 102, n: 110}
+          - {site: 46.188, target: 448.8, j: 103, n: 110}
+          - {site: 46.188, target: 448.8, j: 104, n: 110}
+          - {site: 46.188, target: 448.8, j: 105, n: 110}
+          - {site: 46.188, target: 448.8, j: 106, n: 110}
+          - {site: 46.188, target: 448.8, j: 107, n: 110}
+          - {site: 46.188, target: 448.8, j: 108, n: 110}
+          - {site: 46.188, target: 448.8, j: 109, n: 110}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q numpy scipy numba
-      - run: cd wave-layout && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1; for q in 54 254 454 654 854; do python -W ignore ebound.py run ${{ matrix.site }} ${{ matrix.target }} $q 1000 16 > o$q.txt 2>&1 & done; wait; cat o*.txt | grep -v OPEN | tail -8
+      - run: cd wave-layout && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1; for q in 0 1 2 3; do python -W ignore ebound.py run ${{ matrix.site }} ${{ matrix.target }} $((4*${{ matrix.j }}+q)) $((4*${{ matrix.n }})) 16 > o$q.txt 2>&1 & done; wait; cat o?.txt | grep -v OPEN | tail -8
       - uses: actions/upload-artifact@v4
-        with: {name: "left-${{ matrix.site }}-c", path: "wave-layout/left_*.json", retention-days: 30}
+        with: {name: "left-${{ matrix.site }}-${{ matrix.j }}", path: "wave-layout/left_*.json", retention-days: 30}
