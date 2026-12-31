@@ -27,6 +27,8 @@ import MathR3.Study38Gap
 import MathR3.Study38Growth
 import MathR3.Study49Moment
 import MathR3.Study49Center
+import MathR3.Study49Odd
+import MathR3.Study03Holder
 import MathR3.Study48Exponents
 import MathR3.Study50Lifespan
 import MathR3.Study37Gershgorin
