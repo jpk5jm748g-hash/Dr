@@ -1,10 +1,10 @@
 """Cross-check: use of homes in each branch office by season and class of hours, with the cost of each hour, 2020 to 2022."""
 import sys,json,io,contextlib
-y=int(sys.argv[1]); import numpy as np
+YY=int(sys.argv[1]); import numpy as np
 buf=io.StringIO()
 import os; os.chdir("world")
 with contextlib.redirect_stdout(buf): exec(open("hours8.py").read())
-c0=P[Y==y]; c1=(P+C)[Y==y]; dd=dear[Y==y]; mm=Mo[Y==y]; kd=[k for k,v in zip(k1,Y) if v==y]
+y=YY; c0=P[Y==y]; c1=(P+C)[Y==y]; dd=dear[Y==y]; mm=Mo[Y==y]; kd=[k for k,v in zip(k1,Y) if v==y]
 import gdown; from python_calamine import CalamineWorkbook
 fs=gdown.download_folder("https://drive.google.com/drive/folders/1GrQ7qmvh4-pNLBFUoDQwljGwB78i7OSd",skip_download=True,quiet=True)
 f=next(x for x in fs if str(y) in x.path); p=gdown.download(id=f.id,output=f"/tmp/{y}.xlsx",quiet=True)
@@ -24,4 +24,3 @@ for b,(U,N) in A.items():
         q=np.isin(mm,ms)&g; r[n]=[float(z) for z in ((u[q]*dd[q]).sum(),(u[q]*~dd[q]).sum(),(u[q]*dd[q]*c0[q]).sum(),(u[q]*~dd[q]*c0[q]).sum(),(u[q]*dd[q]*c1[q]).sum(),(u[q]*~dd[q]*c1[q]).sum())]
     out.append(r)
 json.dump(out,open(f"results/branch_{y}.json","w")); print(y,len(out),"branch offices")
-# run
