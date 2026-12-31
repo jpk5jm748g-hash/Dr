@@ -1,0 +1,16 @@
+name: qlens-lowloss
+on:
+  push:
+    branches: [qlens-m9-certificate]
+    paths: ['research/qlens-lowloss/*.py','.github/workflows/qlens-lowloss.yml']
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: {fail-fast: false, matrix: {cmd: ['loss_inverse.py','helium.py','flat.py mode','flat.py couple','flat.py bend']}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q numpy scipy
+      - run: cd research/qlens-lowloss && python -u ${{ matrix.cmd }}
