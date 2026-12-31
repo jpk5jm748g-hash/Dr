@@ -41,23 +41,22 @@ def _(f,a):
     a[0].set_xlim(1,13.4); a[0].set_xticks([1,2,4,8,12]); a[0].set_ylim(0,295); t(a[0],'The gain that the meters show','steps $N$','billion won a year')
     for i,(lo,m,hi) in enumerate(((87,121,161),(176,247,328),(270,377,500))): a[1].plot([lo,hi],[i,i],color=LT,lw=9,solid_capstyle='butt'); a[1].plot(m,i,'o',color=T,ms=5); lab(a[1],lo-8,i-.08,str(lo),ha='right'); lab(a[1],hi+8,i-.08,str(hi))
     lab(a[1],247,1.24,'same shape of use',ha='center'); a[1].set_yticks(range(3)); a[1].set_yticklabels(['0.1','0.2','0.3']); a[1].set_ylim(-.5,2.6); a[1].set_xlim(20,570); a[1].grid(axis='x'); a[1].grid(False,axis='y'); t(a[1],'All joint tables, tariff taken as cost','billion won a year','response')
-H5=json.load(open('/home/claude/dr/world/results/hours5.json'))
-@F('f79_e',h=2.6,w=[1.25,1])
+H5=json.load(open('/home/claude/dr/world/results/hours5.json')); H6=json.load(open('/home/claude/dr/world/results/hours6.json'))
+@F('f79_e',h=2.6,w=[1.35,1])
 def _(f,a):
     C={'s':O,'w':B,'o':T}; k=lambda m:'s' if m in (6,7,8) else 'w' if m in (11,12,1,2) else 'o'
-    for y,m,d,e in H5['month']: a[0].plot(y+(m-.5)/12,d,{'s':'o','w':'s','o':'^'}[k(m)],color=C[k(m)],ms=3.6)
-    for x,d,c,mk in ((2026.61,43.6,O,'o'),(2026.75,4.9,T,'^'),(2026.92,49.6,B,'s')): a[0].plot(x,d,mk,color='w',mec=c,ms=5)
-    a[0].axhline(40.9,color=K,lw=.8,ls='--'); a[0].axhline(23.3,color=T,lw=.8,ls='--'); lab(a[0],2020,42.3,'needed in summer and winter'); lab(a[0],2020,24.7,'needed in the other months',color=T)
-    a[0].plot([],[],'o',color=O,ms=3.6,label='summer'); a[0].plot([],[],'s',color=B,ms=3.6,label='winter'); a[0].plot([],[],'^',color=T,ms=3.6,label='spring, autumn'); a[0].legend(loc='upper left',bbox_to_anchor=(0,1.02),ncol=3,handletextpad=.1,columnspacing=.8); a[0].set_ylim(-9,64); a[0].set_xlim(2019.8,2027.2); a[0].set_xticks(range(2020,2028,2)); t(a[0],'Dear hours minus the others, won per kWh')
-    e=np.linspace(0,100,200)
-    for d,c,ps in ((41.6,B,81.8),(23.3,O,81.8),(25.2,T,46.6)): a[1].plot(e,e*(2*d-e)/1000,color=c,lw=1.3); a[1].plot(ps,ps*(2*d-ps)/1000,'o',color=c,ms=5.5); a[1].plot(d,d*d/1000,'o',color='w',mec=c,ms=4.5)
-    a[1].axhline(0,color=K,lw=.6); a[1].set_ylim(-3.4,2.3); a[1].set_xlim(0,100); lab(a[1],52,1.72,'winter 2024',color=B); lab(a[1],53,-3.1,'summer 2024',color=O); lab(a[1],2,-1.0,'spring, autumn\n2024',color=T); t(a[1],'Tariff (full) and best (open)','posted difference $e$, won','$e(2d-e)$, thousands')
+    for y,m,d,e in H6['month']: a[0].plot(y+(m-.5)/12,d,{'s':'o','w':'s','o':'^'}[k(m)],color=C[k(m)],ms=3.4)
+    a[0].axhline(40.9,color=K,lw=.8,ls='--'); a[0].axhline(23.3,color=T,lw=.8,ls='--'); lab(a[0],2019.9,42.3,'needed in summer, winter'); lab(a[0],2019.9,24.7,'needed in other months',color=T)
+    a[0].plot([],[],'o',color=O,ms=3.6,label='summer'); a[0].plot([],[],'s',color=B,ms=3.6,label='winter'); a[0].plot([],[],'^',color=T,ms=3.6,label='spring, autumn'); a[0].legend(loc='upper left',bbox_to_anchor=(0,1.02),ncol=3,handletextpad=.1,columnspacing=.8); a[0].set_ylim(-4,68); a[0].set_xlim(2019.8,2027.1); a[0].set_xticks(range(2020,2028)); t(a[0],'Wholesale price: dear hours minus others, won')
+    r=[x for x in H6['rows'] if x[0]=='all'][0]; v=[(r[6],r[7]),(r[8],r[9]),(r[10],r[11])]
+    for i,(p,c) in enumerate(v): a[1].bar(i-.2,p,width=.38,color=G); a[1].bar(i+.2,c,width=.38,color=T); z=(40.9,40.9,23.3)[i]; lab(a[1],i-.2,(p if i<2 else z)+1.5,f'{p:.0f}',ha='center'); lab(a[1],i+.2,(c if i<2 else z)+1.5,f'{c:.0f}',ha='center'); a[1].plot([i-.42,i+.42],[z,z],color=K,lw=1.1,ls='--')
+    a[1].set_xticks(range(3)); a[1].set_xticklabels(['summer','winter','spring,\nautumn']); a[1].set_ylim(0,118); a[1].legend(handles=[Rectangle((0,0),1,1,color=G),Rectangle((0,0),1,1,color=T),plt.Line2D([],[],color=K,lw=1.1,ls='--')],labels=['fuel alone','with the highest load','needed'],loc='upper right'); t(a[1],'All seven years, won per kWh')
 @F('f79_f')
 def _(f,a):
-    Y_=['2020','2021','2022','2023','2024']
-    for i,y in enumerate(Y_):
-        v,b=H5['year'][y]; a[0].bar(i-.2,v,width=.38,color=O); a[0].bar(i+.2,b,width=.38,color=T); lab(a[0],i-.2,v-3.6,f'{v:.0f}'.replace('-','$-$'),ha='center',fontsize=6.8); lab(a[0],i+.2,b+1,f'{b:.0f}' if b>1 else f'{b:.1f}',ha='center',fontsize=6.8)
-    a[0].axhline(0,color=K,lw=.6); a[0].set_xticks(range(5)); a[0].set_xticklabels(Y_); a[0].set_ylim(-52,32); a[0].legend(handles=[Rectangle((0,0),1,1,color=c) for c in (O,T)],labels=['tariff as posted','best two prices'],loc='upper left',ncol=2); t(a[0],'Against one price, billion won a year')
+    R_=[x for x in H6['rows'] if x[0]!='all']
+    for i,x in enumerate(R_):
+        a[0].bar(i-.2,x[1],width=.38,color=G); a[0].bar(i+.2,x[2],width=.38,color=T); lab(a[0],i-.2,x[1]-3.9,f'{x[1]:.0f}'.replace('-','$-$'),ha='center',fontsize=6.6); lab(a[0],i+.2,x[2]+1,f'{x[2]:.0f}',ha='center',fontsize=6.6)
+    a[0].axhline(0,color=K,lw=.6); a[0].set_xticks(range(7)); a[0].set_xticklabels([x[0] for x in R_]); a[0].set_ylim(-54,66); a[0].legend(handles=[Rectangle((0,0),1,1,color=c) for c in (G,T)],labels=['fuel alone','with the highest load'],loc='upper left',ncol=1); t(a[0],'Tariff against one price, billion won a year')
     d=np.array([10,20,30,50]); a[1].plot(np.linspace(0,50,60),np.linspace(0,50,60)**2/100,color=K,lw=1,ls='--'); a[1].plot([0,*d],[0,.32,1.28,2.83,8.07],color=T,marker='o',ms=4); lab(a[1],27,13.5,'bound $\\delta^2$'); lab(a[1],35,2,'largest found',color=T); a[1].set_xlim(0,52); a[1].set_ylim(0,26); t(a[1],'Loss if hours are unknown, percent','groups differ by at most $\\delta$, percent')
 @F('f79_g')
 def _(f,a):
