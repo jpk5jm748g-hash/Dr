@@ -49,3 +49,11 @@ print('RATIO d(fm), measured/free, bound')
 for d in(.1,.15,.2,.3,.4,.5,.6,.8,1.,1.2,1.5):
     x=d/hc; k=M*k1(M*x)/(4*math.pi**2*x)*S/(4*math.pi**2); f=2*2/(math.pi**4*x**6); print('RATIO %.2f %.4f %.4f'%(d,(k*A).sum()/f,(k*E).sum()/f))
 np.savez('film.npz',m=m,R=R,s=s,rs=rs,F2=out[.2][2],F1=out[.1][2])
+import zlib,base64
+def dump(n,a): a=np.asarray(a,np.float32); print('ARR',n,'x'.join(map(str,a.shape)),base64.b64encode(zlib.compress(a.tobytes(),9)).decode())
+dump('F2re',out[.2][2].real); dump('m',m); dump('R',R); dump('s',s)
+tau=.2/hc; k0=K(M,0.,0.,tau).real; w=S*A*k0; w/=w.sum(); print('FILM share of masses below 1.2 GeV: %.3f; share of the J/psi and heavier resonances %.1e'%(w[M<1.2].sum(),w[len(m):].sum()))
+dd=np.linspace(.3,1.5,61); q=[]
+for d in dd:
+    x=d/hc; k=M*k1(M*x)/(4*math.pi**2*x)*S/(4*math.pi**2); f=4/(math.pi**4*x**6); q.append(((k*A).sum()/f,(k*E).sum()/f))
+dump('ratio',np.c_[dd,q])

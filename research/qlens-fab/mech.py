@@ -1,4 +1,4 @@
-"""Solid models of the plasma cells M9 (30 GHz) and M2 (780 nm) with the dimensions of Figs. 2.3 and 2.5; STEP and DXF; volumes compared with formulas."""
+"""Solid models of the plasma cells M9 (30 GHz) and M2 (780 nm) with the dimensions of Figs. 2.3 and 2.6; STEP and DXF; volumes compared with formulas."""
 import cadquery as cq, math, ezdxf
 pi=math.pi
 def ring(ri,ro,z0,z1): return cq.Workplane('XY').workplane(offset=z0).circle(ro).circle(ri).extrude(z1-z0) if ri>0 else cq.Workplane('XY').workplane(offset=z0).circle(ro).extrude(z1-z0)

@@ -12,7 +12,7 @@ def k_iz(T):   # Lotz, He 1s^2: a=4.0e-14 cm2 eV2, b=.75, c=.46, xi=2, P=24.59  
     return np.where(x>300,0,6.7e7*4.0*2/T**1.5*s*1e-14*1e0*1e-6*1e0)  # 6.7e7*sum a xi/T^1.5 [cm3/s] with a in 1e-14
 def k_ex(T): return 2.308e-16*T**.31*np.exp(-19.82/T)+4.2e-15*T**.31*np.exp(-21.2/T)   # metastable + optically allowed levels
 class Cell:
-    def __init__(s,p=314.,Tg=300.,L=.010,Rb=.028,Rc=.042,f=13.56e6,N=240,ion='He2+'):
+    def __init__(s,p=314.,Tg=300.,L=.010,Rb=.030,Rc=.042,f=13.56e6,N=240,ion='He2+'):
         s.L=L;s.Rb=Rb;s.Rc=Rc;s.w=2*np.pi*f;s.Ng=p/kB/Tg; s.r=(np.arange(N)+.5)*Rb/N; s.h=Rb/N;s.N=N; s.rf=np.arange(N+1)*s.h
         s.mue=2.83e24/s.Ng; s.nu=e/me/s.mue; s.mui={'He+':3.25e22,'He2+':4.88e22}[ion]/s.Ng; s.Ti=kB*Tg/e; s.Lam=L/np.pi
         r=s.r[:,None];q=s.r[None]; 
