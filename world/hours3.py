@@ -1,4 +1,4 @@
-"""Theorems 79.42 and 79.43: what wrong costs cost, and everyone in every life."""
+"""Theorems 79.40 and 79.43: what wrong costs cost, and everyone in every life."""
 import numpy as np, time
 T0=time.time(); rng=np.random.default_rng(7942)
 bands=[(4104,171),(5112,780),(6899,1740),(5239,1790),(983,428),(238,191)]

@@ -2,7 +2,7 @@ import Mathlib
 namespace NWO
 open Finset BigOperators
 
-/-- Theorem 79.42(i): prices h instead of the costs c lose exactly half of beta times the mean square error. -/
+/-- Theorem 79.40(i): prices h instead of the costs c lose exactly half of beta times the mean square error. -/
 theorem wrong_cost {ι : Type*} [Fintype ι] (w m c h : ι → ℝ) (β : ℝ) :
     ∑ i, w i * (β / 2 * (m i - c i) ^ 2)
       - ∑ i, w i * ((m i - c i) * (β * (m i - h i)) - β / 2 * (m i - h i) ^ 2)
@@ -10,7 +10,7 @@ theorem wrong_cost {ι : Type*} [Fintype ι] (w m c h : ι → ℝ) (β : ℝ) :
   rw [← Finset.sum_sub_distrib, Finset.mul_sum]
   exact Finset.sum_congr rfl (fun i _ => by ring)
 
-/-- Theorem 79.42(ii): a posted difference helps exactly if it is less than twice the true one. -/
+/-- Theorem 79.40(ii): a posted difference helps exactly if it is less than twice the true one. -/
 theorem twice (d e : ℝ) (he : 0 < e) : 0 < d ^ 2 - (e - d) ^ 2 ↔ e < 2 * d := by
   constructor
   · intro h
