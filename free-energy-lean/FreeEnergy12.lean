@@ -87,4 +87,11 @@ theorem retained_not_passive (A b K c : ℝ) (hc : 0 < c) (hb : c ≤ b) (hK : 0
   have h2 : c ^ 2 ≤ b ^ 2 := pow_le_pow_left₀ hc.le hb 2
   linarith
 
+/-- J.142 (a): a form that is even in the charged coordinate has no mixed term. -/
+theorem neutral_uncoupled (A b K : ℝ)
+    (h : ∀ R Y : ℝ, A * (-R) ^ 2 + 2 * b * (-R) * Y + K * Y ^ 2
+      = A * R ^ 2 + 2 * b * R * Y + K * Y ^ 2) : b = 0 := by
+  have := h 1 1
+  linarith
+
 end FreeEnergy
