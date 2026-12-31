@@ -51,3 +51,26 @@ if part=='film':    # film of the vacuum of gravity at 100 Hz from one response 
     q=np.linspace(-9,9,73); XZ=np.array([[sum(weight[i]*do*kern((x,0,z),om[i]) for i in range(0,161,8)) for x in q] for z in q]); XY=np.array([[sum(weight[i]*do*kern((x,y,0),om[i]) for i in range(0,161,8)) for x in q] for y in q]); XZ/=XZ[36,36]; XY/=XY[36,36]
     np.savez_compressed('film.npz',s=s,tau=tau,ex=ex,one=one,q=q,XZ=XZ,XY=XY); print('VAC FILM saved')
     print('VAC DATA '+json.dumps(dict(ex=np.rint(ex[::2,::2]*999).astype(int).tolist(),one=np.rint(one[::2,::2]*999).astype(int).tolist()),separators=(',',':'))); print('VAC DATB '+json.dumps(dict(XZ=np.rint(XZ[::2,::2]*999).astype(int).tolist(),XY=np.rint(XY[::2,::2]*999).astype(int).tolist()),separators=(',',':')))
+if part=='planck':  # any probe: 1-F <= (int |h| dt * E/2)^2, hbar=1; random Hamiltonians, couplings of norm E, entangled partners, random h(t)
+    from numpy.linalg import eigh
+    def ex(H,t): e,U=eigh(H); return (U*np.exp(-1j*e*t))@U.conj().T
+    worst=0
+    for trial in range(400):
+        n=int(rng.integers(2,7)); R=lambda: (lambda X: X+X.conj().T)(rng.normal(size=(n,n))+1j*rng.normal(size=(n,n)))
+        H0=R()*rng.uniform(0,3); J=R(); J/=abs(np.linalg.eigvalsh(J)).max(); psi=rng.normal(size=(n,n))+1j*rng.normal(size=(n,n)); psi/=np.linalg.norm(psi)
+        h=rng.normal(size=40)*rng.uniform(.01,1.5); dt=1/40; a=psi.copy(); b=psi.copy(); U0=ex(H0,dt)
+        for q in h: a=U0@a; b=ex(H0-.5*q*J,dt)@b
+        F=abs(np.vdot(a,b))**2; worst=max(worst,(1-F)/(abs(h).sum()*dt/2)**2)
+    print('VAC PLANCK largest (1-F)/bound in 400 random probes %.4f'%worst)
+    th=1e-2; print('VAC PLANCK superposition of both arms: (1-F)/bound %.6f'%(math.sin(th)**2/th**2))
+    hb,G,c=1.054571817e-34,6.6743e-11,299792458.; EP=math.sqrt(hb*c**5/G)
+    for E in (1e3,7.5e3,1e6): e=4*math.pi/5*(E/EP)**2; print('VAC PLANCK E %.1e J: largest probability per gate %.2e, gates %.2e, years at 10 ms %.3g'%(E,e,1/e,1e-2/e/3.156e7))
+    print('VAC PLANCK energy %.4e J'%EP)
+if part=='pair':    # Proposition: partner with x-x', p+p' sharp; the uncertainty relation of the output gives Y+-(i hbar/2)(Omega-X Omega X^T)>=0
+    om=np.array([[0,1],[-1,0.]]); bad=0; good=0
+    for t in range(4000):
+        X=rng.normal(size=(2,2)); A=rng.normal(size=(2,2)); Y=A@A.T*rng.uniform(0,2); r=9.; ch,sh=math.cosh(2*r)/2,math.sinh(2*r)/2; Z=np.diag([1,-1.])
+        V=np.block([[X@X.T*ch+Y,X@Z*sh],[Z@X.T*sh,np.eye(2)*ch]]); O=np.block([[om,0*om],[0*om,om]])
+        w=np.block([np.eye(2),-X@Z]); S=w@V@w.T; C=w@O@w.T     # combinations R_T - X Z R'
+        ok1=np.linalg.eigvalsh(S+.5j*C)[0]>-1e-6; ok2=np.linalg.eigvalsh(Y+.5j*(om-X@om@X.T))[0]>-1e-6; good+=ok1==ok2; bad+=ok1!=ok2
+    print('VAC PAIR agreement of both criteria %d, disagreement %d'%(good,bad))

@@ -7,7 +7,7 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    strategy: {fail-fast: false, matrix: {part: [gates,fock,floor,film]}}
+    strategy: {fail-fast: false, matrix: {part: [planck,pair]}}
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q numpy
