@@ -2,21 +2,16 @@ name: residential-hours
 on:
   push:
     branches: [econ-verify-20261224]
-    paths: ['world/elec.py','.github/workflows/elec.yml']
+    paths: ['world/cp.sh']
 permissions: {contents: write}
 jobs:
   run:
-    strategy: {fail-fast: false, max-parallel: 5, matrix: {y: [2019,2020,2021,2022,2023]}}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: '3.12'}
-      - run: pip -q install gdown python-calamine pandas numpy
       - shell: bash
         run: |
-          mkdir -p /tmp/e world/results; python3 world/elec.py ${{ matrix.y }} > world/results/elec_${{ matrix.y }}.txt 2>&1 || true; tail -80 world/results/elec_${{ matrix.y }}.txt
+          sudo apt-get -qq update; sudo apt-get -qq install -y poppler-utils > /dev/null; bash world/cp.sh > world/results/cp.txt 2>&1 || true; head -200 world/results/cp.txt
           git config user.name world; git config user.email world@users.noreply.github.com
-          git add world/results world/data; git commit -qm "elec ${{ matrix.y }}" || true
-          for i in 1 2 3 4 5 6 7 8; do git pull --rebase -X theirs && git push && exit 0; sleep $((i*4)); done; exit 1
+          git add world/results; git commit -qm "capacity payments"; for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && exit 0; sleep 4; done; exit 1
