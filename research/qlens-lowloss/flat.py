@@ -27,3 +27,7 @@ if part=='taper':
 if part=='heat':
     sys.path.insert(0,os.path.join(H,'../qlens-chip-values')); import heat
     for nm,kw in (('own bridge 14 um wide, pitch 60',dict(box=8.,clad=8.,gap=4.,trench=(7.,8.),under=20.,P=60.)),('pitch 100',dict(box=8.,clad=8.,gap=4.,trench=(7.,8.),under=20.,P=100.)),('exchange arms 44 um',dict(box=8.,clad=8.,gap=4.,trench=(7.,8.),under=20.,P=44.))): r=heat.run(**kw); print('FLAT HEAT',nm,{k:round(v,5) for k,v in r.items()},'crosstalk %.2e'%(r['neighbour']/r['guide']),'power for 2 pi %.2f mW'%(1e3*.78e-6/1.216e-5/r['guide']))
+if part=='sens':
+    def spl(g,W=w,H_=h): n,fr,_=solve([(-(g+W)/2,W),((g+W)/2,W)],H_,nm=4,guess=1.485,**G); t=te(n,fr); return float(t[0].real-t[1].real)
+    b=spl(.8); ld=.2/math.log(b/spl(1.)); print('FLAT gap 0.8 splitting %.4e decay length %.3f um; full length %.1f, straight part for bends of 250 um %.1f'%(b,ld,lam/4/b,lam/4/b-math.sqrt(math.pi*250*ld)))
+    for nm,a in (('gap +20 nm',(.82,)),('width +20 nm at fixed pitch',(.78,1.22)),('thickness +1 nm',(.8,1.2,.051)),('thickness -1 nm',(.8,1.2,.049))): print('FLAT SENS',nm,'relative change %.3f, angle error %.3f rad'%(spl(*a)/b-1,(spl(*a)/b-1)*math.pi/4),flush=True)
