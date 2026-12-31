@@ -7,16 +7,19 @@ D={'H1':((-2161414.92636,-3834695.17889,4600350.22664),(-.22389266154,.799830627
    'L1':((-74276.0447238,-5496283.71971,3224257.01744),(-.95457412153,-.14158077340,-.26218911324),(.29774156894,-.48791033647,-.82054461286)),
    'V1':((4546374.0990,842989.697626,4378576.96241),(-.70045821479,.20848948619,.68256166277),(-.05379255368,-.96908180549,.24080451708))}
 get=lambda u:urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=120).read()
-j=None
-for v in('v4','v3','v2','v1'):
-    for host in('https://gwosc.org','https://www.gw-openscience.org'):
-        try: j=json.loads(get(f'{host}/eventapi/json/{cat}/{ev}/{v}/')); print('API',host,v); break
-        except Exception as e: pass
-    if j: break
-E_=list(j['events'].values())[0]; t0=E_['GPS']; print('EVENT',ev,'GPS',t0,'network SNR',E_.get('network_matched_filter_snr'))
-S=[s for s in E_['strain'] if s['format']=='hdf5' and s['sampling_rate']==4096]; ifo=['H1','L1','V1']; X={}
+GPS={'GW170814':(1186741861.5,'O2'),'GW190412':(1239082262.1,'O3a'),'GW190814':(1249852257.0,'O3a'),'GW200129_065458':(1264316116.4,'O3b'),'GW200311_115853':(1267963151.3,'O3b')}
+import time
+t0,run=GPS[ev]; print('EVENT',ev,'GPS',t0); ifo=['H1','L1','V1']; X={}; st=int(t0)//4096*4096
+def fetch(names):
+    for a in range(8):
+        for u in names:
+            try: return u,get(u)
+            except Exception as e: print('retry',u,repr(e)[:90],flush=True)
+        time.sleep(45)
+    raise SystemExit('no data')
 for k in ifo:
-    s=sorted([s for s in S if s['detector']==k],key=lambda s:-s['duration'])[0]; f=h5py.File(io.BytesIO(get(s['url'])),'r'); X[k]=(f['strain/Strain'][:],s['GPSstart']); print('FILE',k,s['url'].split('/')[-1],s['duration'])
+    nm=[f'https://{h}/archive/data/{run}_4KHZ_R1/{st//1048576*1048576}/{k[0]}-{k}_{p}_{run}_4KHZ_R1-{st}-4096.hdf5' for h in('gwosc.org','www.gw-openscience.org') for p in('GWOSC','LOSC')]
+    u,b=fetch(nm); f=h5py.File(io.BytesIO(b),'r'); X[k]=(f['strain/Strain'][:],st); print('FILE',k,u.split('/')[-1],'offset of the event',t0-st)
     a,b=map(np.array,D[k][1:]); print('GEOM',k,'arms',round(np.linalg.norm(a),6),round(np.linalg.norm(b),6),round(a@b,6),'radius km',round(np.linalg.norm(D[k][0])/1e3,1))
 fs=4096; Tn=4; n=fs*Tn; fr=np.fft.rfftfreq(n,1/fs); band=(fr>=fl)&(fr<=fh); df=1/Tn
 P={}

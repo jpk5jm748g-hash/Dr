@@ -14,9 +14,3 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q numpy scipy h5py astropy && python -u research/qlens-gwfilm/gw.py ${{ matrix.e }}
-  nuc:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - run: python -u research/qlens-gwfilm/probe.py
