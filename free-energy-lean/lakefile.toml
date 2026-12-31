@@ -19,4 +19,7 @@ name = "FreeEnergy3"
 name = "FreeEnergy4"
 
 [[lean_lib]]
-name = "FreeEnergy5", "FreeEnergy6"
+name = "FreeEnergy5"
+
+[[lean_lib]]
+name = "FreeEnergy6"
