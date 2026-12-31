@@ -37,13 +37,15 @@ lemma sqrt_le_div_add (s u : ℝ) (hs : 0 < s) (hu : 0 ≤ u) :
   have hsq : Real.sqrt u ^ 2 = u := Real.sq_sqrt hu
   have hsne : s ≠ 0 := ne_of_gt hs
   have hs2 : (0:ℝ) < 2 * s := by linarith
+  have h2 : 0 ≤ u - 2 * s * Real.sqrt u + s ^ 2 := by
+    nlinarith [sq_nonneg (Real.sqrt u - s), hsq]
   rw [← sub_nonneg]
-  have key : u / (2 * s) + s / 2 - Real.sqrt u = (Real.sqrt u - s) ^ 2 / (2 * s) := by
-    rw [← hsq]
+  have key : u / (2 * s) + s / 2 - Real.sqrt u
+      = (u - 2 * s * Real.sqrt u + s ^ 2) / (2 * s) := by
     field_simp
     ring
   rw [key]
-  positivity
+  exact div_nonneg h2 (le_of_lt hs2)
 
 /-- Integrated form: with `∫ e ≤ A` on `[0,T]`, the integral of `√e` obeys the
 one-parameter bound whose optimum is `√(T A)`. -/
@@ -91,11 +93,15 @@ theorem slope_monotone {f : ℝ → ℝ} {M a b : ℝ}
     field_simp
   rw [hpt, h0] at hcv
   simp only [smul_eq_mul, mul_zero, add_zero] at hcv
-  have key : f a * b ≤ f b * a := by nlinarith [hcv, ha, hb]
+  have hcv2 : f a * b ≤ a * f b := by
+    have hmul := mul_le_mul_of_nonneg_right hcv hb.le
+    calc f a * b ≤ a / b * f b * b := hmul
+      _ = a * f b := by field_simp
+  have key : f a * b ≤ f b * a := by rw [mul_comm (f b) a]; exact hcv2
   have hab2 : (0:ℝ) < a * b := mul_pos ha hb
   calc f a / a = f a * b / (a * b) := by field_simp
     _ ≤ f b * a / (a * b) := by gcongr
-    _ = f b / b := by field_simp; ring
+    _ = f b / b := by field_simp
 
 /-- Dichotomy of Section 10.2: a positive slope at the origin forbids any flat interval. -/
 theorem order_cost_dichotomy {f : ℝ → ℝ} {M σ m : ℝ}
