@@ -8,4 +8,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install numpy scipy | tail -1
-      - run: OMP_NUM_THREADS=1 python3 attack/attack.py ${{matrix.s}} 9
+      - run: OMP_NUM_THREADS=1 python3 attack/attack2.py ${{matrix.s}} 20
