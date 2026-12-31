@@ -41,21 +41,23 @@ def _(f,a):
     a[0].set_xlim(1,13.4); a[0].set_xticks([1,2,4,8,12]); a[0].set_ylim(0,295); t(a[0],'The gain that the meters show','steps $N$','billion won a year')
     for i,(lo,m,hi) in enumerate(((87,121,161),(176,247,328),(270,377,500))): a[1].plot([lo,hi],[i,i],color=LT,lw=9,solid_capstyle='butt'); a[1].plot(m,i,'o',color=T,ms=5); lab(a[1],lo-8,i-.08,str(lo),ha='right'); lab(a[1],hi+8,i-.08,str(hi))
     lab(a[1],247,1.24,'same shape of use',ha='center'); a[1].set_yticks(range(3)); a[1].set_yticklabels(['0.1','0.2','0.3']); a[1].set_ylim(-.5,2.6); a[1].set_xlim(20,570); a[1].grid(axis='x'); a[1].grid(False,axis='y'); t(a[1],'All joint tables, tariff taken as cost','billion won a year','response')
-@F('f79_e',h=2.6)
+H5=json.load(open('/home/claude/dr/world/results/hours5.json'))
+@F('f79_e',h=2.6,w=[1.25,1])
 def _(f,a):
-    h=np.arange(1,25)
-    for k,c,s,p in (('August',O,'August',(13.4,184)),('December',B,'December',(12.5,137)),('early October',T,'early October',(10.6,96))):
-        y=np.array([np.nan if v is None else v for v in H[k]['work']]); a[0].step(h-.5,y,where='mid',color=c,lw=1.4); lab(a[0],*p,s,color=c)
-    a[0].axvspan(9,21,color='#f1f3f5',lw=0,zorder=0); lab(a[0],15,202,'dear hours of the tariff',ha='center',color='#5b6068'); a[0].set_xlim(0,24); a[0].set_xticks([0,6,9,12,18,21,24]); a[0].set_ylim(78,210); t(a[0],'Wholesale price on weekdays, 2026','hour of the day','won per kWh')
-    e=np.linspace(0,120,200); S=[('December',49.6,B,81.8,1),('August',43.6,O,81.8,0),('early October',4.9,T,46.6,0)]
-    for n,d,c,ps,_i in S: y=e*(2*d-e)/1000; a[1].plot(e,y,color=c,lw=1.3); a[1].plot(ps,ps*(2*d-ps)/1000,'o',color=c,ms=5.5); a[1].plot(d,d*d/1000,'o',color='w',mec=c,ms=4.5)
-    a[1].axhline(0,color=K,lw=.6); a[1].set_ylim(-2.6,3.1); a[1].set_xlim(0,112); lab(a[1],52,2.55,'December',color=B); lab(a[1],22,.75,'August',color=O); lab(a[1],50,-1.95,'early October',color=T); t(a[1],'Tariff (full) and best (open)','posted difference $e$, won','$e(2d-e)$, thousands')
+    C={'s':O,'w':B,'o':T}; k=lambda m:'s' if m in (6,7,8) else 'w' if m in (11,12,1,2) else 'o'
+    for y,m,d,e in H5['month']: a[0].plot(y+(m-.5)/12,d,{'s':'o','w':'s','o':'^'}[k(m)],color=C[k(m)],ms=3.6)
+    for x,d,c,mk in ((2026.61,43.6,O,'o'),(2026.75,4.9,T,'^'),(2026.92,49.6,B,'s')): a[0].plot(x,d,mk,color='w',mec=c,ms=5)
+    a[0].axhline(40.9,color=K,lw=.8,ls='--'); a[0].axhline(23.3,color=T,lw=.8,ls='--'); lab(a[0],2020,42.3,'needed in summer and winter'); lab(a[0],2020,24.7,'needed in the other months',color=T)
+    a[0].plot([],[],'o',color=O,ms=3.6,label='summer'); a[0].plot([],[],'s',color=B,ms=3.6,label='winter'); a[0].plot([],[],'^',color=T,ms=3.6,label='spring, autumn'); a[0].legend(loc='upper left',bbox_to_anchor=(0,1.02),ncol=3,handletextpad=.1,columnspacing=.8); a[0].set_ylim(-9,64); a[0].set_xlim(2019.8,2027.2); a[0].set_xticks(range(2020,2028,2)); t(a[0],'Dear hours minus the others, won per kWh')
+    e=np.linspace(0,100,200)
+    for d,c,ps in ((41.6,B,81.8),(23.3,O,81.8),(25.2,T,46.6)): a[1].plot(e,e*(2*d-e)/1000,color=c,lw=1.3); a[1].plot(ps,ps*(2*d-ps)/1000,'o',color=c,ms=5.5); a[1].plot(d,d*d/1000,'o',color='w',mec=c,ms=4.5)
+    a[1].axhline(0,color=K,lw=.6); a[1].set_ylim(-3.4,2.3); a[1].set_xlim(0,100); lab(a[1],52,1.72,'winter 2024',color=B); lab(a[1],53,-3.1,'summer 2024',color=O); lab(a[1],2,-1.0,'spring, autumn\n2024',color=T); t(a[1],'Tariff (full) and best (open)','posted difference $e$, won','$e(2d-e)$, thousands')
 @F('f79_f')
 def _(f,a):
-    N=['August','December','early October']; L=['summer','winter','spring,\nautumn']
-    for i,n in enumerate(N):
-        for j,(k,c) in enumerate((('tariff',O),('best2',LT),('hour',T))): v=H[n][k]; a[0].bar(i+(j-1)*.26,v,width=.24,color=c); lab(a[0],i+(j-1)*.26,v+.4 if v>=0 else v-1.6,f'{v:.1f}'.replace('-','$-$'),ha='center',fontsize=6.8)
-    a[0].axhline(0,color=K,lw=.6); a[0].set_xticks(range(3)); a[0].set_xticklabels(L); a[0].set_ylim(-12.5,27); a[0].legend(handles=[Rectangle((0,0),1,1,color=c) for c in (O,LT,T)],labels=['tariff as posted','best two prices','price of every hour'],loc='upper right',bbox_to_anchor=(1.02,1.03),ncol=1); t(a[0],'Against one price, billion won a year')
+    Y_=['2020','2021','2022','2023','2024']
+    for i,y in enumerate(Y_):
+        v,b=H5['year'][y]; a[0].bar(i-.2,v,width=.38,color=O); a[0].bar(i+.2,b,width=.38,color=T); lab(a[0],i-.2,v-3.6,f'{v:.0f}'.replace('-','$-$'),ha='center',fontsize=6.8); lab(a[0],i+.2,b+1,f'{b:.0f}' if b>1 else f'{b:.1f}',ha='center',fontsize=6.8)
+    a[0].axhline(0,color=K,lw=.6); a[0].set_xticks(range(5)); a[0].set_xticklabels(Y_); a[0].set_ylim(-52,32); a[0].legend(handles=[Rectangle((0,0),1,1,color=c) for c in (O,T)],labels=['tariff as posted','best two prices'],loc='upper left',ncol=2); t(a[0],'Against one price, billion won a year')
     d=np.array([10,20,30,50]); a[1].plot(np.linspace(0,50,60),np.linspace(0,50,60)**2/100,color=K,lw=1,ls='--'); a[1].plot([0,*d],[0,.32,1.28,2.83,8.07],color=T,marker='o',ms=4); lab(a[1],27,13.5,'bound $\\delta^2$'); lab(a[1],35,2,'largest found',color=T); a[1].set_xlim(0,52); a[1].set_ylim(0,26); t(a[1],'Loss if hours are unknown, percent','groups differ by at most $\\delta$, percent')
 @F('f79_g')
 def _(f,a):
@@ -64,8 +66,8 @@ def _(f,a):
     a[0].axhline(0,color=K,lw=.6); ph={1:230,2:289,3:298,4:307}
     for k,v in ph.items(): a[0].plot(v,H['life']['phi'][str(k)]/1000,'o',color=O if k<3 else B,ms=4)
     a[0].annotate('one, two, three, four\npersons in a home',(262,-13.9),(125,4),arrowprops=dict(arrowstyle='-',lw=.6,color=K),fontsize=7.4); a[0].set_xlim(0,600); a[0].set_ylim(-19,17); t(a[0],'What the supplier has, thousand won a month','use under the old tariff, kWh a month')
-    r=np.array(H['life']['thr'])*100; a[1].plot(r[:,0],r[:,1],color=T,marker='o',ms=3.5); a[1].plot(r[:,0],r[:,2],color=G,marker='o',ms=3.5); s=H['life']['share']*100; a[1].axhline(s,color=O,lw=1.2); lab(a[1],30,s-3.6,'births, marriages, divorces,\ndeaths in a year: 4.5',color=O,ha='right',va='center') if False else lab(a[1],1,s-3.3,'all events of a year: 4.5',color=O)
-    lab(a[1],6,27,'use up 3 percent',color=T); lab(a[1],3.6,46,'up 20 percent',color='#5b6068'); a[1].set_xlim(0,31); a[1].set_ylim(0,68); t(a[1],'Homes that may change, percent','spread of what is not foreseen, percent')
+    z=H5['thr']; a[1].plot([2,5,10,20,30],[100*v for v in z[0][1:]],color=T,marker='o',ms=3.5); a[1].plot([2,5,10,20,30],[100*v for v in z[2][1:]],color=G,marker='o',ms=3.5); s=H['life']['share']*100; a[1].axhline(s,color=O,lw=1.2); lab(a[1],30,s-3.6,'births, marriages, divorces,\ndeaths in a year: 4.5',color=O,ha='right',va='center') if False else lab(a[1],1,s-3.3,'all events of a year: 4.5',color=O)
+    lab(a[1],8.5,18.5,'use up 3 percent',color=T); lab(a[1],3.2,48,'up 10 percent',color='#5b6068'); a[1].set_xlim(0,31); a[1].set_ylim(0,68); t(a[1],'Homes that may change, percent','spread of what is not foreseen, percent')
 @F('f79_h',n=1,h=2.75)
 def _(f,a):
     a.axis('off'); a.set_xlim(0,100); a.set_ylim(0,46)
