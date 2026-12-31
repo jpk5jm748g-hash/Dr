@@ -42,4 +42,27 @@ theorem coupling_matched (g n b : ℝ) (hn : 0 < n) (h : g * √n = b) : g = b /
   have : √n ≠ 0 := (Real.sqrt_pos.mpr hn).ne'
   rw [eq_div_iff this]; exact h
 
+/-- J.140 (b): for a non-positive threshold every positive stiffness is open. -/
+theorem opens_always (B Z C d : ℝ) (hB : 0 < B) (hZ : 0 < Z) (hC : C ≤ 0) (hd : d ≠ 0) :
+    C < B ^ 2 / (Z * d ^ 2) := by
+  have : 0 < B ^ 2 / (Z * d ^ 2) := by positivity
+  linarith
+
+/-- J.124 (c): with a coupling of at least the charge the interval (J.174) is open. -/
+theorem member_opens (e k D Z C d : ℝ) (he : 0 < e) (hk : 1 ≤ k) (hD : 0 < D) (hZ : 0 < Z)
+    (hC : 0 < C) (hd : d ≠ 0) (h : |d| < e * D / √(Z * C)) :
+    C < (e * k * D) ^ 2 / (Z * d ^ 2) := by
+  have hk0 : 0 < k := by linarith
+  rw [force_window (e * k * D) Z C d (by positivity) hZ hC hd]
+  have hs : 0 < √(Z * C) := Real.sqrt_pos.mpr (by positivity)
+  refine lt_of_lt_of_le h (div_le_div_of_nonneg_right ?_ hs.le)
+  nlinarith [mul_pos he hD]
+
+/-- J.124 (c): no opening in the interval excludes a coupling of at least the charge. -/
+theorem null_excludes (e k D Z C d : ℝ) (he : 0 < e) (hD : 0 < D) (hZ : 0 < Z)
+    (hC : 0 < C) (hd : d ≠ 0) (h : |d| < e * D / √(Z * C))
+    (hn : (e * k * D) ^ 2 / (Z * d ^ 2) ≤ C) : k < 1 := by
+  by_contra hk
+  exact absurd (member_opens e k D Z C d he (not_lt.mp hk) hD hZ hC hd h) (not_lt.mpr hn)
+
 end FreeEnergy
