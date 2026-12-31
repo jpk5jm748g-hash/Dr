@@ -1,4 +1,4 @@
-"""Theorem 79.45(iii): is there any added use of a changed home for which the events of one year are too many?"""
+"""Theorem 79.46(iii): is there any added use of a changed home for which the events of one year are too many?"""
 import numpy as np, json
 rng=np.random.default_rng(7947)
 bands=[(4104,171),(5112,780),(6899,1740),(5239,1790),(983,428),(238,191)]

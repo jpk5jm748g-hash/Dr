@@ -1,4 +1,4 @@
-"""Red team on Theorems 79.35 to 79.45 with methods that the first programs did not use: linear programs over all contracts,
+"""Red team on Theorems 79.35 to 79.46 with methods that the first programs did not use: linear programs over all contracts,
 worths that are not quadratic, exact fractions, and attempts to break each condition."""
 import numpy as np, time
 from fractions import Fraction as Fr
@@ -40,7 +40,7 @@ for _ in range(2000):
     mu=[sum(w[j]*c[j] for j in range(K) if cl[j]==cl[k])/sum(w[j] for j in range(K) if cl[j]==cl[k]) for k in range(K)]; cb=E(lambda k:c[k]); q=[cb]*K; hc=[h[next(j for j in range(K) if cl[j]==cl[k])] for k in range(K)]
     b+=gain(hc)>gain(mu); b+=gain(mu)-gain(q)!=E(lambda k:(mu[k]-cb)**2)/2; b+=gain(c)-gain(q)!=E(lambda k:(c[k]-cb)**2)/2
 print(f"B. exact fractions, 2000 cases, best price for each class included: {b} violations")
-# C. 79.44: over ALL contracts (any payment for each use on a grid of types) the fixed parts of efficient contracts collapse to one number
+# C. 79.45: over ALL contracts (any payment for each use on a grid of types) the fixed parts of efficient contracts collapse to one number
 for N in (6,12,24,48,96):
     th=np.linspace(1,2,N); pr=1.; y=2*th-pr            # v=2 th x - x^2/2, best use at price p
     A=[];bb=[]
@@ -49,7 +49,7 @@ for N in (6,12,24,48,96):
             if i!=j: r=np.zeros(N); r[i]=1; r[j]=-1; A.append(r); bb.append((2*th[i]*y[i]-y[i]**2/2)-(2*th[i]*y[j]-y[j]**2/2))   # T_i-T_j <= v_i(y_i)-v_i(y_j)
     c=np.zeros(N); c[-1]=1; c[0]=-1; hi=linprog(-c,A_ub=A,b_ub=bb,A_eq=[np.eye(N)[0]],b_eq=[pr*y[0]],bounds=[(None,None)]*N); lo=linprog(c,A_ub=A,b_ub=bb,A_eq=[np.eye(N)[0]],b_eq=[pr*y[0]],bounds=[(None,None)]*N)
     base=pr*(y[-1]-y[0]); print(f"C. {N} types, linear program over all contracts: fixed part of the last type against the first lies between {lo.fun-base+0:.4f} and {-hi.fun-base:.4f}")
-# D. 79.45(iii): can any contract beat one offer for each class when types are few? search for a violation of 'exactly if' without a continuum
+# D. 79.46(iii): can any contract beat one offer for each class when types are few? search for a violation of 'exactly if' without a continuum
 found=0; tot=0
 for _ in range(400):
     N=int(rng.integers(2,6)); th=np.sort(rng.uniform(1,2,N)); pr=1.; y=2*th-pr; V=lambda t,x: 2*t*x-x*x/2; g=rng.uniform(0,.3,N); ph=rng.normal(0,.5,N)

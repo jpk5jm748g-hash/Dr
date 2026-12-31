@@ -1,4 +1,4 @@
-"""Theorems 79.40 and 79.45: what wrong costs cost, and everyone in every life."""
+"""Theorems 79.40 and 79.46: what wrong costs cost, and everyone in every life."""
 import numpy as np, time
 T0=time.time(); rng=np.random.default_rng(7942)
 bands=[(4104,171),(5112,780),(6899,1740),(5239,1790),(983,428),(238,191)]
@@ -70,5 +70,5 @@ for _ in range(6000):
     M=np.array([(ph+g)[cl==k].min() if (cl==k).any() else 0 for k in range(E)]); ok=(M[cl]-ph).sum()>=0
     T=M-rng.exponential(1,(200,E)); found=((T[:,cl]-ph).sum(1)>=0).any(); bad[3]+=found and not ok
     bad[4]+=ok and ((ph+g-M[cl])<-1e-9).any()
-print("  attack on Theorem 79.45: a household below the old tariff",bad[0],", supplier loses in a class",bad[1],", accounts",bad[2],", condition",bad[3]+bad[4])
+print("  attack on Theorem 79.46: a household below the old tariff",bad[0],", supplier loses in a class",bad[1],", accounts",bad[2],", condition",bad[3]+bad[4])
 print(f"time {time.time()-T0:.0f} s")

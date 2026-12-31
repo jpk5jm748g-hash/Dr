@@ -1,4 +1,4 @@
-"""Theorems 79.39, 79.43 and 79.44: what the missing hours can change, records that travel, and why a record must come from before."""
+"""Theorems 79.39, 79.44 and 79.45: what the missing hours can change, records that travel, and why a record must come from before."""
 import numpy as np, time
 T0=time.time(); rng=np.random.default_rng(7939)
 bands=[(4104,171),(5112,780),(6899,1740),(5239,1790),(983,428),(238,191)]

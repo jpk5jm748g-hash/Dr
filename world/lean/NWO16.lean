@@ -21,13 +21,13 @@ theorem twice (d e : ℝ) (he : 0 < e) : 0 < d ^ 2 - (e - d) ^ 2 ↔ e < 2 * d :
     have := mul_pos he (sub_pos.mpr h)
     nlinarith
 
-/-- Theorem 79.45(ii): with the old tariff open and an offer that is not below the old margins, no household and
+/-- Theorem 79.46(ii): with the old tariff open and an offer that is not below the old margins, no household and
 no supplier has less, and together they have the whole gain of those who accept. -/
 theorem offer_safe (φ g F : ℝ) (hF : φ ≤ F) (hg : F ≤ φ + g) :
     0 ≤ φ + g - F ∧ 0 ≤ F - φ ∧ (φ + g - F) + (F - φ) = g :=
   ⟨by linarith, by linarith, by ring⟩
 
-/-- Theorem 79.45(iii): all gains can be reached with nobody below the old tariff and the supplier whole
+/-- Theorem 79.46(iii): all gains can be reached with nobody below the old tariff and the supplier whole
 exactly if the offers M, the least of old margin plus gain in each class, cover the old margins. -/
 theorem everyone_iff {ι κ : Type*} [Fintype ι] (cl : ι → κ) (φ g : ι → ℝ) (M : κ → ℝ)
     (hM : ∀ i, M (cl i) ≤ φ i + g i) (hr : ∀ i, ∃ j, cl j = cl i ∧ M (cl i) = φ j + g j) :

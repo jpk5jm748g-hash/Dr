@@ -1,4 +1,4 @@
-"""Theorem 79.40 with every hour of five years, and Theorem 79.45 with other estimates of what a child adds."""
+"""Theorem 79.40 with every hour of five years, and Theorem 79.46 with other estimates of what a child adds."""
 import numpy as np, csv, json, datetime as D
 from smp2026 import AUG,OCT,DEC
 rng=np.random.default_rng(7945)

@@ -1,4 +1,4 @@
-"""Theorems 79.41 to 79.48: what holds for any tastes, any rule for the highest load, any mixture of homes; rewards that add up."""
+"""Theorems 79.41 to 79.49: what holds for any tastes, any rule for the highest load, any mixture of homes; rewards that add up."""
 import io,contextlib,json,os,time
 import numpy as np
 b_=io.StringIO()
