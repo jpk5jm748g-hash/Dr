@@ -10,6 +10,7 @@ import MathR3.Study10Trig
 import MathR3.Study10Spacing
 import MathR3.Study10Deriv
 import MathR3.Study10Fixed
+import MathR3.Study10Contract
 import MathR3.Study10Equation
 import MathR3.Study13Average
 import MathR3.Study13Bound
@@ -17,6 +18,7 @@ import MathR3.Study14Exponents
 import MathR3.Study14Fraction
 import MathR3.Study20Descent
 import MathR3.Study20Rank
+import MathR3.Study20Parity
 import MathR3.Study21Parity
 import MathR3.Study21Hasse
 import MathR3.Study21Splitting
