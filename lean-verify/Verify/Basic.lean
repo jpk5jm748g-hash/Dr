@@ -34,17 +34,13 @@ theorem dryout_time_lower_bound
 /-- Pointwise arithmetic-geometric bound used in place of Cauchy-Schwarz. -/
 lemma sqrt_le_div_add (s u : ℝ) (hs : 0 < s) (hu : 0 ≤ u) :
     Real.sqrt u ≤ u / (2 * s) + s / 2 := by
-  have hsq : (Real.sqrt u) ^ 2 = u := Real.sq_sqrt hu
-  have h := sq_nonneg (Real.sqrt u - s)
-  have h2 : 0 ≤ u - 2 * s * Real.sqrt u + s ^ 2 := by nlinarith [hsq, h]
-  have hs' : 0 < 2 * s := by linarith
-  rw [ge_iff_le, ← sub_nonneg]
-  field_simp
-  rw [div_nonneg_iff]
-  left
-  constructor
-  · nlinarith [h2]
-  · positivity
+  have hsq : Real.sqrt u ^ 2 = u := Real.sq_sqrt hu
+  have hs2 : (0:ℝ) < 2 * s := by linarith
+  rw [← sub_nonneg]
+  have key : u / (2 * s) + s / 2 - Real.sqrt u = (Real.sqrt u - s) ^ 2 / (2 * s) := by
+    rw [← hsq]; field_simp; ring
+  rw [key]
+  positivity
 
 /-- Integrated form: with `∫ e ≤ A` on `[0,T]`, the integral of `√e` obeys the
 one-parameter bound whose optimum is `√(T A)`. -/
@@ -55,21 +51,21 @@ theorem sqrt_integral_le
     (hsint : IntervalIntegrable (fun x => Real.sqrt (e x)) volume 0 T)
     (hA : (∫ x in (0:ℝ)..T, e x) ≤ A) :
     (∫ x in (0:ℝ)..T, Real.sqrt (e x)) ≤ A / (2 * s) + s * T / 2 := by
+  have hs2 : (0:ℝ) < 2 * s := by linarith
+  have hintd : IntervalIntegrable (fun x => e x / (2 * s) + s / 2) volume 0 T :=
+    (hint.div_const _).add intervalIntegrable_const
   have hmono : (∫ x in (0:ℝ)..T, Real.sqrt (e x))
-      ≤ ∫ x in (0:ℝ)..T, (e x / (2 * s) + s / 2) := by
-    refine intervalIntegral.integral_mono_on hT hsint ?_ ?_
-    · exact (hint.div_const _).add intervalIntegrable_const
-    · intro x hx
-      exact sqrt_le_div_add s (e x) hs (hnn x hx)
+      ≤ ∫ x in (0:ℝ)..T, (e x / (2 * s) + s / 2) :=
+    intervalIntegral.integral_mono_on hT hsint hintd
+      (fun x hx => sqrt_le_div_add s (e x) hs (hnn x hx))
   have hsplit : (∫ x in (0:ℝ)..T, (e x / (2 * s) + s / 2))
       = (∫ x in (0:ℝ)..T, e x) / (2 * s) + (T - 0) * (s / 2) := by
     rw [intervalIntegral.integral_add (hint.div_const _) intervalIntegrable_const,
         intervalIntegral.integral_div, intervalIntegral.integral_const, smul_eq_mul]
   rw [hsplit] at hmono
-  have hs2 : 0 < 2 * s := by linarith
-  have : (∫ x in (0:ℝ)..T, e x) / (2 * s) ≤ A / (2 * s) := by
-    exact div_le_div_of_nonneg_right hA hs2 |>.trans_eq rfl
-  nlinarith [hmono, this]
+  have hdiv : (∫ x in (0:ℝ)..T, e x) / (2 * s) ≤ A / (2 * s) := by gcongr
+  have : (T - 0) * (s / 2) = s * T / 2 := by ring
+  linarith [hmono, hdiv, this.ge, this.le]
 
 /-- Convex cost vanishing at the origin has a monotone slope. -/
 theorem slope_monotone {f : ℝ → ℝ} {M a b : ℝ}
@@ -77,22 +73,24 @@ theorem slope_monotone {f : ℝ → ℝ} {M a b : ℝ}
     (ha : 0 < a) (hab : a ≤ b) (hbM : b ≤ M) :
     f a / a ≤ f b / b := by
   have hb : 0 < b := lt_of_lt_of_le ha hab
-  have hmem0 : (0:ℝ) ∈ Icc (0:ℝ) M := ⟨le_refl 0, le_trans (le_of_lt hb) hbM⟩
-  have hmemb : b ∈ Icc (0:ℝ) M := ⟨le_of_lt hb, hbM⟩
-  have ht0 : 0 ≤ a / b := le_of_lt (div_pos ha hb)
-  have ht1 : a / b ≤ 1 := (div_le_one hb).2 hab
+  have hmem0 : (0:ℝ) ∈ Icc (0:ℝ) M := ⟨le_rfl, le_trans hb.le hbM⟩
+  have hmemb : b ∈ Icc (0:ℝ) M := ⟨hb.le, hbM⟩
+  have ht0 : 0 ≤ a / b := (div_pos ha hb).le
+  have ht1 : 0 ≤ 1 - a / b := by
+    have h1 : a / b ≤ 1 := (div_le_one hb).2 hab
+    linarith
   have hsum : a / b + (1 - a / b) = 1 := by ring
-  have := hf.2 hmemb hmem0 ht0 (by linarith) hsum
+  have hcv := hf.2 hmemb hmem0 ht0 ht1 hsum
   have hpt : (a / b) • b + (1 - a / b) • (0:ℝ) = a := by
+    simp only [smul_eq_mul, mul_zero, add_zero]
     field_simp
-  rw [hpt, h0] at this
-  simp only [smul_eq_mul, mul_zero, add_zero] at this
+  rw [hpt, h0] at hcv
+  simp only [smul_eq_mul, mul_zero, add_zero] at hcv
   rw [div_le_div_iff ha hb]
-  nlinarith [this, hb, ha]
+  nlinarith [hcv, ha, hb]
 
 /-- Dichotomy of Section 10.2: a positive slope at the origin forbids any flat interval. -/
 theorem order_cost_dichotomy {f : ℝ → ℝ} {M σ m : ℝ}
-    (hf : ConvexOn ℝ (Icc (0:ℝ) M) f) (h0 : f 0 = 0)
     (hσ : ∀ x, 0 < x → x ≤ M → σ ≤ f x / x)
     (hm : 0 < m) (hmM : m ≤ M) :
     σ * m ≤ f m := by
