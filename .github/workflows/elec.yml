@@ -2,16 +2,34 @@ name: residential-hours
 on:
   push:
     branches: [econ-verify-20261224]
-    paths: ['world/cp.sh']
+    paths: ['world/hours9.py','world/elec2.py']
 permissions: {contents: write}
 jobs:
-  run:
+  branch:
+    strategy: {fail-fast: false, matrix: {y: [2020,2021,2022]}}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip -q install gdown python-calamine numpy
+      - run: python3 world/elec2.py ${{ matrix.y }} 2>&1 | tail -20
+      - uses: actions/upload-artifact@v4
+        with: {name: b${{ matrix.y }}, path: world/results/branch_${{ matrix.y }}.json}
+  main:
+    needs: branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip -q install numpy
+      - uses: actions/download-artifact@v4
+        with: {path: world/results, merge-multiple: true}
       - shell: bash
         run: |
-          sudo apt-get -qq update; sudo apt-get -qq install -y poppler-utils > /dev/null; bash world/cp.sh > world/results/cp.txt 2>&1 || true; head -200 world/results/cp.txt
-          git config user.name world; git config user.email world@users.noreply.github.com
-          git add world/results; git commit -qm "capacity payments"; for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && exit 0; sleep 4; done; exit 1
+          cd world; timeout 780 python3 hours9.py > results/hours9.txt 2>&1 || true; tail -60 results/hours9.txt; git checkout -- results/hours8.json || true
+          git config user.name world; git config user.email world@users.noreply.github.com; git add results; git commit -qm hours9
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && exit 0; sleep 4; done; exit 1
