@@ -11,8 +11,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: pip install sympy
+      - run: pip install sympy mpmath
       - run: cd research/orst/sym && python3 flow_einstein_check.py | tee flow_einstein_check.out
+      - run: cd research/orst/sym && python3 alpha_beta_root.py | tee alpha_beta_root.out
       - run: |
           git config user.name github-actions; git config user.email actions@github.com
           git pull --rebase origin orst-figures-20261231 || true
