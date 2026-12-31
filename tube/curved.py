@@ -57,8 +57,8 @@ class Tube:
         q=s.B0['u'][2]@s.W;K=s.K0;n=len(c)
         for j in range(it):
             V=s.field(s.B0,c);L=K+s.conv(s.B0,V);r=K@c+s.res(V)
-            A=np.block([[L,-q[:,None]],[q[None],np.zeros((1,1))]]);
-            try: d=np.linalg.solve(A,-np.r_[r,0*Q]+np.r_[np.zeros(n),Q-q@c])
+            nq=sqrt(q@q);qs=q/nq;A=np.block([[L,-qs[:,None]*mu],[qs[None]*mu,np.zeros((1,1))]]);
+            try: b_=-np.r_[r,0*Q]+np.r_[np.zeros(n),(Q/nq-qs@c)*mu];d=np.linalg.solve(A,b_);d=d+np.linalg.solve(A,b_-A@d)
             except np.linalg.LinAlgError: return None
             # unknown pressure gradient G enters linearly: L dc - q G = -r
             if F:
@@ -68,7 +68,7 @@ class Tube:
                 d=d/(1-g) if abs(1-g)>1e-3 else d
                 sc=sqrt(abs(d[:n]@K@d[:n])/s.E)
                 if sc>1: d=d/sc
-            c=c+d[:n];e=sqrt(abs(d[:n]@K@d[:n])/max(c@K@c,1e-300));s.G=d[n]
+            c=c+d[:n];e=sqrt(abs(d[:n]@K@d[:n])/max(c@K@c,1e-300));s.G=d[n]*mu/nq
             if not np.isfinite(e) or e>1e6: return None
             if e<tol: return c
         return None
