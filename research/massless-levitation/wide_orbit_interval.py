@@ -85,6 +85,14 @@ class Du:                                                                       
         if isinstance(o,Du):r_=q.v/o.v;return Du(r_,(q.d-r_*o.d)/o.v)
         return Du(q.v/o,q.d/o)
     def __rtruediv__(q,o):r_=o/q.v;return Du(r_,-r_*q.d/q.v)
+    def __pow__(q,n):return q*q if n==2 else NotImplemented
+def _wrap(cls,name):
+    old=getattr(cls,name)
+    def new(q,o):return NotImplemented if isinstance(o,Du) else old(q,o)
+    setattr(cls,name,new)
+for nm_ in('__add__','__sub__','__mul__','__div__','__truediv__'):
+    for cl_ in type(iv.mpf(1)).__mro__:
+        if nm_ in cl_.__dict__:_wrap(cl_,nm_);break
 def dsqrt(x):
     if isinstance(x,Du):r_=iv.sqrt(x.v);return Du(r_,x.d/(2*r_))
     return iv.sqrt(x)
