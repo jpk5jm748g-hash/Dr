@@ -65,4 +65,26 @@ theorem null_excludes (e k D Z C d : ℝ) (he : 0 < e) (hD : 0 < D) (hZ : 0 < Z)
   by_contra hk
   exact absurd (member_opens e k D Z C d he (not_lt.mp hk) hD hZ hC hd h) (not_lt.mpr hn)
 
+/-- J.141 (a): in a circuit the coupling is tied to the stiffness and cancels. -/
+theorem circuit_cancels (q K : ℝ) (hK : 0 < K) : (-(q * K)) ^ 2 / K - q ^ 2 * K = 0 := by
+  field_simp
+  ring
+
+/-- J.141 (b): a passive quadratic form bounds the coupling by the stiffness. -/
+theorem passive_coupling (A b K : ℝ) (hK : 0 < K)
+    (h : ∀ R Y : ℝ, 0 ≤ A * R ^ 2 + 2 * b * R * Y + K * Y ^ 2) : b ^ 2 ≤ A * K := by
+  have h1 : 0 ≤ K * (A * K - b ^ 2) := by
+    have := h K (-b)
+    linarith [show A * K ^ 2 + 2 * b * K * (-b) + K * (-b) ^ 2 = K * (A * K - b ^ 2) by ring]
+  linarith [nonneg_of_mul_nonneg_right h1 hK]
+
+/-- J.141 (d): a coupling bounded below at small stiffness is not passive. -/
+theorem retained_not_passive (A b K c : ℝ) (hc : 0 < c) (hb : c ≤ b) (hK : 0 < K)
+    (hs : A * K < c ^ 2) : ∃ R Y : ℝ, A * R ^ 2 + 2 * b * R * Y + K * Y ^ 2 < 0 := by
+  by_contra hn
+  push_neg at hn
+  have h1 := passive_coupling A b K hK hn
+  have h2 : c ^ 2 ≤ b ^ 2 := pow_le_pow_left₀ hc.le hb 2
+  linarith
+
 end FreeEnergy

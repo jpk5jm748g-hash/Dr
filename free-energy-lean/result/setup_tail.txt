@@ -1,5 +1,0 @@
-Using cache (Azure) from origin: leanprover-community/mathlib4
-No files to download
-Decompressing 7335 file(s)
-Unpacked in 196 ms
-Completed successfully!
