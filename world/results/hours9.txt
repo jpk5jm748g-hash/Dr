@@ -38,7 +38,7 @@
   2022: 196 offices; share in dear hours: least 0.326, 5% 0.346, median 0.365, 95% 0.376, greatest 0.392; correlation with growth of meters -0.17
      readiness: gains in 196 of 196; least 408, 5% 450, median 497; mean weighted 492; if the unmeasured half were like the worst office 450
      with lines: gains in 196 of 196; least 685, 5% 737, median 794; mean weighted 802; if the unmeasured half were like the worst office 743
-(F) red team, Theorem 79.44: any choices from finite lists, any worths
+(F) red team, Theorem 79.41: any choices from finite lists, any worths
   violations of the lower bound, upper bound, part of the way, sign, monotone in the part: [np.int64(0), np.int64(0), np.int64(0), np.int64(0), np.int64(0)] of 40000
   with the cost of the highest load inside: 0 violations in 1693 cases in which such a list was found
 (G) rewards
