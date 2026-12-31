@@ -1,25 +1,17 @@
-name: shelby-demand
-on: {push: {branches: [solver/shelby-demand-20261231]}}
+name: design-checks
+on: {push: {branches: [solver/design-checks-20261231]}}
 permissions: {contents: read}
 jobs:
-  run:
+  c:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    strategy: {fail-fast: false, matrix: {d: ['0.8','0.9','1.0','1.1','1.2','1.3','1.5','r1','r2','r3','r4','r5','r6','r7','r8']}}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: '3.12'}
-      - run: |
-          pip install -q numpy scipy networkx cvxpy clarabel casadi && cd shelby && export DEMAND=${{ matrix.d }} OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
-          for q in 0 1 2 3; do python -W ignore volt_demand.py run 1 $q 4 > o$q.txt 2>&1 & done; python -W ignore volt_demand.py run 0 0 1 > oo.txt 2>&1; wait; grep -h "RESULT\|flow-upper\|rror" oo.txt o?.txt | cut -c1-300
-          python - <<'P'
-          import json,glob
-          Z=[r for f in glob.glob('out_v0_*.json') for r in json.load(open(f))];L=[r for f in glob.glob('out_v1_*.json') for r in json.load(open(f))];ok=[r for r in L if r[3] is not None and r[4]<1e-6]
-          print('INTACT',[round(float(x),5) for x in Z[0][1:4]],'COUNT',len(L),'solved',len(ok),'mean service lower %.5f upper %.5f flow %.5f'%tuple(sum(float(r[i]) for r in ok)/len(ok) for i in(3,2,1)),'worst',sorted([(round(float(r[2]),5),r[0]) for r in ok])[:3],'full service',sum(r[3]>1-1e-5 for r in ok),'gap',max(float(r[2])-float(r[3]) for r in ok))
-          I={}
-          for r in ok+Z:
-              for c,a in r[6].get('cur',{}).items():
-                  if a>I.get(c,(0,))[0]: I[c]=(a,r[0])
-          b=Z[0][6]['cur'];q=sorted(I.items(),key=lambda z:-z[1][0]);print('CURRENT max over intact and single failures, A:',[(c,round(a,1),w,round(b.get(c,0),1)) for c,(a,w) in q[:15]]);v=[a for _,(a,_) in q];print('LINES',len(v),'above 100/200/300/400/600 A',[sum(x>t for x in v) for t in(100,200,300,400,600)])
-          P
+      - run: pip install -q numpy scipy && python design/checks.py
+  k:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: {fail-fast: false, matrix: {k: [1,2,3,4,5]}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy scipy networkx && cd shelby && python -W ignore backup.py ${{ matrix.k }}
