@@ -1,0 +1,120 @@
+Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)
+exit 0
+Decompressing 5826 file(s)
+Unpacked in 140 ms
+Completed successfully!
+== NWO
+NWO.lean:240:6: warning: `div_le_div_iff` has been deprecated: use `div_le_div_iff₀` instead
+'NWO.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.tender' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.revenge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.one_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.put_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.care' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.pay_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.forecast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.lost_messages' does not depend on any axioms
+'NWO.judges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.told' does not depend on any axioms
+'NWO.common_ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.simpson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.alike' depends on axioms: [propext, Classical.choice, Quot.sound]
+== NWO2
+NWO2.lean:105:0: warning: automatically included section variable(s) unused in theorem 'NWO.Str.dec':
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+NWO2.lean:250:0: warning: automatically included section variable(s) unused in theorem 'NWO.Own.symm':
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'NWO.arrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.sen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.bowl_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.repetition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.worst_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.pairs_not_enough' does not depend on any axioms
+== NWO3
+NWO3.lean:300:65: warning: unused variable `h2`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+NWO3.lean:300:79: warning: unused variable `h2'`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'NWO.payments_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.common_gain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.largest_common_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.loeb' does not depend on any axioms
+'NWO.fairness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.discrimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.agenda_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.keeps_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.what_can_be_had' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.time_for_courts' depends on axioms: [propext, Classical.choice, Quot.sound]
+== NWO4
+'NWO.comes_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.comes_back_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.peace_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.weights_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+== NWO5
+'NWO.fairest_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.step_smaller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+== NWO6
+NWO6.lean:98:0: warning: automatically included section variable(s) unused in theorem 'NWO6.continuous_net':
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'NWO6.payments_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO6.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+== NWO7
+'NWO.stay_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.prudent' depends on axioms: [propext, Classical.choice, Quot.sound]
+== NWO8
+NWO8.lean:8:82: warning: unused variable `hm1`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'NWO.softened' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.own_die' depends on axioms: [propext, Classical.choice, Quot.sound]
+== NWO9
+'NWO.two_alliances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.bundles' depends on axioms: [propext, Classical.choice, Quot.sound]
+== NWO10
+'NWO.sharing_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.three_partners' depends on axioms: [propext, Classical.choice, Quot.sound]
+== NWO11
+'NWO.cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.loudest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.fear' depends on axioms: [propext, Classical.choice, Quot.sound]
+== NWO12
+'NWO.withdrawable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.voluntary' depends on axioms: [propext, Classical.choice, Quot.sound]
+== NWO13
+'NWO.same_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+== NWO14
+'NWO.no_better_division' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.nobody_loses' depends on axioms: [propext, Classical.choice, Quot.sound]
+== NWO15
+'NWO.margins_suffice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.record_travels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.one_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.hour_advantage' depends on axioms: [propext, Classical.choice, Quot.sound]
+== NWO16
+'NWO.wrong_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.offer_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.everyone_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+== NWO17
+NWO17.lean:38:71: warning: unused variable `hd`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'NWO.class_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.class_means_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO.hour_mean_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+== NWO18
+== NWO19
