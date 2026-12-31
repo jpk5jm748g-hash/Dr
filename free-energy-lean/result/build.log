@@ -1,0 +1,24 @@
+⚠ [7351/7364] Built FreeEnergy7 (9.3s)
+warning: FreeEnergy7.lean:43:33: unused variable `h`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [7353/7364] Built FreeEnergy6 (13s)
+⚠ [7355/7364] Built FreeEnergy5 (13s)
+warning: FreeEnergy5.lean:17:0: automatically included section variable(s) unused in theorem `FreeEnergy.constraint_kept`:
+  [Algebra ℝ A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℝ A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [7357/7364] Built FreeEnergy4 (14s)
+⚠ [7359/7364] Built FreeEnergy3 (10s)
+warning: FreeEnergy3.lean:18:0: automatically included section variable(s) unused in theorem `FreeEnergy.jump_on_protected`:
+  [StarRing A]
+  [StarModule ℂ A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [StarRing A] [StarModule ℂ A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [7361/7364] Built FreeEnergy (19s)
+✔ [7363/7364] Built FreeEnergy2 (22s)
+Build completed successfully (7364 jobs).
