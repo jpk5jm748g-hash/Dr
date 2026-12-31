@@ -16,7 +16,9 @@ jobs:
       - run: pip -q install gdown python-calamine numpy
       - run: python3 world/elec2.py ${{ matrix.y }} 2>&1 | tail -20
       - uses: actions/upload-artifact@v4
-        with: {name: b${{ matrix.y }}, path: world/results/branch_${{ matrix.y }}.json}
+        with:
+          name: b${{ matrix.y }}
+          path: world/results/branch_${{ matrix.y }}.json
   main:
     needs: branch
     runs-on: ubuntu-latest
