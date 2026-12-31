@@ -19,6 +19,7 @@ theorem keepV_recursion (a δ e P : ℝ) (ha : 0 < a) (ha1 : a ≤ 1) (hd : 0 < 
   set K := keepV (δ * a / (1 - δ * (1 - a))) (e / (δ * a)) P m
   have e1 : δ * a / (1 - δ * (1 - a)) * (K - e / (δ * a)) = (δ * a * K - e) / (1 - δ * (1 - a)) := by
     field_simp
+    ring
   rw [e1]
   field_simp
   ring

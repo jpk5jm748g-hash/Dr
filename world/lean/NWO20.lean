@@ -27,8 +27,10 @@ theorem common_descent {κ : Type*} [Fintype κ] (a b : κ → ℝ) (ha : a ≠ 
     set C := ∑ k, a k * b k with hCd
     have : ∑ k, (A * b k - C * a k) ^ 2
         = A ^ 2 * ∑ k, b k * b k - 2 * A * C * ∑ k, a k * b k + C ^ 2 * ∑ k, a k * a k := by
-      rw [mul_sum, mul_sum, mul_sum, ← sum_sub_distrib, ← sum_add_distrib]
-      exact sum_congr rfl (fun k _ => by ring)
+      have t : ∀ k, (A * b k - C * a k) ^ 2 = A ^ 2 * (b k * b k) - 2 * A * C * (a k * b k) + C ^ 2 * (a k * a k) :=
+        fun k => by ring
+      simp_rw [t]
+      rw [sum_add_distrib, sum_sub_distrib, ← mul_sum, ← mul_sum, ← mul_sum]
     rw [this, ← hAd, ← hCd]; ring
   by_cases hC : 0 ≤ ∑ k, a k * b k
   · refine ⟨fun k => -(1 * a k + 1 * b k), ?_, ?_⟩
