@@ -1,7 +1,7 @@
 Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)
 exit 1
 Decompressing 5826 file(s)
-Unpacked in 128 ms
+Unpacked in 135 ms
 Completed successfully!
 == NWO23
 NWO23.lean:12:0: warning: automatically included section variable(s) unused in theorem 'NWO23.net_mix':
@@ -9,105 +9,431 @@ NWO23.lean:12:0: warning: automatically included section variable(s) unused in t
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq ι] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-NWO23.lean:27:12: error: linarith failed to find a contradiction
-case a
-ι : Type
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-c f g : ι → ι → ℝ
-hf : Box c f
-hg : Box c g
-a b : ℝ
-ha : 0 ≤ a
-hb : 0 ≤ b
-hab : a + b = 1
-i j : ι
-h1 : 0 ≤ a * f i j
-h2 : 0 ≤ b * g i j
-h3 : a * f i j ≤ a * c i j
-h4 : b * g i j ≤ b * c i j
-h5 : a * c i j + b * c i j = c i j
-a✝ : 0 > (fun x y => a * f x y + b * g x y) i j
-⊢ False failed
-NWO23.lean:27:25: error: linarith failed to find a contradiction
-case a
-ι : Type
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-c f g : ι → ι → ℝ
-hf : Box c f
-hg : Box c g
-a b : ℝ
-ha : 0 ≤ a
-hb : 0 ≤ b
-hab : a + b = 1
-i j : ι
-h1 : 0 ≤ a * f i j
-h2 : 0 ≤ b * g i j
-h3 : a * f i j ≤ a * c i j
-h4 : b * g i j ≤ b * c i j
-h5 : a * c i j + b * c i j = c i j
-a✝ : (fun x y => a * f x y + b * g x y) i j > c i j
-⊢ False failed
-NWO23.lean:386:2: error: unsolved goals
-case intro.intro.inl
-ι : Type
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-c : ι → ι → ℝ
-k g : ι → ℝ
-f : ι → ι → ℝ
-hf : Feas c k f
-hmin : ∀ (f' : ι → ι → ℝ), Feas c k f' → ∑ i : ι, (g i + net f i) ^ 2 ≤ ∑ i : ι, (g i + net f' i) ^ 2
-f' : ι → ι → ℝ
-hf' : Feas c k f'
-B : Finset ι
-z : ι → ℝ := fun i => g i + net f' i
-hz : z = fun i => g i + net f' i
-B' : Finset ι
-hB' : B' ∈ powersetCard (#B) univ
-hbest : ∀ x' ∈ powersetCard (#B) univ, ∑ i ∈ B', z i ≤ ∑ i ∈ x', z i
-hc : #B' = #B
-h : B' = ∅
-this : B = ∅
-⊢ ∅.sum z ≤ ∑ i ∈ ∅, (g i + net f i)
-NWO23.lean:477:17: error: unsolved goals
-ι : Type
-inst✝¹ : Fintype ι
-inst✝ : DecidableEq ι
-c : ι → ι → ℝ
-k g : ι → ℝ
-hne : ∃ f, Feas c k f
-f : ι → ι → ℝ
-hf : Feas c k f
-hmin : ∀ (f' : ι → ι → ℝ), Feas c k f' → ∑ i : ι, (g i + net f i) ^ 2 ≤ ∑ i : ι, (g i + net f' i) ^ 2
-l : ℝ
-f' : ι → ι → ℝ
-hf' : Feas c k f'
-hl : ∀ (i : ι), l ≤ g i + net f' i
-i m : ι
-left✝ : m ∈ univ
-hm : ∀ x' ∈ univ, g m + net f m ≤ g x' + net f x'
-T : Finset ι := low (fun i => g i + net f i) (g m + net f m)
-h1 : ∑ i ∈ T, (g i + net f' i) ≤ ∑ i ∈ T, (g i + net f i)
-hT : T = low (fun i => g i + net f i) (g m + net f m)
-hmT : m ∈ T
-h2 : ↑(#T) * l ≤ ∑ i ∈ T, (g i + net f' i)
-⊢ ↑(#T) * g m + ↑(#T) * net f m = ↑(#T) * (g m + net f m)
-'NWO23.one_fairest_division' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+NWO23.lean:19:0: warning: automatically included section variable(s) unused in theorem 'NWO23.box_mix':
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'NWO23.one_fairest_division' depends on axioms: [propext, Classical.choice, Quot.sound]
 == NWO24
-NWO24.lean:115:66: error: function expected at
-  u'
-term has type
-  ?m.76267
-NWO24.lean:115:80: error: function expected at
-  u'
-term has type
-  ?m.76267
-NWO24.lean:116:39: error: function expected at
-  u'
-term has type
-  ?m.76267
+NWO24.lean:162:8: error: linarith failed to find a contradiction
+case h
+ι : Type
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+c : ι → ι → ℝ
+hc : ∀ (i j : ι), 0 ≤ c i j
+r : Finset ι → ℝ
+r0 : r ∅ = 0
+sup : ∀ (X Y : Finset ι), r X + r Y ≤ r (X ∪ Y) + r (X ∩ Y)
+h : ∀ (A : Finset ι), r A ≤ capIn c A
+C : ℝ := ∑ i : ι, ∑ j : ι, c j i
+hC : C = ∑ i : ι, ∑ j : ι, c j i
+B : ℝ := 1 + C + ∑ X : Finset ι, |r X|
+hB : B = 1 + C + ∑ X : Finset ι, |r X|
+hC0 : 0 ≤ C
+hR0 : 0 ≤ ∑ X : Finset ι, |r X|
+hrB : ∀ (X : Finset ι), r X ≤ B
+netC : ∀ (f : ι → ι → ℝ), Box c f → ∀ (i : ι), net f i ≤ C
+K : Set (ι → ι → ℝ) := Set.univ.pi fun i => Set.univ.pi fun j => Set.Icc 0 (c i j)
+U : Set (ι → ℝ) := Set.univ.pi fun i => Set.Icc (r {i}) B
+Q : Set ((ι → ℝ) × (ι → ι → ℝ)) := U ×ˢ K ∩ {z | ∀ (X : Finset ι), r X ≤ ∑ i ∈ X, z.1 i}
+hcl : IsClosed {z | ∀ (X : Finset ι), r X ≤ ∑ i ∈ X, z.1 i}
+hQ : IsCompact Q
+memQ :
+  ∀ (u : ι → ℝ) (f : ι → ι → ℝ), Box c f → (∀ (X : Finset ι), r X ≤ ∑ i ∈ X, u i) → (∀ (i : ι), u i ≤ B) → (u, f) ∈ Q
+hne : Q.Nonempty
+hcont : Continuous fun z => ∑ i : ι, (z.1 i - net z.2 i) ^ 2
+u : ι → ℝ
+f : ι → ι → ℝ
+hz : (u, f) ∈ Q
+hm : IsMinOn (fun z => ∑ i : ι, (z.1 i - net z.2 i) ^ 2) Q (u, f)
+hf : Box c f
+hu : ∀ (X : Finset ι), r X ≤ ∑ i ∈ X, u i
+huB : ∀ (i : ι), u i ≤ B
+hmin :
+  ∀ (u' : ι → ℝ) (f' : ι → ι → ℝ),
+    Box c f' →
+      (∀ (X : Finset ι), r X ≤ ∑ i ∈ X, u' i) →
+        (∀ (i : ι), u' i ≤ B) → ∑ i : ι, (u i - net f i) ^ 2 ≤ ∑ i : ι, (u' i - net f' i) ^ 2
+d : ι → ℝ := fun i => u i - net f i
+hd : d = fun i => u i - net f i
+d0 : ∀ (a : ι), 0 ≤ d a
+Tight : Finset ι → Prop := fun X => ∑ i ∈ X, u i = r X
+tight_op : ∀ (X Y : Finset ι), Tight X → Tight Y → Tight (X ∪ Y) ∧ Tight (X ∩ Y)
+b : ι
+hb : 0 < d b
+hcon : ∀ (X : Finset ι), b ∈ X → ¬Tight X
+X : Finset ι
+hX : X ∈ filter (fun X => b ∈ X) univ
+h1 : ¬Tight X
+h2 : r X < ∑ i ∈ X, u i
+a✝ : 0 ≥ (fun X => ∑ i ∈ X, u i - r X) X
+⊢ False failed
+NWO24.lean:193:8: error: linarith failed to find a contradiction
+case h
+ι : Type
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+c : ι → ι → ℝ
+hc : ∀ (i j : ι), 0 ≤ c i j
+r : Finset ι → ℝ
+r0 : r ∅ = 0
+sup : ∀ (X Y : Finset ι), r X + r Y ≤ r (X ∪ Y) + r (X ∩ Y)
+h : ∀ (A : Finset ι), r A ≤ capIn c A
+C : ℝ := ∑ i : ι, ∑ j : ι, c j i
+hC : C = ∑ i : ι, ∑ j : ι, c j i
+B : ℝ := 1 + C + ∑ X : Finset ι, |r X|
+hB : B = 1 + C + ∑ X : Finset ι, |r X|
+hC0 : 0 ≤ C
+hR0 : 0 ≤ ∑ X : Finset ι, |r X|
+hrB : ∀ (X : Finset ι), r X ≤ B
+netC : ∀ (f : ι → ι → ℝ), Box c f → ∀ (i : ι), net f i ≤ C
+K : Set (ι → ι → ℝ) := Set.univ.pi fun i => Set.univ.pi fun j => Set.Icc 0 (c i j)
+U : Set (ι → ℝ) := Set.univ.pi fun i => Set.Icc (r {i}) B
+Q : Set ((ι → ℝ) × (ι → ι → ℝ)) := U ×ˢ K ∩ {z | ∀ (X : Finset ι), r X ≤ ∑ i ∈ X, z.1 i}
+hcl : IsClosed {z | ∀ (X : Finset ι), r X ≤ ∑ i ∈ X, z.1 i}
+hQ : IsCompact Q
+memQ :
+  ∀ (u : ι → ℝ) (f : ι → ι → ℝ), Box c f → (∀ (X : Finset ι), r X ≤ ∑ i ∈ X, u i) → (∀ (i : ι), u i ≤ B) → (u, f) ∈ Q
+hne : Q.Nonempty
+hcont : Continuous fun z => ∑ i : ι, (z.1 i - net z.2 i) ^ 2
+u : ι → ℝ
+f : ι → ι → ℝ
+hz : (u, f) ∈ Q
+hm : IsMinOn (fun z => ∑ i : ι, (z.1 i - net z.2 i) ^ 2) Q (u, f)
+hf : Box c f
+hu : ∀ (X : Finset ι), r X ≤ ∑ i ∈ X, u i
+huB : ∀ (i : ι), u i ≤ B
+hmin :
+  ∀ (u' : ι → ℝ) (f' : ι → ι → ℝ),
+    Box c f' →
+      (∀ (X : Finset ι), r X ≤ ∑ i ∈ X, u' i) →
+        (∀ (i : ι), u' i ≤ B) → ∑ i : ι, (u i - net f i) ^ 2 ≤ ∑ i : ι, (u' i - net f' i) ^ 2
+d : ι → ℝ := fun i => u i - net f i
+hd : d = fun i => u i - net f i
+d0 : ∀ (a : ι), 0 ≤ d a
+Tight : Finset ι → Prop := fun X => ∑ i ∈ X, u i = r X
+tight_op : ∀ (X Y : Finset ι), Tight X → Tight Y → Tight (X ∪ Y) ∧ Tight (X ∩ Y)
+own : ∀ (b : ι), 0 < d b → ∃ X, b ∈ X ∧ Tight X
+a b : ι
+ha : d a = 0
+hb : 0 < d b
+hab : b ≠ a
+hcon : ∀ (X : Finset ι), b ∈ X → a ∉ X → ¬Tight X
+X : Finset ι
+hX : X ∈ filter (fun X => b ∈ X ∧ a ∉ X) univ
+hX' : b ∈ X ∧ a ∉ X
+h1 : ¬Tight X
+h2 : r X < ∑ i ∈ X, u i
+a✝ : 0 ≥ (fun X => ∑ i ∈ X, u i - r X) X
+⊢ False failed
+NWO24.lean:195:53: error: linarith failed to find a contradiction
+case h
+ι : Type
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+c : ι → ι → ℝ
+hc : ∀ (i j : ι), 0 ≤ c i j
+r : Finset ι → ℝ
+r0 : r ∅ = 0
+sup : ∀ (X Y : Finset ι), r X + r Y ≤ r (X ∪ Y) + r (X ∩ Y)
+h : ∀ (A : Finset ι), r A ≤ capIn c A
+C : ℝ := ∑ i : ι, ∑ j : ι, c j i
+hC : C = ∑ i : ι, ∑ j : ι, c j i
+B : ℝ := 1 + C + ∑ X : Finset ι, |r X|
+hB : B = 1 + C + ∑ X : Finset ι, |r X|
+hC0 : 0 ≤ C
+hR0 : 0 ≤ ∑ X : Finset ι, |r X|
+hrB : ∀ (X : Finset ι), r X ≤ B
+netC : ∀ (f : ι → ι → ℝ), Box c f → ∀ (i : ι), net f i ≤ C
+K : Set (ι → ι → ℝ) := Set.univ.pi fun i => Set.univ.pi fun j => Set.Icc 0 (c i j)
+U : Set (ι → ℝ) := Set.univ.pi fun i => Set.Icc (r {i}) B
+Q : Set ((ι → ℝ) × (ι → ι → ℝ)) := U ×ˢ K ∩ {z | ∀ (X : Finset ι), r X ≤ ∑ i ∈ X, z.1 i}
+hcl : IsClosed {z | ∀ (X : Finset ι), r X ≤ ∑ i ∈ X, z.1 i}
+hQ : IsCompact Q
+memQ :
+  ∀ (u : ι → ℝ) (f : ι → ι → ℝ), Box c f → (∀ (X : Finset ι), r X ≤ ∑ i ∈ X, u i) → (∀ (i : ι), u i ≤ B) → (u, f) ∈ Q
+hne : Q.Nonempty
+hcont : Continuous fun z => ∑ i : ι, (z.1 i - net z.2 i) ^ 2
+u : ι → ℝ
+f : ι → ι → ℝ
+hz : (u, f) ∈ Q
+hm : IsMinOn (fun z => ∑ i : ι, (z.1 i - net z.2 i) ^ 2) Q (u, f)
+hf : Box c f
+hu : ∀ (X : Finset ι), r X ≤ ∑ i ∈ X, u i
+huB : ∀ (i : ι), u i ≤ B
+hmin :
+  ∀ (u' : ι → ℝ) (f' : ι → ι → ℝ),
+    Box c f' →
+      (∀ (X : Finset ι), r X ≤ ∑ i ∈ X, u' i) →
+        (∀ (i : ι), u' i ≤ B) → ∑ i : ι, (u i - net f i) ^ 2 ≤ ∑ i : ι, (u' i - net f' i) ^ 2
+d : ι → ℝ := fun i => u i - net f i
+hd : d = fun i => u i - net f i
+d0 : ∀ (a : ι), 0 ≤ d a
+Tight : Finset ι → Prop := fun X => ∑ i ∈ X, u i = r X
+tight_op : ∀ (X Y : Finset ι), Tight X → Tight Y → Tight (X ∪ Y) ∧ Tight (X ∩ Y)
+own : ∀ (b : ι), 0 < d b → ∃ X, b ∈ X ∧ Tight X
+a b : ι
+ha : d a = 0
+hb : 0 < d b
+hab : b ≠ a
+hcon : ∀ (X : Finset ι), b ∈ X → a ∉ X → ¬Tight X
+ε : ℝ
+he : 0 < ε
+hε : ∀ x ∈ filter (fun X => b ∈ X ∧ a ∉ X) univ, ε ≤ ∑ i ∈ x, u i - r x
+η : ℝ := ε ⊓ (1 ⊓ d b / 2)
+hη : η = ε ⊓ (1 ⊓ d b / 2)
+a✝ : 0 ≥ d b / 2
+⊢ False failed
+NWO24.lean:204:6: error: linarith failed to find a contradiction
+case intro.intro.refine_3
+ι : Type
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+c : ι → ι → ℝ
+hc : ∀ (i j : ι), 0 ≤ c i j
+r : Finset ι → ℝ
+r0 : r ∅ = 0
+sup : ∀ (X Y : Finset ι), r X + r Y ≤ r (X ∪ Y) + r (X ∩ Y)
+h : ∀ (A : Finset ι), r A ≤ capIn c A
+C : ℝ := ∑ i : ι, ∑ j : ι, c j i
+hC : C = ∑ i : ι, ∑ j : ι, c j i
+B : ℝ := 1 + C + ∑ X : Finset ι, |r X|
+hB : B = 1 + C + ∑ X : Finset ι, |r X|
+hC0 : 0 ≤ C
+hR0 : 0 ≤ ∑ X : Finset ι, |r X|
+hrB : ∀ (X : Finset ι), r X ≤ B
+netC : ∀ (f : ι → ι → ℝ), Box c f → ∀ (i : ι), net f i ≤ C
+K : Set (ι → ι → ℝ) := Set.univ.pi fun i => Set.univ.pi fun j => Set.Icc 0 (c i j)
+U : Set (ι → ℝ) := Set.univ.pi fun i => Set.Icc (r {i}) B
+Q : Set ((ι → ℝ) × (ι → ι → ℝ)) := U ×ˢ K ∩ {z | ∀ (X : Finset ι), r X ≤ ∑ i ∈ X, z.1 i}
+hcl : IsClosed {z | ∀ (X : Finset ι), r X ≤ ∑ i ∈ X, z.1 i}
+hQ : IsCompact Q
+memQ :
+  ∀ (u : ι → ℝ) (f : ι → ι → ℝ), Box c f → (∀ (X : Finset ι), r X ≤ ∑ i ∈ X, u i) → (∀ (i : ι), u i ≤ B) → (u, f) ∈ Q
+hne : Q.Nonempty
+hcont : Continuous fun z => ∑ i : ι, (z.1 i - net z.2 i) ^ 2
+u : ι → ℝ
+f : ι → ι → ℝ
+hz : (u, f) ∈ Q
+hm : IsMinOn (fun z => ∑ i : ι, (z.1 i - net z.2 i) ^ 2) Q (u, f)
+hf : Box c f
+hu : ∀ (X : Finset ι), r X ≤ ∑ i ∈ X, u i
+huB : ∀ (i : ι), u i ≤ B
+hmin :
+  ∀ (u' : ι → ℝ) (f' : ι → ι → ℝ),
+    Box c f' →
+      (∀ (X : Finset ι), r X ≤ ∑ i ∈ X, u' i) →
+        (∀ (i : ι), u' i ≤ B) → ∑ i : ι, (u i - net f i) ^ 2 ≤ ∑ i : ι, (u' i - net f' i) ^ 2
+d : ι → ℝ := fun i => u i - net f i
+hd : d = fun i => u i - net f i
+d0 : ∀ (a : ι), 0 ≤ d a
+Tight : Finset ι → Prop := fun X => ∑ i ∈ X, u i = r X
+tight_op : ∀ (X Y : Finset ι), Tight X → Tight Y → Tight (X ∪ Y) ∧ Tight (X ∩ Y)
+own : ∀ (b : ι), 0 < d b → ∃ X, b ∈ X ∧ Tight X
+a b : ι
+ha : d a = 0
+hb : 0 < d b
+hab : b ≠ a
+hcon : ∀ (X : Finset ι), b ∈ X → a ∉ X → ¬Tight X
+ε : ℝ
+he : 0 < ε
+hε : ∀ x ∈ filter (fun X => b ∈ X ∧ a ∉ X) univ, ε ≤ ∑ i ∈ x, u i - r x
+η : ℝ := ε ⊓ (1 ⊓ d b / 2)
+hη : η = ε ⊓ (1 ⊓ d b / 2)
+h0 : 0 < η
+h1 : η ≤ ε
+h2 : η ≤ 1
+h3 : η ≤ d b / 2
+e : ∀ (i : ι), u i + η * e1 b a i - net f i = d i + η * e1 b a i
+this : ∑ i : ι, (u i - net f i) ^ 2 ≤ ∑ i : ι, d i ^ 2 + 2 * η * (0 - d b) + 2 * η ^ 2
+⊢ False failed
+NWO24.lean:242:6: error: linarith failed to find a contradiction
+ι : Type
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+c : ι → ι → ℝ
+hc : ∀ (i j : ι), 0 ≤ c i j
+r : Finset ι → ℝ
+r0 : r ∅ = 0
+sup : ∀ (X Y : Finset ι), r X + r Y ≤ r (X ∪ Y) + r (X ∩ Y)
+h : ∀ (A : Finset ι), r A ≤ capIn c A
+C : ℝ := ∑ i : ι, ∑ j : ι, c j i
+hC : C = ∑ i : ι, ∑ j : ι, c j i
+B : ℝ := 1 + C + ∑ X : Finset ι, |r X|
+hB : B = 1 + C + ∑ X : Finset ι, |r X|
+hC0 : 0 ≤ C
+hR0 : 0 ≤ ∑ X : Finset ι, |r X|
+hrB : ∀ (X : Finset ι), r X ≤ B
+netC : ∀ (f : ι → ι → ℝ), Box c f → ∀ (i : ι), net f i ≤ C
+K : Set (ι → ι → ℝ) := Set.univ.pi fun i => Set.univ.pi fun j => Set.Icc 0 (c i j)
+U : Set (ι → ℝ) := Set.univ.pi fun i => Set.Icc (r {i}) B
+Q : Set ((ι → ℝ) × (ι → ι → ℝ)) := U ×ˢ K ∩ {z | ∀ (X : Finset ι), r X ≤ ∑ i ∈ X, z.1 i}
+hcl : IsClosed {z | ∀ (X : Finset ι), r X ≤ ∑ i ∈ X, z.1 i}
+hQ : IsCompact Q
+memQ :
+  ∀ (u : ι → ℝ) (f : ι → ι → ℝ), Box c f → (∀ (X : Finset ι), r X ≤ ∑ i ∈ X, u i) → (∀ (i : ι), u i ≤ B) → (u, f) ∈ Q
+hne : Q.Nonempty
+hcont : Continuous fun z => ∑ i : ι, (z.1 i - net z.2 i) ^ 2
+u : ι → ℝ
+f : ι → ι → ℝ
+hz : (u, f) ∈ Q
+hm : IsMinOn (fun z => ∑ i : ι, (z.1 i - net z.2 i) ^ 2) Q (u, f)
+hf : Box c f
+hu : ∀ (X : Finset ι), r X ≤ ∑ i ∈ X, u i
+huB : ∀ (i : ι), u i ≤ B
+hmin :
+  ∀ (u' : ι → ℝ) (f' : ι → ι → ℝ),
+    Box c f' →
+      (∀ (X : Finset ι), r X ≤ ∑ i ∈ X, u' i) →
+        (∀ (i : ι), u' i ≤ B) → ∑ i : ι, (u i - net f i) ^ 2 ≤ ∑ i : ι, (u' i - net f' i) ^ 2
+d : ι → ℝ := fun i => u i - net f i
+hd : d = fun i => u i - net f i
+d0 : ∀ (a : ι), 0 ≤ d a
+Tight : Finset ι → Prop := fun X => ∑ i ∈ X, u i = r X
+tight_op : ∀ (X Y : Finset ι), Tight X → Tight Y → Tight (X ∪ Y) ∧ Tight (X ∩ Y)
+own : ∀ (b : ι), 0 < d b → ∃ X, b ∈ X ∧ Tight X
+apart : ∀ (a b : ι), d a = 0 → 0 < d b → ∃ X, b ∈ X ∧ a ∉ X ∧ Tight X
+a b : ι
+ha : d a = 0
+hb : 0 < d b
+hab : b ≠ a
+f' : ι → ι → ℝ
+η : ℝ
+h0 : 0 < η
+h1 : η ≤ d b / 2
+hb' : Box c f'
+hn : ∀ (i : ι), net f' i = (net f i + if i = b then η else 0) - if i = a then η else 0
+e : ∀ (i : ι), u i - net f' i = d i + η * e1 b a i
+this : ∑ i : ι, d i ^ 2 ≤ ∑ i : ι, d i ^ 2 + 2 * η * (0 - d b) + 2 * η ^ 2
+h5 : ∑ i : ι, (u i - net f i) ^ 2 = ∑ i : ι, d i ^ 2
+⊢ False failed
+NWO24.lean:247:50: error: linarith failed to find a contradiction
+case h
+ι : Type
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+c : ι → ι → ℝ
+hc : ∀ (i j : ι), 0 ≤ c i j
+r : Finset ι → ℝ
+r0 : r ∅ = 0
+sup : ∀ (X Y : Finset ι), r X + r Y ≤ r (X ∪ Y) + r (X ∩ Y)
+h : ∀ (A : Finset ι), r A ≤ capIn c A
+C : ℝ := ∑ i : ι, ∑ j : ι, c j i
+hC : C = ∑ i : ι, ∑ j : ι, c j i
+B : ℝ := 1 + C + ∑ X : Finset ι, |r X|
+hB : B = 1 + C + ∑ X : Finset ι, |r X|
+hC0 : 0 ≤ C
+hR0 : 0 ≤ ∑ X : Finset ι, |r X|
+hrB : ∀ (X : Finset ι), r X ≤ B
+netC : ∀ (f : ι → ι → ℝ), Box c f → ∀ (i : ι), net f i ≤ C
+K : Set (ι → ι → ℝ) := Set.univ.pi fun i => Set.univ.pi fun j => Set.Icc 0 (c i j)
+U : Set (ι → ℝ) := Set.univ.pi fun i => Set.Icc (r {i}) B
+Q : Set ((ι → ℝ) × (ι → ι → ℝ)) := U ×ˢ K ∩ {z | ∀ (X : Finset ι), r X ≤ ∑ i ∈ X, z.1 i}
+hcl : IsClosed {z | ∀ (X : Finset ι), r X ≤ ∑ i ∈ X, z.1 i}
+hQ : IsCompact Q
+memQ :
+  ∀ (u : ι → ℝ) (f : ι → ι → ℝ), Box c f → (∀ (X : Finset ι), r X ≤ ∑ i ∈ X, u i) → (∀ (i : ι), u i ≤ B) → (u, f) ∈ Q
+hne : Q.Nonempty
+hcont : Continuous fun z => ∑ i : ι, (z.1 i - net z.2 i) ^ 2
+u : ι → ℝ
+f : ι → ι → ℝ
+hz : (u, f) ∈ Q
+hm : IsMinOn (fun z => ∑ i : ι, (z.1 i - net z.2 i) ^ 2) Q (u, f)
+hf : Box c f
+hu : ∀ (X : Finset ι), r X ≤ ∑ i ∈ X, u i
+huB : ∀ (i : ι), u i ≤ B
+hmin :
+  ∀ (u' : ι → ℝ) (f' : ι → ι → ℝ),
+    Box c f' →
+      (∀ (X : Finset ι), r X ≤ ∑ i ∈ X, u' i) →
+        (∀ (i : ι), u' i ≤ B) → ∑ i : ι, (u i - net f i) ^ 2 ≤ ∑ i : ι, (u' i - net f' i) ^ 2
+d : ι → ℝ := fun i => u i - net f i
+hd : d = fun i => u i - net f i
+d0 : ∀ (a : ι), 0 ≤ d a
+Tight : Finset ι → Prop := fun X => ∑ i ∈ X, u i = r X
+tight_op : ∀ (X Y : Finset ι), Tight X → Tight Y → Tight (X ∪ Y) ∧ Tight (X ∩ Y)
+own : ∀ (b : ι), 0 < d b → ∃ X, b ∈ X ∧ Tight X
+apart : ∀ (a b : ι), d a = 0 → 0 < d b → ∃ X, b ∈ X ∧ a ∉ X ∧ Tight X
+a b : ι
+ha : d a = 0
+hb : 0 < d b
+hab : b ≠ a
+go :
+  ∀ (f' : ι → ι → ℝ) (η : ℝ),
+    0 < η →
+      η ≤ d b / 2 →
+        Box c f' → (∀ (i : ι), net f' i = (net f i + if i = b then η else 0) - if i = a then η else 0) → False
+hne' : ¬f a b = c a b
+hlt : f a b < c a b
+η : ℝ := (c a b - f a b) ⊓ d b / 2
+hη : η = (c a b - f a b) ⊓ d b / 2
+a✝ : 0 ≥ d b / 2
+⊢ False failed
+NWO24.lean:259:40: error: linarith failed to find a contradiction
+case h
+ι : Type
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+c : ι → ι → ℝ
+hc : ∀ (i j : ι), 0 ≤ c i j
+r : Finset ι → ℝ
+r0 : r ∅ = 0
+sup : ∀ (X Y : Finset ι), r X + r Y ≤ r (X ∪ Y) + r (X ∩ Y)
+h : ∀ (A : Finset ι), r A ≤ capIn c A
+C : ℝ := ∑ i : ι, ∑ j : ι, c j i
+hC : C = ∑ i : ι, ∑ j : ι, c j i
+B : ℝ := 1 + C + ∑ X : Finset ι, |r X|
+hB : B = 1 + C + ∑ X : Finset ι, |r X|
+hC0 : 0 ≤ C
+hR0 : 0 ≤ ∑ X : Finset ι, |r X|
+hrB : ∀ (X : Finset ι), r X ≤ B
+netC : ∀ (f : ι → ι → ℝ), Box c f → ∀ (i : ι), net f i ≤ C
+K : Set (ι → ι → ℝ) := Set.univ.pi fun i => Set.univ.pi fun j => Set.Icc 0 (c i j)
+U : Set (ι → ℝ) := Set.univ.pi fun i => Set.Icc (r {i}) B
+Q : Set ((ι → ℝ) × (ι → ι → ℝ)) := U ×ˢ K ∩ {z | ∀ (X : Finset ι), r X ≤ ∑ i ∈ X, z.1 i}
+hcl : IsClosed {z | ∀ (X : Finset ι), r X ≤ ∑ i ∈ X, z.1 i}
+hQ : IsCompact Q
+memQ :
+  ∀ (u : ι → ℝ) (f : ι → ι → ℝ), Box c f → (∀ (X : Finset ι), r X ≤ ∑ i ∈ X, u i) → (∀ (i : ι), u i ≤ B) → (u, f) ∈ Q
+hne : Q.Nonempty
+hcont : Continuous fun z => ∑ i : ι, (z.1 i - net z.2 i) ^ 2
+u : ι → ℝ
+f : ι → ι → ℝ
+hz : (u, f) ∈ Q
+hm : IsMinOn (fun z => ∑ i : ι, (z.1 i - net z.2 i) ^ 2) Q (u, f)
+hf : Box c f
+hu : ∀ (X : Finset ι), r X ≤ ∑ i ∈ X, u i
+huB : ∀ (i : ι), u i ≤ B
+hmin :
+  ∀ (u' : ι → ℝ) (f' : ι → ι → ℝ),
+    Box c f' →
+      (∀ (X : Finset ι), r X ≤ ∑ i ∈ X, u' i) →
+        (∀ (i : ι), u' i ≤ B) → ∑ i : ι, (u i - net f i) ^ 2 ≤ ∑ i : ι, (u' i - net f' i) ^ 2
+d : ι → ℝ := fun i => u i - net f i
+hd : d = fun i => u i - net f i
+d0 : ∀ (a : ι), 0 ≤ d a
+Tight : Finset ι → Prop := fun X => ∑ i ∈ X, u i = r X
+tight_op : ∀ (X Y : Finset ι), Tight X → Tight Y → Tight (X ∪ Y) ∧ Tight (X ∩ Y)
+own : ∀ (b : ι), 0 < d b → ∃ X, b ∈ X ∧ Tight X
+apart : ∀ (a b : ι), d a = 0 → 0 < d b → ∃ X, b ∈ X ∧ a ∉ X ∧ Tight X
+a b : ι
+ha : d a = 0
+hb : 0 < d b
+hab : b ≠ a
+go :
+  ∀ (f' : ι → ι → ℝ) (η : ℝ),
+    0 < η →
+      η ≤ d b / 2 →
+        Box c f' → (∀ (i : ι), net f' i = (net f i + if i = b then η else 0) - if i = a then η else 0) → False
+hne' : ¬f b a = 0
+hlt : 0 < f b a
+η : ℝ := f b a ⊓ d b / 2
+hη : η = f b a ⊓ d b / 2
+a✝ : 0 ≥ d b / 2
+⊢ False failed
 NWO24.lean:339:0: warning: automatically included section variable(s) unused in theorem 'NWO24.le_G':
   [Fintype ι]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -116,182 +442,51 @@ note: this linter can be disabled with `set_option linter.unusedSectionVars fals
 'NWO24.groups_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
 'NWO24.alliances' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
 == NWO25
-NWO25.lean:64:45: error: invalid argument name '𝕜' for function 'tendsto_one_div_add_atTop_nhds_zero_nat'
-NWO25.lean:121:8: error: linarith failed to find a contradiction
-case a
-n : ℕ
-c : Fin n → Fin n → ℝ
-g h ρ : Fin n → ℝ
-δ : ℝ
-h0 : 0 ≤ δ
-h1 : δ < 1
-l : ℝ
-x : ℕ → Fin n → Fin n → ℝ
-hx : ∀ (s : ℕ), Box c (x s)
-hcash : ∀ (s : ℕ) (i : Fin n), 0 ≤ h i + net (x s) i
-htrust : ∀ (s : ℕ) (i : Fin n), ρ i ≤ h i + net (x s) i + δ * ∑' (r : ℕ), δ ^ r * (g i + net (x (s + 1 + r)) i)
-havg :
-  ∀ (ε : ℝ),
-    0 < ε → ∃ N0, ∀ (N : ℕ), N0 ≤ N → ∀ (i : Fin n), l - ε ≤ g i + (∑ s ∈ range (N + 1), net (x s) i) / (↑N + 1)
-K : Set (Fin n → Fin n → ℝ) := Set.univ.pi fun i => Set.univ.pi fun j => Set.Icc 0 (c i j)
-hK : IsCompact K
-F : ℕ → Fin n → Fin n → ℝ := fun N a b => (∑ s ∈ range (N + 1), x s a b) / (↑N + 1)
-pos : ∀ (N : ℕ), 0 < ↑N + 1
-hF : ∀ (N : ℕ), F N ∈ K
-f : Fin n → Fin n → ℝ
-hfK : f ∈ K
-φ : ℕ → ℕ
-hφ : StrictMono φ
-hlim : Filter.Tendsto (F ∘ φ) Filter.atTop (nhds f)
-netF : ∀ (N : ℕ) (i : Fin n), net (F N) i = (∑ s ∈ range (N + 1), net (x s) i) / (↑N + 1)
-lim : ∀ (i : Fin n), Filter.Tendsto (fun k => net (F (φ k)) i) Filter.atTop (nhds (net f i))
-small : Filter.Tendsto (fun k => 1 / (↑(φ k) + 1)) Filter.atTop (nhds 0)
-hp : 0 < 1 - δ
-i : Fin n
-B : ℝ := |g i| + ∑ j : Fin n, (c j i + c i j)
-hB : B = |g i| + ∑ j : Fin n, (c j i + c i j)
-V : ℕ → ℝ := fun s => ∑' (r : ℕ), δ ^ r * (g i + net (x (s + r)) i)
-bd : ∀ (s r : ℕ), ‖δ ^ r * (g i + net (x (s + r)) i)‖ ≤ δ ^ r * B
-sumV : ∀ (s : ℕ), Summable fun r => δ ^ r * (g i + net (x (s + r)) i)
-rec : ∀ (s : ℕ), V s = g i + net (x s) i + δ * V (s + 1)
-W : ℝ := (1 - δ)⁻¹ * B
-geo : HasSum (fun r => δ ^ r * B) W
-bV : ∀ (s : ℕ), |V s| ≤ W
-hW : W = (1 - δ)⁻¹ * B
-N : ℕ
-M : ℝ := ↑N + 1
-hM : M = ↑N + 1
-X : ℝ := ∑ s ∈ range (N + 1), net (x s) i
-hX : X = ∑ s ∈ range (N + 1), net (x s) i
-Y : ℝ := ∑ s ∈ range (N + 1), V (s + 1)
-hY : Y = ∑ s ∈ range (N + 1), V (s + 1)
-this : (↑N + 1) * ρ i ≤ (↑N + 1) * h i + ∑ x_1 ∈ range (N + 1), net (x x_1) i + δ * ∑ i ∈ range (N + 1), V (i + 1)
-a✝ : M * ρ i > M * h i + X + δ * Y
-⊢ False failed
-NWO25.lean:138:56: error: unsolved goals
-n : ℕ
-c : Fin n → Fin n → ℝ
-g h ρ : Fin n → ℝ
-δ : ℝ
-h0 : 0 ≤ δ
-h1 : δ < 1
-l : ℝ
-x : ℕ → Fin n → Fin n → ℝ
-hx : ∀ (s : ℕ), Box c (x s)
-hcash : ∀ (s : ℕ) (i : Fin n), 0 ≤ h i + net (x s) i
-htrust : ∀ (s : ℕ) (i : Fin n), ρ i ≤ h i + net (x s) i + δ * ∑' (r : ℕ), δ ^ r * (g i + net (x (s + 1 + r)) i)
-havg :
-  ∀ (ε : ℝ),
-    0 < ε → ∃ N0, ∀ (N : ℕ), N0 ≤ N → ∀ (i : Fin n), l - ε ≤ g i + (∑ s ∈ range (N + 1), net (x s) i) / (↑N + 1)
-K : Set (Fin n → Fin n → ℝ) := Set.univ.pi fun i => Set.univ.pi fun j => Set.Icc 0 (c i j)
-hK : IsCompact K
-F : ℕ → Fin n → Fin n → ℝ := fun N a b => (∑ s ∈ range (N + 1), x s a b) / (↑N + 1)
-pos : ∀ (N : ℕ), 0 < ↑N + 1
-hF : ∀ (N : ℕ), F N ∈ K
-f : Fin n → Fin n → ℝ
-hfK : f ∈ K
-φ : ℕ → ℕ
-hφ : StrictMono φ
-hlim : Filter.Tendsto (F ∘ φ) Filter.atTop (nhds f)
-netF : ∀ (N : ℕ) (i : Fin n), net (F N) i = (∑ s ∈ range (N + 1), net (x s) i) / (↑N + 1)
-lim : ∀ (i : Fin n), Filter.Tendsto (fun k => net (F (φ k)) i) Filter.atTop (nhds (net f i))
-small : Filter.Tendsto (fun k => 1 / (↑(φ k) + 1)) Filter.atTop (nhds 0)
-hp : 0 < 1 - δ
-i : Fin n
-B : ℝ := |g i| + ∑ j : Fin n, (c j i + c i j)
-hB : B = |g i| + ∑ j : Fin n, (c j i + c i j)
-V : ℕ → ℝ := fun s => ∑' (r : ℕ), δ ^ r * (g i + net (x (s + r)) i)
-bd : ∀ (s r : ℕ), ‖δ ^ r * (g i + net (x (s + r)) i)‖ ≤ δ ^ r * B
-sumV : ∀ (s : ℕ), Summable fun r => δ ^ r * (g i + net (x (s + r)) i)
-rec : ∀ (s : ℕ), V s = g i + net (x s) i + δ * V (s + 1)
-W : ℝ := (1 - δ)⁻¹ * B
-geo : HasSum (fun r => δ ^ r * B) W
-bV : ∀ (s : ℕ), |V s| ≤ W
-hW : W = (1 - δ)⁻¹ * B
-N : ℕ
-M : ℝ := ↑N + 1
-hM : M = ↑N + 1
-X : ℝ := ∑ s ∈ range (N + 1), net (x s) i
-hX : X = ∑ s ∈ range (N + 1), net (x s) i
-Y : ℝ := ∑ s ∈ range (N + 1), V (s + 1)
-hY : Y = ∑ s ∈ range (N + 1), V (s + 1)
-a1 : M * ρ i ≤ M * h i + X + δ * Y
-a2 : ∑ s ∈ range (N + 1), V s = M * g i + X + δ * Y
-a3 : Y = ∑ s ∈ range (N + 1), V s + V (N + 1) - V 0
-a4 : (1 - δ) * Y ≤ M * g i + X + 2 * W
-hd : 0 ≤ δ / (1 - δ)
-this : δ / (1 - δ) * ((1 - δ) * Y) ≤ δ / (1 - δ) * (M * g i + X + 2 * W)
-⊢ δ * ((1 - δ) * Y) = δ * Y * (1 - δ)
-NWO25.lean:149:24: error: linarith failed to find a contradiction
-case a
-n : ℕ
-c : Fin n → Fin n → ℝ
-g h ρ : Fin n → ℝ
-δ : ℝ
-h0 : 0 ≤ δ
-h1 : δ < 1
-l : ℝ
-x : ℕ → Fin n → Fin n → ℝ
-hx : ∀ (s : ℕ), Box c (x s)
-hcash : ∀ (s : ℕ) (i : Fin n), 0 ≤ h i + net (x s) i
-htrust : ∀ (s : ℕ) (i : Fin n), ρ i ≤ h i + net (x s) i + δ * ∑' (r : ℕ), δ ^ r * (g i + net (x (s + 1 + r)) i)
-havg :
-  ∀ (ε : ℝ),
-    0 < ε → ∃ N0, ∀ (N : ℕ), N0 ≤ N → ∀ (i : Fin n), l - ε ≤ g i + (∑ s ∈ range (N + 1), net (x s) i) / (↑N + 1)
-K : Set (Fin n → Fin n → ℝ) := Set.univ.pi fun i => Set.univ.pi fun j => Set.Icc 0 (c i j)
-hK : IsCompact K
-F : ℕ → Fin n → Fin n → ℝ := fun N a b => (∑ s ∈ range (N + 1), x s a b) / (↑N + 1)
-pos : ∀ (N : ℕ), 0 < ↑N + 1
-hF : ∀ (N : ℕ), F N ∈ K
-f : Fin n → Fin n → ℝ
-hfK : f ∈ K
-φ : ℕ → ℕ
-hφ : StrictMono φ
-hlim : Filter.Tendsto (F ∘ φ) Filter.atTop (nhds f)
-netF : ∀ (N : ℕ) (i : Fin n), net (F N) i = (∑ s ∈ range (N + 1), net (x s) i) / (↑N + 1)
-lim : ∀ (i : Fin n), Filter.Tendsto (fun k => net (F (φ k)) i) Filter.atTop (nhds (net f i))
-small : Filter.Tendsto (fun k => 1 / (↑(φ k) + 1)) Filter.atTop (nhds 0)
-hp : 0 < 1 - δ
-i : Fin n
-B : ℝ := |g i| + ∑ j : Fin n, (c j i + c i j)
-hB : B = |g i| + ∑ j : Fin n, (c j i + c i j)
-V : ℕ → ℝ := fun s => ∑' (r : ℕ), δ ^ r * (g i + net (x (s + r)) i)
-bd : ∀ (s r : ℕ), ‖δ ^ r * (g i + net (x (s + r)) i)‖ ≤ δ ^ r * B
-sumV : ∀ (s : ℕ), Summable fun r => δ ^ r * (g i + net (x (s + r)) i)
-rec : ∀ (s : ℕ), V s = g i + net (x s) i + δ * V (s + 1)
-W : ℝ := (1 - δ)⁻¹ * B
-geo : HasSum (fun r => δ ^ r * B) W
-bV : ∀ (s : ℕ), |V s| ≤ W
-hW : W = (1 - δ)⁻¹ * B
-N : ℕ
-M : ℝ := ↑N + 1
-hM : M = ↑N + 1
-X : ℝ := ∑ s ∈ range (N + 1), net (x s) i
-hX : X = ∑ s ∈ range (N + 1), net (x s) i
-Y : ℝ := ∑ s ∈ range (N + 1), V (s + 1)
-hY : Y = ∑ s ∈ range (N + 1), V (s + 1)
-a1 : M * ρ i ≤ M * h i + X + δ * Y
-a2 : ∑ s ∈ range (N + 1), V s = M * g i + X + δ * Y
-a3 : Y = ∑ s ∈ range (N + 1), V s + V (N + 1) - V 0
-a4 : (1 - δ) * Y ≤ M * g i + X + 2 * W
-hd : 0 ≤ δ / (1 - δ)
-a5 : δ * Y ≤ δ / (1 - δ) * (M * g i + X + 2 * W)
-hMp : 0 < M
-e1 : M * (X / M) = X
-e2 : M * (1 / M) = 1
-e :
-  M * (h i + X / M + δ / (1 - δ) * (g i + X / M) + δ / (1 - δ) * (2 * W) * (1 / M)) =
-    M * h i + M * (X / M) + δ / (1 - δ) * (M * g i + M * (X / M)) + δ / (1 - δ) * (2 * W) * (M * (1 / M))
-a✝ : M * ρ i > M * h i + X + δ / (1 - δ) * (M * g i + X) + δ / (1 - δ) * (2 * W) * 1
-⊢ False failed
-'NWO25.steady' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
-'NWO25.what_all_can_have' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'NWO25.steady' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO25.what_all_can_have' depends on axioms: [propext, Classical.choice, Quot.sound]
 == NWO26
 'NWO26.narrowest_place' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NWO26.patience' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NWO26.rents' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NWO26.classical' depends on axioms: [propext, Classical.choice, Quot.sound]
 == NWO27
+NWO27.lean:50:14: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  V (m + 1) ?x
+case succ
+ι E : Type
+inst✝³ : Fintype ι
+inst✝² : DecidableEq ι
+inst✝¹ : Fintype E
+inst✝ : DecidableEq E
+par : E → Option E
+depth : E → ℕ
+hd : ∀ (e p : E), par e = some p → depth e = depth p + 1
+a Q : ι × E → ℝ
+hQ : ∀ (x : ι × E), Q x ≤ a x + ∑ y ∈ filter (fun y => up par y = some x) univ, Q y
+V : ℕ → ι × E → ℝ :=
+  fun n =>
+    Nat.rec (motive := fun x => ι × E → ℝ) (fun x => 0)
+      (fun x v x => a x + ∑ y ∈ filter (fun y => up par y = some x) univ, v y) n
+V1 : ∀ (n : ℕ) (x : ι × E), V (n + 1) x = a x + ∑ y ∈ filter (fun y => up par y = some x) univ, V n y
+hup : ∀ (x y : ι × E), up par y = some x → depth y.2 = depth x.2 + 1
+D : ℕ
+hD : ∀ (e : E), depth e < D + 1
+m : ℕ
+ih : ∀ (x : ι × E), D < m + depth x.2 → V (m + 1) x = V m x
+x : ι × E
+h : D < m + 1 + depth x.2
+⊢ V (m + 1 + 1) x = a x + ∑ y ∈ filter (fun y => up par y = some x) univ, V m y
+NWO27.lean:66:57: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 0
+  b ≥ 0
+  b - c - d ≥ 0
+where
+ b := ↑D
+ c := ↑?m.23549
+ d := ↑(depth x.2)
+'NWO27.time_and_chance' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
 == NWO
 NWO.lean:240:6: warning: `div_le_div_iff` has been deprecated: use `div_le_div_iff₀` instead
 'NWO.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
