@@ -110,3 +110,31 @@ ax[1].plot(rr,th,'k',lw=1.2,label=r'fold angle $\theta=\arctan(dz/dr)$')
 ax[1].plot(rr,np.degrees(np.arcsin(np.sqrt(1/rr))),'r--',lw=1,label=r'$\arcsin(|u|/c)$, flow speed of space')
 ax[1].axhline(90,color='gray',lw=.6);ax[1].set_xlabel(r'$r/r_s$');ax[1].set_ylabel('degrees');ax[1].legend(fontsize=7);save('f17_fold_angle')
 print('batch3 ok')
+# ---- batch 4: Supplements S103, S107 ----
+# f18: flow law with Lambda (Corollaries 40.2, 41.3): H^2/H0^2 = Om a^-3 + OL; cosmic potential sign
+Om,OL=0.3,0.7
+def da(t,y):return [y[0]*np.sqrt(Om/y[0]**3+OL)]
+s=solve_ivp(da,[0,2.5],[1e-4],rtol=1e-10,atol=1e-14,dense_output=True,max_step=1e-3)
+tt=np.linspace(1e-3,2.5,600);aa=s.sol(tt)[0];q=-0.5*Om/aa**3+OL
+fig,ax=plt.subplots(1,2,figsize=(6.4,2.8))
+ax[0].plot(tt,aa,'k',lw=1);ax[0].set_xlabel(r'$H_0t$');ax[0].set_ylabel(r'$a$')
+ax[1].plot(aa,q,'k',lw=1);ax[1].axhline(0,lw=.6,color='gray');ax[1].axvline((Om/2/OL)**(1/3),ls='--',lw=.7)
+ax[1].set_xlim(0,2.5);ax[1].set_ylim(-3,1);ax[1].set_xlabel(r'$a$');ax[1].set_ylabel(r'$\ddot a/(aH_0^2)$');save('f18_flow_cosmology')
+# f20: Kruskal plane, Killing field quarter turn (Theorem 38.3)
+fig,ax=plt.subplots(figsize=(4.2,4.2))
+for x0 in np.linspace(-2,2,9):
+    for t0 in np.linspace(-2,2,9):
+        if abs(t0)>=abs(x0) and t0<=0:continue
+        vx,vt=t0,x0;n=np.hypot(vx,vt)
+        if n>0:ax.arrow(x0,t0,0.18*vx/n,0.18*vt/n,head_width=.05,color='b' if abs(x0)>abs(t0) else 'r')
+ax.plot([-2.3,2.3],[-2.3,2.3],'k--',lw=.7);ax.plot([-2.3,2.3],[2.3,-2.3],'k--',lw=.7)
+X=np.linspace(-2.3,2.3,400)
+for k in [0.5]:ax.plot(X,np.sqrt(X**2+k),'k:',lw=.6)
+ax.set_xlabel('X');ax.set_ylabel('T');ax.set_xlim(-2.3,2.3);ax.set_ylim(-2.3,2.3);ax.set_aspect('equal');save('f20_kruskal_turn')
+# f21: uniform-density body, flow law r u^2 = 2 G m(r) (Corollary 40.2), units G=M=R=1
+r=np.linspace(0,4,500);m=np.where(r<1,r**3,1.0);u=-np.sqrt(2*m/np.maximum(r,1e-9))
+acc=-np.where(r<1,r,1/np.maximum(r,1e-9)**2)
+fig,ax=plt.subplots(1,2,figsize=(6.4,2.8))
+ax[0].plot(r,u,'k',lw=1);ax[0].axvline(1,ls='--',lw=.6);ax[0].set_xlabel(r'$r/R$');ax[0].set_ylabel(r'$u/\sqrt{GM/R}$')
+ax[1].plot(r,acc,'k',lw=1,label=r'$-Gm(r)/r^2$');ax[1].axvline(1,ls='--',lw=.6);ax[1].set_xlabel(r'$r/R$');ax[1].set_ylabel(r'acceleration $/(GM/R^2)$');save('f21_flow_star')
+print('batch4 ok')
