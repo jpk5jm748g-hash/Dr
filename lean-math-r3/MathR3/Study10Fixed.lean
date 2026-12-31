@@ -19,7 +19,7 @@ theorem above_pole {ω c : ℝ} (hpos : 0 < arctan (4 / ω))
   linarith [hfix, hpos]
 
 /-- The upper bound, before substituting the lower one. -/
-theorem below_shift {ω c : ℝ} (hω : 0 < ω) (hlt : arctan (4 / ω) < 4 / ω)
+theorem below_shift {ω c : ℝ} (hlt : arctan (4 / ω) < 4 / ω)
     (hfix : ω = c + 2 * arctan (4 / ω)) : ω < c + 8 / ω := by
   have h : 2 * arctan (4 / ω) < 8 / ω := by
     have h2 : 2 * arctan (4 / ω) < 2 * (4 / ω) := by linarith
@@ -28,11 +28,11 @@ theorem below_shift {ω c : ℝ} (hω : 0 < ω) (hlt : arctan (4 / ω) < 4 / ω)
   linarith [hfix, h]
 
 /-- The two bounds combined: with the pole at `c > 0`, the root lies in `(c, c + 8/c)`. -/
-theorem two_sided {ω c : ℝ} (hc : 0 < c) (hω : 0 < ω)
+theorem two_sided {ω c : ℝ} (hc : 0 < c)
     (hpos : 0 < arctan (4 / ω)) (hlt : arctan (4 / ω) < 4 / ω)
     (hfix : ω = c + 2 * arctan (4 / ω)) : c < ω ∧ ω < c + 8 / c := by
   have hlo := above_pole hpos hfix
-  have hhi := below_shift hω hlt hfix
+  have hhi := below_shift hlt hfix
   refine ⟨hlo, lt_of_lt_of_le hhi ?_⟩
   have hmono : 8 / ω ≤ 8 / c := by
     apply div_le_div_of_nonneg_left (by norm_num) hc hlo.le

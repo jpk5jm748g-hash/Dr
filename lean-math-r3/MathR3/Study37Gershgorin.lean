@@ -9,7 +9,7 @@ import Mathlib
 namespace MathR3.Study37
 
 /-- An eigenvalue within `d` of `d`, with `d` at most `Δ`, lies in `[0, 2Δ]`. -/
-theorem in_interval {lam d Δ : ℝ} (hd : 0 ≤ d) (hdΔ : d ≤ Δ)
+theorem in_interval {lam d Δ : ℝ} (hdΔ : d ≤ Δ)
     (hdisc : |lam - d| ≤ d) : 0 ≤ lam ∧ lam ≤ 2 * Δ := by
   rw [abs_le] at hdisc
   constructor
