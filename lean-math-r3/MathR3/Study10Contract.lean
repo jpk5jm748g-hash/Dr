@@ -20,11 +20,12 @@ theorem deriv_form {ω : ℝ} (hω : 0 < ω) :
   field_simp
   ring
 
-/-- The contraction constant: the derivative is below `0.145` once `ω ≥ 2π`. -/
-theorem contraction_bound {ω : ℝ} (hπ : 3 < π) (hω : 2 * π ≤ ω) :
+/-- The contraction constant: the derivative is below `0.145` once `ω ≥ 2π`.
+The numeric input is `3.14 < π`; with only `3 < π` the bound `8/52 = 0.1538` is too weak. -/
+theorem contraction_bound {ω : ℝ} (hπ : 3.14 < π) (hω : 2 * π ≤ ω) :
     8 / (ω ^ 2 + 16) < 0.145 := by
-  have h6 : (6 : ℝ) < ω := by linarith
-  have hsq : (36 : ℝ) < ω ^ 2 := by nlinarith [h6]
+  have h6 : (6.28 : ℝ) < ω := by linarith
+  have hsq : (39.4 : ℝ) < ω ^ 2 := by nlinarith [h6]
   have hpos : (0 : ℝ) < ω ^ 2 + 16 := by nlinarith [hsq]
   rw [div_lt_iff₀ hpos]
   nlinarith [hsq]
