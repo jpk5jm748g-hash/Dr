@@ -111,3 +111,56 @@ theorem order_cost_dichotomy {f : ℝ → ℝ} {M σ m : ℝ}
   have h := hσ m hm hmM
   rw [le_div_iff₀ hm] at h
   linarith
+
+/-! ## Second batch: the remaining cores of the added theorems -/
+
+/-- Section 4.9, Lemma 1 in scalar form: a Metzler-type lower bound with a nonnegative
+input keeps the state nonnegative.  Here in the form actually used: if `w` is absolutely
+continuous with `w' ≥ -λ * w` and `w 0 ≥ 0`, then `w t ≥ 0` on `[0,T]`. -/
+theorem nonneg_of_deriv_ge_neg_mul
+    (T lam : ℝ) (hT : 0 ≤ T) (w : ℝ → ℝ)
+    (hd : ∀ x ∈ Set.Icc (0:ℝ) T, HasDerivAt w (deriv w x) x)
+    (hc : ContinuousOn w (Set.Icc 0 T))
+    (hge : ∀ x ∈ Set.Icc (0:ℝ) T, -lam * w x ≤ deriv w x)
+    (h0 : 0 ≤ w 0) : ∀ x ∈ Set.Icc (0:ℝ) T, 0 ≤ w x := by
+  intro x hx
+  set g : ℝ → ℝ := fun t => Real.exp (lam * t) * w t with hg
+  have hgd : ∀ t ∈ Set.Icc (0:ℝ) T, HasDerivAt g
+      (Real.exp (lam * t) * (lam * w t + deriv w t)) t := by
+    intro t ht
+    have h1 : HasDerivAt (fun s : ℝ => Real.exp (lam * s)) (Real.exp (lam * t) * lam) t := by
+      simpa [mul_comm] using (Real.hasDerivAt_exp (lam * t)).comp t
+        ((hasDerivAt_id t).const_mul lam)
+    have := h1.mul (hd t ht)
+    convert this using 1
+    ring
+  have hmono : MonotoneOn g (Set.Icc 0 T) := by
+    apply monotoneOn_of_deriv_nonneg (convex_Icc 0 T)
+    · exact (Real.continuous_exp.comp (continuous_const.mul continuous_id)).continuousOn.mul hc
+    · intro t ht
+      exact (hgd t (Set.mem_Icc_of_Ioo ht)).differentiableAt.differentiableWithinAt
+    · intro t ht
+      have ht' : t ∈ Set.Icc (0:ℝ) T := Set.mem_Icc_of_Ioo ht
+      rw [(hgd t ht').deriv]
+      have := hge t ht'
+      have hexp : 0 < Real.exp (lam * t) := Real.exp_pos _
+      nlinarith [this, hexp]
+  have h := hmono (Set.left_mem_Icc.2 hT) hx hx.1
+  have hexp0 : Real.exp (lam * 0) = 1 := by simp
+  have hexpx : 0 < Real.exp (lam * x) := Real.exp_pos _
+  simp only [hg, hexp0, one_mul] at h
+  nlinarith [h, h0, hexpx]
+
+/-- Section 2.3, Theorem 1 in its arithmetic form: a quantity whose expectation is exactly
+linear in time has a limit of the difference quotient, equal to the slope. -/
+theorem limit_of_exactly_linear (c : ℝ) (N : ℝ → ℝ) (hN : ∀ t : ℝ, N t = t * c) :
+    ∀ t : ℝ, t ≠ 0 → N t / t = c := by
+  intro t ht
+  rw [hN t]
+  field_simp
+
+/-- Section 9.5 / 8.4, the integral step: a bound on the loss by the two budgets. -/
+theorem loss_le_of_two_budgets
+    (T B q m : ℝ) (hT : 0 ≤ T) (hB : 0 ≤ B) (hq : 0 ≤ q)
+    (hloss : m ≤ T * B + T * q) : m ≤ T * (B + q) := by
+  nlinarith [hloss]
