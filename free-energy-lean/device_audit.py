@@ -47,6 +47,10 @@ b=Om*mu0*5.8e7*.1*1e-3/3; ck('J.119 shell number b',.763,b); ck('J.119 shell |H/
 z5=sum(1/n**5 for n in range(1,2000)); B=3*z5/(64*pi**6); ck('J.103 radius limit (m), rho=5.245e-10',1.32e-5,(10*hb*c*B/5.245e-10)**.25)
 a=1e-13; n=(1e-2/a)**4; H=2.2e-18; eps=2*(1e-2*H/c)**2; ma=me*c/hb*a; Nf=4; k=16; bb=300; ck('J.116 relative size of the correction',2e-8,2*eps*(k/ma+n*(Nf*k/ma+bb)),9)
 ck('J.125 2e (C)',3.204e-19,2*e); ck('J.127 2 m c^2 (eV)',1.022e6,2*me*c*c/e,.001); ck('J.127 pickup voltage (V)',.0699,1.1132e-3*20*pi); ck('J.127 pickup share',1.4e-7,2*.0699*e/(2*me*c*c),.03); ck('J.127 winding share',7.5e-4,2*385.3*e/(2*me*c*c)); ck('J.127 spin energy at 1.2 T, pair (eV)',1.4e-4,2*9.2740100783e-24*1.2/e)
+KF=3/(64*pi**6); S=lambda t:sum(cos(n*t)/n**5 for n in range(1,600)); P0=lambda t:KF*(S(0)-S(t)); Uth=lambda t:8*P0(t)-12*P0(t/3)-2*KF*(S(2*t+pi)-S(pi)); hbc=hb*c; Rr=9e-20
+ck('J.130 cost at the soft point (hbar c/R^4)',1.29e-4,Uth(pi/2)); ck('J.130 drop (hbar c/R^4)',9.06e-4,-(8*0-12*P0(2*pi/3)),.002); ck('J.130 curvature in units of s',2/3,2*Uth(1e-3)/1e-6/(KF*sum(1/n**3 for n in range(1,4000))),.001)
+mx=max(Uth(k*pi/300) for k in range(301)); R.append(f'J.130 greatest energy on the way {mx:.3g} (< 5e-4: {mx<5e-4})'); bad+=mx>=5e-4
+ck('J.129 radius for 1080 GeV, y=0.3 (m)',9.0e-20,sqrt(.25-(.3/pi)**2)*hbc/(1080e9*e)); ck('J.131 density hbar c/R^4 (J/m3)',4.8e50,hbc/Rr**4); ck('J.131 drive density (J/m3)',7.4,e*e/(4*pi**2*hb)*1.2e6); ck('J.131 gap factor (log10)',46,log10(Uth(pi/2)*hbc/Rr**4/7.4),.01); ck('J.130 window factor',.66,sqrt(1/(9*pi**2)/(1/(4*pi**2)+5e-4)),.002)
 R.append(f'J.116 value {2*eps*(k/ma+n*(Nf*k/ma+bb)):.3g} eps {eps:.3g} m0 a {ma:.3g}')
 R.append(f'quartic b0 log form at pc/mc2=1e3: {(log(2e3)-1)/(8*pi**2):.4g} x 1/(hbar c)^3')
 print('\n'.join(R)); print('checked',len(R)-2,'bad',bad)
