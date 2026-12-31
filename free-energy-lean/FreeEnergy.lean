@@ -250,9 +250,19 @@ theorem carnot (Q1 Q2 T1 T2 W : ℝ) (h1 : 0 < T1) (h12 : T1 < T2) (hW : W = Q2 
 
 /-! ## 5. Newton's mechanics of the machine (Theorems J.108 to J.110) -/
 
-/-- J.108: a static magnet does no work on a closed path of the slider. -/
-theorem static_magnet_closed_path (U : ℝ → ℝ) (y0 y1 : ℝ) (h : y1 = y0) : U y0 - U y1 = 0 := by
-  rw [h]; ring
+/-- J.108: a static magnet does no work in a turn that brings the slider back. -/
+theorem static_magnet_closed_turn (U dU y v : ℝ → ℝ) (T : ℝ) (hy : ∀ t, HasDerivAt y (v t) t)
+    (hU : ∀ x, HasDerivAt U (dU x) x) (hv : Continuous v) (hd : Continuous dU) (hT : y T = y 0) :
+    ∫ t in (0 : ℝ)..T, -(dU (y t)) * v t = 0 := by
+  have hyc : Continuous y := continuous_iff_continuousAt.mpr fun t => (hy t).continuousAt
+  have h : ∀ t ∈ Set.uIcc 0 T, HasDerivAt (fun s => -U (y s)) (-(dU (y t)) * v t) t := by
+    intro t _
+    have := ((hU (y t)).comp t (hy t)).neg
+    convert this using 1
+    ring
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt h
+    (((hd.comp hyc).neg.mul hv).intervalIntegrable 0 T), hT]
+  ring
 
 /-- J.108, work and energy: Newton's equation with a potential force of the vacuum and a load force.
     The sum of kinetic energy and vacuum energy changes by the power given to the load. -/

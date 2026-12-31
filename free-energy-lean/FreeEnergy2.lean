@@ -165,10 +165,11 @@ theorem h_deriv (x : ℝ) :
   have h2 := (hasDerivAt_sinh x).div (hasDerivAt_cosh x) hc
   have h3 := (hasDerivAt_id x).mul h2
   convert h1.sub h3 using 1
-  have := cosh_sq x
-  simp only [id]
+  have e : cosh x * cosh x - sinh x * sinh x = 1 := by nlinarith [cosh_sq x]
+  rw [e]
+  simp only [id, Pi.div_apply]
   field_simp
-  nlinarith
+  ring
 
 /-- `h` falls strictly for positive argument, so the release falls strictly with the temperature. -/
 theorem h_antitone : StrictAntiOn (fun y => log (cosh y) - y * (sinh y / cosh y)) (Set.Ici 0) := by
@@ -215,16 +216,13 @@ theorem telescoping (E : ℕ → ℝ) (Emin : ℝ) (h : ∀ k, Emin ≤ E k) (n 
   rw [Finset.sum_range_sub']
   linarith [h n]
 
-/-- J.10 a: lowering a cell and lifting it again gives nothing. -/
-theorem no_reuse (D : ℝ) : D + (-D) = 0 := by ring
-
 /-- J.65 c: Chebyshev, the relative spread. -/
 theorem relative_spread (N p e : ℝ) (hN : 0 < N) (hp : 0 < p) (he : 0 < e) :
     N * p * (1 - p) / (e * (N * p)) ^ 2 = (1 - p) / (N * p * e ^ 2) := by
   field_simp
 
 /-- J.34: the stored energy never falls below its start while the gain covers the loss. -/
-theorem steady_running (U L : ℕ → ℝ) (g U0 : ℝ) (loss : ℝ → ℝ) (hmono : Monotone loss)
+theorem steady_running (U : ℕ → ℝ) (g U0 : ℝ) (loss : ℝ → ℝ) 
     (h0 : U 0 = U0) (hstep : ∀ k, U (k + 1) = U k + g - loss (U k)) (hg : loss U0 < g)
     (hid : ∀ x y, x ≤ y → x - loss x ≤ y - loss y) : ∀ k, U0 ≤ U k := by
   intro k
@@ -357,7 +355,6 @@ theorem turn_account (Ev0 Ev1 Um K0 K1 WL Wf : ℝ)
 
 /-- Protected exchange (Chapters 28 to 31): source and receiver together keep the energy. -/
 theorem exchange_conserves (E th : ℝ) : E * cos th ^ 2 + E * sin th ^ 2 = E := by
-  have := sin_sq_add_cos_sq th
-  nlinarith
+  linear_combination E * sin_sq_add_cos_sq th
 
 end FreeEnergy
