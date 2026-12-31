@@ -291,8 +291,8 @@ theorem Q_4_step (z w R : ℝ) (h : R < |z + w|) : R / 2 < |z| ∨ R / 2 < |w| :
   push_neg at hc
   linarith [abs_add_le z w, hc.1, hc.2]
 
-/-- Theorem H.42, step: a contraction with constant below one leaves at most one state. -/
-theorem H_unique {X : Type*} [MetricSpace X] (T : X → X) (K : ℝ) (hK : K < 1)
+/-- Proposition Q.1, step: a contraction with constant below one leaves at most one state. -/
+theorem Q_1_unique {X : Type*} [MetricSpace X] (T : X → X) (K : ℝ) (hK : K < 1)
     (h : ∀ x y, dist (T x) (T y) ≤ K * dist x y) (x y : X) (hx : T x = x) (hy : T y = y) : x = y := by
   have := h x y
   rw [hx, hy] at this
