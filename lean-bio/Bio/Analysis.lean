@@ -79,10 +79,10 @@ most `max |L| |H|` -- the step that turns componentwise ranges into the comparis
 matrix. -/
 theorem C54a_entry_bound {L H t : ℝ} (h₁ : L ≤ t) (h₂ : t ≤ H) :
     |t| ≤ max |L| |H| := by
-  rcases le_or_lt 0 t with h | h
+  rcases le_total 0 t with h | h
   · rw [abs_of_nonneg h]
     exact le_trans (le_trans h₂ (le_abs_self H)) (le_max_right _ _)
-  · rw [abs_of_neg h]
+  · rw [abs_of_nonpos h]
     have : -t ≤ -L := by linarith
     exact le_trans (le_trans this (neg_le_abs L)) (le_max_left _ _)
 

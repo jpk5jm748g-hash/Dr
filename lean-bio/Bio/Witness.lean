@@ -55,32 +55,41 @@ theorem Sw_trace_det :
     Sw 0 0 + Sw 1 1 = -1 ∧ Sw 0 0 * Sw 1 1 - Sw 0 1 * Sw 1 0 = -1/4 := by
   unfold Sw; constructor <;> norm_num
 
-/-- **Proposition C.54a, 2x2 case.**  If every entry of a symmetric `S` is bounded by
-the comparison matrix `C` entrywise on the diagonal and in modulus off it, then every
+/-- **Proposition C.54a, 2x2 case.**  If a symmetric `S` is dominated entrywise by a
+comparison matrix `C` -- on the diagonal by value, off it in modulus -- then every
 Rayleigh quotient of `S` is at most the largest row sum of `C`.  This is the Gershgorin
-step the proposition uses, with no appeal to an eigenvalue library. -/
+step the proposition uses, proved by an explicit sum of squares, with no appeal to an
+eigenvalue library. -/
 theorem C54a_gershgorin2
     (s00 s01 s11 c00 c01 c11 x y : ℝ)
     (h00 : s00 ≤ c00) (h11 : s11 ≤ c11)
-    (habs : |s01| ≤ c01) (hc01 : 0 ≤ c01)
+    (habs : |s01| ≤ c01)
     (hx : x^2 + y^2 = 1) :
     s00 * x^2 + 2 * s01 * x * y + s11 * y^2 ≤ max (c00 + c01) (c11 + c01) := by
-  have hxy : 2 * |x| * |y| ≤ x^2 + y^2 := by
-    nlinarith [sq_nonneg (|x| - |y|), sq_abs x, sq_abs y]
+  obtain ⟨hlo, hhi⟩ := abs_le.1 habs
+  -- the off-diagonal term, by the identity
+  --   c01 (x^2+y^2) - 2 s01 x y = (c01+s01)(x-y)^2/2 + (c01-s01)(x+y)^2/2
   have hcross : 2 * s01 * x * y ≤ c01 * (x^2 + y^2) := by
-    have : 2 * s01 * x * y ≤ 2 * |s01| * (|x| * |y|) := by
-      have := abs_le.1 (le_refl |2 * s01 * x * y|)
-      calc 2 * s01 * x * y ≤ |2 * s01 * x * y| := le_abs_self _
-        _ = 2 * |s01| * (|x| * |y|) := by
-            rw [abs_mul, abs_mul, abs_mul]; ring_nf; rw [abs_two]; ring
-    nlinarith [hxy, abs_nonneg s01, abs_nonneg x, abs_nonneg y]
-  have hd : s00 * x^2 + s11 * y^2 ≤ c00 * x^2 + c11 * y^2 := by
+    nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ c01 + s01) (sq_nonneg (x - y)),
+               mul_nonneg (by linarith : (0:ℝ) ≤ c01 - s01) (sq_nonneg (x + y))]
+  -- the diagonal terms, against the largest row sum
+  have hc0 : c00 ≤ max (c00 + c01) (c11 + c01) - c01 := by
+    have := le_max_left (c00 + c01) (c11 + c01); linarith
+  have hc1 : c11 ≤ max (c00 + c01) (c11 + c01) - c01 := by
+    have := le_max_right (c00 + c01) (c11 + c01); linarith
+  have hdiag : s00 * x^2 + s11 * y^2
+      ≤ (max (c00 + c01) (c11 + c01) - c01) * (x^2 + y^2) := by
     nlinarith [sq_nonneg x, sq_nonneg y]
-  have hmax : c00 * x^2 + c11 * y^2 + c01 * (x^2 + y^2)
-      ≤ max (c00 + c01) (c11 + c01) := by
-    have h0 : c00 + c01 ≤ max (c00 + c01) (c11 + c01) := le_max_left _ _
-    have h1 : c11 + c01 ≤ max (c00 + c01) (c11 + c01) := le_max_right _ _
-    nlinarith [sq_nonneg x, sq_nonneg y, hx]
-  linarith
+  nlinarith [hcross, hdiag, hx]
+
+/-- **Proposition C.54a, the entry bound in the form the proof uses.**  A real number in
+`[L,H]` has modulus at most `max |L| |H|`. -/
+theorem C54a_entry_bound_witness {L H t : ℝ} (h₁ : L ≤ t) (h₂ : t ≤ H) :
+    |t| ≤ max |L| |H| := by
+  rcases le_total 0 t with h | h
+  · rw [abs_of_nonneg h]
+    exact le_trans (le_trans h₂ (le_abs_self H)) (le_max_right _ _)
+  · rw [abs_of_nonpos h]
+    exact le_trans (le_trans (by linarith : -t ≤ -L) (neg_le_abs L)) (le_max_left _ _)
 
 end Bio

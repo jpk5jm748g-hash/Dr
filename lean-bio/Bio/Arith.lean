@@ -58,7 +58,7 @@ theorem C70_gap :
   have h2 : (2:ℝ) < Real.sqrt 5 := by nlinarith [hsq, h5]
   constructor
   · rw [sub_pos, div_lt_one h5]; exact h2
-  · field_simp; ring
+  · ring
 
 /-- The two inclinations of the blind pair are distinct: `4/5 < 1`. -/
 theorem C70_distinct : (4:ℚ)/5 < 1 := by norm_num

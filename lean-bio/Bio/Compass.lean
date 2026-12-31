@@ -20,7 +20,7 @@ noncomputable def N (u : ℝ) : ℝ := (u - 1) * (5*u - 4) * (2*u + 3)
 noncomputable def D (u : ℝ) : ℝ := 8 * (u^2 + 4) * (9 - 4*u)
 noncomputable def Q (u : ℝ) : ℝ := 78*u^4 - 472*u^3 + 1443*u^2 - 432*u - 492
 noncomputable def N' (u : ℝ) : ℝ := 30*u^2 - 6*u - 19
-noncomputable def D' (u : ℝ) : ℝ := -64*u - 56
+noncomputable def D' (u : ℝ) : ℝ := -96*u^2 + 144*u - 128
 
 /-- **Theorem C.68(iii), the identity.**  The numerator of `(N/D)'` is exactly `8Q`,
 so `dp_S/du` carries exactly the sign of `Q`. -/
