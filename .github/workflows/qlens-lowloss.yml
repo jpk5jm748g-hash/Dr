@@ -7,7 +7,7 @@ jobs:
   r:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    strategy: {fail-fast: false, matrix: {cmd: ['loss_inverse.py','helium.py','flat.py mode','flat.py couple','flat.py bend']}}
+    strategy: {fail-fast: false, matrix: {cmd: ['loss_inverse.py','helium.py','flat.py mode','flat.py couple','flat.py bend','flat.py taper','flat.py heat']}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

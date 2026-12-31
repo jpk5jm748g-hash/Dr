@@ -19,3 +19,11 @@ if part=='couple':
 if part=='bend':
     for R in (100.,150.,200.,300.,400.):
         n,fr,_=solve([(0,w)],h,nm=3,guess=1.485,R=R,**dict(G,out=12.,pml=4.)); b=sorted(((abs(x.imag),x,y) for x,y in zip(n,fr) if y>.5),key=lambda q:q[0]); print('FLAT BEND R %.0f'%R,[(round(q[1].real,5),'dB per 90 deg %.2e'%(8.686*k0*q[0]*R*math.pi/2)) for q in b],'%.0fs'%(time.time()-T0),flush=True)
+if part=='taper':
+    for W,g0 in ((.3,1.4560),(.4,1.4585),(.5,1.4620),(.6,1.4655),(.7,1.4690)):
+        n,fr,(v,nx,ny,X,Y)=solve([(0,W)],h,nm=4,guess=g0,padx=8.,pady=7.,d=.1,d2=.025); c=[i for i in range(4) if fr[i]>.5]
+        if not c: print('FLAT TAPER',W,'no mode',[(round(float(x.real),5),round(y,2)) for x,y in zip(n,fr)]); continue
+        c=c[0]; f=np.abs(v[:nx*ny,c]).reshape(ny,nx); x=X[:-1]; y=(Y[:-1]+Y[1:])/2; print('FLAT TAPER width %.1f n %.5f overlap with round beam'%(W,n[c].real),[(q,round(float((f*g).sum()**2/(f*f).sum()/(g*g).sum()),3)) for q in (.8,1.,1.25,1.5,2.,2.65) for g in [np.exp(-(y[:,None]**2+x[None]**2)/q**2)]],flush=True)
+if part=='heat':
+    sys.path.insert(0,os.path.join(H,'../qlens-chip-values')); import heat
+    for nm,kw in (('own bridge 14 um wide, pitch 60',dict(box=8.,clad=8.,gap=4.,trench=(7.,8.),under=20.,P=60.)),('pitch 100',dict(box=8.,clad=8.,gap=4.,trench=(7.,8.),under=20.,P=100.)),('exchange arms 44 um',dict(box=8.,clad=8.,gap=4.,trench=(7.,8.),under=20.,P=44.))): r=heat.run(**kw); print('FLAT HEAT',nm,{k:round(v,5) for k,v in r.items()},'crosstalk %.2e'%(r['neighbour']/r['guide']),'power for 2 pi %.2f mW'%(1e3*.78e-6/1.216e-5/r['guide']))
