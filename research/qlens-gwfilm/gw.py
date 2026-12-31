@@ -74,18 +74,20 @@ from astropy.time import Time
 gm=Time(tc,format='gps').sidereal_time('mean','greenwich').radian; s=-g0; ra=(math.atan2(s[1],s[0])+gm)%(2*math.pi); dec=math.asin(s[2]); print('SKY source at RA %.1f deg Dec %.1f deg; delays to the centre (ms): '%(math.degrees(ra),math.degrees(dec)),{k:round(1e3*float(p@g0/c),2) for k,p in zip(ifo,pos)})
 # region allowed by the residual (difference below the 90 per cent point for 2 parameters)
 nrm=np.mean([(abs(W(t0+dt)[k])**2).mean() for dt in (-60,-50,-40,-30,-20,20,30,40,50,60) for k in range(3)]); print('NORM noise power per bin',nrm)
-ok=(E-e0)/nrm<2.303; print('SKY area with residual within the 90 per cent region: %.0f square degrees'%(ok.mean()*41253))
+ok=E-e0<2.303; print('SKY area with residual within the 90 per cent region: %.0f square degrees'%(ok.mean()*41253))
+ra0,dec0=math.radians(47.75),math.radians(-44.95); lon=ra0-gm; gp=-np.array([math.cos(dec0)*math.cos(lon),math.cos(dec0)*math.sin(lon),math.sin(dec0)]); ep=(abs(project(gp,Z)[2])**2).sum(); print('SKY published direction: residual %.1f against the smallest %.1f; angle between the two %.0f deg; delays (ms) '%(ep,e0,math.degrees(math.acos(gp@g0))),{k:round(1e3*float(p@gp/c),2) for k,p in zip(ifo,pos)},'number of independent complex samples %.0f'%(nrm*band.sum()))
+g0=gp; e0=ep
 # background: residual energy for pure noise at the same direction and with a free direction
 bg=[]; bgf=[]; bgt=[]
-for q in range(1,101):
+for q in range(1,401):
     t=tc+(q+1)*2.*(1 if q%2 else -1)
     zz=W(t); 
     if not np.isfinite(zz).all(): continue
     bg.append((abs(project(g0,zz)[2])**2).sum()); bgt.append((abs(zz)**2).sum())
-bg=np.array(bg); bgt=np.array(bgt); print('NULL energy: event %.1f; noise at the same direction mean %.1f sd %.1f, share of noise windows above the event %.2f  | total energy event %.1f, noise %.1f sd %.1f'%(e0/nrm,bg.mean()/nrm,bg.std()/nrm,(bg>e0).mean(),tot/nrm,bgt.mean()/nrm,bgt.std()/nrm))
+bg=np.array(bg); bgt=np.array(bgt); print('NULL energy: event %.1f; noise at the same direction mean %.1f sd %.1f, share of noise windows above the event %.2f  | total energy event %.1f, noise %.1f sd %.1f'%(e0,bg.mean(),bg.std(),(bg>e0).mean(),tot,bgt.mean(),bgt.std()))
 # wrong speed or wrong delay: residual if the wave does not travel with c
-for v in (.5,.8,.9,1.,1.1,1.25,2.): 
-    d=Z*np.exp(2j*np.pi*fb[None]*(pos@g0)[:,None]/c/v); A,V,w=frame(g0); M=np.einsum('kaf,kbf->fab',A,A); h=np.einsum('fab,fb->fa',np.linalg.inv(M),np.einsum('kaf,kf->fa',A,d)); print('SPEED %.2f c, direction fixed: residual %.1f'%(v,(abs(d-np.einsum('kaf,fa->kf',A,h))**2).sum()/nrm))
+for v in (.5,.7,.8,.9,1.,1.1,1.25,1.5,2.,1e9): 
+    d=Z*np.exp(2j*np.pi*fb[None]*(pos@g0)[:,None]/c/v); A,V,w=frame(g0); M=np.einsum('kaf,kbf->fab',A,A); h=np.einsum('fab,fb->fa',np.linalg.inv(M),np.einsum('kaf,kf->fa',A,d)); print('SPEED %.3g c, direction fixed: residual %.1f'%(v,(abs(d-np.einsum('kaf,fa->kf',A,h))**2).sum()))
 # polarizations as a function of time (seconds at the centre of the earth), strain units
 Zl=np.array([seg(k,tc)[band] for k in ifo]); h,Mi,res,d,V,w=project(g0,Zl); full=np.zeros((2,len(fr)),complex); 
 for a in range(2): full[a,band]=h[:,a]
@@ -95,7 +97,7 @@ pred=[math.sqrt((Mi[:,a,a]).sum()*df)*ref for a in range(2)]
 print('STRAIN dominant polarization: peak %.2e, error (measured from noise) %.2e, from the spectra %.2e, ratio %.1f'%(abs(ht[0][mm]).max(),sd[0],pred[0],abs(ht[0][mm]).max()/sd[0])); print('STRAIN second polarization: peak %.2e, error %.2e, from the spectra %.2e; eigenvalue ratio %.3f'%(abs(ht[1][mm]).max(),sd[1],pred[1],w[1]/w[0]))
 import zlib,base64
 def dump(nm,a): a=np.asarray(a,np.float32); print('ARR',ev+'_'+nm,'x'.join(map(str,a.shape)),base64.b64encode(zlib.compress(a.tobytes(),9)).decode())
-sel=(u>-.2)&(u<.12); dump('u',u[sel]); dump('h',ht[:,sel]*1e21); dump('sd',sd*1e21); dump('det',np.array([(np.fft.irfft(np.where(band,1,0)*Zc_*np.sqrt(P[k]*Tn/2)*fs,n))[sel]*1e21 for k,Zc_ in ((k,seg(k,tc)) for k in ifo)])); dump('g',g0); dump('nullbg',bg/nrm)
+sel=(u>-.2)&(u<.12); dump('u',u[sel]); dump('h',ht[:,sel]*1e21); dump('sd',sd*1e21); dump('det',np.array([(np.fft.irfft(np.where(band,1,0)*Zc_*np.sqrt(P[k]*Tn/2)*fs,n))[sel]*1e21 for k,Zc_ in ((k,seg(k,tc)) for k in ifo)])); dump('g',g0); dump('nullbg',bg)
 hh=np.zeros(len(fr),complex); 
 r=[]
 for i in range(3): z_=np.zeros(len(fr),complex); z_[band]=res[i]; r.append(np.fft.irfft(z_,n)[sel]*np.sqrt(n))
