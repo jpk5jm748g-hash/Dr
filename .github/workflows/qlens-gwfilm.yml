@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        e: ['GW170814 GWTC-1-confident 30 350','GW190412 GWTC-2.1-confident 30 350','GW190814 GWTC-2.1-confident 30 350','GW200129_065458 GWTC-3-confident 50 350','GW200311_115853 GWTC-3-confident 30 350']
+        e: ['GW170814 GWTC-1-confident 30 350','GW170814 GWTC-1-confident 30 250','GW170814 GWTC-1-confident 40 300']
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q numpy scipy h5py astropy && python -u research/qlens-gwfilm/gw.py ${{ matrix.e }}

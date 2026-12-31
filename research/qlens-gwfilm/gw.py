@@ -17,9 +17,15 @@ def fetch(names):
             except Exception as e: print('retry',u,repr(e)[:90],flush=True)
         time.sleep(45)
     raise SystemExit('no data')
+import re
+page=None
+for h in('dcc.ligo.org','dcc-lho.ligo.org','dcc-llo.ligo.org','dcc-backup.ligo.org')*2:
+    try: page=get(f'https://{h}/P1700341/public').decode('latin1'); host=h; break
+    except Exception as e: print('retry',h,repr(e)[:80],flush=True)
+links=re.findall(r'href="([^"]+\.hdf5)"',page); print('LINKS',host,len(links),links[:3])
 for k in ifo:
-    nm=[f'https://{h}/archive/data/{run}_4KHZ_R1/{st//1048576*1048576}/{k[0]}-{k}_{p}_{run}_4KHZ_R1-{st}-4096.hdf5' for h in('gwosc.org','www.gw-openscience.org') for p in('GWOSC','LOSC')]
-    u,b=fetch(nm); f=h5py.File(io.BytesIO(b),'r'); X[k]=(f['strain/Strain'][:],st); print('FILE',k,u.split('/')[-1],'offset of the event',t0-st)
+    l=[x for x in links if f'{k[0]}-{k}_' in x and '_4_V1' in x and not x.endswith('-32.hdf5')][0]; u=l if l.startswith('http') else f'https://{host}'+l
+    b=get(u); f=h5py.File(io.BytesIO(b),'r'); st=int(u.split('-')[-2]); X[k]=(np.nan_to_num(f['strain/Strain'][:]),st); print('FILE',k,u,'offset of the event',t0-st)
     a,b=map(np.array,D[k][1:]); print('GEOM',k,'arms',round(np.linalg.norm(a),6),round(np.linalg.norm(b),6),round(a@b,6),'radius km',round(np.linalg.norm(D[k][0])/1e3,1))
 fs=4096; Tn=4; n=fs*Tn; fr=np.fft.rfftfreq(n,1/fs); band=(fr>=fl)&(fr<=fh); df=1/Tn
 P={}
