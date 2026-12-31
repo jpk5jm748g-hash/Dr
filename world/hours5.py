@@ -18,7 +18,7 @@ mr=lambda x: np.where(x<=200,93.3,np.where(x<=400,187.9,280.6))
 
 R=list(csv.reader(open("data/smp_land_2020_2025.csv")))[1:]
 day=[D.date(int(r[0][:4]),int(r[0][4:6]),int(r[0][6:])) for r in R]; P=np.array([[float(x) for x in r[1:]] for r in R]); Y=np.array([d.year for d in day]); Mo=np.array([d.month for d in day]); wd=np.array([d.weekday() for d in day])
-off={2020:68.87,2021:94.34,2022:196.65,2023:167.11,2024:128.39}
+off={2020:68.52,2021:93.98,2022:196.04,2023:167.0,2024:128.33}
 print("days",len(day),day[0],day[-1],"in order",all((b-a).days==1 for a,b in zip(day,day[1:])),"lowest",P.min(),"highest",P.max())
 s=.413; dear=np.zeros(P.shape,bool); dear[:,9:21]=(wd<5)[:,None]; sea={"summer":(6,7,8),"winter":(11,12,1,2),"spring, autumn":(3,4,5,9,10)}; post={"summer":(188.8,107.0),"winter":(188.8,107.0),"spring, autumn":(140.7,94.1)}
 def stat(k): # rows
