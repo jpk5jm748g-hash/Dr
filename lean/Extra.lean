@@ -63,19 +63,21 @@ theorem G_31_retention (r1 r2 s1 s2 t1 t2 : ℝ) (h2 : 0 ≤ r2) (h12 : r2 ≤ r
 /-- Theorem A.21: a shift of the heat demand costs at most the larger slope. -/
 theorem A_21 (a b q d : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
     a * max q 0 + b * max (-q) 0 - max (-a * d) (b * d) ≤ a * max (q + d) 0 + b * max (-(q + d)) 0 := by
-  rcases le_total q 0 with h | h <;> rcases le_total (q + d) 0 with h' | h' <;>
-  rcases le_total d 0 with k | k
-  all_goals
-    first
-      | rw [max_eq_right h, max_eq_left (by linarith : (0 : ℝ) ≤ -q)]
-      | rw [max_eq_left h, max_eq_right (by linarith : -q ≤ (0 : ℝ))]
-    first
-      | rw [max_eq_right h', max_eq_left (by linarith : (0 : ℝ) ≤ -(q + d))]
-      | rw [max_eq_left h', max_eq_right (by linarith : -(q + d) ≤ (0 : ℝ))]
-    nlinarith [le_max_left (-a * d) (b * d), le_max_right (-a * d) (b * d), mul_nonneg ha (abs_nonneg d),
-      mul_nonneg ha (sub_nonneg.2 (le_abs_self d)), mul_nonneg_of_nonpos_of_nonpos (neg_nonpos.2 ha) h,
-      mul_le_mul_of_nonneg_left h ha, mul_le_mul_of_nonneg_left h hb, mul_le_mul_of_nonneg_left h' ha,
-      mul_le_mul_of_nonneg_left h' hb, mul_le_mul_of_nonneg_left k ha, mul_le_mul_of_nonneg_left k hb]
+  have a1 : max q 0 ≤ max (q + d) 0 + max (-d) 0 := by
+    apply max_le
+    · linarith [le_max_left (q + d) 0, le_max_left (-d) 0]
+    · linarith [le_max_right (q + d) 0, le_max_right (-d) 0]
+  have a2 : max (-q) 0 ≤ max (-(q + d)) 0 + max d 0 := by
+    apply max_le
+    · linarith [le_max_left (-(q + d)) 0, le_max_left d 0]
+    · linarith [le_max_right (-(q + d)) 0, le_max_right d 0]
+  have a3 : a * max (-d) 0 + b * max d 0 ≤ max (-a * d) (b * d) := by
+    rcases le_total d 0 with k | k
+    · rw [max_eq_left (by linarith : (0 : ℝ) ≤ -d), max_eq_right k]
+      exact le_trans (by linarith) (le_max_left _ _)
+    · rw [max_eq_right (by linarith : -d ≤ (0 : ℝ)), max_eq_left k]
+      exact le_trans (by linarith) (le_max_right _ _)
+  nlinarith [mul_le_mul_of_nonneg_left a1 ha, mul_le_mul_of_nonneg_left a2 hb]
 
 /-- Theorem A.27: the largest cost over all recovery rates is reached at one of the two ends. -/
 theorem A_27 (E : ℝ → ℝ) (h : ConvexOn ℝ (Set.Icc 0 1) E) (η : ℝ) (hη : η ∈ Set.Icc (0 : ℝ) 1) :
@@ -169,7 +171,7 @@ theorem E_5 (t d : ℝ) (hd : 0 < d) (ht : t < 0) (z : ℂ) (h : z ^ 2 - t * z +
   · linarith
 
 /-- Theorem E.5: a positive trace gives a root in the right half-plane. -/
-theorem E_5_unstable (t d : ℝ) (ht : 0 < t) (z w : ℂ) (h : z + w = t) : 0 < z.re ∨ 0 < w.re := by
+theorem E_5_unstable (t : ℝ) (ht : 0 < t) (z w : ℂ) (h : z + w = t) : 0 < z.re ∨ 0 < w.re := by
   have := congrArg Complex.re h
   simp at this
   by_contra hc
@@ -241,7 +243,7 @@ theorem S_13 {m : ℕ} {ι : Type*} [DecidableEq ι] (D : Finset ι) (path : ι 
   rw [h, card_sdiff_of_subset (subset_univ _), card_univ, Fintype.card_fin]
   exact Nat.sub_le_sub_left card_image_le m
 
-/-- Theorem S.21, step: every free-energy pair of rates loses energy (also Q.19). -/
+/-- Theorem Q.19: every pair of rates loses energy (also Q.19). -/
 theorem Q_19 (a b : ℝ) (ha : 0 < a) (hb : 0 < b) : 0 ≤ (a - b) * Real.log (a / b) := by
   rw [Real.log_div ha.ne' hb.ne']
   rcases le_total a b with h | h
@@ -275,10 +277,6 @@ theorem U_1_ii {ι : Type*} (h : ι → ℝ) (φ : (ι → ℝ) → ι → ℝ) 
     rw [hx]
     exact le_min (ih i) ((hz i).trans (min_le_min_left _ (hφ ih i)))
 
-/-- Theorem U.38: replacing once the repairs reach the price costs at most twice the best decision. -/
-theorem U_38 (M best paid last : ℝ) (h1 : paid ≤ M + last) (hb : best = M) :
-    paid + M ≤ 2 * best + last := by linarith
-
 /-- Theorem U.41, step: strength that grows with the square root of time carries a fast print. -/
 theorem U_41 (A γ v t : ℝ) (hγ : 0 ≤ t) (h : γ * v ≤ A) : γ * (v * t) ≤ A * t := by nlinarith
 
@@ -286,10 +284,6 @@ theorem U_41 (A γ v t : ℝ) (hγ : 0 ≤ t) (h : γ * v ≤ A) : γ * (v * t) 
 theorem U_51 {W J P : Type*} [PseudoMetricSpace P] (home : W → P) (job : J → P) (a : W ≃ J) (cell : P → ℕ) (δ : ℝ)
     (hc : ∀ x y, cell x = cell y → dist x y ≤ δ) (ha : ∀ w, cell (home w) = cell (job (a w))) (w : W) :
     dist (home w) (job (a w)) ≤ δ := hc _ _ (ha w)
-
-/-- Theorem U.9: in a tie-free record the largest of n + 1 exchangeable values is last with share 1/(n+1). -/
-theorem U_9_count (n : ℕ) : (univ.filter fun i : Fin (n + 1) => i = Fin.last n).card = 1 := by
-  simp [Finset.filter_eq']
 
 /-- Theorem Q.4, step: two events cover a large particle speed. -/
 theorem Q_4_step (z w R : ℝ) (h : R < |z + w|) : R / 2 < |z| ∨ R / 2 < |w| := by

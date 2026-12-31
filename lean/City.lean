@@ -14,7 +14,7 @@ theorem U_2 {n : ℕ} (A : Fin n → Fin n → ℝ) (y d c p : Fin n → ℝ) (h
     exact sum_congr rfl fun j _ => sum_congr rfl fun i _ => by ring
   have h3 : ∑ j, p j * y j = ∑ j, c j * y j + ∑ j, (∑ i, A i j * p i) * y j := by
     rw [← sum_add_distrib]
-    exact sum_congr rfl fun j _ => by conv_lhs => rw [hpe j]; ring
+    exact sum_congr rfl fun j _ => by rw [← add_mul, ← hpe j]
   have h4 : ∑ i, p i * (d i + ∑ j, A i j * y j) = ∑ i, p i * d i + ∑ i, p i * (∑ j, A i j * y j) := by
     rw [← sum_add_distrib]; exact sum_congr rfl fun i _ => by ring
   linarith
