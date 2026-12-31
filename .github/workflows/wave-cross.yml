@@ -1,0 +1,14 @@
+name: wave-cross
+on: {push: {branches: [solver/wave-cross-20261231]}}
+permissions: {contents: read}
+jobs:
+  x:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: {fail-fast: false, matrix: {r: [20.2073, 28.8675, 46.188], j: [0,1,2,3,4]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q capytaine==2.3.1 scipy numba
+      - run: cd wave-layout && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1; for q in 0 1 2 3; do python -W ignore cross.py ${{ matrix.r }} $((4*${{ matrix.j }}+q)) 16 > o$q.txt 2>&1 & done; wait; cat o?.txt | grep "CROSS\|Error" | tail -200
