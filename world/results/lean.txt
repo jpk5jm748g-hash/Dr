@@ -1,8 +1,13 @@
 Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)
 exit 0
 Decompressing 5826 file(s)
-Unpacked in 114 ms
+Unpacked in 146 ms
 Completed successfully!
+== NWO28
+'NWO28.narrowest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO28.lots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO28.shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO28.rawls_bentham' depends on axioms: [propext, Classical.choice, Quot.sound]
 == NWO23
 NWO23.lean:12:0: warning: automatically included section variable(s) unused in theorem 'NWO23.net_mix':
   [DecidableEq ι]
