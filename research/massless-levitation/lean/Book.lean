@@ -80,7 +80,7 @@ theorem t35_120_group {n : Type*} [Fintype n] [DecidableEq n] (K : Matrix n n �
   ext i j
   simp only [Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul]
   push_cast
-  linear_combination (- (Complex.sin t * Complex.sin u) * (1 : Matrix n n ℂ) i j) * Complex.I_sq
+  linear_combination ((Complex.sin t * Complex.sin u) * (1 : Matrix n n ℂ) i j) * Complex.I_sq
 
 /-- Theorem 35.120 (ii): the pulse area pi/2 takes a to -i b. -/
 theorem t35_120_full {n : Type*} [Fintype n] [DecidableEq n] (K : Matrix n n ℂ) (a b : n → ℂ)
@@ -133,7 +133,7 @@ theorem t35_58 (M m r : ℝ) (hM : 0 < M) (hm : 0 < m) (hr : 1 < r) :
 /-- Theorem 35.91: the dynamic mass vanishes at the stated frequency. -/
 theorem t35_91 (M C L G w2 : ℝ) (hM : 0 < M) (hC : 0 < C) (hL : 0 < L) (hG : G ≠ 0)
     (hw : w2 = (1 + C*G^2/M)/(L*C)) : M + C*G^2/(1 - w2*(L*C)) = 0 := by
-  have h1 : 1 - w2*(L*C) = -(C*G^2/M) := by rw [hw]; field_simp
+  have h1 : 1 - w2*(L*C) = -(C*G^2/M) := by rw [hw]; field_simp; ring
   rw [h1]
   have hG2 : 0 < G^2 := by positivity
   field_simp
@@ -266,9 +266,12 @@ theorem port_solution (g d L t : ℝ) (hL : L ≠ 0) (h : L^2 = g^2 - d^2) :
   have hs := h0.sin
   have hc := h0.cos
   constructor
-  · convert hc.sub (hs.const_mul (d/L)) using 1
-    field_simp
-    linear_combination (-Real.sin (L*t)) * h
+  · have h2 : g*(g/L*Real.sin (L*t)) = L*Real.sin (L*t) + d*(d/L*Real.sin (L*t)) := by
+      field_simp
+      linear_combination (-Real.sin (L*t)) * h
+    have h3 : d/L*(Real.cos (L*t)*L) = d*Real.cos (L*t) := by field_simp
+    convert hc.sub (hs.const_mul (d/L)) using 1
+    linear_combination (-1)*h2 + h3
   · convert hs.const_mul (g/L) using 1
     field_simp
     ring
