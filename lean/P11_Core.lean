@@ -69,4 +69,58 @@ theorem clip_attains (m U : ℝ) (hU : 0 ≤ U) :
     · exact le_max_left _ _
     · exact max_le (by linarith) (min_le_left _ _)
 
+
+theorem between_le (a b e t : ℝ) (h1 : a ≤ e) (h2 : e ≤ b) :
+    |e - t| ≤ max |a - t| |b - t| := by
+  rcases abs_cases (e - t) with ⟨h, _⟩ | ⟨h, _⟩ <;> rw [h]
+  · calc e - t ≤ b - t := by linarith
+      _ ≤ |b - t| := le_abs_self _
+      _ ≤ _ := le_max_right _ _
+  · calc -(e - t) ≤ -(a - t) := by linarith
+      _ ≤ |a - t| := neg_le_abs _
+      _ ≤ _ := le_max_left _ _
+
+theorem coord_upper (a b e U : ℝ) (hU : 0 ≤ U) (h1 : a ≤ e) (h2 : e ≤ b) :
+    |e - max (-U) (min U ((a + b) / 2))| ≤ (b - a) / 2 + max (|(a + b) / 2| - U) 0 := by
+  have hab : a ≤ b := le_trans h1 h2
+  have k1 := between_le a b e (max (-U) (min U ((a + b) / 2))) h1 h2
+  rw [interval_radius a b _ hab] at k1
+  have k2 := (clip_attains ((a + b) / 2) U hU).1
+  linarith
+
+theorem coord_lower (a b u U : ℝ) (hab : a ≤ b) (hu : |u| ≤ U) :
+    (b - a) / 2 + max (|(a + b) / 2| - U) 0 ≤ max |a - u| |b - u| := by
+  rw [interval_radius a b u hab]
+  have := clip_lower ((a + b) / 2) U u hu
+  linarith
+
+/-- Theorem 11.20.4, coordinate form: the clipped midpoint meets the bound r_i + δ_i
+for every e in C (upper bound), and no admissible command beats it in any coordinate
+(lower bound). Weighted maximum residuals follow by multiplying by w_i ≥ 0. -/
+theorem minimax_uniform {n : ℕ} (C : Set (Fin n → ℝ)) (a b U : Fin n → ℝ)
+    (hU : ∀ i, 0 ≤ U i)
+    (hbox : ∀ e ∈ C, ∀ i, a i ≤ e i ∧ e i ≤ b i)
+    (ha : ∀ i, ∃ e ∈ C, e i = a i) (hb : ∀ i, ∃ e ∈ C, e i = b i) :
+    (∀ e ∈ C, ∀ i, |e i - max (-U i) (min (U i) ((a i + b i) / 2))|
+        ≤ (b i - a i) / 2 + max (|(a i + b i) / 2| - U i) 0) ∧
+    (∀ u : Fin n → ℝ, (∀ i, |u i| ≤ U i) → ∀ i, ∃ e ∈ C,
+        (b i - a i) / 2 + max (|(a i + b i) / 2| - U i) 0 ≤ |e i - u i|) := by
+  constructor
+  · intro e he i
+    exact coord_upper _ _ _ _ (hU i) (hbox e he i).1 (hbox e he i).2
+  · intro u hu i
+    obtain ⟨ea, hea, hea'⟩ := ha i
+    obtain ⟨eb, heb, heb'⟩ := hb i
+    have hab : a i ≤ b i := by
+      have := hbox ea hea i
+      linarith [this.1, this.2]
+    have k := coord_lower (a i) (b i) (u i) (U i) hab (hu i)
+    rcases le_total |a i - u i| |b i - u i| with h | h
+    · refine ⟨eb, heb, ?_⟩
+      rw [heb']
+      exact k.trans (max_eq_right h).le
+    · refine ⟨ea, hea, ?_⟩
+      rw [hea']
+      exact k.trans (max_eq_left h).le
+
 end P11
