@@ -73,7 +73,7 @@ for i,j,m in itertools.product(range(6),repeat=3):
 sw=np.sqrt(W)[:,None];Gm=np.array([(sw*x).ravel() for x in gs]).T;Am=np.array([(sw*x).ravel() for x in As]).T;Am=Am-Gm@np.linalg.lstsq(Gm,Am,rcond=None)[0];QA=Am.T@Am
 # interval helpers
 I=lambda x:iv.mpf(repr(float('%.14g'%x)));ivm=lambda A:[[I(v) for v in row] for row in np.atleast_2d(A)]
-Mz=iv.mpf(repr(w.Br))/(4*iv.pi*iv.mpf('1e-7'));mu=4*iv.pi*iv.mpf('1e-7');Mg=I(w.M*w.g);IM=I(w.M);Id,Il,IJ=I(d),I(l),I(J);sg=I(w.sig);chi=iv.mpf(repr(CHI))
+Mz=iv.mpf(repr(float(w.Br)))/(4*iv.pi*iv.mpf('1e-7'));mu=4*iv.pi*iv.mpf('1e-7');Mg=I(w.M*w.g);IM=I(w.M);Id,Il,IJ=I(d),I(l),I(J);sg=I(w.sig);chi=iv.mpf(repr(float(CHI)))
 lz,dg=[[I(v) for v in q] for q in Lz],[[[I(v) for v in s] for s in q] for q in Dg]
 def grad(al,b,c,j):
     P_=(al,b);return Mz*(al*lz[0][j]+b*lz[1][j])+c/mu*sum(P_[q]*P_[s]*dg[q][s][j] for q in(0,1) for s in(0,1))
@@ -82,11 +82,11 @@ def jac(al,b,c):
     P_=(al,b);return [[Mz*lz[k][j]+c/mu*sum(P_[s]*(dg[k][s][j]+dg[s][k][j]) for s in(0,1)) for k in(0,1)] for j in(2,4)]
 lo_=lambda x:float(mp.mp.make_mpf(x._mpi_[0]));hi_=lambda x:float(mp.mp.make_mpf(x._mpi_[1]));mid=lambda x:(lo_(x)+hi_(x))/2
 def orbit_box(c0,c1):
-    c=iv.mpf([repr(c0),repr(c1)]);oc=w.Orbit(la,da,ha,chi=(c0+c1)/2);x0=[iv.mpf(repr(oc.al)),iv.mpf(repr(oc.b))]
+    c=iv.mpf([repr(float(c0)),repr(float(c1))]);oc=w.Orbit(la,da,ha,chi=(c0+c1)/2);x0=[iv.mpf(repr(float(oc.al))),iv.mpf(repr(float(oc.b)))]
     Jm=np.array([[mid(v) for v in row] for row in jac(*x0,c)]);Yv=np.linalg.inv(Jm);Yi=[[iv.mpf(repr(float(v))) for v in row] for row in Yv];f=eqs(*x0,c)
     st_=[sum(Yi[i][k]*f[k] for k in(0,1)) for i in(0,1)];rr=[1.5*max(abs(lo_(s)),abs(hi_(s)))+1e-14 for s in st_]
     for _ in range(20):
-        B=[x0[i]+iv.mpf([-rr[i],rr[i]]) for i in(0,1)];Jb=jac(*B,c)
+        B=[x0[i]+iv.mpf([repr(float(-rr[i])),repr(float(rr[i]))]) for i in(0,1)];Jb=jac(*B,c)
         Kr=[x0[i]-st_[i]+sum(((1 if i==k else 0)-sum(Yi[i][m]*Jb[m][k] for m in(0,1)))*(B[k]-x0[k]) for k in(0,1)) for i in(0,1)]
         if all(Kr[i].a>B[i].a and Kr[i].b<B[i].b for i in(0,1)):return c,Kr,[mid(v) for v in x0]        # unique solution in the box
         rr=[2*v for v in rr]
