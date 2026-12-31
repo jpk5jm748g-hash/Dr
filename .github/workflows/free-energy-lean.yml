@@ -25,10 +25,10 @@ jobs:
           tail -5 result/setup.log
           set +e
           lake build > result/build.log 2>&1; echo "exit $?" > result/status.txt
-          { echo 'import FreeEnergy'; grep -oP '^theorem \K\S+' FreeEnergy.lean | sed 's/^/#print axioms FreeEnergy./'; } > Axioms.lean
+          { echo 'import FreeEnergy'; echo 'import FreeEnergy2'; grep -hoP '^theorem \K\S+' FreeEnergy.lean FreeEnergy2.lean | sed 's/^/#print axioms FreeEnergy./'; } > Axioms.lean
           lake env lean Axioms.lean > result/axioms.txt 2>&1
-          grep -c '^theorem' FreeEnergy.lean > result/count.txt
-          grep -n 'sorry\|admit\|native_decide' FreeEnergy.lean > result/sorry.txt
+          cat FreeEnergy*.lean | grep -c '^theorem' > result/count.txt
+          grep -n 'sorry\|admit\|native_decide' FreeEnergy*.lean > result/sorry.txt
           tail -5 result/setup.log > result/setup_tail.txt; rm result/setup.log
           cat result/status.txt; tail -60 result/build.log
       - name: store
