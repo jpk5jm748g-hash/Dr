@@ -1,8 +1,59 @@
 Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)
-exit 0
+exit 1
 Decompressing 5826 file(s)
-Unpacked in 146 ms
+Unpacked in 121 ms
 Completed successfully!
+== NWO29
+NWO29.lean:103:68: error: unsolved goals
+M γ α : ℝ
+hM : 0 ≤ M
+hγ : 0 < γ
+h0 : 0 ≤ α
+h1 : α ≤ 1
+X b e : ℕ → ℝ
+hX : ∀ (t : ℕ), 0 ≤ X t ∧ X t ≤ M
+hb : 0 ≤ b 0 ∧ b 0 ≤ M
+he : ∀ (t : ℕ), e t = if b t < X t then 1 else 0
+hs : ∀ (t : ℕ), b (t + 1) = b t + γ * (e t - α)
+T : ℕ
+hT : 0 < T
+g1 : 0 ≤ γ * α
+g2 : 0 ≤ γ * (1 - α)
+range_ : ∀ (t : ℕ), -(γ * α) ≤ b t ∧ b t ≤ M + γ * (1 - α)
+total : b T - b 0 = γ * (∑ t ∈ range T, e t - ↑T * α)
+hTR : 0 < ↑T
+⊢ (∑ t ∈ range T, e t - ↑T * α) * (γ * ↑T) = γ * (∑ t ∈ range T, e t - ↑T * α) * ↑T
+'NWO29.demand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO29.holders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO29.pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO29.no_losers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO29.reserve' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'NWO29.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO29.trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO29.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO29.no_other_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO29.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO29.no_ruin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO29.office' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO29.threat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO29.joining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO29.data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO29.tariff_war' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO29.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO29.sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO29.deposit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO29.freedom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO29.river' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO29.justice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO29.guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+== NWO30
+NWO30.lean:146:55: warning: unused variable `h0`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'NWO30.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO30.any_kind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO30.new_tariff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO30.only_moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NWO30.firm_promise' depends on axioms: [propext, Classical.choice, Quot.sound]
 == NWO28
 'NWO28.narrowest' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NWO28.lots' depends on axioms: [propext, Classical.choice, Quot.sound]
