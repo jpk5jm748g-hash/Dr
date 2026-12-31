@@ -2,8 +2,9 @@
 Study 21, the parity bookkeeping of the Hasse invariant.
 
 The comparison of Hasse invariants under scaling carries the exponent r-1 on one symbol and
-r(r-1)/2 on the other.  For even rank the first is odd, which is why the condition does not
-collapse, and the second alternates with the rank modulo four.
+the triangular number r(r-1)/2 on the other.  For even rank the first is odd, which is why
+the condition does not collapse; the triangular number alternates even, even, odd, odd with
+the rank modulo four, which fixes the sign in the norm condition.
 -/
 import Mathlib
 
@@ -22,12 +23,28 @@ theorem rank_sub_one_even {r : ℕ} (hr : Odd r) : Even (r - 1) := by
   subst ht
   exact ⟨t, by omega⟩
 
-/-- The triangular exponent is even exactly when the rank is `0` or `1` modulo four. -/
-theorem triangular_parity (r : ℕ) :
-    Even (r * (r - 1) / 2) ↔ (r % 4 = 0 ∨ r % 4 = 1) := by
-  have h : r % 4 = 0 ∨ r % 4 = 1 ∨ r % 4 = 2 ∨ r % 4 = 3 := by omega
-  obtain ⟨q, hq⟩ : ∃ q, r = 4 * q + r % 4 := ⟨r / 4, by omega⟩
-  rcases h with h | h | h | h <;> rw [h] at hq <;> subst hq <;>
-    simp [Nat.even_iff, Nat.mul_sub, Nat.add_mul_div_left] <;> omega
+/-- The triangular number of `4q` is even. -/
+theorem tri_zero (q : ℕ) : Even (2 * q * (4 * q - 1)) :=
+  ⟨q * (4 * q - 1), by ring⟩
+
+/-- The triangular number of `4q+1` is even. -/
+theorem tri_one (q : ℕ) : Even (2 * q * (4 * q + 1)) :=
+  ⟨q * (4 * q + 1), by ring⟩
+
+/-- The triangular number of `4q+2` is odd. -/
+theorem tri_two (q : ℕ) : Odd ((2 * q + 1) * (4 * q + 1)) :=
+  Odd.mul ⟨q, by ring⟩ ⟨2 * q, by ring⟩
+
+/-- The triangular number of `4q+3` is odd. -/
+theorem tri_three (q : ℕ) : Odd ((4 * q + 3) * (2 * q + 1)) :=
+  Odd.mul ⟨2 * q + 1, by ring⟩ ⟨q, by ring⟩
+
+/-- The triangular number in each residue class, with the division cleared. -/
+theorem tri_values (q : ℕ) :
+    2 * (2 * q * (4 * q - 1)) = (4 * q) * (4 * q - 1) ∧
+    2 * (2 * q * (4 * q + 1)) = (4 * q + 1) * (4 * q) ∧
+    2 * ((2 * q + 1) * (4 * q + 1)) = (4 * q + 2) * (4 * q + 1) ∧
+    2 * ((4 * q + 3) * (2 * q + 1)) = (4 * q + 3) * (4 * q + 2) := by
+  refine ⟨by ring, by ring, by ring, by ring⟩
 
 end MathR3.Study21
