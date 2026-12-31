@@ -80,7 +80,8 @@ theorem C54a_gershgorin2
   have hdiag : s00 * x^2 + s11 * y^2
       ≤ (max (c00 + c01) (c11 + c01) - c01) * (x^2 + y^2) := by
     nlinarith [sq_nonneg x, sq_nonneg y]
-  nlinarith [hcross, hdiag, hx]
+  rw [hx] at hcross hdiag
+  linarith
 
 /-- **Proposition C.54a, the entry bound in the form the proof uses.**  A real number in
 `[L,H]` has modulus at most `max |L| |H|`. -/
