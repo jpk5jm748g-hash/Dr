@@ -25,7 +25,7 @@ jobs:
           tail -5 result/setup.log
           set +e; python3 device_audit.py > result/device_audit.txt 2>&1
           lake build > result/build.log 2>&1; echo "exit $?" > result/status.txt
-          { echo 'import FreeEnergy'; echo 'import FreeEnergy2'; echo 'import FreeEnergy3'; echo 'import FreeEnergy4'; echo 'import FreeEnergy5'; echo 'import FreeEnergy6'; echo 'import FreeEnergy7'; echo 'import FreeEnergy8'; grep -hoP '^theorem \K\S+' FreeEnergy.lean FreeEnergy2.lean FreeEnergy3.lean FreeEnergy4.lean FreeEnergy5.lean FreeEnergy6.lean FreeEnergy7.lean FreeEnergy8.lean | sed 's/^/#print axioms FreeEnergy./'; } > Axioms.lean
+          { echo 'import FreeEnergy'; echo 'import FreeEnergy2'; echo 'import FreeEnergy3'; echo 'import FreeEnergy4'; echo 'import FreeEnergy5'; echo 'import FreeEnergy6'; echo 'import FreeEnergy7'; echo 'import FreeEnergy8'; echo 'import FreeEnergy9'; grep -hoP '^theorem \K\S+' FreeEnergy.lean FreeEnergy2.lean FreeEnergy3.lean FreeEnergy4.lean FreeEnergy5.lean FreeEnergy6.lean FreeEnergy7.lean FreeEnergy8.lean FreeEnergy9.lean | sed 's/^/#print axioms FreeEnergy./'; } > Axioms.lean
           lake env lean Axioms.lean > result/axioms.txt 2>&1
           cat FreeEnergy*.lean | grep -c '^theorem' > result/count.txt
           grep -n 'sorry\|admit\|native_decide' FreeEnergy*.lean > result/sorry.txt

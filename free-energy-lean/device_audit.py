@@ -50,6 +50,8 @@ ck('J.125 2e (C)',3.204e-19,2*e); ck('J.127 2 m c^2 (eV)',1.022e6,2*me*c*c/e,.00
 hbc=hb*c; ub=lambda B:B*B/2/mu0; st=lambda a,B:sqrt(3*hbc*pi**2/(a*a*4*ub(B)))
 ck('J.128 reference magnet, least l* (m)',6.4e-14,st(.01,1.2)); ck('J.128 7 T magnet, greatest l* (m)',3.7e-16,st(.3,7.),.02)
 dn=(12+2*17)*1e-23*(1.2/2.5)**2; ck('J.131 birefringence bound at 1.2 T',1.1e-22,dn,.05); ck('J.131 quality factor',1.9e22,2/dn,.02); ck('J.128 field energy density 1.2 T (J/m3)',5.73e5,ub(1.2))
+un=3*z5/(64*pi**6); be=24*un*hbc/1e-76; nu=4*ub(1.2)
+ck('J.132 n^2 u at 7 T (J/m3)',7.8e7,4*ub(7.)); ck('J.132 lower bound on K (J/m3)',2e28,nu/dn,.1); ck('J.132 decay lengths, birefringence',51,log(1/dn),.02); ck('J.134 K at 1e-19 m (J/m3)',7.7e48,20*be); ck('J.134 drop (J/m3)',2.9e47,9.06e-4*hbc/1e-76,.02); ck('J.134 decay lengths',98,log(20*be/nu),.01); ck('J.134 displacement',5e-22,sqrt(2e6/(20*be)),.05)
 R.append(f'J.116 value {2*eps*(k/ma+n*(Nf*k/ma+bb)):.3g} eps {eps:.3g} m0 a {ma:.3g}')
 R.append(f'quartic b0 log form at pc/mc2=1e3: {(log(2e3)-1)/(8*pi**2):.4g} x 1/(hbar c)^3')
 print('\n'.join(R)); print('checked',len(R)-2,'bad',bad)
