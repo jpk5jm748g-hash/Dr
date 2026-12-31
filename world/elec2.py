@@ -24,3 +24,4 @@ for b,(U,N) in A.items():
         q=np.isin(mm,ms)&g; r[n]=[float(z) for z in ((u[q]*dd[q]).sum(),(u[q]*~dd[q]).sum(),(u[q]*dd[q]*c0[q]).sum(),(u[q]*~dd[q]*c0[q]).sum(),(u[q]*dd[q]*c1[q]).sum(),(u[q]*~dd[q]*c1[q]).sum())]
     out.append(r)
 json.dump(out,open(f"results/branch_{y}.json","w")); print(y,len(out),"branch offices")
+# run
