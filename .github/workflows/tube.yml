@@ -5,9 +5,9 @@ jobs:
   s:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    strategy: {fail-fast: false, matrix: {N: [22,28,34], j: [0,1]}}
+    strategy: {fail-fast: false, matrix: {N: [24,30,36], j: [0,1]}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q numpy && cd tube && for q in 0 1; do OPENBLAS_NUM_THREADS=2 python tube_stability.py ${{ matrix.N }} $((2*${{ matrix.j }}+q)) 4 > o$q.txt 2>&1 & done; wait; cat tube/o?.txt o?.txt 2>/dev/null
+      - run: pip install -q numpy && cd tube && for q in 0 1; do OPENBLAS_NUM_THREADS=2 python tube_stability.py ${{ matrix.N }} $((2*${{ matrix.j }}+q)) 4 > o$q.txt 2>&1 & done; wait; cat o?.txt

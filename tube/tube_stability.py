@@ -16,7 +16,7 @@ def setup(N):
             g,gx,gy,gxx,gxy,gyy=A[i]*B[j],A1[i]*B[j],A[i]*B1[j],A2[i]*B[j],A1[i]*B1[j],A[i]*B2[j]
             for q,v in zip(o,(b0*g,b0*gx-2*X*g,b0*gy-2*Y*g,b0*gxx-4*X*gx-2*g,b0*gxy-2*X*gy-2*Y*gx,b0*gyy-4*Y*gy-2*g)): q.append(v)
         return [np.array(q) for q in o]
-    F=basis(X,Y);G=(F[1]*W)@F[1].T/a/a+(F[2]*W)@F[2].T/b/b;L=np.linalg.cholesky(G+1e-13*np.trace(G)/len(G)*np.eye(len(G)));Q=np.linalg.inv(L)
+    F=basis(X,Y);G=(F[1]*W)@F[1].T/a/a+(F[2]*W)@F[2].T/b/b;lam,V=np.linalg.eigh(G);kp=lam>1e-13*lam[-1];Q=(V[:,kp]/lam[kp]**.5).T;n0=int(kp.sum())
     f,fx,fy,fxx,fxy,fyy=[Q@q for q in F];fx=fx/a;fy=fy/b;fxx=fxx/a/a;fxy=fxy/a/b;fyy=fyy/b/b
     tb=np.arange(4*N+16)*2*pi/(4*N+16);H=basis(np.cos(tb),np.sin(tb));Bd=np.concatenate([Q@H[1]/a,Q@H[2]/b]).T;_,s,vt=np.linalg.svd(Bd);Z=vt[(s>1e-9*s[0]).sum():].T
     w1=Z.T@np.concatenate([f,0*f]);w2=Z.T@np.concatenate([0*f,f]);d=Z.T@np.concatenate([fx,fy]);dx=Z.T@np.concatenate([fxx,fxy]);dy=Z.T@np.concatenate([fxy,fyy]);g1x=Z.T@np.concatenate([fx,0*f]);g1y=Z.T@np.concatenate([fy,0*f]);g2x=Z.T@np.concatenate([0*f,fx]);g2y=Z.T@np.concatenate([0*f,fy])
@@ -30,5 +30,5 @@ def solve(S,k,eig=True):
     return gr,1/s[-1]
 if __name__=='__main__':
     N,sh,ns=map(int,sys.argv[1:4]);S=setup(N);kE=4.2807e-5*2*rho*U/mu # beyond this energy decays
-    ks=np.r_[pi/ELL*np.arange(1,13),np.geomspace(14*pi/ELL,3/b,36)];print('N',N,'dim',len(S['K0']),'U',U,'Re',rho*U*2*sqrt(a*b)/mu,'visc rate',mu/rho/b/b,flush=True)
+    ks=np.r_[pi/ELL*np.arange(1,13),np.geomspace(14*pi/ELL,3/b,36),np.geomspace(2300,27000,16)];print('N',N,'dim',len(S['K0']),'U',U,'Re',rho*U*2*sqrt(a*b)/mu,'visc rate',mu/rho/b/b,flush=True)
     for k in ks[sh::ns]: g,m=solve(S,k);print('K %.4f ka %.4f growth %.6f inv %.4f'%(k,k*a,g,m),flush=True)
