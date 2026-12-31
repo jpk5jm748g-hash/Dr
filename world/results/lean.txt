@@ -1,7 +1,7 @@
 Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)
-exit 1
+exit 0
 Decompressing 5826 file(s)
-Unpacked in 129 ms
+Unpacked in 114 ms
 Completed successfully!
 == NWO23
 NWO23.lean:12:0: warning: automatically included section variable(s) unused in theorem 'NWO23.net_mix':
@@ -33,32 +33,7 @@ note: this linter can be disabled with `set_option linter.unusedSectionVars fals
 'NWO26.rents' depends on axioms: [propext, Classical.choice, Quot.sound]
 'NWO26.classical' depends on axioms: [propext, Classical.choice, Quot.sound]
 == NWO27
-NWO27.lean:67:6: error: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
-  a ?x + ∑ y ∈ filter (fun y => up par y = some ?x) univ, V ?n y
-case intro
-ι E : Type
-inst✝³ : Fintype ι
-inst✝² : DecidableEq ι
-inst✝¹ : Fintype E
-inst✝ : DecidableEq E
-par : E → Option E
-depth : E → ℕ
-hd : ∀ (e p : E), par e = some p → depth e = depth p + 1
-a Q : ι × E → ℝ
-hQ : ∀ (x : ι × E), Q x ≤ a x + ∑ y ∈ filter (fun y => up par y = some x) univ, Q y
-V : ℕ → ι × E → ℝ :=
-  fun n =>
-    Nat.rec (motive := fun x => ι × E → ℝ) (fun x => 0)
-      (fun x v x => a x + ∑ y ∈ filter (fun y => up par y = some x) univ, v y) n
-V1 : ∀ (n : ℕ) (x : ι × E), V (n + 1) x = a x + ∑ y ∈ filter (fun y => up par y = some x) univ, V n y
-hup : ∀ (x y : ι × E), up par y = some x → depth y.2 = depth x.2 + 1
-D : ℕ
-hD : ∀ (e : E), depth e < D + 1
-stable : ∀ (n : ℕ) (x : ι × E), D < n + depth x.2 → V (n + 1) x = V n x
-above : ∀ (n : ℕ) (x : ι × E), D < n + depth x.2 → Q x ≤ V n x
-x : ι × E
-⊢ V (D + 1) x = a x + ∑ y ∈ filter (fun y => up par y = some x) univ, V (D + 1) y
-'NWO27.time_and_chance' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'NWO27.time_and_chance' depends on axioms: [propext, Classical.choice, Quot.sound]
 == NWO
 NWO.lean:240:6: warning: `div_le_div_iff` has been deprecated: use `div_le_div_iff₀` instead
 'NWO.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
