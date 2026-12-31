@@ -1,0 +1,32 @@
+name: ORST Lean verification
+on:
+  push:
+    branches: [orst-figures-20261231]
+    paths: ['research/orst/lean/**','.github/workflows/orst-lean.yml']
+permissions:
+  contents: write
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: build
+        run: |
+          cd research/orst/lean
+          lake update 2>&1 | tail -5
+          lake exe cache get 2>&1 | tail -3
+          lake build 2>&1 | tee build.out | tail -40
+      - name: save
+        if: always()
+        run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git pull --rebase origin orst-figures-20261231 || true
+          cp research/orst/lean/build.out research/orst/lean/lean_build.log 2>/dev/null || true
+          git add research/orst/lean/lean_build.log research/orst/lean/lake-manifest.json || true
+          git commit -m "Lean build log (run $GITHUB_RUN_ID)" || true
+          git push || true
