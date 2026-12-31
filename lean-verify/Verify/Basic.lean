@@ -128,9 +128,8 @@ theorem nonneg_of_deriv_ge_neg_mul
   have hgd : ∀ t ∈ Set.Icc (0:ℝ) T, HasDerivAt g
       (Real.exp (lam * t) * (lam * w t + deriv w t)) t := by
     intro t ht
-    have h1 : HasDerivAt (fun s : ℝ => Real.exp (lam * s)) (Real.exp (lam * t) * lam) t := by
-      simpa [mul_comm] using (Real.hasDerivAt_exp (lam * t)).comp t
-        ((hasDerivAt_id t).const_mul lam)
+    have h1 : HasDerivAt (fun s : ℝ => Real.exp (lam * s)) (Real.exp (lam * t) * lam) t :=
+      ((hasDerivAt_id t).const_mul lam).exp
     have := h1.mul (hd t ht)
     convert this using 1
     ring
@@ -138,9 +137,11 @@ theorem nonneg_of_deriv_ge_neg_mul
     apply monotoneOn_of_deriv_nonneg (convex_Icc 0 T)
     · exact (Real.continuous_exp.comp (continuous_const.mul continuous_id)).continuousOn.mul hc
     · intro t ht
-      exact (hgd t (Set.mem_Icc_of_Ioo ht)).differentiableAt.differentiableWithinAt
+      rw [interior_Icc] at ht
+      exact (hgd t (Set.Ioo_subset_Icc_self ht)).differentiableAt.differentiableWithinAt
     · intro t ht
-      have ht' : t ∈ Set.Icc (0:ℝ) T := Set.mem_Icc_of_Ioo ht
+      rw [interior_Icc] at ht
+      have ht' : t ∈ Set.Icc (0:ℝ) T := Set.Ioo_subset_Icc_self ht
       rw [(hgd t ht').deriv]
       have := hge t ht'
       have hexp : 0 < Real.exp (lam * t) := Real.exp_pos _
